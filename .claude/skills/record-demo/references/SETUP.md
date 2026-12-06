@@ -54,6 +54,17 @@ Walk them through this in order:
 
 Never read `.env` yourself (the studio settings deny it). The toolkit loads the key on its own.
 
+## HeyGen voice clone (optional)
+
+Only for narrating in the person's own voice. They need a HeyGen account with API access and an instant voice clone
+made in HeyGen. HeyGen bills its own wallet, separate from OpenRouter; about 3 cents per 2 minutes of speech.
+
+1. **Create a key** at https://platform.heygen.com/api-keys.
+2. **Save it in the studio `.env`, never in the chat**: `open -e .env`, paste it after `HEYGEN_API_KEY=`, and save.
+3. **Find the voice id**: from any job folder, `python3 lib/models.py heygen` lists their clones. Put the one they
+   want after `HEYGEN_VOICE_ID=` in `.env`.
+4. Record with `python3 lib/take.py T1_me heygen-voice-1 me` (references/PIPELINE.md, Voice).
+
 ## Claude Code
 
 The studio's `.claude/settings.json` sets model `claude-opus-5-5` and effort `high` for every session opened in

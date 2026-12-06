@@ -1,7 +1,8 @@
 # Shared helpers for every job script. Run scripts from the job folder: `python3 lib/<script>.py ...`.
 # Finds the studio root (the folder holding .demo-studio), the bundled ffmpeg, the OpenRouter key,
 # and enforces the job's spend cap from logs/costs.jsonl before any paid call.
-import json, os, sys, time, urllib.request
+# HeyGen (optional, for your own voice clone) is called directly with HEYGEN_API_KEY from the same .env.
+import json, os, sys, time, urllib.error, urllib.request
 
 JOB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -37,6 +38,48 @@ def api_key():
                 if k:
                     return k
     sys.exit('OPENROUTER_API_KEY is not set. Put it in the studio .env (see .env.example), never in chat.')
+
+HEYGEN = 'https://api.heygen.com/v3'
+
+def env_value(name):
+    v = os.environ.get(name)
+    if v:
+        return v
+    env = os.path.join(STUDIO, '.env')
+    if os.path.exists(env):
+        for line in open(env):
+            line = line.strip()
+            if line.startswith(name + '='):
+                v = line.split('=', 1)[1].strip().strip('"').strip("'")
+                if v:
+                    return v
+    return None
+
+def heygen_call(path, body=None, timeout=300):
+    # Direct HeyGen API, for your own voice clone (OpenRouter's heygen/ models reach only HeyGen's public voices).
+    k = env_value('HEYGEN_API_KEY')
+    if not k:
+        sys.exit('HEYGEN_API_KEY is not set. Put it in the studio .env (see .env.example), never in chat.')
+    h = {'X-Api-Key': k, 'Accept': 'application/json'}
+    if body is not None:
+        h['Content-Type'] = 'application/json'
+    req = urllib.request.Request(HEYGEN + path, data=json.dumps(body).encode() if body is not None else None, headers=h)
+    try:
+        r = urllib.request.urlopen(req, timeout=timeout)
+    except urllib.error.HTTPError as e:
+        msg = e.read().decode()[:800]
+        if e.code == 401:
+            sys.exit('HEYGEN KEY REJECTED (401): check HEYGEN_API_KEY in the studio .env. ' + msg)
+        if e.code == 402:
+            sys.exit('HEYGEN OUT OF CREDIT (402): add funds in your HeyGen account, then rerun. ' + msg)
+        sys.exit('HEYGEN ERR %s %s' % (e.code, msg))
+    return json.load(r), r.headers
+
+def heygen_balance():
+    try:
+        return heygen_call('/users/me', timeout=30)[0]['data']['wallet']['remaining_balance']
+    except (Exception, SystemExit):
+        return None
 
 def spent():
     if not os.path.exists(COSTS):

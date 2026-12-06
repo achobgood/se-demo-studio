@@ -10,6 +10,7 @@ job folder with `python3 lib/models.py speech|transcription|audio|image|text [fi
 | Job | Model | Notes |
 |---|---|---|
 | Demo voice | `google/gemini-3.8-flash-tts`, voice `Iapetus` | Won for "calm, assured, technical demo voice". Also `Charon` (better for ads). One call holds a 5-minute script, about $0.08. No working style field. |
+| Your own voice | HeyGen `heygen-voice-1`, called directly by `lib/take.py` (not through OpenRouter) | Owner choice 2026-12-06: their instant clone with `similarity: max`, all else at HeyGen defaults, denoised, no low cut. OpenRouter's `heygen/` models return "Voice not found" for a private clone and OpenRouter has no bring-your-own-key for HeyGen. About $0.03 for 140 s of speech. HeyGen ignores `expressiveness_boost` when the text has audio tags other than `[pause]`. |
 | Alternative voices | `minimax/speech-2.8-hd` (`English_magnetic_voiced_man`), `microsoft/mai-voice-2` | MAI has a working style field; MAI Harper said "won" for WAN. |
 | Voice for test runs | The demo voice above | The test run used it on 2026-10-19: about 1 cent per 50-second take. The free `deepgram/flux-tts:free` was gone from the catalog that day; the only free voice listed was `fish-audio/s2.1-pro-free:free`, not tested here. |
 | Word timestamps | `openai/whisper-large-v3` | Mishears some words; confirm by ear before rewording. |

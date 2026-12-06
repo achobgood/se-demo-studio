@@ -3,6 +3,17 @@
 What changed in each studio version, newest first. Your version is in the `VERSION` file and on the first line
 that `scripts/setup.sh` prints.
 
+## 0.6.0 (2026-12-06)
+
+- Narrate in your own voice: `python3 lib/take.py T1_me heygen-voice-1 me` calls HeyGen directly with your instant
+  voice clone (`HEYGEN_API_KEY` and `HEYGEN_VOICE_ID` in `.env`), with similarity max, denoise, and job.json
+  `pronunciation_ipa` for misread terms; the cost is logged from the HeyGen wallet balance (whole cents, so a short
+  take logs $0). `python3 lib/models.py heygen` lists your clones. OpenRouter's `heygen/` models cannot reach a
+  private clone and OpenRouter has no bring-your-own-key for HeyGen, so this is the one direct provider. Tested on
+  the template script: take, transcription, wording check, and `build_voice.py` (edge check ok). Setup in SETUP.md,
+  "HeyGen voice clone"; the interview asks about it at the voice question.
+- `lib/mix.py` no longer cuts the voice below 70 Hz; the cut thinned a low voice (owner, 2026-12-06).
+
 ## 0.5.1 (2026-11-19)
 
 - MOTION.md Order of work: Think 3 (framing, word limits, reading times, one world, every action showing a result)

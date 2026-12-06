@@ -18,7 +18,7 @@ w = wave.open(fxw, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(S
 w.writeframes(array.array('h', [int(max(-1, min(1, v)) * 32767) for v in fx]).tobytes()); w.close()
 M = job_config().get('music') or {}
 inputs = ['-i', 'audio/voice.wav', '-i', fxw]
-fc = [f'[0:a]aresample={SR},highpass=f=70,equalizer=f=220:t=q:w=1:g=-1.5,equalizer=f=3200:t=q:w=1.2:g=1.5,'
+fc = [f'[0:a]aresample={SR},equalizer=f=220:t=q:w=1:g=-1.5,equalizer=f=3200:t=q:w=1.2:g=1.5,'
       f'acompressor=threshold=-21dB:ratio=2.5:attack=5:release=120:makeup=2.5dB,apad=whole_dur={TOT},atrim=0:{TOT},asplit=2[vo][sc]',
       f'[1:a]aresample={SR},volume=-6dB,apad=whole_dur={TOT},atrim=0:{TOT}[fx]']
 mix_in = ['[vo]', '[fx]']

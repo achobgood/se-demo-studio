@@ -74,8 +74,9 @@ for a yes.
    be visible, and they confirm the blur list against that (scope often narrows once they see it).
 10. **Branding and distribution.** Internal draft (default), or intended for customers. Remind them that nothing
     here is brand, legal, or SME reviewed, and that customer-facing use is their decision after review.
-11. **Voice.** Default "a calm, assured, technical demo voice, not a marketing voice". Any preference on gender,
-    accent, or pace. Product names that are often mispronounced.
+11. **Voice.** Default "a calm, assured, technical demo voice, not a marketing voice". Ask whether they want their
+    own HeyGen voice clone instead (SETUP.md, "HeyGen voice clone"); the disclosure still says the voice is
+    AI-generated. Any preference on gender, accent, or pace. Product names that are often mispronounced.
 12. **Budget and time.** OpenRouter spend cap for the job (default $15; the 5-minute Cloud Control demo spent
     $2.66) and the time limit (default 4 hours). When they need it by.
 

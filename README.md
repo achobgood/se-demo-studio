@@ -55,6 +55,8 @@ First time? Say **do a test run**. About 5 to 10 minutes, under 5 cents.
   Without it, the builder runs in a second Terminal window.
 - Your own OpenRouter account with credits and a key (voices, transcription, music, reviewer models). You pay for
   it yourself; a 5-minute demo cost about $2.66. The key goes in `.env`, never in the chat.
+- Optional: a HeyGen account with your own voice clone, to narrate in your voice (references/SETUP.md). Its key
+  also goes in `.env`.
 - Spending limits: the credit limit on your OpenRouter key is your real ceiling, and setup will not pass without
   one, so set it to what you are willing to spend (for example $20). Each job also has its own cap (default $15),
   but it is a softer guard: it is checked before each paid call, so the last call can go a little over, and a

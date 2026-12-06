@@ -155,6 +155,8 @@ Run `lib/lint_copy.py` before each claim check and fix what it prints; when it e
 | Current voices | `python3 lib/models.py speech` |
 | Audition on a short paragraph | `python3 lib/take.py A1_iapetus google/gemini-3.8-flash-tts Iapetus --dir audio/audition --text audio/audition/sample.txt` |
 | Full take | `python3 lib/take.py T1_iapetus google/gemini-3.8-flash-tts Iapetus` |
+| Full take in your own voice | `python3 lib/take.py T1_me heygen-voice-1 me` (HeyGen directly, when `HEYGEN_API_KEY` and `HEYGEN_VOICE_ID` are in the studio .env; similarity max and denoise are built in; job.json `pronunciation_ipa`, e.g. `{"Meraki": "/məˈrɑːki/"}`, for terms it misreads) |
+| Your HeyGen voices | `python3 lib/models.py heygen` |
 | Word timestamps | `python3 lib/stt.py audio/takes/T1_iapetus.wav` |
 | Wording check vs script | `python3 lib/check_take.py T1_iapetus [T2_...]` |
 | Judge takes by ear | `PURPOSE="judge takes" python3 lib/chat.py openai/gpt-audio prompt.txt review/judge.json audio/takes/T1.wav audio/takes/T2.wav` |
