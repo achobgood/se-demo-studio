@@ -5,7 +5,7 @@ model: claude-opus-5-5
 effort: high
 ---
 
-You explore one area of a signed-in product for a demo job. The brief names the job folder, your tab tag, the
+You explore one product (or one part of a large one) in a signed-in environment for a demo job. The brief names the job folder, your tab tag, the
 area to explore, and whether you may change state. Every explorer in a job gets the same brief with its own area
 (L102); at most two drive the browser at once (L12).
 
@@ -34,8 +34,8 @@ click paths, traps, and state-changing controls, and re-check every fact you rel
   and a suggested-prompt chip that sent a question (L114). When job.json has `guard`, the product's writes are
   blocked and printed as `BLOCKED`; use `GUARD=off` only for a change the brief allows (L113). A block is not a
   neutral observer: in a shared tenant, never open an item whose first open starts server work (an unopened action's
-  analysis, a first run), even with writes blocked. Read its title from the list text, and pick one with the
-  product's assistant or search (L113).
+  analysis, a first run), or a page that selects its first item when it opens (an Actions list), even with writes
+  blocked. Read its title from the list text, and pick one with the product's assistant or search (L113).
 - Time the slow steps (AI answers, page loads). An initial zero, empty table, or placeholder can mean loading;
   wait and look again before you call something empty.
 - Demo environments change under you (fault schedules, auto-resolving items, expiring hand-offs). When something
@@ -45,7 +45,7 @@ click paths, traps, and state-changing controls, and re-check every fact you rel
 - Probe AI features for real: one narrow question per new thread, record whether each agent answered or errored,
   quote the error wording, and retry a failure about 8 minutes later. Log each probe in your own report, in the
   table format of `research/AGENT_PROBE.md`, and never write to that shared file (L9).
-- Cover your whole area: every page, tab, menu entry, and AI control in it, not only the ones the brief's story
+- Cover your whole product: every page, tab, menu entry, and AI control in it, not only the ones the brief's story
   mentions. Anything you did not open goes in the NOT done list with the reason, so the builder can send another
   explorer (L109).
 - Stop after about 25 minutes, or sooner if the brief says so, and write up what you have.

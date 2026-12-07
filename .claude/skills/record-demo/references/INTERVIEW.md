@@ -43,7 +43,7 @@ for a yes.
    user, alert, what should happen). If no, the builder picks the strongest story the demo data supports, and they
    approve it at the storyboard checkpoint. When you propose a story from `knowledge/` or an earlier job's notes,
    say the date its card and menu names were last verified, and that the builder rechecks them live before it
-   promises a beat (L118).
+   promises a beat (L90).
 6. **Must show / must avoid.** Features that must appear, listed per product area, with a length ceiling for the
    whole video, and anything to keep out (unreleased features, a competitor, a product that is not connected in
    the demo). Ask whether anything may be added after the final. Settle the whole list now: each addition after

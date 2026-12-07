@@ -107,7 +107,7 @@ this job will use into `jobs/<slug>/research/prior/` and name them in the resear
 in them is re-checked live (L90, L103). When a job's copy of a product's notes is newer than knowledge/, start from
 the newer one. Answer the ask from the live product and official docs, not from local notes alone (L89). Send
 documentation research to the researcher from the start, split by question (L102). The `demo-explorer` agents
-belong to the builder, which gives them one shared brief built from `research/prior/`, one product area each;
+belong to the builder, which gives them one shared brief built from `research/prior/`, one product each;
 this step runs only the researcher and your own look, so no more than two agents drive the browser (L12).
 
 1. Launch the `demo-researcher` agent in the background with the product, the audience, the ask, the job path,

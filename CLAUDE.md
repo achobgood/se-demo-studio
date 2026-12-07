@@ -24,7 +24,7 @@ This folder is a studio for recording narrated virtual SE product demos from a l
   `ASK_ROUTING.md`) is newer than knowledge/, start from the newer one. At the end of a job, the builder writes
   merged, dated copies of both files into the job's `research/`; the owner copies them into knowledge/ at release.
 - Send research to parallel subagents from the start: `demo-researcher` for documentation, and `demo-explorer`
-  agents for the product, one area each, all given the same brief (the builder launches the explorers). At most
+  agents for the product, one product each, all given the same brief (the builder launches the explorers). At most
   two drive the browser at once (L102).
 - Lessons from past jobs are in `.claude/skills/record-demo/references/LESSONS_LEARNED.md`. Read a lesson before
   you depart from a rule that cites it.

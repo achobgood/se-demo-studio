@@ -382,7 +382,9 @@ L89. **Answer from the live product first, local notes second.** Asked whether a
 L90. **Find the workspace's earlier research, then re-verify it live.** The owner had to point at an existing
     research folder for the same product, and then asked for live exploration on top of it rather than reliance on
     it. Spend two minutes searching `jobs/*/research` for the product before exploring, use what you find as a
-    map, and re-check every fact you build on.
+    map, and re-check every fact you build on. A map is a dated snapshot: in December 2026 a map three weeks old was
+    stale on cards, the top bar, and which agents answered, and a story beat had to be reworked. When you propose a
+    story from notes, tell the owner the date its card and menu names were checked (INTERVIEW.md question 5).
 L91. **Know the studio's own tools before proposing a format.** The session proposed a silent explainer, and the
     owner pointed out that the studio already makes AI narration and music through OpenRouter. Setup had just
     printed the OpenRouter key line, and the pipeline has voice, music, and click sounds. Read SKILL.md,
@@ -537,12 +539,7 @@ L116. **Judge what the viewer sees from the whole picture, not from one sample o
 L117. **Let the machine write the time.** State-change log times typed by hand were wrong several times (an event at
     20:05 logged as "~20:55") until they were corrected from screenshot times. `python3 lib/logchange.py "what"
     "where" "why"` appends the row with the real clock time; never type a time into `logs/state_changes.md`.
-L118. **A platform map is a dated snapshot: say its date before you promise a beat.** The Cloud Control map, last
-    verified 2026-11-19, was stale on what the owner's story relied on: the non-compliance card was gone, the top bar
-    had changed, Home had lost its top three action cards, and the ThousandEyes and Firewall agents now answered. The
-    compliance beat had to be reworked. When a story is proposed from `knowledge/` or an earlier job's notes, tell the
-    owner the date its card and menu names were checked and that the builder rechecks them live first (INTERVIEW.md
-    question 5), and say in the job's platform map which facts change often.
+L118. Folded into L90.
 L119. **Ask which products and tools the demo may show or name.** The scope moved three times after launch (security
     content, IQ, ServiceNow, third-party tools). Ask it in the interview (INTERVIEW.md question 6).
 L120. **Only the owner's quoted words are instructions.** A supervisor note said "Drop Cisco IQ (and ServiceNow)";

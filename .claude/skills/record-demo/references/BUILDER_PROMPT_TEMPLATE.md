@@ -112,7 +112,7 @@ with the sections a named MOTION.md step lists.
    listed by `scripts/find-notes.sh`) is newer than knowledge/, start from the newer one. The platform map gives
    click paths, what is real, staged, or empty, state-changing controls, traps, and earlier agent probes. Use them as
    a map and re-check each fact live before the storyboard depends on it (L90). Build the explorers' shared brief
-   (job folder, tab tag, area, and whether it may change state: the fields demo-explorer.md names) from them and give each explorer one product area (L102). In a shared
+   (job folder, tab tag, area, and whether it may change state: the fields demo-explorer.md names) from them and give each explorer one product (L102). In a shared
    tenant, first set `guard` and `deny_click` in job.json (PIPELINE.md § Browser commands), so a look cannot start an
    analysis or send a question (L113, L114); even then, the brief forbids opening an item whose first open starts
    server work (L113). Probe every AI agent the story might use and log it in
@@ -158,8 +158,7 @@ with the sections a named MOTION.md step lists.
    undemonstrable (L85). Use the product's AI assistant to pick what to open, then confirm in the UI (L86).
    Navigate by clicking the product's links, not typed URLs, and ask the owner up front to allow any linked
    domain in the browser extension (L88).
-2. Write `research/DEMO_MAP.md` (the job starts with its skeleton, as for `research/AGENT_PROBE.md` and
-   `research/CENSUS.md`: fill a skeleton with Edit, or Read it before you replace it with Write): every surface with its exact name, what demo data lives there, what each
+2. Write `research/DEMO_MAP.md` (the job starts with its skeleton): every surface with its exact name, what demo data lives there, what each
    available action does and whether it changes state, how long slow steps take, which AI agents or features
    actually answered (L9), and which incidents the data supports end to end. Also: which identity each surface
    needs, which open in a new tab, which direct links work, and the menu path to use where a link is refused (L44,
@@ -501,7 +500,7 @@ Deliver in this folder:
   `knowledge/` files and the latest job's copies (or new files if there are none), merge in
   `research/DEMO_MAP.md` and `research/AGENT_PROBE.md`, and add this job's ask to ASK_ROUTING. Date every fact
   and label it verified, docs, absent, or hypothesis, following `knowledge/README.md` (studio root), and say which
-  facts change often (card titles, home-page cards, top-bar items) so the next job rechecks them first (L118). Never edit `knowledge/`
+  facts change often (card titles, home-page cards, top-bar items) so the next job rechecks them first (L90). Never edit `knowledge/`
   itself; the owner copies these two files there at release. They will be public: no real people's names, email
   addresses, or IDs (L101, L103);
 - a README with: how it was made; every model call with cost and a running total (from `logs/costs.jsonl`); the
