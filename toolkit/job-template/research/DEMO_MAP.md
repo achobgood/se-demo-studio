@@ -40,7 +40,7 @@ point at the result it produced, not the input (L41).
 
 ## For the platform map
 
-At the end of the job, merge this file into this job's `research/PLATFORM_MAP.md`, started from the copy
-`scripts/find-notes.sh` names, with dates (L101, L103). Never edit `knowledge/`;
-the owner copies the file there at release. Note here anything that changed since the platform map was last
+At the end of the job, merge this file into this job's `research/PLATFORM_MAP.md` and `research/areas/`
+(the layout in `knowledge/README.md`), started from the copies `scripts/find-notes.sh` names, with dates (L101, L103). Never edit `knowledge/`;
+the owner copies the files there at release. Note here anything that changed since the platform map was last
 verified.

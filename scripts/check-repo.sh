@@ -163,6 +163,10 @@ for f in guide:
         if line.count("§") > len(found):
             print(f"{f}:{n}: a § that is not part of a pointer (the form is MOTION.md § Think 1)")
 PY
+# Each knowledge/<product>/INDEX.md matches what scripts/index-notes.sh would write.
+for d in knowledge/*/; do
+  [ -d "$d" ] && { scripts/index-notes.sh "${d%/}" --check >> "$TMP/studio" 2>&1 || true; }
+done
 report studio "$TMP/studio"
 # For information only, never a failure: the size of the guidance files the pointer check read.
 [ -f "$TMP/guidance" ] && echo "info  guidance words: $(xargs -0 cat < "$TMP/guidance" | wc -w | tr -d ' ')" \

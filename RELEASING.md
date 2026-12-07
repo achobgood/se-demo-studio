@@ -28,9 +28,10 @@ Teammates only run `git pull` on `main`, so `main` must only ever hold tested, r
    edit, such as `build/comp.html` or `build/scenes.js`), say so in CHANGELOG with the file name: a job that takes the
    change with `scripts/upgrade-job.sh` gets it three-way merged and may have conflicts to settle. A new file in the
    template needs its own line in `TEMPLATE_FILES.json` (`scripts/check-repo.sh` fails until it has one).
-   If a job in the jobs copy has newer product notes, copy that newest job's `research/PLATFORM_MAP.md` and
-   `research/ASK_ROUTING.md` into `knowledge/<product>/` here, check them against `knowledge/README.md`, and add
-   them. Never edit `knowledge/` in the jobs copy: its next `git pull` would abort.
+   If a job in the jobs copy has newer product notes, copy that newest job's `research/PLATFORM_MAP.md`,
+   `research/areas/`, and `research/ASK_ROUTING.md` into `knowledge/<product>/` here, check them against
+   knowledge/README.md § Upkeep (it covers a job that wrote one map file), run `scripts/index-notes.sh
+   knowledge/<product>`, and add them. Never edit `knowledge/` in the jobs copy: its next `git pull` would abort.
 2. Run the repo checks: `scripts/check-repo.sh`. Fix anything it reports.
 3. Push `dev` (`git push origin dev`). If the release changes something the test run uses (setup, the test-run
    files, SKILL.md's Step 0 or Test run, or the job template's capture, voice, mix, render, caption, or player

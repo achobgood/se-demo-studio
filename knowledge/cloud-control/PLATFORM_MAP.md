@@ -1,11 +1,15 @@
 # Cisco Cloud Control: platform map
 
-- **Last verified:** 2026-11-16. Each fact carries its own date; older dates are older observations.
+- **Last verified:** 2026-11-16. Each fact carries its own date; older dates are older observations. A few facts
+  dated 2026-12-06 came in before that job's full merge, so its own copy is still newer.
 - **Environment:** dCloud instant demo "AgenticOps with Cisco Cloud Control", organization PseudoCo (fictional
   data), at `cloud.cisco.com`. Shared with other demo users; the lab regenerates data and injects faults on a
   schedule, so every count below is a snapshot.
 - **Identity and role:** a shared dCloud demo login (`sec_ops_user_NN`). Read-only for configuration: workflow
   editor fields render disabled and Exchange Install buttons are disabled [verified 2026-11-16].
+- **Layout:** this file covers navigation, the Cloud Control shell, and its own pages (Home, Topology, Inventory,
+  Workflows, Identity, Licensing, Apps). Each product opened from it has its own file in `areas/`, and `INDEX.md`
+  (written by `scripts/index-notes.sh`) lists every file with its size and sections.
 - **Source jobs** (job folders in the jobs copy; `scripts/find-notes.sh cloud control` lists them):
   `cloud-control-se-demo` (2026-09-24), `cloud-control-platform-research` (2026-10-01, 2026-10-02, 2026-11-16),
   `splunk-ccc-remediation` (2026-11-16). The finished September demo is in this repo at
@@ -54,10 +58,6 @@ product's own menus (L88).
   Observability's headline and trend regions loaded after placeholders [verified 2026-10-01].
 - The first snapshot after a click can still show the previous page. Confirm the new URL and heading before
   deciding what a destination shows or calling a link broken [verified 2026-10-01].
-- Intersight's accessibility text included inactive dialogs (session expiry, licensing) while the screen showed a
-  tour over the server table. Its "Got it" button did not match a text selector and was clicked at its screenshot
-  location. Use screenshots for visual claims and page text for exact labels [verified 2026-10-01].
-
 ## What lives where
 
 ### Home (Assistant, Canvas, Actions)
@@ -66,7 +66,9 @@ product's own menus (L88).
   with a Default or Reasoning mode picker, and a Threads panel shared by all demo users. Load 10 to 12 s
   [verified 2026-09-24]. The composer menu lists Prompts, Knowledge bases, Agents, Workflows, and Add image or file
   [verified 2026-10-02]. The composer is a contenteditable field: the first typing attempt moved a trailing period
-  to the start; collapsing the selection to the end before each character fixed it [verified 2026-09-24].
+  to the start; collapsing the selection to the end before each character fixed it [verified 2026-09-24]. It
+  sometimes stays stuck after an answer: the Stop button stays and the next send creates no thread. Reload the
+  Assistant before each question [verified 2026-12-06].
 - **Actions** (`/home/actions`): Open, Resolved, and Dismissed tabs; Search actions (title and summary keywords);
   Filters with Source values Intersight, Meraki, Nexus Dashboard, Nexus Hyperfabric, Security, Splunk,
   ThousandEyes. The Open list is mostly single-product ThousandEyes and Nexus Dashboard items; multi-product
@@ -89,7 +91,9 @@ product's own menus (L88).
   assets, stale telemetry, missing version tracking, and management-source offline (87, 78, 40, 66, 40, and 5 on
   2026-10-02). "Search with AI using natural language" returned 12 Mexico City assets in about 5 s [verified
   2026-09-24]. Opening "Non-Compliant Assets at Risk" filtered the table, but some rows read Partial or missing
-  rather than Non Compliant; the filter's meaning was not established [verified 2026-10-02].
+  rather than Non Compliant; the filter's meaning was not established [verified 2026-10-02]. The docs say AI search
+  needs queries "longer than three words"; a three-word query worked, but keep on-camera searches at four words or
+  more [docs and verified 2026-12-06].
 
 ### Workflows (Platform Services > Workflows)
 
@@ -146,23 +150,8 @@ product's own menus (L88).
 
 ### Products
 
-- **Intersight** Servers: 53 servers, all labeled healthy, while HCL, profile, and support facets still held
-  incomplete or not-evaluated states. An informational tour must be dismissed first [verified 2026-10-01].
-- **Nexus Dashboard:** Clusters showed 5 clusters and 13 nodes (RTP, SJC, SNG, LON); Fabrics loaded 13 fabrics and
-  58 switches after starting at zero [verified 2026-10-01].
-- **Collaboration Control Hub:** Overview with "Read-only admin" and "Webex site admin" role labels; Monitoring
-  lists Analytics, Troubleshooting, and Reports. A click on Troubleshooting did not leave Overview [verified
-  2026-10-01]. The September job found every Webex meeting in the org rated good; the usable poor-quality example
-  was a Webex Calling call (see `examples/cloud-control-se-demo/PRODUCT_NOTES.md`).
-- **ThousandEyes:** Dashboard "ThousandEyes Built-in" and Alert List. Test "MEXICO-UPLINK-PUBLIC-Inet" showed 100%
-  loss from both Mexico City edge agents, with Path Visualization ending at one hop; the test view took about
-  16 s [verified 2026-09-24]. A later Assistant answer found one of the "MexicoCity" agents located in
-  Morrisville, North Carolina [verified 2026-10-02]. Loss figures disagreed across runs; check live.
-- **Splunk:** lands in Splunk Secure Networking Essentials, last-used workspace. The workspace switcher holds
-  Secure Networking, Zero Trust Access, Network Resilience, Agentic Security Operations Center, Security
-  Operations, Executive Briefing. "Agentic Security Operations Center" is telemetry panels (DNS, Firewall Threat
-  Defense, Zeek, DHCP), several at zero, with no incident or decision objects. Splunk renders dark whatever the
-  Cloud Control theme [verified 2026-11-16].
+Each product opened from Cloud Control (ThousandEyes, Meraki, Splunk, Intersight, Nexus Dashboard, Collaboration
+Control Hub) has its own file in `areas/`; `INDEX.md` lists them.
 
 ## Real, staged, or empty
 
@@ -176,8 +165,6 @@ product's own menus (L88).
 | "Quarantine a Rogue Client" | staged (hypothesis: enforcement missing) | 2026-11-16 | Its "Quarantine the Rogue client" step only updates a variable; no apply-policy call seen |
 | "Meraki Restrict Client BW - Webhook_Driven" (Exchange) | real, not installed | 2026-11-16 | Cisco Verified (partner authored and supported). Details page documents body fields, outcomes, release, and limits; showable without installing (L85) |
 | "Remediate Webex Performance Degradation" | real write | 2026-09-24 | Changes Meraki traffic steering and posts to Webex with no approval step |
-| Splunk Enterprise Security, Mission Control, SOAR | absent | 2026-11-16 | Searched the Splunk apps panel for "secur", "soar", "enterprise", "mission" |
-| Splunk target in Workflows | absent | 2026-11-16 | |
 | Scheduled faults | real, lab-made | 2026-09-24 | "AP-Reboot" runs every 2 hours "to trigger device unrechability events"; "Power on 9200 Switch" and "Shutdown 9200 Switch" cycle a switch. Run Monitoring was still all scheduled runs on 2026-11-16 |
 | Canvas keeping cross-product evidence | real | 2026-10-02 | ThousandEyes and SD-WAN cards on one saved board |
 | Marketplace, Agentic Security app | staged | 2026-10-02, 2026-11-16 | "Demo only" banners |
@@ -202,7 +189,6 @@ The tenant is shared: other demo users see every one of these. Agree in the inte
   and Install buttons; never click them [verified 2026-11-16].
 - **Studio:** a Quick start's Build creates a persistent draft app. In the Golden Image preview, "Edit policy"
   reported "Policy applied" and started a refresh [verified 2026-10-02].
-- **ThousandEyes:** Run Instant Test starts a test; Snapshot creates a share link [verified 2026-09-24].
 - **Profile Theme** is an account setting. On 2026-11-16 it was "System", and the app caches its resolved theme;
   pin the theme in the job instead of changing the account [verified 2026-11-16].
 
@@ -254,12 +240,9 @@ saved earlier that day was gone by evening (L100).
 | Generate summary | 12 to 22 s | 2026-09-24 |
 | Topology, Inventory, Workflows pages | 11 to 16 s | 2026-09-24 |
 | Exchange page and item details | about 6 s | 2026-11-16 |
-| Splunk shell, then panels | about 6 s, then about 20 s | 2026-11-16 |
 
 ## Traps
 
-- The Home action named "Splunk Alert" is a ThousandEyes alert with that name, not a Splunk event [verified
-  2026-11-16].
 - Workflow names overstate. Open two or three action steps and read the step type and target, then check run
   history, before building on any "remediation" or "quarantine" workflow (L84) [verified 2026-11-16].
 - The incident data is lab-made and moves: scheduled workflows reboot APs and cycle a switch every two hours, and
@@ -268,27 +251,23 @@ saved earlier that day was gone by evening (L100).
 - Dates disagree across surfaces: an action from September 20 sat beside live answers dated September 24; a saved
   canvas narrative listed BFD event times four hours apart from the times on its own card [verified 2026-09-24,
   2026-10-02]. Do not join different dates into one cause.
-- Collaboration Control Hub free-text search was unreliable on camera, and in one call detail the Geolocation row
-  contradicted Location [verified 2026-09]. Do not build a beat on either without a rehearsal.
-- What an integration shares sets the story: Webex Control Hub gives Cloud Control inventory only, no alerts and no
-  topology [docs 2026-09, L10; source page not kept]. No Webex alert can start a Cloud Control story.
 - The canvas banner "There is an issue connecting to this canvas. Some features are temporarily disabled while
   the connection is down." is common; reload once. A visible control is not proof that it works while the banner
   shows [verified 2026-09-24, 2026-10-02].
 - On another owner's canvas, Lock cards is replaced by "Only the board owner can lock or unlock cards." Do not edit
   other users' canvases [verified 2026-09-24].
-- Theme: a light-theme emulation mixed light and dark pages and one take was discarded; Splunk renders dark
-  regardless [verified 2026-11-16].
+- Theme: a light-theme emulation mixed light and dark pages and one take was discarded [verified 2026-11-16].
 - The shared Chrome's debug port hung twice during exploration: after the Meraki network selector and under
-  several browser-driving agents (L12) [verified 2026-09-24].
+  several browser-driving agents (L12) [verified 2026-09-24]. Four hangs in one session on 2026-12-06 came from one
+  dead tab blocking every agent; `cdp.js` now checks tabs first (L122).
 - Names to keep distinct: Cisco Cloud Control is not Cisco Security Cloud Control. Targets include HTTP targets
   named "Secure Cloud Control" and "scc"; do not narrate them as Cloud Control [verified 2026-11-16].
 - **Redaction list.** These show real people or account details: thread and canvas lists (other users' titles),
   Owner columns in Rules, Targets, and Workspace (employee email addresses), workflow and target names that
-  include a person's name, the Exchange install panel's target, the Splunk top bar (demo login email), the
-  ThousandEyes header (demo user name), the Meraki footer (organization ID, last sign-in IP), a ThousandEyes path
-  tooltip (a public router hostname), and one Reasoning output that named real people as script authors
-  [verified 2026-09-24, 2026-11-16]. Collapse the Threads panel before takes; crop or blur the rest.
+  include a person's name, the Exchange install panel's target, and one Reasoning output that named real people as
+  script authors [verified 2026-09-24, 2026-11-16]. The profile menu shows the demo user's full name, email address,
+  and environment ID: keep it off camera, and change the Theme there before takes [verified 2026-12-06]. Collapse
+  the Threads panel before takes; crop or blur the rest. Each file in `areas/` lists its product's own places.
 
 ## Evidence that is easy to overstate
 
@@ -297,8 +276,6 @@ plainly what the screen shows instead.
 
 - Connected is not the same as recently collected.
 - Device online is not the same as clients having service.
-- A healthy controller cluster is not the same as a healthy managed fabric.
-- A healthy server is not the same as accepted HCL, supported lifecycle, or a consistent profile.
 - A missing network metric is not zero loss or proof that the network is uninvolved.
 - A within-threshold evaluator with zero observations is not a passing evaluation.
 - A generated root-cause label is not verified causality.
@@ -311,8 +288,6 @@ plainly what the screen shows instead.
 - Leave out, or keep on screen with its label: the Workflows agent (beta), Agent Studio, Cloud Control Studio
   third-party connections, Marketplace ("Demo only"), autonomous agents, non-US regions ("Generally Available in
   the United States only"), and anything tagged Controlled Availability.
-- Do not say Cloud Control alerts on, or pulls in, Webex call quality (see Traps).
-
 ## Documented, not seen in this tenant
 
 From official Cloud Control Workflows documentation (page updated 2026-10-27) and Splunk documentation; quotes and
@@ -326,11 +301,7 @@ URLs are in `splunk-ccc-remediation/research/SOURCES.md` in the jobs copy [docs 
   workflow input; one webhook can start several workflows.
 - Request Approval pauses a run for approvers chosen by role or email, with a minimum number of approvals. If the
   request expires, the run resumes, so the workflow must branch on the answer.
-- Splunk's built-in webhook alert action has no documented custom headers; a Splunk SOAR playbook (HTTP app "post
-  data") can send them. No packaged Splunk-to-Cloud Control remediation integration was found; the documented
-  integration is sign-on, cross-launch, Splunk data and skills in AI Canvas, and the AI Assistant.
-- Availability: "Generally Available in the United States only". The Splunk connection needs Splunk Cloud Platform
-  10.5 or later on US Commercial AWS. The Workflows agent in AI Canvas is beta. Workflows are not supported in
+- Availability: "Generally Available in the United States only". The Workflows agent in AI Canvas is beta. Workflows are not supported in
   Reasoning mode.
 
 ## Not yet explored
@@ -340,9 +311,7 @@ they work.
 
 - Admin Console, Variables, Models, IQ, DefenseClaw, Agent Security, Multicloud Fabric, Nexus Hyperfabric detail,
   and the Security product (the browser extension had not been allowed on `security.cisco.com`).
-- Intersight server detail, Nexus fabric and switch detail, Meraki and ThousandEyes detail since 2026-09-24.
-- Control Hub troubleshooting with call or meeting data in the current build.
-- Raw Splunk searches, and whether a Splunk webhook alert sends the headers a Cloud Control webhook requires.
+- Meraki and ThousandEyes detail since 2026-09-24 (the products' own gaps are in `areas/`).
 - Whether Reasoning mode fixes the SD-WAN, Nexus Dashboard, and Intersight agent errors.
 - Whether ISE containment actions are available in Cloud Control Workflows (a Cisco ISE target exists; ISE
   actions are documented only in another product's catalog).

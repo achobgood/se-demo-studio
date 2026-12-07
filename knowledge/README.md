@@ -9,14 +9,21 @@ cloud control`). It lists the product's folder here first, then matching job res
 
 ## Layout
 
-One folder per product, named with a short slug (`knowledge/cloud-control/`). Each folder holds two files:
+One folder per product, named with a short slug (`knowledge/cloud-control/`). Each folder holds:
 
-- `PLATFORM_MAP.md`: how to drive the product's demo environment. The header gives the last verified date, the
+- `INDEX.md`: every file in the folder with its word count, date, and sections. `scripts/index-notes.sh
+  knowledge/<product>` writes it; never edit it by hand. `scripts/check-repo.sh` fails when it is out of date.
+- `PLATFORM_MAP.md`: how to drive the product's demo environment: its navigation, its shell, and its own pages. The
+  header gives the last verified date (`scripts/find-notes.sh` compares copies by it), the
   environment, the identity and role used, and the source jobs. Then: Navigation; What lives where; Real, staged,
   or empty; Actions that change state; Agent probe results (dated); Slow steps; Traps; Evidence that is easy to
   overstate; Not yet explored. A page that shows licensing, entitlement, or tenant-admin state (a license-overage
   panel on an overview page, for example) gets a line under Navigation, where the next build plans its click path,
   as well as under Traps: filmed by accident, it becomes a licensing claim on screen.
+- `areas/<area>.md`: one file per product or large area reached from the shell (for Cloud Control: Meraki,
+  ThousandEyes, Splunk, and so on), with the same section names, used only where it has content. An explorer reads
+  the shell file and its own area's file, not the whole map. A product with no areas keeps everything in
+  `PLATFORM_MAP.md`.
 - `ASK_ROUTING.md`: customer asks mapped to candidate demo paths, in a table with the columns Customer ask,
   Candidate path, Evidence we have, and Recheck and stopping point. Read it at interview Step 1.
 
@@ -38,13 +45,15 @@ One folder per product, named with a short slug (`knowledge/cloud-control/`). Ea
 - The builder never edits `knowledge/`. A local change to a tracked file in the jobs copy makes the next
   `git pull` that touches that file abort.
 - At the end of a job, the builder merges the job's `research/DEMO_MAP.md` and `research/AGENT_PROBE.md` (and the
-  explorers' reports) into the product's platform map and writes the result to the job's own
-  `research/PLATFORM_MAP.md`, starting from the copy `scripts/find-notes.sh` names (the newest by the date in its
+  explorers' reports) into the product's platform map and writes the result in this layout to the job's own
+  `research/PLATFORM_MAP.md` and `research/areas/`, starting from the copy `scripts/find-notes.sh` names (the newest by the date in its
   header, knowledge/ or a job's): new facts with their dates, changed facts with the new date and the old value noted ("15 targets on
   2026-09-24, 17 on 2026-11-16"), and anything that no longer appears marked absent with its date. It writes
   `research/ASK_ROUTING.md` the same way, with this job's ask added. Job folders are not committed;
   `scripts/find-notes.sh` lists these copies newest first.
-- At release, the owner copies the newest job's `research/PLATFORM_MAP.md` and `research/ASK_ROUTING.md` into the
-  publishing copy's `knowledge/<product>/` and commits them (RELEASING.md). Copy only these two files per
-  product, never job folders, and check them against the rules above first.
-- A new product gets a new folder with both files, started from the job's copies.
+- At release, the owner copies the newest job's `research/PLATFORM_MAP.md`, `research/areas/`, and
+  `research/ASK_ROUTING.md` into the publishing copy's `knowledge/<product>/`, runs `scripts/index-notes.sh
+  knowledge/<product>`, and commits them (RELEASING.md). Copy only these, never job folders, and check them against
+  the rules above first. A job made before this layout wrote one `research/PLATFORM_MAP.md`: split it into the
+  shell and `areas/` files first.
+- A new product gets a new folder started from the job's copies.

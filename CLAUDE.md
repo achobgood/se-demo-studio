@@ -19,8 +19,8 @@ This folder is a studio for recording narrated virtual SE product demos from a l
   signed-in environment until you can drive it unaided, and write down what you learn (L101).
 - Before planning any demo, run `scripts/find-notes.sh <product words>` and read what it lists. Re-check every
   fact live before you build on it (L90, L103).
-- What earlier jobs learned about a product is in `knowledge/<product>/` (`PLATFORM_MAP.md`, `ASK_ROUTING.md`;
-  `knowledge/README.md` explains both). A job's newer copy can replace them: `scripts/find-notes.sh` names which copy
+- What earlier jobs learned about a product is in `knowledge/<product>/`: start at its `INDEX.md`
+  (`knowledge/README.md` explains the layout). A job's newer copy can replace them: `scripts/find-notes.sh` names which copy
   to start from. At the end of a job, the builder writes merged, dated copies into the job's `research/`; the owner
   copies them into knowledge/ at release.
 - Send research to parallel subagents from the start: `demo-researcher` for documentation, and `demo-explorer`

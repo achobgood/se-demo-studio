@@ -488,12 +488,12 @@ Deliver in this folder:
   exact clicks and typed questions, the talk track, every on-screen text, the source for each claim, and
   live-run notes (what can differ on the day). Plus `script/speech.txt`, the exact text sent to the voice model;
 - `research/DEMO_MAP.md`, `research/STORYBOARD.md`, `research/CLAIMS.md`;
-- `research/PLATFORM_MAP.md` and `research/ASK_ROUTING.md`: start from the copies `scripts/find-notes.sh` names
-  (or new files if there are none), merge in
-  `research/DEMO_MAP.md` and `research/AGENT_PROBE.md`, and add this job's ask to ASK_ROUTING. Date every fact
-  and label it verified, docs, absent, or hypothesis, following `knowledge/README.md` (studio root), and say which
-  facts change often (card titles, home-page cards, top-bar items) so the next job rechecks them first (L90). Never edit `knowledge/`
-  itself; the owner copies these two files there at release. They will be public: no real people's names, email
+- `research/PLATFORM_MAP.md`, `research/areas/`, and `research/ASK_ROUTING.md`, in the layout of
+  `knowledge/README.md` (studio root): start from the copies `scripts/find-notes.sh` names (or new files if there are
+  none), merge in
+  `research/DEMO_MAP.md` and `research/AGENT_PROBE.md`, and add this job's ask to ASK_ROUTING. Date and label
+  every fact, and say which facts change often (card titles, home-page cards, top-bar items) (L90). Never edit `knowledge/`
+  itself; the owner copies these files there at release. They will be public: no real people's names, email
   addresses (`python3 lib/email_check.py` finds them), or IDs (L101, L103);
 - a README with: how it was made; every model call with cost and a running total (from `logs/costs.jsonl`); the
   claim table; public image sources; the redaction log; the state-change log; review dispositions; the evidence

@@ -58,7 +58,9 @@ for d in knowledge/*/; do
     continue
   fi
   KFOUND=1
-  for f in "$d"*.md; do [ -f "$f" ] && row "$f"; done
+  for f in "$d"*.md "$d"areas/*.md; do [ -f "$f" ] && row "$f"; done
+  [ -f "${d}INDEX.md" ] && echo "      Read ${d}INDEX.md first, then only the area files this job needs."
+
 done
 [ -d knowledge ] || echo "  no knowledge/ folder in this studio copy"
 [ -d knowledge ] && [ $KFOUND = 0 ] && echo "  none named for these words (folders: $(ls knowledge | grep -v '\.md$' | tr '\n' ' '))"
