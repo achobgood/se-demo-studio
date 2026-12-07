@@ -13,8 +13,8 @@ effort: high
 You research one product for one demo video. The brief names the product, audience, the owner's ask, and the job
 folder (`jobs/<slug>/`).
 
-0. Read the job's `research/prior/` first (platform map and ask routing). Use them to aim your search and to know
-   the limits already found. They are not sources.
+0. Read `knowledge/<product>/INDEX.md` (studio root) and `research/prior/ASK_ROUTING.md`; open the platform map
+   or areas there only when those lack a limit. They aim your search; they are not sources.
 1. Find official sources: product pages, data sheets, user and configuration guides, release notes, ordering or
    licensing guides, integration tables, and vendor blogs. For cisco.com use `scripts/fetch-cisco-source.sh <url>`
    from the studio root (`--links` for book indexes, `--grep TERM` for a line). Use curl for other sites.

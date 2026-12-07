@@ -79,11 +79,11 @@
   },
   {
    "role": "demo-researcher",
-   "budget": 6560,
+   "budget": 2620,
    "reads": [
     "CLAUDE.md",
     ".claude/agents/demo-researcher.md",
-    "largest knowledge/*/PLATFORM_MAP.md",
+    "largest knowledge/*/INDEX.md",
     "largest knowledge/*/ASK_ROUTING.md"
    ]
   },
