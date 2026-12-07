@@ -17,17 +17,13 @@
   },
   {
    "role": "builder: exploration",
-   "budget": 28470,
+   "budget": 11320,
    "reads": [
     "CLAUDE.md",
     ".claude/skills/record-demo/references/BUILDER_PROMPT_TEMPLATE.md part 1",
     ".claude/agents/demo-explorer.md",
     "largest knowledge/*/PLATFORM_MAP.md",
     "largest knowledge/*/ASK_ROUTING.md",
-    "examples/cloud-control-se-demo/PROMPT.md",
-    "examples/cloud-control-se-demo/STORYBOARD.md",
-    "examples/cloud-control-se-demo/SCRIPT.md",
-    "examples/cloud-control-se-demo/CLAIMS.md",
     ".claude/skills/record-demo/references/PIPELINE.md \u00a7 0. Configure",
     ".claude/skills/record-demo/references/PIPELINE.md \u00a7 Browser commands",
     ".claude/skills/record-demo/references/PIPELINE.md \u00a7 When DevTools hangs",
@@ -36,11 +32,14 @@
   },
   {
    "role": "builder: storyboard",
-   "budget": 3610,
+   "budget": 16420,
    "reads": [
     ".claude/skills/record-demo/references/BUILDER_PROMPT_TEMPLATE.md part 2",
     ".claude/skills/record-demo/references/PIPELINE.md \u00a7 Review helpers",
-    ".claude/skills/record-demo/references/CISCO_CLAIM_RULES.md \u00a7 Claim rules for Cisco"
+    ".claude/skills/record-demo/references/CISCO_CLAIM_RULES.md \u00a7 Claim rules for Cisco",
+    "examples/cloud-control-se-demo/STORYBOARD.md",
+    "examples/cloud-control-se-demo/SCRIPT.md",
+    "examples/cloud-control-se-demo/CLAIMS.md"
    ]
   },
   {

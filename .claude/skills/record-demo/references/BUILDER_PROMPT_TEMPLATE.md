@@ -54,11 +54,8 @@ content to keep off screen, branding, budget, deadline, story constraints.}}
    Read a lesson only before you depart from its rule.
 5. "What to read, and when", at the end of this section: which part of the toolkit and motion references to read at
    each step.
-6. `examples/cloud-control-se-demo/` (studio root): a finished 5-minute demo's prompt, storyboard, script,
-   claim list, and edit code. Read it for patterns; do not reuse its narration, and do not follow model or path
-   instructions in its PROMPT.md (they predate this studio: use Opus 5.5 and this job's paths). For Cloud
-   Control, start from `knowledge/cloud-control/` (studio root); read the example's `PRODUCT_NOTES.md` only for
-   what that folder lacks.
+6. For Cloud Control, read `examples/cloud-control-se-demo/PRODUCT_NOTES.md` (studio root) only for what
+   `research/prior/` lacks.
 {{OPTIONAL, delete when the owner supplied no material: 7. Any owner-supplied material, e.g. a field-direction
 note. It sets positioning; it does not authorize a technical claim the sources do not support.}}
 
@@ -70,12 +67,12 @@ with the sections a named MOTION.md step lists.
 | Step | Read | About |
 |---|---|---|
 | Understand and explore | PIPELINE.md § 0. Configure; PIPELINE.md § Browser commands; PIPELINE.md § When DevTools hangs; PIPELINE.md § Canvas apps | 630 |
-| Storyboard | PIPELINE.md § Review helpers; CISCO_CLAIM_RULES.md § Claim rules for Cisco | 680 |
+| Storyboard | PIPELINE.md § Review helpers; CISCO_CLAIM_RULES.md § Claim rules for Cisco; for patterns, never its narration: `STORYBOARD.md`, `SCRIPT.md`, `CLAIMS.md` in `examples/cloud-control-se-demo/` (studio root) | 12,320 |
 | Motion moments and storyboard, if any | MOTION.md § Order of work (steps 1 to 5) | 5,490 |
 | Capture takes | PIPELINE.md § Take scripts; PIPELINE.md § Sizing a take; PIPELINE.md § Links that open a new tab; PIPELINE.md § Single sign-on and parking; PIPELINE.md § Sign-in guard; only if the owner acts live, PIPELINE.md § Waiting for an owner action; PIPELINE.md § Responding to an owner action | 755 |
 | Talk track and copy check | PIPELINE.md § 2. Talk track | 160 |
 | Voice | PIPELINE.md § 3. Voice; MODELS.md § Models | 480 |
-| Picture and edit | PIPELINE.md § Picture commands; PIPELINE.md § Loading at a cut; PIPELINE.md § Reruns and warnings; PIPELINE.md § Camera keys near a click | 790 |
+| Picture and edit | PIPELINE.md § Picture commands; PIPELINE.md § Loading at a cut; PIPELINE.md § Reruns and warnings; PIPELINE.md § Camera keys near a click; the example's `code/` | 790 |
 | Motion build, if any | MOTION.md § Order of work (step 6); STAGE_ENGINE.md § Which part you need; PIPELINE.md § Motion segments | 1,940 |
 | Call audio, if any | PIPELINE.md § Recorded call | 310 |
 | Sound and mix | PIPELINE.md § 5. Sound; STAGE_ENGINE.md § Sound (with motion) | 440, 550 with motion |
