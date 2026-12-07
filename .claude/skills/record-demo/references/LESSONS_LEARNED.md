@@ -482,24 +482,18 @@ L108. **Every drawn object must be recognisable without a label and stand for so
 
 ## Know the whole platform first (December 2026, a Cloud Control pitch demo)
 
-L109. **Explore every surface before choosing the story.** The owner launched the job with a proposed story
-    (inventory, an assistant question, one action, licensing). The builder explored only the surfaces that story
-    named, then wrote and posted a storyboard; Meraki, Intersight, Hyperfabric, AI Canvas, Reasoning mode,
-    Workflows, Identity, Splunk, the apps, and ThousandEyes beyond one test were never opened. The owner scratched
-    the storyboard: "How can you ever build a demo without knowing what a platform shows?" A proposed story is a
-    starting point, not a scope. List every surface in `research/CENSUS.md` before exploring, send explorers to all
-    of it, and keep the storyboard shut until `lib/census_check.py` passes (BUILDER_PROMPT_TEMPLATE.md § Understand
-    before you film, step 1).
+L109. **Touch every surface quickly before choosing the story, then let the owner pick the depth.** The builder
+    explored only the surfaces the owner's proposed story named and posted a storyboard; the owner scratched it: "How
+    can you ever build a demo without knowing what a platform shows?" The census that followed had no depth limit and
+    ran past four hours with 25 explorer reports; the owner: "we can't boil the ocean." When the AI went down, its
+    rows had no status. One quick pass over every surface, then the owner sees the census and story candidates and
+    picks where to go deeper (BUILDER_PROMPT_TEMPLATE.md § Understand before you film, step 1).
 L110. **A limit is the owner's only if the owner said it.** A prompt's Allowed line listed limits the owner never
     set, and AI Canvas was left out of the story; the owner: "Everything is on the table that the demo environment
     allows." Write permissions in the owner's words and ask about anything inferred (INTERVIEW.md question 7).
-L111. **Build the census from the docs as well as the menus.** The first census listed only the product menu and top
-    bar. The documentation named controls inside pages that no menu shows: an "AI Insights" status filter with "Ask
-    assistant" on each insight, a per-asset "Issues" tab, the assistant's plus menu and @ agent picker, "Collaborate in
-    Canvas" from an action. An explorer reported "Ask assistant" absent after checking a card and a drawer, but never
-    opened the filter the docs name. Give every documented feature its own census row, look where the docs put it,
-    and use the marketing's value points to rank moments, while the screen decides what is shown
-    (BUILDER_PROMPT_TEMPLATE.md § Understand before you film, step 1; demo-researcher.md item 8).
+L111. **Build the census from the docs as well as the menus.** The docs named controls no menu shows (an "AI
+    Insights" filter, a per-asset "Issues" tab, the assistant's @ agent picker), and an explorer called one absent
+    without opening the filter the docs name. Give each documented feature its own row and look where the docs put it.
 L112. **Audience and status are asked every time, never defaulted.** The interview offered "Internal draft (default)",
     the job template's disclosure began "Internal draft.", and the builder listed "audience: pitch-contest judges,
     SE leadership and peers" and "internal draft" as defaults for the owner to confirm. The owner: "There should never

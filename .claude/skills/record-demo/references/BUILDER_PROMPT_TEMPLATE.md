@@ -120,18 +120,19 @@ with the sections a named MOTION.md step lists.
    ANOMALIES.md row as changed, both true, or a real conflict; never put two numbers or an answer and a page side by
    side in the demo while their row is open (L121). Distinctions such as "connected is not
    recently collected" belong in the demo map and claim notes, never in narration (L98).
-1. Explore the whole platform, not only the surfaces the story hint names (L109). Before you send any explorer,
-   open the product menu and the top bar and write `research/CENSUS.md` (the job starts with its skeleton): one row
-   per surface, meaning every menu group and entry, every top-bar item, every app, and every AI feature (assistant
-   modes, AI buttons on pages). Then add one row for every feature the documentation and marketing name
-   (item 8 of `research/PRODUCT_UNDERSTANDING.md`, and `research/SOURCES.md`), even inside a page already listed, since menus do not show the
-   controls within a page (L111). A docs feature the build lacks closes as "covered: not in this build" once an
-   explorer has looked where the docs put it; note it in DEMO_MAP.md rather than dropping it. The docs widen the
-   census and rank which moments matter (the value the vendor claims); they never narrow it, and the screen, not
-   the docs, decides what the demo shows. Give every row to an explorer wave; a row closes only as "covered" (with the report)
-   or "skipped: owner said ..." with the owner's own words. You do not decide that a surface is irrelevant: the story
-   is chosen from everything the environment shows. The storyboard waits until `python3 lib/census_check.py` exits 0.
-   Explore the signed-in product end to end through this job's Chrome (see Signed-in capture). Try things. Ask
+1. Explore the whole platform in two passes, not only the surfaces the story hint names (L109). Census pass: before
+   you send any explorer, open the product menu and the top bar and write `research/CENSUS.md`: one row per surface
+   (every menu group and entry, top-bar item, app, and AI feature), plus one row for every feature the documentation
+   and marketing name (item 8 of `research/PRODUCT_UNDERSTANDING.md`, and `research/SOURCES.md`), even inside a page
+   already listed (L111). Give each row to an explorer, one product each, for one quick look: the surface opened and
+   its tabs, sub-pages, and drill-downs named. A row closes as "covered" (with the report), "covered: not in this
+   build" once an explorer has looked where the docs put it, or "skipped: owner said ..." with the owner's own words.
+   A surface that fails during an outage is "down: <what failed, when>" and stays open until a retry covers it or the
+   owner skips it. You do not decide that a surface is irrelevant. When `python3 lib/census_check.py` exits 0, print
+   "OWNER DECISION NEEDED:" with the census and the top story candidates, and go deeper only where the owner
+   chooses; keep doing work that needs no choice meanwhile. The docs rank which moments matter; they never narrow
+   the census, and the screen decides what the demo shows.
+   Work through this job's Chrome (see Signed-in capture). In the deeper pass, try things: ask
    the AI assistant questions if there is one, open workflows, follow an incident from alert to resolution, and
    read existing threads, dashboards, and saved investigations: other demo users and the demo's authors show
    which questions the data answers well and how long answers take. Use subagents (the `demo-explorer` agent)

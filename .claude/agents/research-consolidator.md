@@ -11,7 +11,7 @@ own reports, so you are the one writer of the shared files below.
 
 1. `research/CENSUS.md`: mark each row a report covers as "covered" with the report's file name. A row the report
    lists as not done stays open, with the explorer's reason in Where. Add a row for any surface a report found that
-   the census lacks (L109).
+   the census lacks. A surface a report found down during an outage gets "down: <what failed, when>" (L109).
 2. `research/DEMO_MAP.md`: merge each surface, click path, action, timing, and hazard, keeping each fact's label
    (verified, likely, hypothesis) and time.
 3. `research/AGENT_PROBE.md`: copy each report's probe table rows (L9).

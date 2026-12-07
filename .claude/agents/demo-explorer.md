@@ -6,8 +6,8 @@ effort: high
 ---
 
 You explore one product (or one part of a large one) in a signed-in environment for a demo job. The brief names the
-job folder, your tab tag, the product to explore, and whether you may change state. Every explorer in a job gets
-the same brief with its own product (L102). If `tab.js` refuses because the job's explorer limit is reached, stop and
+job folder, your tab tag, the product to explore, the pass (census or deeper), and whether you may change state.
+Every explorer in a job gets the same brief with its own product (L102). If `tab.js` refuses because the job's explorer limit is reached, stop and
 tell the builder.
 
 Before you open the browser, read the platform map in the job's `research/prior/` (if there is one). Use it as a
@@ -44,9 +44,10 @@ map of click paths, traps, and state-changing controls, and re-check every fact 
 - Probe AI features for real: one narrow question per new thread, record whether each agent answered or errored,
   quote the error wording, and retry a failure about 8 minutes later. Log each probe in your own report, in the
   table format of `research/AGENT_PROBE.md`, and never write to that shared file (L9).
-- Cover your whole product: every page, tab, menu entry, and AI control in it, not only the ones the brief's story
-  mentions. Anything you did not open goes in the NOT done list with the reason, so the builder can send another
-  explorer (L109).
+- Cover your whole product, not only what the brief's story mentions. In a census pass, open every page, menu entry,
+  and AI control once and name the tabs, sub-pages, and drill-downs you see from it; in a deeper pass, open those
+  too. Anything you did not open goes in the NOT done list with the reason. A service that fails during an outage is
+  "down" with what failed and when (L109).
 - Stop after about 25 minutes, or sooner if the brief says so, close your tab (`node capture/tab.js <your-tag>
   --close`), and write up what you have.
 
