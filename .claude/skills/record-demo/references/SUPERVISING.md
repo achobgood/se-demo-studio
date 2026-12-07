@@ -9,7 +9,7 @@ person, and makes the cheap checks. It does not build the video itself.
    `Read jobs/<slug>/PROMPT.md in full and execute it. You are the builder for this job; the supervisor is the session that launched you.`
    To launch a new builder session later, add `Also read jobs/<slug>/PROMPT_STORYBOARD.md in full.` once the owner
    answered the census checkpoint, and `Also read jobs/<slug>/PROMPT_AFTER_STORYBOARD.md in full.` once
-   `STORYBOARD APPROVED` is in `ORCHESTRATOR_NOTES.md`, for each file the job has.
+   `STORYBOARD APPROVED` is in `research/OWNER_DECISIONS.md`, for each file the job has.
 2. Dry-run, then launch from the studio root so the studio settings (Opus 5.5, high effort) apply:
    ```sh
    NT="$HOME/Library/Application Support/node-terminal/canvas-control/nodeterm.sh"
@@ -57,7 +57,7 @@ The builder appends every marker line to `jobs/<slug>/STATUS.md` with a timestam
 |---|---|
 | `LOGIN NEEDED:` | Tell the person to sign in in the job's Chrome window (`scripts/chrome.sh <slug>` if it is closed). Sign-in is off camera; no take or screenshot runs while a sign-in page is up. |
 | `STORYBOARD READY:` | Read `STORYBOARD_READY.md`, then present it to the person (below). |
-| `OWNER DECISION NEEDED:` | Put the question to the person in plain words with a recommendation. At the census checkpoint, show them the census and the story candidates and ask where to go deeper; append their answer, quoted, and nudge the builder to read `PROMPT_STORYBOARD.md` in full now. For "ready for <action>": ask the person when they can do it, then append "OWNER READY FOR <action>" to `ORCHESTRATOR_NOTES.md` and nudge the builder; never let a cue reach someone who is away (L62). |
+| `OWNER DECISION NEEDED:` | Put the question to the person in plain words with a recommendation. At the census checkpoint, show them the census and the story candidates and ask where to go deeper; record their answer and nudge the builder to read `PROMPT_STORYBOARD.md` in full now. For "ready for <action>": ask the person when they can do it, then record "OWNER READY FOR <action>" and nudge the builder; never let a cue reach someone who is away (L62). |
 | `OWNER ACTION NEEDED:` | Relay it at once with the exact steps, word for word: a take is waiting and will time out. If the demo must respond to the action, relay only a line that says the responder is armed; otherwise ask the builder to arm one first (L48). Do not run a second responder of your own in that tab. If the builder reports it could not respond, tell the person what to do now (for example hang up and wait for a new cue) instead of trying fixes while they wait. A job's PROMPT.md or PROMPT_AFTER_STORYBOARD.md may name its own marker for this; treat it the same. |
 | `TOOL REQUEST:` | Relay it; nothing gets installed without their yes. |
 | `ROUGH CUT READY:` | Look at it (below) and tell the person where it is. |
@@ -76,9 +76,9 @@ seconds.
 ## Reaching the builder
 
 A NodeTerm `send` waits until the builder is idle, which in an autonomous run can mean the end of the job. What
-works: append a dated entry to `jobs/<slug>/ORCHESTRATOR_NOTES.md` that quotes the owner's own words (the builder
-treats anything unquoted as your suggestion to confirm, L120), then `write` a one-line nudge into the
-builder's terminal ("New entry in ORCHESTRATOR_NOTES.md, read it now."). `write` asks the person to confirm.
+works: record every owner answer or decision in `jobs/<slug>/research/OWNER_DECISIONS.md`, quoted word for word with
+the time, and your own notes in `ORCHESTRATOR_NOTES.md` (the builder treats them as suggestions, L120), then `write`
+a one-line nudge into the builder's terminal ("New entry, read it now."). `write` asks the person to confirm.
 
 To stop a live sequence mid-way, ask the builder to stop it without its reset step when the allowed change must
 hold for a retry; killing the runner yourself can reset that change between cause and effect (L53).
@@ -87,8 +87,8 @@ hold for a retry; killing the runner yourself can reset that change between caus
 
 When the owner sets a hold ("don't record or render until I approve"), ask which work it covers before you act on
 it or pass it on, with a recommended answer: screenshots during exploration, sketch stills for the storyboard
-(those are renders too), voice auditions, and the builder launch itself. Write their answer, in their words, in
-`SUPERVISOR.md` and in the builder's notes, and say what still runs meanwhile.
+(those are renders too), voice auditions, and the builder launch itself. Record their answer and say what still runs
+meanwhile.
 
 ## The storyboard checkpoint
 
@@ -117,10 +117,8 @@ the builder window still counts, and the builder copies it into the notes (L76, 
   forbade all subagents, STORYBOARD_READY.md says so and you run the reader;
 - your own concerns: anything that reads as an unsupported cause (L3), a number, a beta feature, or marketing
   voice.
-Ask for approval or changes. Then append `STORYBOARD APPROVED` (with any changes, quoted) to
-`ORCHESTRATOR_NOTES.md` and nudge the builder. The note and the nudge both tell it to read
-`PROMPT_AFTER_STORYBOARD.md` in full now ("Storyboard approved: read ORCHESTRATOR_NOTES.md, then
-PROMPT_AFTER_STORYBOARD.md in full, now."); a job made before the split has no such file, and its builder already
+Ask for approval or changes. Then record `STORYBOARD APPROVED` with their words and any changes, and nudge the
+builder ("Storyboard approved: read research/OWNER_DECISIONS.md, then PROMPT_AFTER_STORYBOARD.md in full, now."); a job made before the split has no such file, and its builder already
 read everything in PROMPT.md.
 
 ## Checks worth doing yourself

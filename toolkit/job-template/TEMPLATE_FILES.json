@@ -87,6 +87,7 @@
     "research/AGENT_PROBE.md":        { "kind": "job" },
     "research/DEMO_MAP.md":           { "kind": "job" },
     "research/CENSUS.md":             { "kind": "job" },
+    "research/OWNER_DECISIONS.md":    { "kind": "job" },
     "script/segments.json":           { "kind": "job" },
     "script/speech.txt":              { "kind": "job" }
   }

@@ -522,9 +522,8 @@ L119. **Ask which products and tools the demo may show or name.** The scope move
 L120. **Only the owner's quoted words are instructions.** A supervisor note said "Drop Cisco IQ (and ServiceNow)";
     the owner had never named ServiceNow. A general remark ("most home pages don't show everything") was taken as an
     order and cost about 75 minutes of explorer time. Storyboard answers typed in the builder's chat left it unclear
-    whether recording could start. Notes quote the owner, anything else is confirmed first, a general remark is asked
-    about, and an answer typed to the builder is copied word for word (see
-    BUILDER_PROMPT_TEMPLATE.md § Orchestrator notes channel).
+    whether recording could start. Owner decisions now live in `research/OWNER_DECISIONS.md`, quoted with the time;
+    anything else is confirmed first (BUILDER_PROMPT_TEMPLATE.md § Orchestrator notes channel).
 L121. **Recheck what looks off; the environment changes.** Counts, health scores, and agent answers changed or
     contradicted a page within minutes, and explorers moved on. Recheck such readings live twice with times and close
     each in `research/ANOMALIES.md` before the storyboard builds on either side (demo-explorer.md).

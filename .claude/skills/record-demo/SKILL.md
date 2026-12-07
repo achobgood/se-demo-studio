@@ -156,7 +156,7 @@ decision back; check the rough cut; give the final report.
   its topic matches (L93).
 - From the first hour, keep a resume prompt and a friction log in the job (L97). The resume prompt has the builder
   read PROMPT.md, plus `PROMPT_STORYBOARD.md` once the owner answered the census checkpoint, plus
-  `PROMPT_AFTER_STORYBOARD.md` once `STORYBOARD APPROVED` is in `ORCHESTRATOR_NOTES.md`.
+  `PROMPT_AFTER_STORYBOARD.md` once `STORYBOARD APPROVED` is in `research/OWNER_DECISIONS.md`.
 - Keep "the video is done" separate from "the video is approved for customers". No brand, legal, SME, or human
   listening review happens here unless the person does it.
 

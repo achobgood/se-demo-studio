@@ -217,14 +217,14 @@ No tool, file, model, or variable names (L79).
 
 ## Orchestrator notes channel
 
-The supervising session writes to `ORCHESTRATOR_NOTES.md` in this folder. Read it now, at the start of every
-phase, while waiting at the storyboard checkpoint, and before each render. Only words the owner is quoted as
-saying are instructions. A note that does not quote the owner is a suggestion: ask the owner (OWNER DECISION
-NEEDED:) before you act on it. The owner answers in the supervising window. If they type an answer in yours anyway,
-it counts: copy it word for word into `ORCHESTRATOR_NOTES.md` under "Owner, direct to builder", remind them that the
-supervising window is the usual place, and treat an explicit "approved" or "go ahead and record" as STORYBOARD
-APPROVED. Copy a general remark from the owner there too, and ask whether it applies to this job before you spend
-time on it (L120).
+The supervising session writes its notes to `ORCHESTRATOR_NOTES.md` and the owner's decisions to
+`research/OWNER_DECISIONS.md`, each quoted word for word with the time. Read both now, at the start of every phase,
+while waiting at the storyboard checkpoint, and before each render. Only the owner's quoted words are
+instructions; a note is a suggestion: ask the owner (OWNER DECISION NEEDED:) before you act on it. The owner
+answers in the supervising window. If they type an answer in yours anyway, it counts: add it to OWNER_DECISIONS.md
+the same way, remind them that the supervising window is the usual place, and treat an explicit "approved" or "go
+ahead and record" as STORYBOARD APPROVED. Add a general remark from the owner there too, and ask whether it applies
+to this job before you spend time on it (L120).
 
 When the owner has answered the census checkpoint (step 1), read `PROMPT_STORYBOARD.md` in this folder in full
 before anything else.
@@ -237,7 +237,7 @@ before anything else.
 - Every spoken or on-screen claim traces to a verbatim quote in the claim authority.
 - No invented metrics, percentages, time savings, customers, quotes, testimonials, or logos.
 - Never fake a result or reorder cause and effect.
-- Do not record final takes until `ORCHESTRATOR_NOTES.md` contains an entry that says "STORYBOARD APPROVED"
+- Do not record final takes until `research/OWNER_DECISIONS.md` contains an entry that says "STORYBOARD APPROVED"
   (possibly with changes you must apply), and never make a state change before approval (L99).
 
 This file continues `PROMPT.md` in this folder, and every rule there still holds. Finish the deeper pass the owner
@@ -417,7 +417,7 @@ The owner's style reference: {{REFERENCE: its path in this job or the link they 
 in their words}}. Read MOTION.md § Style guide, and write `research/STYLE_GUIDE.md` from the reference
 before building any cards or segments, even if the job has no motion segments.}}
 
-When `STORYBOARD APPROVED` appears in `ORCHESTRATOR_NOTES.md`, read `PROMPT_AFTER_STORYBOARD.md` in this folder in
+When `STORYBOARD APPROVED` appears in `research/OWNER_DECISIONS.md`, read `PROMPT_AFTER_STORYBOARD.md` in this folder in
 full before anything else.
 
 ===== AFTER STORYBOARD =====
@@ -443,7 +443,7 @@ This file continues `PROMPT.md` and `PROMPT_STORYBOARD.md` in this folder, and e
   one, print "OWNER ACTION NEEDED:" with the exact steps and when to do each ("wait until it says X, then press
   Y"), mark the wait, and have the take script poll the page until the result appears or {{ACTION TIMEOUT, default
   5 minutes}} passes. Keep the wait out of the edit (L50). When a live take is ready, print "OWNER DECISION
-  NEEDED: ready for <action>" and hold it, doing other work, until `ORCHESTRATOR_NOTES.md` says "OWNER READY FOR
+  NEEDED: ready for <action>" and hold it, doing other work, until `research/OWNER_DECISIONS.md` says "OWNER READY FOR
   <action>" (L62). If the event takes the wrong path, the take stops
   and prints "OWNER DECISION NEEDED:" (L52). If the demo must respond to the action (answer, open, accept), learn the event's exact UI in the
   rehearsal and arm ONE responder whose locator matched the real event; say "responder armed" in the marker line,
