@@ -50,6 +50,7 @@
     "lib/grid.py":                    { "kind": "template", "needs": { "lib/common.py": ["run_ff"] } },
     "lib/img.py":                     { "kind": "template", "needs": { "lib/common.py": ["post", "log_cost", "check_budget"] } },
     "lib/lint_copy.py":               { "kind": "template" },
+    "lib/census_check.py":            { "kind": "template" },
     "lib/lint_timeline.py":           { "kind": "template" },
     "lib/mix.py":                     { "kind": "template", "needs": { "lib/common.py": ["run_ff", "job_config", "JOB"] } },
     "lib/models.py":                  { "kind": "template", "needs": { "lib/common.py": ["API", "heygen_call"] } },
@@ -78,6 +79,7 @@
     "capture/takes/example_take.js":  { "kind": "job" },
     "research/AGENT_PROBE.md":        { "kind": "job" },
     "research/DEMO_MAP.md":           { "kind": "job" },
+    "research/CENSUS.md":             { "kind": "job" },
     "script/segments.json":           { "kind": "job" },
     "script/speech.txt":              { "kind": "job" }
   }

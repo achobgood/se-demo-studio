@@ -478,3 +478,31 @@ L108. **Every drawn object must be recognisable without a label and stand for so
     line in the concept card (the real thing it stands for, the public-sign convention it follows, its smallest size
     on screen), crop it at that size for an Object reading, and treat a misread as a failed drawing (MOTION.md, read
     and relate, firm).
+
+## Know the whole platform first (December 2026, a Cloud Control pitch demo)
+
+L109. **Explore every surface before choosing the story.** The owner launched the job with a proposed story
+    (inventory, an assistant question, one action, licensing). The builder explored only the surfaces that story
+    named, then wrote and posted a storyboard; Meraki, Intersight, Hyperfabric, AI Canvas, Reasoning mode,
+    Workflows, Identity, Splunk, the apps, and ThousandEyes beyond one test were never opened. The owner scratched
+    the storyboard: "How can you ever build a demo without knowing what a platform shows?" A proposed story is a
+    starting point, not a scope. List every surface in `research/CENSUS.md` before exploring, send explorers to all
+    of it, and keep the storyboard shut until `lib/census_check.py` passes (BUILDER_PROMPT_TEMPLATE.md § Understand
+    before you film, step 1).
+L110. **A limit is the owner's only if the owner said it.** The job prompt's Allowed line read "No summaries, shares,
+    investigations, workflows, instant tests, or snapshots"; the owner had said none of that, and the builder left
+    AI Canvas out of the story because of it. When the owner saw it, they answered "Everything is on the table that
+    the demo environment allows." Write permissions in the owner's own words, mark anything inferred, and ask about
+    it before exploring (INTERVIEW.md question 7).
+L111. **Build the census from the docs as well as the menus.** The first census listed only the product menu and top
+    bar. The documentation named controls inside pages that no menu shows: an "AI Insights" status filter with "Ask
+    assistant" on each insight, a per-asset "Issues" tab, the assistant's plus menu and @ agent picker, "Collaborate in
+    Canvas" from an action. An explorer reported "Ask assistant" absent after checking a card and a drawer, but never
+    opened the filter the docs name. Give every documented feature its own census row, look where the docs put it,
+    and use the marketing's value points to rank moments, while the screen decides what is shown
+    (BUILDER_PROMPT_TEMPLATE.md § Understand before you film, step 1; demo-researcher.md item 8).
+L112. **Audience and status are asked every time, never defaulted.** The interview offered "Internal draft (default)",
+    the job template's disclosure began "Internal draft.", and the builder listed "audience: pitch-contest judges,
+    SE leadership and peers" and "internal draft" as defaults for the owner to confirm. The owner: "There should never
+    be default audiences or status, those should be asked every time." Ask both in the interview (INTERVIEW.md
+    questions 3 and 10) and write the owner's own answer into the prompt and job.json.

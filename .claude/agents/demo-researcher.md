@@ -26,7 +26,9 @@ folder (`jobs/<slug>/`). Write only inside that folder's `research/`.
    workflow step by step with exact surface names; 4 where the value comes from; 5 "Must not claim" (overclaims,
    names to keep distinct, beta or future features, required wording for price and availability), each with the
    quote that sets the limit; 6 demo moments worth filming, each with the value it proves and its source; 7 likely
-   customer questions with sourced answers.
+   customer questions with sourced answers; 8 features named in the docs and marketing: every named page, tab,
+   control, filter, AI feature, and integration, one line each with its source, so the builder can add each to
+   `research/CENSUS.md` (L111).
 4. Quote exactly. If a page cannot be fetched, say so; never reconstruct a quote from memory. Label anything not
    directly quoted as inference.
 

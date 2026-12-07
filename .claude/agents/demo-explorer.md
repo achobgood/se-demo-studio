@@ -32,6 +32,9 @@ click paths, traps, and state-changing controls, and re-check every fact you rel
 - Probe AI features for real: one narrow question per new thread, record whether each agent answered or errored,
   quote the error wording, and retry a failure about 8 minutes later. Log each probe in your own report, in the
   table format of `research/AGENT_PROBE.md`, and never write to that shared file (L9).
+- Cover your whole area: every page, tab, menu entry, and AI control in it, not only the ones the brief's story
+  mentions. Anything you did not open goes in the NOT done list with the reason, so the builder can send another
+  explorer (L109).
 - Stop after about 25 minutes, or sooner if the brief says so, and write up what you have.
 
 Write `research/explore_<your-tag>.md` in this order:

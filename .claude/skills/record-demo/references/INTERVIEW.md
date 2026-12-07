@@ -33,7 +33,7 @@ for a yes.
    text, not by a shorter video (L91, L92). Assume a desktop presentation and skip phone-width checks unless they
    say otherwise (L95).
 3. **Audience.** Customers (which roles), partners, or internal SEs. What they should understand after watching,
-   and what they should do next.
+   and what they should do next. Always ask, every job; never assume an audience or offer one as a default (L112).
 4. **Persona.** Default: an unnamed Cisco SE speaking to a generic customer, with a disclosure that the voice is
    AI-generated. Alternatives: a named clearly fictional SE, or a scenario built around one fictional customer.
 
@@ -59,7 +59,9 @@ for a yes.
    control" (also run investigations, assign or resolve items, run demo workflows). Tenant administration is
    never allowed by default. If the story's strongest moment needs a configuration change, ask for that exact
    change by name (which setting, from what value to what value), when it is reset (default: after every take),
-   and confirm it is logged. Allow nothing broader than what they name.
+   and confirm it is logged. Allow nothing broader than what they name. Write their answer into INTERVIEW.md and
+   the prompt's Allowed line in their own words; do not add limits they did not state (such as "no investigations"
+   when they chose look and ask). If you think a limit is implied, ask it as a question now (L110).
 8. **Customer questions.** Which two or three questions a customer would ask during this demo ("Does this
    replace my controllers?", "Can the AI change my network on its own?", "What does this cost?"). Offer to pick
    them from the research.
@@ -72,7 +74,8 @@ for a yes.
    records by direct link, avoid list pages). Their own identifiers count too, for example their phone number when
    it shows as a caller. Treat this answer as a starting scope: the storyboard lists the exact identifiers that will
    be visible, and they confirm the blur list against that (scope often narrows once they see it).
-10. **Branding and distribution.** Internal draft (default), or intended for customers. Remind them that nothing
+10. **Branding and distribution.** Internal draft, or intended for customers: always ask, there is no default (L112).
+    Put their answer in job.json's `disclosure`. Remind them that nothing
     here is brand, legal, or SME reviewed, and that customer-facing use is their decision after review.
 11. **Voice.** Default "a calm, assured, technical demo voice, not a marketing voice". Ask whether they want their
     own HeyGen voice clone instead (SETUP.md, "HeyGen voice clone"); the disclosure still says the voice is

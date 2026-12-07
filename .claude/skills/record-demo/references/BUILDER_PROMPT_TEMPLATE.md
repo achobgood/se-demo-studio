@@ -118,7 +118,18 @@ with the sections a named MOTION.md step lists.
    absence, so wait and look again. Check the screen as well as the page text: page text can include dialogs the
    viewer cannot see. Distinctions such as "connected is not recently collected" belong in the demo map and claim
    notes, never in narration (L98).
-1. Explore the signed-in product end to end through this job's Chrome (see Signed-in capture). Try things. Ask
+1. Explore the whole platform, not only the surfaces the story hint names (L109). Before you send any explorer,
+   open the product menu and the top bar and write `research/CENSUS.md` (the job starts with its skeleton): one row
+   per surface, meaning every menu group and entry, every top-bar item, every app, and every AI feature (assistant
+   modes, AI buttons on pages). Then add one row for every feature the documentation and marketing name
+   (item 8 of `research/PRODUCT_UNDERSTANDING.md`, and `research/SOURCES.md`), even inside a page already listed, since menus do not show the
+   controls within a page (L111). A docs feature the build lacks closes as "covered: not in this build" once an
+   explorer has looked where the docs put it; note it in DEMO_MAP.md rather than dropping it. The docs widen the
+   census and rank which moments matter (the value the vendor claims); they never narrow it, and the screen, not
+   the docs, decides what the demo shows. Give every row to an explorer wave; a row closes only as "covered" (with the report)
+   or "skipped: owner said ..." with the owner's own words. You do not decide that a surface is irrelevant: the story
+   is chosen from everything the environment shows. The storyboard waits until `python3 lib/census_check.py` exits 0.
+   Explore the signed-in product end to end through this job's Chrome (see Signed-in capture). Try things. Ask
    the AI assistant questions if there is one, open workflows, follow an incident from alert to resolution, and
    read existing threads, dashboards, and saved investigations: other demo users and the demo's authors show
    which questions the data answers well and how long answers take. Use subagents (the `demo-explorer` agent)
@@ -170,6 +181,7 @@ with the sections a named MOTION.md step lists.
    you plan to make, what the screen shows while each live event happens off screen (L61), the Motion decisions
    list from step 4, the concrete list of
    identifiers that will be visible with a proposed blur for each (L58), and open questions. Before you write it,
+   run `python3 lib/census_check.py` (it must exit 0; L109), then
    run `python3 lib/lint_copy.py research/STORYBOARD.md` from the job folder and fix its hits in the talk track and
    on-screen text (when it exits 0, add "lib/lint_copy.py ran clean" to the brief), then
    run the `claim-checker` agent (brief: the job folder and "storyboard pass") on the draft talk track and on-screen
@@ -296,7 +308,8 @@ imitate a product screen. A proposed product filmed from a local prototype follo
 - Allowed: {{ALLOWED ACTIONS FROM THE INTERVIEW. Default "look and ask": navigating, filtering, searching, reading
   existing threads, asking the AI assistant questions, opening investigations. "Full control" adds creating and
   running investigations, assigning and resolving items, sharing within the demo, generating summaries, and
-  running workflows after reading what they do and confirming they act only on demo targets.}}
+  running workflows after reading what they do and confirming they act only on demo targets. Quote the owner's own
+  words; mark any limit they did not say themselves "inferred: confirm with the owner" (L110).}}
 - Never: tenant administration (users, roles, connected products, integrations, organization settings), and
   deleting or editing other users' content. The only exceptions are changes named one by one in Owner decisions;
   make exactly those, reset each as its rule says, and log both the change and the reset (L42). If a shot would
