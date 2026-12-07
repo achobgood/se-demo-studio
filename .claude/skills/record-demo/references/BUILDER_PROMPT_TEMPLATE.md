@@ -8,13 +8,21 @@ rule unless the owner changed it in the interview; record changes in "Owner deci
 
 =====
 
+- Work only in `jobs/{{SLUG}}/` (paths below are relative to it unless they start with the studio root). Do not
+  modify anything outside it except appending to your own logs, and do not deploy or publish anything.
+- Never touch another job's port. Never type, store, print, or read a password, one-time code, cookie, token, or
+  storage value.
+- Sign-in screens are never recorded (L47).
+- Never: tenant administration (users, roles, connected products, integrations, organization settings), and
+  deleting or editing other users' content. The only exceptions are changes named one by one in Owner decisions;
+  make exactly those, reset each as its rule says, and log both the change and the reset (L42). If a shot would
+  require anything else on this list, print "OWNER DECISION NEEDED:" with the question and keep working.
+- Never raise the budget cap yourself. The key lives in the studio `.env`; never print, echo, read, or log it.
+
 Create a {{LENGTH_MINUTES}}-minute {{KIND, e.g. virtual SE product demo}} of {{PRODUCT}}, rendered to MP4 with
 narration, captions, and a player page. It plays the part of a Cisco systems engineer walking a customer
 through a live demo on a screen share. It has to feel like a real, skilled SE running a real demo, and every
 claim in it must be true. Production value should be professional. Please spend your time on this.
-
-Work only in `jobs/{{SLUG}}/` (paths below are relative to it unless they start with the studio root). Do not
-modify anything outside it except appending to your own logs, and do not deploy or publish anything.
 
 ## The ask, in the owner's words
 
@@ -136,14 +144,13 @@ with the sections a named MOTION.md step lists.
   signed in, stray dialogs closed, status or presence set, the right record open (L44).
 - The owner signs in themselves in this job's dedicated Chrome on port {{PORT}} (profile `.chrome-profile` in
   this folder). Check it with `curl -s http://127.0.0.1:{{PORT}}/json/version`; start it with
-  `scripts/chrome.sh {{SLUG}}` from the studio root. Never touch another job's port. Never type, store, print, or
-  read a password, one-time code, cookie, token, or storage value.
+  `scripts/chrome.sh {{SLUG}}` from the studio root.
 - If the session is missing or expired, write `LOGIN_NEEDED.md` (one short paragraph on what the owner must do)
   and print a message that starts with "LOGIN NEEDED:". Check for the signed-in state every minute and keep
-  working on everything else meanwhile. Time-limited demos reward capturing early. Sessions can expire mid-job:
+  working on everything else meanwhile. Sessions can expire mid-job:
   immediately before any take whose action cannot be repeated freely (an import, a create, a live call), re-park
   the tab (`capture/park.js`) and confirm it is signed in (L70).
-- Sign-in screens are never recorded (L47). Start a take or take a screenshot only after confirming the page is
+- Start a take or take a screenshot only after confirming the page is
   signed in, and never pass through a sign-in, SSO, password, or one-time-code page during either. `rec.js` and
   `shot()` refuse such pages, and `rec.js` deletes a take that reaches one. That guard is a pattern check, not a
   guarantee: look for sign-in frames in every take's contact sheet (`lib/recsheet.py`). If any raw frame or screenshot still
@@ -162,10 +169,6 @@ with the sections a named MOTION.md step lists.
   running investigations, assigning and resolving items, sharing within the demo, generating summaries, and
   running workflows after reading what they do and confirming they act only on demo targets. Quote the owner's own
   words; mark any limit they did not say themselves "inferred: confirm with the owner" (L110).}}
-- Never: tenant administration (users, roles, connected products, integrations, organization settings), and
-  deleting or editing other users' content. The only exceptions are changes named one by one in Owner decisions;
-  make exactly those, reset each as its rule says, and log both the change and the reset (L42). If a shot would
-  require anything else on this list, print "OWNER DECISION NEEDED:" with the question and keep working.
 - Log every state change (what, where, when, why) in `logs/state_changes.md` with `python3 lib/logchange.py "what"
   "where" "why"`, which writes the real clock time; never type a time by hand (L117). Log it only after the take's own marks
   confirm it happened. A script that runs several live takes runs one instance at a time and does not reset state
@@ -188,7 +191,6 @@ with the sections a named MOTION.md step lists.
 Hard cap of ${{BUDGET}} of OpenRouter spend for this job, set as `budget_usd` in job.json. Every toolkit script
 logs the billed cost of each call to `logs/costs.jsonl` and refuses to run once the cap is reached; check with
 `python3 lib/spend.py` before each batch of paid calls. If you need more, print "OWNER DECISION NEEDED:" and ask.
-Never raise the cap yourself. The key lives in the studio `.env`; never print, echo, read, or log it.
 
 ## Tools
 
@@ -231,6 +233,13 @@ before anything else.
 
 ## The storyboard
 
+- Never generate, redraw, or AI-imagine the product's UI.
+- Every spoken or on-screen claim traces to a verbatim quote in the claim authority.
+- No invented metrics, percentages, time savings, customers, quotes, testimonials, or logos.
+- Never fake a result or reorder cause and effect.
+- Do not record final takes until `ORCHESTRATOR_NOTES.md` contains an entry that says "STORYBOARD APPROVED"
+  (possibly with changes you must apply), and never make a state change before approval (L99).
+
 This file continues `PROMPT.md` in this folder, and every rule there still holds. Finish the deeper pass the owner
 chose, then steps 2 to 5.
 
@@ -249,7 +258,7 @@ chose, then steps 2 to 5.
   makes the demo clearer, never as decoration (see Visual style).
 - **Pace.** The cursor moves with purpose, questions are typed on screen, answers arrive, and the SE lets a key
   screen sit long enough to read. Speed up long waits and label them ("Sped up · the answer took about 75
-  seconds"), but never fake a result or reorder cause and effect. A label names what was compressed, and any
+  seconds"). A label names what was compressed, and any
   duration stated as fact comes from the system's own timestamps (L51). Never show polling or an idle screen
   waiting for an off-screen event; show something that follows the narration, then cut to the result (L50).
 - **Customer questions.** {{NUMBER, default two or three}} natural moments where the SE answers the question a
@@ -274,7 +283,7 @@ chose, then steps 2 to 5.
 4. Write `research/STORYBOARD.md`: shot by shot, each shot with the click or typing, the value point it proves,
    the draft talk-track line over it, and the source for that line. Mark which requests or takes depend on which;
    takes that depend on an earlier one are recorded in story order (L19); independent ones run in parallel, two or
-   three at a time (L69). Looking good never outranks being true.
+   three at a time (L69).
    Do not rely on a saved assistant thread surviving to the take: plan to type the questions on camera after
    rehearsing them, and reuse a saved thread only if it still opens intact (L100).
    Then add a "Motion decisions" list: every step the real screens cannot show clearly (an event off screen, work
@@ -302,12 +311,10 @@ chose, then steps 2 to 5.
    each segment its concept card and picture check, its signature moment's stills rendered with `--sketch` (with and
    without words), the `blind-reader` agent's answer file, and one line per remaining shot of that segment; the full shot table comes after
    approval and the takes (L104). Then print a message
-   that starts with "STORYBOARD READY:" and **stop and wait**. Do not record final takes until `ORCHESTRATOR_NOTES.md` contains an entry that says
-   "STORYBOARD APPROVED" (possibly with changes you must apply). Check the notes file every few minutes while
+   that starts with "STORYBOARD READY:" and **stop and wait**. Check the notes file every few minutes while
    you wait, and keep doing non-recording work (voice auditions, music beds, sources) in the meantime. When the
    sign-in or the demo reservation has a deadline, record the look-only live screens as provisional takes while
-   you wait, and keep each one as a final if the approved storyboard matches it; never make a state change
-   before approval (L99).
+   you wait, and keep each one as a final if the approved storyboard matches it (L99).
 
 ## Suggested structure (adapt it if a better one emerges)
 
@@ -323,7 +330,7 @@ loading, and quiet reading beats. Runtime: about {{LENGTH_MINUTES}} minutes; {{R
 
 ## Claim rules
 
-- Every spoken or on-screen claim traces to a verbatim quote in the claim authority. Keep the claim table
+- Keep the claim table
   (claim, quote, URL) in `research/CLAIMS.md` and summarize it in the README. It is your running list of claims
   and their sources; the claim checker's `review/claim_table.md` gives a verdict per sentence, citing its entries.
   For cisco.com pages use
@@ -331,7 +338,7 @@ loading, and quiet reading beats. Runtime: about {{LENGTH_MINUTES}} minutes; {{R
   WebFetch on cisco.com: it gets HTTP 403, and that has led to correct claims being deleted.
 - What the demo visibly does on screen is shown, not claimed. The SE may describe what is happening in the
   footage; any general statement about what the product does for every customer needs a source.
-- No invented metrics, percentages, time savings, customers, quotes, testimonials, or logos. No numbers by
+- No numbers by
   default: published figures are usually anecdotes, hypotheticals, or internal counts. Do not narrate counts in
   demo data (L8). Say only what the UI states; never infer a fact from a name or hostname (L7).
 - No invented SE experience: never "most customers tell me", "I see this every week", or a customer story.
@@ -356,7 +363,7 @@ references/CISCO_CLAIM_RULES.md.}}
 
 ## Footage: real UI is the backbone
 
-Never generate, redraw, or AI-imagine the product's UI. Generated art is only for the title, agenda, value recap,
+Generated art is only for the title, agenda, value recap,
 close, transitions, and labeled motion segments that show what the screen cannot (L92), and none of it may
 imitate a product screen. A proposed product filmed from a local prototype follows CISCO_CLAIM_RULES.md § Sources.
 
@@ -417,15 +424,20 @@ full before anything else.
 
 ## After the storyboard is approved
 
+- If an AI agent the story depends on no longer answers, print "OWNER DECISION NEEDED:" instead of building a
+  thinner story (L9).
+- Never put directions in the spoken text, and confirm no take reads a direction aloud.
+- Do not spend more than {{HOURS}} hours in total.
+- Never edit `knowledge/` itself; the owner copies these files there at release.
+
 This file continues `PROMPT.md` and `PROMPT_STORYBOARD.md` in this folder, and every rule there still holds.
 
 ## Takes
 
-- Rehearse the full click path once without recording (find coordinates with `capture/tab.js`), then record.
-  Rehearse any owner action once with the owner too (L39). Record beats in story order: opening an item can
-  auto-run an analysis, post notifications, or show up in another view, so a later take may not find the state
-  an earlier one saw (L19). Just before final takes, ask every AI agent the story uses once more. If one the
-  story depends on no longer answers, print "OWNER DECISION NEEDED:" instead of building a thinner story (L9).
+- Rehearse the full click path once without recording, then record. Rehearse any owner action once with the owner
+  too (L39). Record beats in story order: opening an item can auto-run an analysis, post notifications, or show up
+  in another view, so a later take may not find the state an earlier one saw (L19). Just before final takes, ask
+  every AI agent the story uses once more.
 {{OPTIONAL, only when the owner performs live actions during takes:
 - Owner actions: {{LIVE ACTIONS BY THE OWNER during takes, each with exact steps}}. When a take reaches
   one, print "OWNER ACTION NEEDED:" with the exact steps and when to do each ("wait until it says X, then press
@@ -445,7 +457,7 @@ This file continues `PROMPT.md` and `PROMPT_STORYBOARD.md` in this folder, and e
 
 ## Audio
 
-- Write the final talk track from the recorded takes, after recording: live AI answers change run to run, so the
+- Write the final talk track from the recorded takes: live AI answers change run to run, so the
   storyboard's lines are a draft (L4).
 - Voice: the SE should sound like a person talking over a screen share, not a narrator reading copy. Audition
   voices on a short paragraph first (`lib/take.py ... --dir audio/audition --text <file>`), then record several
@@ -457,8 +469,7 @@ This file continues `PROMPT.md` and `PROMPT_STORYBOARD.md` in this folder, and e
 - Pronunciation lives in the speech text (L23): {{RESPELLINGS FOR THIS PRODUCT}}. Put the same pairs in job.json
   "respell" so captions show the written form. Listen-check every product name in the winning take. If a voice
   keeps saying a word wrong, reword the line (L23).
-- Test whether a model's style field actually changes the read before relying on it. Never put directions in the
-  spoken text, and confirm no take reads a direction aloud.
+- Test whether a model's style field actually changes the read before relying on it.
 - Assemble with `lib/build_voice.py`; cut only at paragraph gaps (L25). Drive every cut, push-in, and chapter
   change from the resulting word timestamps, and make sure what the SE says matches what is on screen then (L5).
 - Music: two or three beds, judged by a model (L26), under the title and close only. Master to -16 LUFS
@@ -471,8 +482,7 @@ Produce a rough end-to-end render with first-pass audio soon after the storyboar
 determinism checks under Visual style pass, and print
 "ROUGH CUT READY:" with its path. Then improve it in numbered versions (`out/{{SLUG}}_v1.mp4`, `_v2`...). Render
 only at checkpoints: the rough cut, one version after each round of fixes, and the final. In between, edit the
-timeline and check it with stills (`node build/render.js stills`), not full renders (L72). Do not spend more than
-{{HOURS}} hours in total.
+timeline and check it with stills (`node build/render.js stills`), not full renders (L72).
 
 ## Review
 
@@ -503,8 +513,7 @@ Deliver in this folder:
   `knowledge/README.md` (studio root): start from the copies `scripts/find-notes.sh` names (or new files if there are
   none), merge in
   `research/DEMO_MAP.md` and `research/AGENT_PROBE.md`, and add this job's ask to ASK_ROUTING. Date and label
-  every fact, and say which facts change often (card titles, home-page cards, top-bar items) (L90). Never edit `knowledge/`
-  itself; the owner copies these files there at release. They will be public: no real people's names, email
+  every fact, and say which facts change often (card titles, home-page cards, top-bar items) (L90). They will be public: no real people's names, email
   addresses (`python3 lib/email_check.py` finds them), or IDs (L101, L103);
 - a README with: how it was made; every model call with cost and a running total (from `logs/costs.jsonl`); the
   claim table; public image sources; the redaction log; the state-change log; review dispositions; the evidence
