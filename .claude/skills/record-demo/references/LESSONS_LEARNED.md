@@ -561,3 +561,8 @@ L121. **Recheck what looks off; the environment changes.** In one session the As
     "sometimes the cloud control environment can change, you should check things that seem off." Keep an anomalies
     list, recheck each row live twice with times, and close it before the storyboard builds on either side
     (BUILDER_PROMPT_TEMPLATE.md § Understand before you film, step 0; demo-explorer.md).
+L122. **One hung tab froze every agent.** Playwright's connect attaches to every open tab, so when one tab's page
+    stopped answering, every agent's browser calls stalled until someone found and closed it by hand. It happened four
+    times in one session, and each time explorers lost their last minutes. `capture/tabs.js` checks each tab on its
+    own socket; `cdp.js` runs it before every attach and closes a tab dead on two checks 20 s apart, naming it and its
+    tag in STATUS.md (PIPELINE.md, Check which tabs answer).

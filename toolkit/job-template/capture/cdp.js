@@ -25,7 +25,16 @@ function safeUrl(u) {
   return x.toString();
 }
 const scrub = t => String(t).replace(/https?:\/\/[^\s"'<>]+/g, safeUrl);
+// Before attaching, check every tab on its own socket (capture/tabs.js): Playwright attaches to all tabs, so one dead
+// tab would stall this call and every other agent's. A tab dead on two checks 20 s apart is closed and named in
+// STATUS.md (its owner reopens or re-adopts its tab); DEAD_TAB=keep refuses instead of closing (L122).
 async function connect() {
+  const T = require('./tabs');
+  try {
+    const dead = await T.clearDead({ keep: process.env.DEAD_TAB === 'keep' });
+    for (const t of dead) status(`${process.env.DEAD_TAB === 'keep' ? 'DEAD TAB' : 'DEAD TAB CLOSED'}: ${t.id.slice(0, 8)} ${t.tag || 'untagged'} ${t.host} stopped answering and blocked every browser call`);
+    if (dead.length && process.env.DEAD_TAB === 'keep') throw new Error('dead tab left open (DEAD_TAB=keep); close it with node capture/tabs.js --close-dead');
+  } catch (e) { if (/DEAD_TAB=keep/.test(e.message)) throw e; console.log('tab check skipped:', e.message); }
   let browser, err;
   for (let i = 0; i < 6; i++) { try { browser = await chromium.connectOverCDP('http://127.0.0.1:' + PORT); break; } catch (e) { err = e; await sleep(2500); } }
   if (!browser) throw new Error(`No Chrome on port ${PORT}. Start it with scripts/chrome.sh <job> and sign in. (${err && err.message})`);
@@ -101,6 +110,12 @@ const dtext = (page, n = 20000, opts = {}) => page.evaluate(DTEXT, typeof n === 
 // With no such tab: ADOPT=<address fragment> (or opts.adoptUrl) tags the open untagged tab whose address contains
 // it, in place with no page load. With sso: true in job.json a new tab is refused (it would land on the sign-in page).
 async function tagged(ctx, tag, opts = {}) {
+  const page = await findOrMakeTagged(ctx, tag, opts);
+  // Record which tab this tag owns, so capture/tabs.js can name the owner if the tab later stops answering (L122).
+  try { const s = await ctx.newCDPSession(page); const { targetInfo } = await s.send('Target.getTargetInfo'); require('./tabs').remember(targetInfo.targetId, tag); await s.detach(); } catch (e) {}
+  return page;
+}
+async function findOrMakeTagged(ctx, tag, opts) {
   const tabs = [];
   for (const p of ctx.pages()) { let n = '?'; try { n = await p.evaluate(() => window.name); } catch (e) {} if (n === tag) return p; tabs.push({ p, n }); }
   const open = () => tabs.map(t => `  ${safeUrl(t.p.url()).slice(0, 80)}  tag ${JSON.stringify(t.n)}`).join('\n') || '  (none)';
