@@ -539,3 +539,18 @@ L116. **Judge what the viewer sees from the whole picture, not from one sample o
 L117. **Let the machine write the time.** State-change log times typed by hand were wrong several times (an event at
     20:05 logged as "~20:55") until they were corrected from screenshot times. `python3 lib/logchange.py "what"
     "where" "why"` appends the row with the real clock time; never type a time into `logs/state_changes.md`.
+L118. **A platform map is a dated snapshot: say its date before you promise a beat.** The Cloud Control map, last
+    verified 2026-11-19, was stale on what the owner's story relied on: the non-compliance card was gone, the top bar
+    had changed, Home had lost its top three action cards, and the ThousandEyes and Firewall agents now answered. The
+    compliance beat had to be reworked. When a story is proposed from `knowledge/` or an earlier job's notes, tell the
+    owner the date its card and menu names were checked and that the builder rechecks them live first (INTERVIEW.md
+    question 5), and say in the job's platform map which facts change often.
+L119. **Ask which products and tools the demo may show or name.** After launch, the scope moved three times through
+    supervisor notes: security content out, IQ out, ServiceNow in, then every third-party tool out. Each move put the
+    narration at risk of rework. Ask in the interview whether the demo shows only what the product itself shows and
+    cross-launches, or also connected third-party tools (INTERVIEW.md question 6).
+L120. **An owner's answer in the builder's chat counts.** The owner answered storyboard questions directly in the
+    builder's chat, not through the notes file that gates recording, and it was unclear whether recording could
+    start. The builder copies such answers word for word into `ORCHESTRATOR_NOTES.md` under "Owner, direct to
+    builder" and treats an explicit "approved" or "go ahead and record" as STORYBOARD APPROVED
+    (BUILDER_PROMPT_TEMPLATE.md § Understand before you film, step 5).

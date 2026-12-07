@@ -31,8 +31,11 @@ click paths, traps, and state-changing controls, and re-check every fact you rel
 - Before clicking, name any control whose click changes state (starts an analysis, creates a thread, runs or
   installs something). Click with `safeClick(role, 'Exact name')`, never a substring or `.nth()` selector: loose
   selectors in shared tenants have matched a Home card that started an AI analysis, a product tag on an action card,
-  and a suggested-prompt chip that sent a question (L114). When job.json has `guard`, the product's writes are blocked and printed as `BLOCKED`; use `GUARD=off` only
-  for a change the brief allows (L113).
+  and a suggested-prompt chip that sent a question (L114). When job.json has `guard`, the product's writes are
+  blocked and printed as `BLOCKED`; use `GUARD=off` only for a change the brief allows (L113). A block is not a
+  neutral observer: in a shared tenant, never open an item whose first open starts server work (an unopened action's
+  analysis, a first run), even with writes blocked. Read its title from the list text, and pick one with the
+  product's assistant or search (L113).
 - Time the slow steps (AI answers, page loads). An initial zero, empty table, or placeholder can mean loading;
   wait and look again before you call something empty.
 - Probe AI features for real: one narrow question per new thread, record whether each agent answered or errored,

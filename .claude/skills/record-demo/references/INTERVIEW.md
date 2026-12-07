@@ -41,11 +41,14 @@ for a yes.
 
 5. **Story.** Do they already have an incident, workflow, or use case in mind? If yes, get the specifics (site,
    user, alert, what should happen). If no, the builder picks the strongest story the demo data supports, and they
-   approve it at the storyboard checkpoint.
+   approve it at the storyboard checkpoint. When you propose a story from `knowledge/` or an earlier job's notes,
+   say the date its card and menu names were last verified, and that the builder rechecks them live before it
+   promises a beat (L118).
 6. **Must show / must avoid.** Features that must appear, listed per product area, with a length ceiling for the
    whole video, and anything to keep out (unreleased features, a competitor, a product that is not connected in
    the demo). Ask whether anything may be added after the final. Settle the whole list now: each addition after
-   the final costs a new storyboard, a new sign-in, and new renders (L67).
+   the final costs a new storyboard, a new sign-in, and new renders (L67). Ask which products and tools the demo may
+   show or name: only what the product itself shows and cross-launches, or also connected third-party tools (L119).
    Then ask which steps of the story the environment cannot show live (a product that is not in the demo, a
    connection that is not configured, an action the demo may not take). Recommend keeping the full length and
    bridging each such step with an abstract motion-graphics scene labeled illustrative, followed by the real

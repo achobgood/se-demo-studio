@@ -63,10 +63,10 @@ with the sections a named MOTION.md step lists.
 
 | Step | Read | About |
 |---|---|---|
-| Understand and explore | PIPELINE.md § 0. Configure; PIPELINE.md § Browser commands; PIPELINE.md § When DevTools hangs; PIPELINE.md § Canvas apps | 390 |
+| Understand and explore | PIPELINE.md § 0. Configure; PIPELINE.md § Browser commands; PIPELINE.md § When DevTools hangs; PIPELINE.md § Canvas apps | 630 |
 | Storyboard | PIPELINE.md § Review helpers; CISCO_CLAIM_RULES.md § Claim rules for Cisco | 680 |
 | Motion moments and storyboard, if any | MOTION.md § Order of work (steps 1 to 5) | 5,490 |
-| Capture takes | PIPELINE.md § Take scripts; PIPELINE.md § Sizing a take; PIPELINE.md § Links that open a new tab; PIPELINE.md § Single sign-on and parking; PIPELINE.md § Sign-in guard; only if the owner acts live, PIPELINE.md § Waiting for an owner action; PIPELINE.md § Responding to an owner action | 740 |
+| Capture takes | PIPELINE.md § Take scripts; PIPELINE.md § Sizing a take; PIPELINE.md § Links that open a new tab; PIPELINE.md § Single sign-on and parking; PIPELINE.md § Sign-in guard; only if the owner acts live, PIPELINE.md § Waiting for an owner action; PIPELINE.md § Responding to an owner action | 755 |
 | Talk track and copy check | PIPELINE.md § 2. Talk track | 160 |
 | Voice | PIPELINE.md § 3. Voice; MODELS.md § Models | 480 |
 | Picture and edit | PIPELINE.md § Picture commands; PIPELINE.md § Loading at a cut; PIPELINE.md § Reruns and warnings; PIPELINE.md § Camera keys near a click | 790 |
@@ -114,7 +114,8 @@ with the sections a named MOTION.md step lists.
    a map and re-check each fact live before the storyboard depends on it (L90). Build the explorers' shared brief
    (job folder, tab tag, area, and whether it may change state: the fields demo-explorer.md names) from them and give each explorer one product area (L102). In a shared
    tenant, first set `guard` and `deny_click` in job.json (PIPELINE.md § Browser commands), so a look cannot start an
-   analysis or send a question (L113, L114). Probe every AI agent the story might use and log it in
+   analysis or send a question (L113, L114); even then, the brief forbids opening an item whose first open starts
+   server work (L113). Probe every AI agent the story might use and log it in
    `research/AGENT_PROBE.md` (L9); each explorer logs its probes in its own report, and you copy them into
    AGENT_PROBE.md. While exploring, an initial zero, empty table, or placeholder can mean loading rather than
    absence, so wait and look again. Check the screen as well as the page text: page text can include dialogs the
@@ -154,7 +155,8 @@ with the sections a named MOTION.md step lists.
    undemonstrable (L85). Use the product's AI assistant to pick what to open, then confirm in the UI (L86).
    Navigate by clicking the product's links, not typed URLs, and ask the owner up front to allow any linked
    domain in the browser extension (L88).
-2. Write `research/DEMO_MAP.md` (the job starts with its skeleton): every surface with its exact name, what demo data lives there, what each
+2. Write `research/DEMO_MAP.md` (the job starts with its skeleton, as for `research/AGENT_PROBE.md` and
+   `research/CENSUS.md`: fill a skeleton with Edit, or Read it before you replace it with Write): every surface with its exact name, what demo data lives there, what each
    available action does and whether it changes state, how long slow steps take, which AI agents or features
    actually answered (L9), and which incidents the data supports end to end. Also: which identity each surface
    needs, which open in a new tab, which direct links work, and the menu path to use where a link is refused (L44,
@@ -198,7 +200,9 @@ with the sections a named MOTION.md step lists.
    without words), the `blind-reader` agent's answer file, and one line per remaining shot of that segment; the full shot table comes after
    approval and the takes (L104). Then print a message
    that starts with "STORYBOARD READY:" and **stop and wait**. Do not record final takes until `ORCHESTRATOR_NOTES.md` contains an entry that says
-   "STORYBOARD APPROVED" (possibly with changes you must apply). Check the notes file every few minutes while
+   "STORYBOARD APPROVED" (possibly with changes you must apply). Owner answers given to you directly in your chat
+   count: copy them word for word into `ORCHESTRATOR_NOTES.md` under "Owner, direct to builder", and treat an
+   explicit "approved" or "go ahead and record" as STORYBOARD APPROVED (L120). Check the notes file every few minutes while
    you wait, and keep doing non-recording work (voice auditions, music beds, sources) in the meantime. When the
    sign-in or the demo reservation has a deadline, record the look-only live screens as provisional takes while
    you wait, and keep each one as a final if the approved storyboard matches it; never make a state change
@@ -490,7 +494,8 @@ Deliver in this folder:
 - `research/PLATFORM_MAP.md` and `research/ASK_ROUTING.md`: start from the newer of the product's
   `knowledge/` files and the latest job's copies (or new files if there are none), merge in
   `research/DEMO_MAP.md` and `research/AGENT_PROBE.md`, and add this job's ask to ASK_ROUTING. Date every fact
-  and label it verified, docs, absent, or hypothesis, following `knowledge/README.md` (studio root). Never edit `knowledge/`
+  and label it verified, docs, absent, or hypothesis, following `knowledge/README.md` (studio root), and say which
+  facts change often (card titles, home-page cards, top-bar items) so the next job rechecks them first (L118). Never edit `knowledge/`
   itself; the owner copies these two files there at release. They will be public: no real people's names, email
   addresses, or IDs (L101, L103);
 - a README with: how it was made; every model call with cost and a running total (from `logs/costs.jsonl`); the

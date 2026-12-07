@@ -7,8 +7,8 @@ to `logs/costs.jsonl`. This order was tested end to end on 2026-09-28.
 ## Which part you need
 
 - Configure the job: PIPELINE.md § 0. Configure (about 60 words).
-- Explore the product: PIPELINE.md § Browser commands (about 200 words); PIPELINE.md § When DevTools hangs (about 50 words); PIPELINE.md § Canvas apps (about 70 words).
-- Capture takes: PIPELINE.md § Take scripts (about 80 words); PIPELINE.md § Sizing a take (about 100 words); PIPELINE.md § Links that open a new tab (about 40 words); PIPELINE.md § Single sign-on and parking (about 170 words); PIPELINE.md § Sign-in guard (about 130 words); PIPELINE.md § Waiting for an owner action (about 110 words); PIPELINE.md § Responding to an owner action (about 120 words).
+- Explore the product: PIPELINE.md § Browser commands (about 420 words); PIPELINE.md § When DevTools hangs (about 50 words); PIPELINE.md § Canvas apps (about 70 words).
+- Capture takes: PIPELINE.md § Take scripts (about 90 words); PIPELINE.md § Sizing a take (about 100 words); PIPELINE.md § Links that open a new tab (about 40 words); PIPELINE.md § Single sign-on and parking (about 170 words); PIPELINE.md § Sign-in guard (about 130 words); PIPELINE.md § Waiting for an owner action (about 110 words); PIPELINE.md § Responding to an owner action (about 120 words).
 - Write the talk track and check its copy: PIPELINE.md § 2. Talk track (about 160 words).
 - Make the voice: PIPELINE.md § 3. Voice (about 180 words).
 - Picture and edit: PIPELINE.md § Picture commands (about 570 words); PIPELINE.md § Loading at a cut (about 40 words); PIPELINE.md § Reruns and warnings (about 140 words); PIPELINE.md § Camera keys near a click (about 40 words).
@@ -32,13 +32,12 @@ sign-on app: no new tabs, adopt the signed-in one), `theme` (`light`, `dark`, or
 | Step | Command |
 |---|---|
 | Start this job's Chrome (owner signs in) | `scripts/chrome.sh <slug>` (root); stop with `--stop` |
-| Explore in your own tab | `node capture/tab.js <tag> '<async JS using page, C, shot, text, dtext, sleep, safeClick>'`; the addresses it prints have token values removed, so print `page.url()` through `C.safeUrl` too (L115). `dtext({ visibleOnly: true })` keeps only text the viewer can see, and `shot()` warns when a screenshot is identical to the previous one in that tab: the page did not change (L116) |
-| Look at a large screenshot | `python3 lib/preview.py <image> [width] [out dir]` -> a JPEG copy, 1280 wide by default, in `review/preview/` |
-| Check the theme of each page | `node capture/themecheck.js <tag> ['<control name>' ...]` (clicks each by exact name) or `--file <image> ...`: dark or light from the median brightness of the whole screenshot, and `WRONG THEME` against job.json `theme` (L116) |
-| Log a state change | `python3 lib/logchange.py "what" "where" "why"`: appends the row to `logs/state_changes.md` with the real clock time; never type a time by hand (L117) |
-| Click one control | `await safeClick('button', 'Exact name')` (in a take, `safeClick(role, name, ms, opts)`): refuses when no control or several have that role and exact name, and prints what it matched with its ancestors (L114) |
-| Look without changing anything | `"guard": { "scope": "<regex>", "allow": ["<regex>", ...] }` in job.json (`scope` defaults to addresses containing `app_match`): `tab.js` and `rec.js` then abort the product's requests that are not GET and not on `allow`, and print each as `BLOCKED`; sign-in and token requests pass. It arms only on a loaded page that is not a sign-in page and pauses while a new page loads. `GUARD=off` for one run that makes an allowed change (L113). Cloud Control example from one job: `"guard": { "allow": ["alert-actions", "uai/query"] }`, so the actions list query and `uai/query` (both POSTs) still run |
-| Refuse state-changing clicks | `"deny_click": ["^Try again$", "^Review actions$"]` in job.json (anchored regexes of control names): `click`, `clickLoc`, and `safeClick` refuse a control that matches unless the call passes `{ allowDanger: true }` (L114) |
+| Explore in your own tab | `node capture/tab.js <tag> '<async JS using page, C, shot, text, dtext, sleep, safeClick>'`. It prints addresses with tokens removed; print `page.url()` through `C.safeUrl` too (L115). `dtext({ visibleOnly: true })` keeps only text the viewer sees; `shot()` warns when a screenshot is identical to the tab's previous one (L116) |
+| Click one control | `safeClick('button', 'Exact name')` (in a take, `safeClick(role, name, ms, opts)`): refuses none or several matches and prints the match. `click`, `clickLoc`, and `safeClick` refuse a name on job.json `deny_click` (anchored regexes such as `"^Try again$"`) unless passed `{ allowDanger: true }` (L114) |
+| Look without changing anything | job.json `"guard": { "scope": "<regex>", "allow": ["<regex>"] }` (scope defaults to `app_match`): `tab.js` and `rec.js` abort the product's non-GET requests not on `allow` and print each as `BLOCKED`; sign-in requests pass. It arms on a loaded, signed-in page and pauses while a page loads. `GUARD=off` for one allowed change (L113). Cloud Control: `"allow": ["alert-actions", "uai/query"]` |
+| Look at a large screenshot | `python3 lib/preview.py <image> [width] [out dir]` -> a 1280-wide JPEG in `review/preview/` |
+| Check each page's theme | `node capture/themecheck.js <tag> ['<control name>' ...]` or `--file <image> ...`: dark or light by median brightness, `WRONG THEME` against job.json (L116) |
+| Log a state change | `python3 lib/logchange.py "what" "where" "why"` (the real clock time; never type one, L117) |
 | Adopt the signed-in tab (no page load) | `ADOPT=<part of its address> node capture/tab.js <tag> '...'` (also for `rec.js`, `park.js`); with `sso: true` and no `ADOPT`, no new tab is opened |
 | Close stray tabs a click opened | `node capture/closeuntagged.js [--list] [--all] [--match <part of an address>]` (untagged tabs only; keeps the untagged product tab unless `--all`; `--match` closes only tabs whose address contains it) |
 | Rehearse a take (nothing recorded) | `TAG=rec node capture/dry.js <take> capture/takes/<script>.js` -> `MARK` lines and `capture/dry/<take>.json` |
