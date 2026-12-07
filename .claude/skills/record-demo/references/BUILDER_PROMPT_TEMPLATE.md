@@ -1,11 +1,10 @@
 # Builder prompt template
 
 The supervising session copies everything between the two `=====` lines into `jobs/<slug>/PROMPT.md`, fills
-every `{{slot}}` from `jobs/<slug>/INTERVIEW.md`, and deletes any block marked optional that does not apply.
-When an optional block does apply, keep its content and remove its `{{OPTIONAL...:` wrapper and closing braces.
-No `{{` may remain. Keep every rule unless the owner changed it in the interview; record changes in the
-"Owner decisions" section. Then `scripts/split-prompt.sh <slug>` splits the filled file at the
-`===== AFTER STORYBOARD =====` line: what comes after it goes to `jobs/<slug>/PROMPT_AFTER_STORYBOARD.md`.
+every `{{slot}}` from `jobs/<slug>/INTERVIEW.md`, deletes each optional block that does not apply, and keeps the
+content of one that does without its `{{OPTIONAL...:` wrapper and closing braces. No `{{` may remain. Keep every
+rule unless the owner changed it in the interview; record changes in "Owner decisions". Then it runs
+`scripts/split-prompt.sh <slug>`, which cuts the file at the two `===== AFTER` lines (SKILL.md § Step 4).
 
 =====
 
@@ -43,9 +42,8 @@ content to keep off screen, branding, budget, deadline, story constraints.}}
 {{OPTIONAL, delete unless this job redoes a finished one: 3a. `research/WHAT_CHANGED.md`: what survives of the old
    job, what the owner wants changed, and what to re-check. Read it before the old job's files, and open its README
    and script only for what it points to.}}
-4. `.claude/skills/record-demo/references/LESSONS_LEARNED.md` (studio root) is the history behind the rules
-   below, which cite it as (L1), (L2). You do not need to read it. Before you depart from a rule because it seems
-   not to fit this job, read the lesson it cites.
+4. `.claude/skills/record-demo/references/LESSONS_LEARNED.md` (studio root) explains the rules that cite it as (L1).
+   Read a lesson only before you depart from its rule.
 5. "What to read, and when", at the end of this section: which part of the toolkit and motion references to read at
    each step.
 6. `examples/cloud-control-se-demo/` (studio root): a finished 5-minute demo's prompt, storyboard, script,
@@ -76,34 +74,6 @@ with the sections a named MOTION.md step lists.
 | Critique and review | PIPELINE.md § Review helpers; MOTION.md § Order of work (step 7, with motion) | 110, 1,660 with motion |
 | Render and deliver | PIPELINE.md § 6. Render | 90 |
 | Final | knowledge/README.md § Rules for every fact; knowledge/README.md § Upkeep | 360 |
-
-## What makes this a demo, not an ad
-
-- **Voice.** First person, speaking to "you". The SE sets up what they will show, narrates what they click and
-  why, points at what matters on screen ("you'll see the related alerts here"), and bridges a load with a natural
-  line instead of dead air. Contractions, varied sentence length, the occasional short aside. No slogans, and no
-  mirrored pairs ("A decides. B acts."): search the draft narration and on-screen text for them before the
-  storyboard and rewrite each as one plain sentence (L98).
-- **Picture.** Real product UI fills most of the frame for most of the runtime, in one continuous flow the way a
-  screen share looks. Motion graphics are limited to a short title, at most one agenda card, a short value recap,
-  and the close. When the owner decides some steps cannot be shown in the environment, bridge each with an
-  abstract motion-graphics scene and on-screen text labeled illustrative (no mock product screens, no logos, no
-  timing claims), then cut to the real screen that backs it up (L92). Use one anywhere else only where it clearly
-  makes the demo clearer, never as decoration (see Visual style).
-- **Pace.** The cursor moves with purpose, questions are typed on screen, answers arrive, and the SE lets a key
-  screen sit long enough to read. Speed up long waits and label them ("Sped up · the answer took about 75
-  seconds"), but never fake a result or reorder cause and effect. A label names what was compressed, and any
-  duration stated as fact comes from the system's own timestamps (L51). Never show polling or an idle screen
-  waiting for an off-screen event; show something that follows the narration, then cut to the result (L50).
-- **Customer questions.** {{NUMBER, default two or three}} natural moments where the SE answers the question a
-  customer would ask at that point, for example {{EXAMPLE QUESTIONS FROM THE INTERVIEW}}. Answer only from the
-  sources. Phrase them as "A fair question here is...", never as a recounted conversation with a real customer.
-- **Disclosure.** The title card says plainly that this is a virtual SE demo with an AI-generated voice,
-  recorded in {{ENVIRONMENT, e.g. a Cisco dCloud demo environment}} with fictional data. The SE is {{PERSONA,
-  default: unnamed, with no face, avatar, photo, or name}}. If the owner performs live actions, do not call all
-  the data fictional: say the company, its customers, and the story data are fictional (L59).
-- **Sound.** Music only under the title and the close. Sound effects only for the recorded clicks and
-  keystrokes and for motion segment elements that set `sfx`, all kept subtle and well under the voice.
 
 ## Understand before you film
 
@@ -155,6 +125,145 @@ with the sections a named MOTION.md step lists.
    undemonstrable (L85). Use the product's AI assistant to pick what to open, then confirm in the UI (L86).
    Navigate by clicking the product's links, not typed URLs, and ask the owner up front to allow any linked
    domain in the browser extension (L88).
+
+## Signed-in capture
+
+- Demo: {{DEMO NAME AND URL, e.g. the dCloud instant demo "..." at https://...}}. It is {{SETTING, one of: a
+  vendor demo environment, not a customer tenant, and may be shared with other users | the owner's own
+  environment, which may also hold content that is not part of this demo | a lab | a public site}}.
+- Surfaces: {{SURFACES: each app or console the story uses, the identity that signs in to it, whether it allows
+  only one session at a time, and whether it opens in a new tab}}. Before every take, check each surface is ready:
+  signed in, stray dialogs closed, status or presence set, the right record open (L44).
+- The owner signs in themselves in this job's dedicated Chrome on port {{PORT}} (profile `.chrome-profile` in
+  this folder). Check it with `curl -s http://127.0.0.1:{{PORT}}/json/version`; start it with
+  `scripts/chrome.sh {{SLUG}}` from the studio root. Never touch another job's port. Never type, store, print, or
+  read a password, one-time code, cookie, token, or storage value.
+- If the session is missing or expired, write `LOGIN_NEEDED.md` (one short paragraph on what the owner must do)
+  and print a message that starts with "LOGIN NEEDED:". Check for the signed-in state every minute and keep
+  working on everything else meanwhile. Time-limited demos reward capturing early. Sessions can expire mid-job:
+  immediately before any take whose action cannot be repeated freely (an import, a create, a live call), re-park
+  the tab (`capture/park.js`) and confirm it is signed in (L70).
+- Sign-in screens are never recorded (L47). Start a take or take a screenshot only after confirming the page is
+  signed in, and never pass through a sign-in, SSO, password, or one-time-code page during either. `rec.js` and
+  `shot()` refuse such pages, and `rec.js` deletes a take that reaches one. That guard is a pattern check, not a
+  guarantee: look for sign-in frames in every take's contact sheet (`lib/recsheet.py`). If any raw frame or screenshot still
+  shows one, delete the raw files (not just edit copies), log it in `logs/state_changes.md`, and print "LOGIN
+  NEEDED:". In apps with single sign-on, record in the long-lived signed-in tab, navigate by in-app clicks, and
+  park the tab in each take's starting state beforehand with `capture/park.js`; no page loads mid-take (L49).
+  Only that original signed-in tab may work there: a new tab, including the one a new tag opens, can land on the
+  sign-in page. Set `"sso": true` in job.json, so no tag opens a new tab, and have explorers and takes adopt the
+  existing tab instead (`ADOPT=<part of its address>`, which tags it in place with no page load); when only one tab
+  works, explorers take turns in it, one driving at a time, or each adopts a tab that an in-app click opened from it.
+  Probe once before planning exploration around separate tabs.
+- Time windows: {{SCHEDULE: when takes that depend on a live system can run, with the time zone, e.g. "any time"
+  or "Mon to Fri 9 AM to 5 PM America/Chicago"}}. Check the clock in that time zone before each such take (L40).
+- Allowed: {{ALLOWED ACTIONS FROM THE INTERVIEW. Default "look and ask": navigating, filtering, searching, reading
+  existing threads, asking the AI assistant questions, opening investigations. "Full control" adds creating and
+  running investigations, assigning and resolving items, sharing within the demo, generating summaries, and
+  running workflows after reading what they do and confirming they act only on demo targets. Quote the owner's own
+  words; mark any limit they did not say themselves "inferred: confirm with the owner" (L110).}}
+- Never: tenant administration (users, roles, connected products, integrations, organization settings), and
+  deleting or editing other users' content. The only exceptions are changes named one by one in Owner decisions;
+  make exactly those, reset each as its rule says, and log both the change and the reset (L42). If a shot would
+  require anything else on this list, print "OWNER DECISION NEEDED:" with the question and keep working.
+- Log every state change (what, where, when, why) in `logs/state_changes.md` with `python3 lib/logchange.py "what"
+  "where" "why"`, which writes the real clock time; never type a time by hand (L117). Log it only after the take's own marks
+  confirm it happened. A script that runs several live takes runs one instance at a time and does not reset state
+  on a failure that must be retried. Each runner writes its own output file, and a reset step logs a row only when
+  it actually changed something (L53).
+- Redaction: {{REDACTION DECISION. Default: blur every real person, account, email, org or tenant identifier,
+  and session ID, including the signed-in demo account and other users' names in thread titles and share
+  dialogs, and the owner's own identifiers (for example their phone number shown as a caller); fictional demo
+  data may stay. Content belonging to other customers or projects, and test objects, stays off screen entirely:
+  filter lists before they are visible, open records by direct link, avoid list pages (L43). If the owner said no
+  blur is needed, still never narrate user names.}}
+  Bake any blur into edit copies only with `lib/redact.py` (regions in `build/edit.py` REDACT), keep raw captures
+  untouched (sign-in frames are the exception: delete them), and log each region in the README.
+- Keep `.chrome-profile` (the owner's sign-in) until the owner says the job is finished: a change after the final
+  needs it (L67). At FINAL READY, stop this Chrome (`scripts/chrome.sh {{SLUG}} --stop`) and leave the profile;
+  the supervisor asks the owner about deleting it when the job closes.
+
+## Budget
+
+Hard cap of ${{BUDGET}} of OpenRouter spend for this job, set as `budget_usd` in job.json. Every toolkit script
+logs the billed cost of each call to `logs/costs.jsonl` and refuses to run once the cap is reached; check with
+`python3 lib/spend.py` before each batch of paid calls. If you need more, print "OWNER DECISION NEEDED:" and ask.
+Never raise the cap yourself. The key lives in the studio `.env`; never print, echo, read, or log it.
+
+## Tools
+
+Use the toolkit and the models on OpenRouter. If you need to install anything else, stop and print a message that
+starts with "TOOL REQUEST:": name the tool, why, where it comes from, and roughly how large it is. Wait for the
+go-ahead.
+
+Shell: macOS has no `timeout` command; run long takes in the background and wait for the notification. Delete
+takes, clips, and render chunks with `python3 lib/clean.py`; anything else with absolute paths and no globs (the
+command safety check blocks `rm` after a `cd` or with a glob), and write re-runs to a fresh folder (L60).
+
+Subagents: use the studio's agents (`demo-explorer`, `demo-researcher`, `research-consolidator`, `claim-checker`, and `blind-reader` for the
+words-off and Critique readings of motion segments; it opens images only, one reading per question set) or general
+subagents however helps. They run on Opus 5.5 at high effort, set in the studio settings; do not override the model.
+
+## Status markers
+
+Every time you print a line that starts with LOGIN NEEDED:, STORYBOARD READY:, OWNER DECISION NEEDED:, OWNER ACTION
+NEEDED:, TOOL REQUEST:, ROUGH CUT READY:, or FINAL READY:, print it with `python3 lib/status.py "MARKER: text"`,
+which also appends it with a timestamp to `STATUS.md` in this folder. The supervisor watches that file, not your
+terminal. `rec.js`, `park.js`, and `shot()` append their own LOGIN NEEDED lines; do not repeat those (L75). Write
+the text after the marker for the owner, in plain words: what happened, what they must do, and how long it takes.
+No tool, file, model, or variable names (L79).
+
+## Orchestrator notes channel
+
+The supervising session writes to `ORCHESTRATOR_NOTES.md` in this folder. Read it now, at the start of every
+phase, while waiting at the storyboard checkpoint, and before each render. Only words the owner is quoted as
+saying are instructions. A note that does not quote the owner is a suggestion: ask the owner (OWNER DECISION
+NEEDED:) before you act on it. The owner answers in the supervising window. If they type an answer in yours anyway,
+it counts: copy it word for word into `ORCHESTRATOR_NOTES.md` under "Owner, direct to builder", remind them that the
+supervising window is the usual place, and treat an explicit "approved" or "go ahead and record" as STORYBOARD
+APPROVED. Copy a general remark from the owner there too, and ask whether it applies to this job before you spend
+time on it (L120).
+
+When the owner has answered the census checkpoint (step 1), read `PROMPT_STORYBOARD.md` in this folder in full
+before anything else.
+
+===== AFTER EXPLORATION =====
+
+## The storyboard
+
+This file continues `PROMPT.md` in this folder, and every rule there still holds. Finish the deeper pass the owner
+chose, then steps 2 to 5.
+
+## What makes this a demo, not an ad
+
+- **Voice.** First person, speaking to "you". The SE sets up what they will show, narrates what they click and
+  why, points at what matters on screen ("you'll see the related alerts here"), and bridges a load with a natural
+  line instead of dead air. Contractions, varied sentence length, the occasional short aside. No slogans, and no
+  mirrored pairs ("A decides. B acts."): search the draft narration and on-screen text for them before the
+  storyboard and rewrite each as one plain sentence (L98).
+- **Picture.** Real product UI fills most of the frame for most of the runtime, in one continuous flow the way a
+  screen share looks. Motion graphics are limited to a short title, at most one agenda card, a short value recap,
+  and the close. When the owner decides some steps cannot be shown in the environment, bridge each with an
+  abstract motion-graphics scene and on-screen text labeled illustrative (no mock product screens, no logos, no
+  timing claims), then cut to the real screen that backs it up (L92). Use one anywhere else only where it clearly
+  makes the demo clearer, never as decoration (see Visual style).
+- **Pace.** The cursor moves with purpose, questions are typed on screen, answers arrive, and the SE lets a key
+  screen sit long enough to read. Speed up long waits and label them ("Sped up · the answer took about 75
+  seconds"), but never fake a result or reorder cause and effect. A label names what was compressed, and any
+  duration stated as fact comes from the system's own timestamps (L51). Never show polling or an idle screen
+  waiting for an off-screen event; show something that follows the narration, then cut to the result (L50).
+- **Customer questions.** {{NUMBER, default two or three}} natural moments where the SE answers the question a
+  customer would ask at that point, for example {{EXAMPLE QUESTIONS FROM THE INTERVIEW}}. Answer only from the
+  sources. Phrase them as "A fair question here is...", never as a recounted conversation with a real customer.
+- **Disclosure.** The title card says plainly that this is a virtual SE demo with an AI-generated voice,
+  recorded in {{ENVIRONMENT, e.g. a Cisco dCloud demo environment}} with fictional data. The SE is {{PERSONA,
+  default: unnamed, with no face, avatar, photo, or name}}. If the owner performs live actions, do not call all
+  the data fictional: say the company, its customers, and the story data are fictional (L59).
+- **Sound.** Music only under the title and the close. Sound effects only for the recorded clicks and
+  keystrokes and for motion segment elements that set `sfx`, all kept subtle and well under the voice.
+
+## From exploration to storyboard
+
 2. Finish `research/DEMO_MAP.md`: the consolidator fills it wave by wave, and its skeleton names every section.
 3. Pick ONE story and build the whole demo around it (L1 to L3). {{STORY HINT FROM THE INTERVIEW, or "Choose the
    strongest story the data supports."}} Confirm its data is still there now and again just before final takes:
@@ -272,63 +381,6 @@ imitate a product screen. A proposed product filmed from a local prototype follo
   full-size frames only where text must be read. A small sheet's cells have a quarter of the pixels, and image
   tokens grow with pixels.
 
-## Signed-in capture
-
-- Demo: {{DEMO NAME AND URL, e.g. the dCloud instant demo "..." at https://...}}. It is {{SETTING, one of: a
-  vendor demo environment, not a customer tenant, and may be shared with other users | the owner's own
-  environment, which may also hold content that is not part of this demo | a lab | a public site}}.
-- Surfaces: {{SURFACES: each app or console the story uses, the identity that signs in to it, whether it allows
-  only one session at a time, and whether it opens in a new tab}}. Before every take, check each surface is ready:
-  signed in, stray dialogs closed, status or presence set, the right record open (L44).
-- The owner signs in themselves in this job's dedicated Chrome on port {{PORT}} (profile `.chrome-profile` in
-  this folder). Check it with `curl -s http://127.0.0.1:{{PORT}}/json/version`; start it with
-  `scripts/chrome.sh {{SLUG}}` from the studio root. Never touch another job's port. Never type, store, print, or
-  read a password, one-time code, cookie, token, or storage value.
-- If the session is missing or expired, write `LOGIN_NEEDED.md` (one short paragraph on what the owner must do)
-  and print a message that starts with "LOGIN NEEDED:". Check for the signed-in state every minute and keep
-  working on everything else meanwhile. Time-limited demos reward capturing early. Sessions can expire mid-job:
-  immediately before any take whose action cannot be repeated freely (an import, a create, a live call), re-park
-  the tab (`capture/park.js`) and confirm it is signed in (L70).
-- Sign-in screens are never recorded (L47). Start a take or take a screenshot only after confirming the page is
-  signed in, and never pass through a sign-in, SSO, password, or one-time-code page during either. `rec.js` and
-  `shot()` refuse such pages, and `rec.js` deletes a take that reaches one. That guard is a pattern check, not a
-  guarantee: look for sign-in frames in every take's contact sheet (`lib/recsheet.py`). If any raw frame or screenshot still
-  shows one, delete the raw files (not just edit copies), log it in `logs/state_changes.md`, and print "LOGIN
-  NEEDED:". In apps with single sign-on, record in the long-lived signed-in tab, navigate by in-app clicks, and
-  park the tab in each take's starting state beforehand with `capture/park.js`; no page loads mid-take (L49).
-  Only that original signed-in tab may work there: a new tab, including the one a new tag opens, can land on the
-  sign-in page. Set `"sso": true` in job.json, so no tag opens a new tab, and have explorers and takes adopt the
-  existing tab instead (`ADOPT=<part of its address>`, which tags it in place with no page load); when only one tab
-  works, explorers take turns in it, one driving at a time, or each adopts a tab that an in-app click opened from it.
-  Probe once before planning exploration around separate tabs.
-- Time windows: {{SCHEDULE: when takes that depend on a live system can run, with the time zone, e.g. "any time"
-  or "Mon to Fri 9 AM to 5 PM America/Chicago"}}. Check the clock in that time zone before each such take (L40).
-- Allowed: {{ALLOWED ACTIONS FROM THE INTERVIEW. Default "look and ask": navigating, filtering, searching, reading
-  existing threads, asking the AI assistant questions, opening investigations. "Full control" adds creating and
-  running investigations, assigning and resolving items, sharing within the demo, generating summaries, and
-  running workflows after reading what they do and confirming they act only on demo targets. Quote the owner's own
-  words; mark any limit they did not say themselves "inferred: confirm with the owner" (L110).}}
-- Never: tenant administration (users, roles, connected products, integrations, organization settings), and
-  deleting or editing other users' content. The only exceptions are changes named one by one in Owner decisions;
-  make exactly those, reset each as its rule says, and log both the change and the reset (L42). If a shot would
-  require anything else on this list, print "OWNER DECISION NEEDED:" with the question and keep working.
-- Log every state change (what, where, when, why) in `logs/state_changes.md` with `python3 lib/logchange.py "what"
-  "where" "why"`, which writes the real clock time; never type a time by hand (L117). Log it only after the take's own marks
-  confirm it happened. A script that runs several live takes runs one instance at a time and does not reset state
-  on a failure that must be retried. Each runner writes its own output file, and a reset step logs a row only when
-  it actually changed something (L53).
-- Redaction: {{REDACTION DECISION. Default: blur every real person, account, email, org or tenant identifier,
-  and session ID, including the signed-in demo account and other users' names in thread titles and share
-  dialogs, and the owner's own identifiers (for example their phone number shown as a caller); fictional demo
-  data may stay. Content belonging to other customers or projects, and test objects, stays off screen entirely:
-  filter lists before they are visible, open records by direct link, avoid list pages (L43). If the owner said no
-  blur is needed, still never narrate user names.}}
-  Bake any blur into edit copies only with `lib/redact.py` (regions in `build/edit.py` REDACT), keep raw captures
-  untouched (sign-in frames are the exception: delete them), and log each region in the README.
-- Keep `.chrome-profile` (the owner's sign-in) until the owner says the job is finished: a change after the final
-  needs it (L67). At FINAL READY, stop this Chrome (`scripts/chrome.sh {{SLUG}} --stop`) and leave the profile;
-  the supervisor asks the owner about deleting it when the job closes.
-
 ## Visual style
 
 Take the palette and feel from the real product UI you capture, so the cards and the footage read as one piece:
@@ -358,47 +410,6 @@ The owner's style reference: {{REFERENCE: its path in this job or the link they 
 in their words}}. Read MOTION.md § Style guide, and write `research/STYLE_GUIDE.md` from the reference
 before building any cards or segments, even if the job has no motion segments.}}
 
-## Budget
-
-Hard cap of ${{BUDGET}} of OpenRouter spend for this job, set as `budget_usd` in job.json. Every toolkit script
-logs the billed cost of each call to `logs/costs.jsonl` and refuses to run once the cap is reached; check with
-`python3 lib/spend.py` before each batch of paid calls. If you need more, print "OWNER DECISION NEEDED:" and ask.
-Never raise the cap yourself. The key lives in the studio `.env`; never print, echo, read, or log it.
-
-## Tools
-
-Use the toolkit and the models on OpenRouter. If you need to install anything else, stop and print a message that
-starts with "TOOL REQUEST:": name the tool, why, where it comes from, and roughly how large it is. Wait for the
-go-ahead.
-
-Shell: macOS has no `timeout` command; run long takes in the background and wait for the notification. Delete
-takes, clips, and render chunks with `python3 lib/clean.py`; anything else with absolute paths and no globs (the
-command safety check blocks `rm` after a `cd` or with a glob), and write re-runs to a fresh folder (L60).
-
-Subagents: use the studio's agents (`demo-explorer`, `demo-researcher`, `research-consolidator`, `claim-checker`, and `blind-reader` for the
-words-off and Critique readings of motion segments; it opens images only, one reading per question set) or general
-subagents however helps. They run on Opus 5.5 at high effort, set in the studio settings; do not override the model.
-
-## Status markers
-
-Every time you print a line that starts with LOGIN NEEDED:, STORYBOARD READY:, OWNER DECISION NEEDED:, OWNER ACTION
-NEEDED:, TOOL REQUEST:, ROUGH CUT READY:, or FINAL READY:, print it with `python3 lib/status.py "MARKER: text"`,
-which also appends it with a timestamp to `STATUS.md` in this folder. The supervisor watches that file, not your
-terminal. `rec.js`, `park.js`, and `shot()` append their own LOGIN NEEDED lines; do not repeat those (L75). Write
-the text after the marker for the owner, in plain words: what happened, what they must do, and how long it takes.
-No tool, file, model, or variable names (L79).
-
-## Orchestrator notes channel
-
-The supervising session writes to `ORCHESTRATOR_NOTES.md` in this folder. Read it now, at the start of every
-phase, while waiting at the storyboard checkpoint, and before each render. Only words the owner is quoted as
-saying are instructions. A note that does not quote the owner is a suggestion: ask the owner (OWNER DECISION
-NEEDED:) before you act on it. The owner answers in the supervising window. If they type an answer in yours anyway,
-it counts: copy it word for word into `ORCHESTRATOR_NOTES.md` under "Owner, direct to builder", remind them that the
-supervising window is the usual place, and treat an explicit "approved" or "go ahead and record" as STORYBOARD
-APPROVED. Copy a general remark from the owner there too, and ask whether it applies to this job before you spend
-time on it (L120).
-
 When `STORYBOARD APPROVED` appears in `ORCHESTRATOR_NOTES.md`, read `PROMPT_AFTER_STORYBOARD.md` in this folder in
 full before anything else.
 
@@ -406,7 +417,7 @@ full before anything else.
 
 ## After the storyboard is approved
 
-This file continues `PROMPT.md` in this folder, and every rule there still holds.
+This file continues `PROMPT.md` and `PROMPT_STORYBOARD.md` in this folder, and every rule there still holds.
 
 ## Takes
 

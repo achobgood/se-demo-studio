@@ -102,16 +102,21 @@ else:  # the text between the ===== lines is what gets copied into a job's PROMP
     opened, closed = "\n".join(body).count("{{"), "\n".join(body).count("}}")
     if opened != closed:
         print(template + ": %d '{{' but %d '}}' between the ===== lines" % (opened, closed))
-    # scripts/split-prompt.sh cuts a filled prompt at this line, so a slot must not span it
-    AFTER = "===== AFTER STORYBOARD ====="
-    cut = [i for i, l in enumerate(body) if l.rstrip("\r\n") == AFTER]   # exact, as split-prompt.sh matches it
-    if len(cut) != 1:
-        print(f"{template}: needs exactly one '{AFTER}' line between the ===== lines, found {len(cut)}")
-    else:
-        for side, part in (("before", body[:cut[0]]), ("after", body[cut[0] + 1:])):
+    # scripts/split-prompt.sh cuts a filled prompt at these lines, in this order, so a slot must not span one
+    MARKS = ["===== AFTER EXPLORATION =====", "===== AFTER STORYBOARD ====="]
+    cuts = []
+    for mark in MARKS:
+        at = [i for i, l in enumerate(body) if l.rstrip("\r\n") == mark]   # exact, as split-prompt.sh matches it
+        if len(at) != 1:
+            print(f"{template}: needs exactly one '{mark}' line between the ===== lines, found {len(at)}")
+        cuts += at[:1]
+    if len(cuts) == 2 and cuts[0] > cuts[1]:
+        print(f"{template}: '{MARKS[0]}' must come before '{MARKS[1]}'")
+    elif len(cuts) == 2:
+        for k, part in enumerate((body[:cuts[0]], body[cuts[0] + 1:cuts[1]], body[cuts[1] + 1:])):
             opened, closed = "\n".join(part).count("{{"), "\n".join(part).count("}}")
             if opened != closed:
-                print(template + ": %d '{{' but %d '}}' %s the '%s' line" % (opened, closed, side, AFTER))
+                print(template + ": %d '{{' but %d '}}' in part %d of the split prompt" % (opened, closed, k + 1))
 if not os.path.exists(".demo-studio"):
     print(".demo-studio: marker file is missing")
 for row in subprocess.check_output(["git", "ls-files", "-s"], text=True).splitlines():
