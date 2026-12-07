@@ -271,6 +271,10 @@ chose, then steps 2 to 5.
 ## From exploration to storyboard
 
 2. Finish `research/DEMO_MAP.md`: the consolidator fills it wave by wave, and its skeleton names every section.
+   The consolidator folds every explorer report into the shared files, so for steps 3 to 5 read from the job's
+   research only OWNER_DECISIONS.md, STORY_CANDIDATES.md, CENSUS.md, ANOMALIES.md, PRODUCT_UNDERSTANDING.md items
+   4 to 7, SOURCES.md, and the DEMO_MAP.md rows and sections the story needs (headings in
+   `research/INDEX.md`). Open a report only for one beat's evidence, and name that beat.
 3. Pick ONE story and build the whole demo around it (L1 to L3). {{STORY HINT FROM THE INTERVIEW, or "Choose the
    strongest story the data supports."}} Confirm its data is still there now and again just before final takes:
    instant demos reset, and scheduled workflows can change the data between takes (L1). The incident may be a
@@ -330,9 +334,6 @@ loading, and quiet reading beats. Runtime: about {{LENGTH_MINUTES}} minutes; {{R
 - Keep the claim table
   (claim, quote, URL) in `research/CLAIMS.md` and summarize it in the README. It is your running list of claims
   and their sources; the claim checker's `review/claim_table.md` gives a verdict per sentence, citing its entries.
-  For cisco.com pages use
-  `scripts/fetch-cisco-source.sh <url>` from the studio root (it supports `--grep TERM` and `--links`). Never use
-  WebFetch on cisco.com: it gets HTTP 403, and that has led to correct claims being deleted.
 - What the demo visibly does on screen is shown, not claimed. The SE may describe what is happening in the
   footage; any general statement about what the product does for every customer needs a source.
 - No numbers by
@@ -407,8 +408,7 @@ before the storyboard and follow it in order: first think (the concept card, the
 approved first, shots not a wallboard), then build (the stage engine, style guide, look, motion by role, springs,
 swaps, transitions, camera scaling, motion sounds, and the motion critique). Meeting every rule is the floor, not
 the finish (L105). Otherwise skip it; a demo that can show everything on real screens uses no
-motion segments. Every segment is labeled illustrative, draws no mock product screen or logo, and cuts to the real
-screen that backs it up. A segment a viewer could mistake for a product screen fails honesty.
+motion segments. A segment a viewer could mistake for a product screen fails honesty.
 {{OPTIONAL, delete when the owner gave no style reference:
 The owner's style reference: {{REFERENCE: its path in this job or the link they gave, and what to take from it,
 in their words}}. Read MOTION.md § Style guide, and write `research/STYLE_GUIDE.md` from the reference
