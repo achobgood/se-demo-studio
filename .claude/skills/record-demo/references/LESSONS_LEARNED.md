@@ -529,5 +529,6 @@ L121. **Recheck what looks off; the environment changes.** Counts, health scores
     contradicted a page within minutes, and explorers moved on. Recheck such readings live twice with times and close
     each in `research/ANOMALIES.md` before the storyboard builds on either side (demo-explorer.md).
 L122. **One hung tab froze every agent.** Playwright's connect attaches to every tab, so one dead tab stalled every
-    agent's browser calls, four times in one session. `cdp.js` checks each tab on its own first and closes one dead on
-    two checks (`capture/tabs.js`; PIPELINE.md § Browser commands).
+    agent's browser calls, four times in one session. Next morning six of seven tabs failed the same check while
+    healthy: Chrome had frozen them in the background (hypothesis), and bringing each to the front woke it. `cdp.js`
+    checks each tab on its own, wakes a failing one first, and closes only one that stays dead (`capture/tabs.js`).

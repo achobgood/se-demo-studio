@@ -2,6 +2,9 @@
 // Playwright's connect attaches to every open tab, so one tab that stops answering (a hung renderer) stalls every
 // browser call from every agent. This checks each page tab on its own with a short timeout, so a dead tab is named
 // instead of freezing everyone. cdp.js connect() runs it first and closes a tab that stays dead (see there).
+// A tab Chrome froze in the background fails the same check while healthy: on 2026-12-07, six of seven tabs timed out
+// until each was brought to the front, then kept answering. So a failing tab is first activated and rechecked, and
+// only one that still fails is treated as dead; focus then goes back to the caller's tab (L122).
 // It also keeps the explorer limit: claim() gives a tag one of job.json max_explorers slots (default 4), and
 // closeTagged() closes a tag's tab and frees its slot (tab.js runs both).
 // usage (from the job folder): node capture/tabs.js            list tabs: id, ok or DEAD, tag, host
@@ -33,22 +36,33 @@ function probe(t, ms, expression = 'window.name') {
     ws.onerror = () => done('DEAD', null);
   });
 }
-// Every page tab with its state. Returns null when this Node has no built-in WebSocket (Node 22 or later has one).
+// Every page tab with its state, tag, and whether it is the visible tab of its window. Returns null when this Node has
+// no built-in WebSocket (Node 22 or later has one).
 async function health(ms = 5000) {
   if (typeof WebSocket === 'undefined') return null;
   const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
   const reg = registry(), out = [];
   for (const t of list.filter(t => t.type === 'page' && t.webSocketDebuggerUrl)) {
-    const r = await probe(t, ms);
-    out.push({ id: t.id, state: r.state, tag: r.tag || reg[t.id] || '', host: host(t.url), url: t.url, ws: t.webSocketDebuggerUrl });
+    const r = await probe(t, ms, '[window.name, document.visibilityState]'), v = Array.isArray(r.tag) ? r.tag : [];
+    out.push({ id: t.id, state: r.state, tag: v[0] || reg[t.id] || '', visible: v[1] === 'visible', host: host(t.url), url: t.url, ws: t.webSocketDebuggerUrl });
   }
   return out;
 }
+const activate = id => fetch(`http://127.0.0.1:${PORT}/json/activate/${id}`).catch(() => {});
 async function closeTab(id) { await fetch(`http://127.0.0.1:${PORT}/json/close/${id}`).catch(() => {}); }
-// Tabs dead on two checks wait apart; closes them unless keep. Returns the tabs it found dead the second time.
-async function clearDead({ wait = 20000, keep = false, log = console.log } = {}) {
+// Tabs that fail the check, still fail after being brought to the front, and fail again `wait` later; closes them
+// unless keep. focusTag names the caller's tab, brought back to the front after any wake (else the tab that was
+// visible before). Returns the tabs it found dead the last time.
+async function clearDead({ wait = 20000, keep = false, focusTag = '', log = console.log } = {}) {
   const first = await health(); if (!first) return [];
-  const dead1 = first.filter(t => t.state === 'DEAD'); if (!dead1.length) return [];
+  const failed = first.filter(t => t.state === 'DEAD'); if (!failed.length) return [];
+  for (const t of failed) { await activate(t.id); await sleep(1500); }
+  const woke = await health() || [];
+  const back = woke.find(t => focusTag && t.tag === focusTag && t.state === 'ok') || first.find(t => t.visible && t.state === 'ok');
+  if (back) await activate(back.id);
+  const dead1 = woke.filter(t => t.state === 'DEAD' && failed.some(f => f.id === t.id));
+  if (failed.length > dead1.length) log(`tab check: ${failed.length - dead1.length} background tab(s) were not answering and woke when brought to the front`);
+  if (!dead1.length) return [];
   log(`tab check: ${dead1.length} tab(s) not answering (${dead1.map(t => `${t.id.slice(0, 8)} ${t.tag || 'untagged'} ${t.host}`).join(', ')}); checking again in ${wait / 1000} s`);
   await sleep(wait);
   const again = await health(); const ids = new Set(dead1.map(t => t.id));
@@ -94,6 +108,7 @@ if (require.main === module) (async () => {
   const tabs = await health();
   if (!tabs) { console.log('This Node has no built-in WebSocket; use Node 22 or later for tab checks.'); process.exit(1); }
   for (const t of tabs) console.log(t.id.slice(0, 8), t.state.padEnd(4), (t.tag || '(untagged)').padEnd(16), t.host);
+  if (tabs.some(t => t.state === 'DEAD')) console.log('DEAD can be a background tab Chrome froze; --close-dead wakes those first and closes only what stays dead');
   if (process.argv.includes('--close-dead')) {
     const dead = await clearDead();
     console.log(dead.length ? 'closed: ' + dead.map(t => `${t.id.slice(0, 8)} ${t.tag || 'untagged'} ${t.host}`).join(', ') : 'no tab stayed dead');

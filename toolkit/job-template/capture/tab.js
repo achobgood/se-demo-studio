@@ -14,7 +14,7 @@ const C = require('./cdp'); const { guardWrites } = require('./guard'); const T 
   if (process.argv[3] === '--close') { console.log(await T.closeTagged(tag)); process.exit(0); }
   const busy = await T.claim(tag);
   if (busy) { console.log(`REFUSED: ${busy.length} explorers already drive the browser (${busy.join(', ')}), the limit in job.json max_explorers is ${T.maxExplorers()}. Wait until one finishes (node capture/tab.js <tag> --close frees a slot), then try again.`); process.exit(3); }
-  const { ctx } = await C.connect();
+  const { ctx } = await C.connect({ tag });
   const page = await C.tagged(ctx, tag); await C.setup(page);
   if (C.CFG.guard && process.env.GUARD !== 'off') { try { await guardWrites(page); } catch (e) { console.log('ERR', e.message); process.exit(2); } }
   const shot = async (n, dir) => C.shot(page, tag + '_' + n, dir);

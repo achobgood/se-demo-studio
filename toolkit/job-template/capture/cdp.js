@@ -26,12 +26,14 @@ function safeUrl(u) {
 }
 const scrub = t => String(t).replace(/https?:\/\/[^\s"'<>]+/g, safeUrl);
 // Before attaching, check every tab on its own socket (capture/tabs.js): Playwright attaches to all tabs, so one dead
-// tab would stall this call and every other agent's. A tab dead on two checks 20 s apart is closed and named in
-// STATUS.md (its owner reopens or re-adopts its tab); DEAD_TAB=keep refuses instead of closing (L122).
-async function connect() {
+// tab would stall this call and every other agent's. A failing tab is first brought to the front (Chrome freezes
+// long-hidden tabs, which then fail the check while healthy); one that still fails, and again 20 s later, is closed
+// and named in STATUS.md (its owner reopens or re-adopts its tab); DEAD_TAB=keep refuses instead of closing (L122).
+// opts.tag (or TAG) names the caller's tab, which gets the focus back after a wake.
+async function connect(opts = {}) {
   const T = require('./tabs');
   try {
-    const dead = await T.clearDead({ keep: process.env.DEAD_TAB === 'keep' });
+    const dead = await T.clearDead({ keep: process.env.DEAD_TAB === 'keep', focusTag: opts.tag || process.env.TAG || '' });
     for (const t of dead) status(`${process.env.DEAD_TAB === 'keep' ? 'DEAD TAB' : 'DEAD TAB CLOSED'}: ${t.id.slice(0, 8)} ${t.tag || 'untagged'} ${t.host} stopped answering and blocked every browser call`);
     if (dead.length && process.env.DEAD_TAB === 'keep') throw new Error('dead tab left open (DEAD_TAB=keep); close it with node capture/tabs.js --close-dead');
   } catch (e) { if (/DEAD_TAB=keep/.test(e.message)) throw e; console.log('tab check skipped:', e.message); }

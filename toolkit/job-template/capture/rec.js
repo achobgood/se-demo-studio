@@ -18,7 +18,7 @@ const C = require('./cdp'); const fs = require('fs'); const path = require('path
 (async () => {
   const name = process.argv[2]; const body = require(path.resolve(process.argv[3]));
   const dir = path.join(C.JOB, 'capture', 'rec', name); const DRY = process.env.DRY === '1';
-  const { ctx } = await C.connect(); const page = await C.tagged(ctx, process.env.TAG || 'rec');
+  const { ctx } = await C.connect({ tag: process.env.TAG || 'rec' }); const page = await C.tagged(ctx, process.env.TAG || 'rec');
   await page.bringToFront().catch(() => {});
   const cdp = await C.setup(page);
   // never start a take on a sign-in page (checked before an earlier take of the same name is replaced)

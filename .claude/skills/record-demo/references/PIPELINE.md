@@ -41,7 +41,7 @@ default 4; `tab.js` refuses more), `theme` (`light`, `dark`, or `null`), `guard`
 | Log a state change | `python3 lib/logchange.py "what" "where" "why"` (the real clock time; never type one, L117) |
 | Adopt the signed-in tab (no page load) | `ADOPT=<part of its address> node capture/tab.js <tag> '...'` (also for `rec.js`, `park.js`); with `sso: true` and no `ADOPT`, no new tab is opened |
 | Close stray tabs a click opened | `node capture/closeuntagged.js [--list] [--all] [--match <part of an address>]` (untagged tabs only; keeps the untagged product tab unless `--all`; `--match` closes only tabs whose address contains it) |
-| Check which tabs answer | `node capture/tabs.js [--close-dead]`: each tab checked on its own (id, ok or DEAD, tag, host); `--close-dead` closes a tab dead on two checks 20 s apart. `cdp.js` runs this before every attach, so one hung tab no longer freezes every agent for long; `DEAD_TAB=keep` refuses instead of closing (L122) |
+| Check which tabs answer | `node capture/tabs.js [--close-dead]`: each tab checked on its own (id, ok or DEAD, tag, host); `--close-dead` first brings a failing tab to the front (a frozen background tab wakes) and closes only one that still fails then and 20 s later. `cdp.js` runs this before every attach; `DEAD_TAB=keep` refuses instead of closing (L122) |
 | Rehearse a take (nothing recorded) | `TAG=rec node capture/dry.js <take> capture/takes/<script>.js` -> `MARK` lines and `capture/dry/<take>.json` |
 | Park a tab in a take's starting state (not recorded) | `node capture/park.js <name>` (states listed in its `PARK`) |
 | Record a take | `TAG=rec node capture/rec.js <take> capture/takes/<script>.js` |

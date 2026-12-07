@@ -26,7 +26,7 @@ if (require.main === module) (async () => {
   if (args[0] === '--file') { if (args.length < 2) { console.log('usage: node capture/themecheck.js --file <image> [...]'); process.exit(1); }
     for (const f of args.slice(1)) report(path.basename(f), f); process.exit(0); }
   const tag = args[0]; if (!tag) { console.log("usage: node capture/themecheck.js <tag> ['<control name>' ...] | --file <image> [...]"); process.exit(1); }
-  const { ctx } = await C.connect(); const page = await C.tagged(ctx, tag); await C.setup(page);
+  const { ctx } = await C.connect({ tag }); const page = await C.tagged(ctx, tag); await C.setup(page);
   if (C.CFG.guard && process.env.GUARD !== 'off') { try { await require('./guard').guardWrites(page); } catch (e) { console.log('ERR', e.message); process.exit(2); } }
   const look = async (label, n) => { const f = await C.shot(page, `${tag}_theme_${n}`); if (!f) process.exit(2); report(label, f); };
   try {
