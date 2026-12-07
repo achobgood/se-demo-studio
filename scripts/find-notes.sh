@@ -5,7 +5,8 @@
 #   knowledge/*/          (listed first: the product's platform map and ask routing; a folder named otherwise whose
 #                         files hold every word is listed apart, as one that mentions these words)
 #   jobs/*/research/*.md, jobs/*/INTERVIEW.md, jobs/*/job.json (title and app_url only), examples/*/*.md
-# Everything else is listed newest first with its date, line count, and first matching line.
+# Everything else is listed newest first with its date, line count, and first matching line. Last, it names which
+# copy of PLATFORM_MAP.md and ASK_ROUTING.md to start from: the newest by the date its header states.
 # The studio root is the nearest folder above the current one that holds .demo-studio, else this script's repo.
 set -uo pipefail
 
@@ -92,6 +93,25 @@ else
   echo "  none for these words"
 fi
 echo
-echo "A job's research/PLATFORM_MAP.md or ASK_ROUTING.md newer than knowledge/ is the one to start from."
+
+# 3. which copy to start from: for each notes file, the newest by the date on its "Last verified" or "Last updated"
+#    line (file dates are no guide: a git pull resets them); knowledge/ wins a tie
+echo "Start from (the newest copy of each, by the date it states):"
+for name in PLATFORM_MAP.md ASK_ROUTING.md; do
+  best=""; bestd=""
+  for f in knowledge/*/"$name" jobs/*/research/"$name"; do
+    [ -f "$f" ] && has_all "$f" || continue
+    d=$(head -20 "$f" | grep -iE 'last (verified|updated)' | grep -oE '20[0-9]{2}-[0-9]{2}-[0-9]{2}' | head -1)
+    [ -n "$d" ] || d="0000-00-00"
+    if [ -z "$best" ] || [[ "$d" > "$bestd" ]]; then best=$f; bestd=$d; fi
+  done
+  if [ -n "$best" ]; then
+    [ "$bestd" = "0000-00-00" ] && bestd="no date stated"
+    printf '  %-16s %s (%s)\n' "$name" "$best" "$bestd"
+  else
+    printf '  %-16s none for these words\n' "$name"
+  fi
+done
+echo
 echo "Next: copy what the new job will use into jobs/<slug>/research/prior/, name it in the researcher brief (the"
 echo "builder gives the same files to its explorers), and re-check each fact live before it reaches the storyboard."

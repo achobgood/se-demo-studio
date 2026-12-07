@@ -20,9 +20,9 @@ This folder is a studio for recording narrated virtual SE product demos from a l
 - Before planning any demo, run `scripts/find-notes.sh <product words>` and read what it lists. Re-check every
   fact live before you build on it (L90, L103).
 - What earlier jobs learned about a product is in `knowledge/<product>/` (`PLATFORM_MAP.md`, `ASK_ROUTING.md`;
-  `knowledge/README.md` explains both). When a job's copy (`jobs/<slug>/research/PLATFORM_MAP.md` and
-  `ASK_ROUTING.md`) is newer than knowledge/, start from the newer one. At the end of a job, the builder writes
-  merged, dated copies of both files into the job's `research/`; the owner copies them into knowledge/ at release.
+  `knowledge/README.md` explains both). A job's newer copy can replace them: `scripts/find-notes.sh` names which copy
+  to start from. At the end of a job, the builder writes merged, dated copies into the job's `research/`; the owner
+  copies them into knowledge/ at release.
 - Send research to parallel subagents from the start: `demo-researcher` for documentation, and `demo-explorer`
   agents for the product, one product each, all given the same brief (the builder launches the explorers). At most
   two drive the browser at once (L102).

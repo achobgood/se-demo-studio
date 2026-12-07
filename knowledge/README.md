@@ -39,12 +39,11 @@ One folder per product, named with a short slug (`knowledge/cloud-control/`). Ea
   `git pull` that touches that file abort.
 - At the end of a job, the builder merges the job's `research/DEMO_MAP.md` and `research/AGENT_PROBE.md` (and the
   explorers' reports) into the product's platform map and writes the result to the job's own
-  `research/PLATFORM_MAP.md`, starting from the newer of `knowledge/<product>/PLATFORM_MAP.md` and the latest
-  job's copy: new facts with their dates, changed facts with the new date and the old value noted ("15 targets on
+  `research/PLATFORM_MAP.md`, starting from the copy `scripts/find-notes.sh` names (the newest by the date in its
+  header, knowledge/ or a job's): new facts with their dates, changed facts with the new date and the old value noted ("15 targets on
   2026-09-24, 17 on 2026-11-16"), and anything that no longer appears marked absent with its date. It writes
   `research/ASK_ROUTING.md` the same way, with this job's ask added. Job folders are not committed;
   `scripts/find-notes.sh` lists these copies newest first.
-- When a job's copy is newer than `knowledge/<product>/`, start from the newer one.
 - At release, the owner copies the newest job's `research/PLATFORM_MAP.md` and `research/ASK_ROUTING.md` into the
   publishing copy's `knowledge/<product>/` and commits them (RELEASING.md). Copy only these two files per
   product, never job folders, and check them against the rules above first.

@@ -77,10 +77,9 @@ its final). Offer to start it.
 ## Step 1: interview
 
 Follow references/INTERVIEW.md. Start by asking for the ask in their own words, then the rounds of questions.
-Once you know the product, read `knowledge/<product>/ASK_ROUTING.md` if it exists: it maps customer asks to paths
-earlier jobs checked in the demo environment, so you can propose a story it supports. When a job's copy
-(`jobs/<slug>/research/ASK_ROUTING.md`, listed by `scripts/find-notes.sh`) is newer than knowledge/, start from the
-newer one. The person may not know the
+Once you know the product, read the `ASK_ROUTING.md` that `scripts/find-notes.sh <product words>` names, if any: it
+maps customer asks to paths earlier jobs checked in the demo environment, so you can propose a story it supports.
+The person may not know the
 product well; you learn it and record it (L101, L103). Save answers to `jobs/<slug>/INTERVIEW.md` once the job exists (keep them in your notes until then). Read the
 summary back and get a yes.
 
@@ -102,10 +101,9 @@ at the product happens in the job's own Chrome and the person signs in once.
 ## Step 3: research (in parallel with sign-in)
 
 Before launching anything, run `scripts/find-notes.sh <product words>` from the studio root. It lists
-`knowledge/<product>/` first, then matching job research, interviews, and examples, newest first. Copy the files
-this job will use into `jobs/<slug>/research/prior/` and name them in the researcher brief as a map; every fact
-in them is re-checked live (L90, L103). When a job's copy of a product's notes is newer than knowledge/, start from
-the newer one. Answer the ask from the live product and official docs, not from local notes alone (L89). Send
+`knowledge/<product>/` first, then matching job research, interviews, and examples, newest first, and names which
+copy to start from. Copy the files this job will use into `jobs/<slug>/research/prior/` and name them in the
+researcher brief as a map; every fact in them is re-checked live (L90, L103). Answer the ask from the live product and official docs, not from local notes alone (L89). Send
 documentation research to the researcher from the start, split by question (L102). The `demo-explorer` agents
 belong to the builder, which gives them one shared brief built from `research/prior/`, one product each;
 this step runs only the researcher and your own look, so no more than two agents drive the browser (L12).

@@ -509,36 +509,20 @@ L112. **Audience and status are asked every time, never defaulted.** The intervi
 
 ## Look without touching (December 2026, the same Cloud Control pitch)
 
-L113. **Block writes only on a loaded, signed-in page, and know that a block is not a neutral observer.** Clicking
-    Home > Actions selected the newest action, and selecting an unopened action starts its first analysis. To read
-    the list safely the builder wrote its own request blocking, five times over. Armed before the page had loaded, the
-    block broke sign-in twice: the tab landed on an access-request page, once after a return from ThousandEyes had
-    reloaded the app. Blocking the action's context update may then have left two analyses failed ("Deep Network
-    Model could not complete its DTA call"). Set `guard` in job.json (`capture/guard.js`): it blocks the product's
-    writes except an allowlist, prints each block, arms only on a loaded page that is not a sign-in page, and pauses
-    while a new page loads. Even with it armed, do not open an item whose first open starts server work
-    (demo-explorer.md).
-L114. **Click by role and exact name, and refuse when more than one control matches.** `getByText("ThousandEyes")`
-    with the last match hit a product tag on an action card instead of the filter checkbox, and
-    `button[aria-label*=ser]` matched "users" in a suggested-prompt chip and sent a question to a shared thread.
-    `safeClick(role, name)` needs exactly one match and prints what it matched with its ancestors. `deny_click` in
-    job.json names the controls whose click changes state, and every click refuses them unless the call passes
-    `allowDanger` (PIPELINE.md § Browser commands).
-L115. **Never print an address as it is.** The ThousandEyes cross-launch address carries a sign-in token after
-    `#cl_token=`, and `tab.js` printed the full address on every call, so the token reached agent output. The capture
-    scripts now print every address through `C.safeUrl`, which blanks token, code, and session values; do the same
-    with `page.url()` in your own code.
-L116. **Judge what the viewer sees from the whole picture, not from one sample or the page text.** Inventory sometimes
-    came up light under the pinned dark theme. A check that sampled one pixel's background hit a light chart bar and
-    reported the opposite theme, and that wrong diagnosis went to the owner. Three "scrolled" screenshots were
-    byte-identical because the wheel was over a part that does not scroll; only the claim checker noticed. And
-    `dtext()` included a collapsed panel's thread titles, other users' among them, that the viewer never sees.
-    `capture/themecheck.js` judges the theme by the median brightness of a whole downscaled screenshot, `shot()`
-    warns when a screenshot matches the previous one in the same tab, and `dtext({ visibleOnly: true })` keeps only
-    visible text.
-L117. **Let the machine write the time.** State-change log times typed by hand were wrong several times (an event at
-    20:05 logged as "~20:55") until they were corrected from screenshot times. `python3 lib/logchange.py "what"
-    "where" "why"` appends the row with the real clock time; never type a time into `logs/state_changes.md`.
+L113. **A write block is not a neutral observer.** Opening an Actions list started an unopened action's analysis; a
+    hand-built block armed before load broke sign-in twice, and blocking a context update may have failed two
+    analyses. `capture/guard.js` arms only on a loaded, signed-in page; still, never open an item whose first open
+    starts server work (demo-explorer.md).
+L114. **Click by role and exact name.** Loose selectors hit a product tag on an action card and a prompt chip that
+    sent a question to a shared thread. Use `safeClick`, and list state-changing controls in job.json `deny_click`
+    (PIPELINE.md § Browser commands).
+L115. **Never print an address as it is.** A cross-launch address carried a sign-in token after `#cl_token=`, and
+    `tab.js` printed it on every call. Print addresses through `C.safeUrl`.
+L116. **Judge what the viewer sees from the whole picture.** A one-pixel theme check gave a wrong diagnosis, three
+    "scrolled" screenshots were identical, and page text held a collapsed panel's thread titles. Use
+    `capture/themecheck.js`, heed `shot()`'s identical-screenshot warning, and read `dtext({ visibleOnly: true })`.
+L117. **Let the machine write the time.** Hand-typed state-log times were wrong (20:05 logged as "~20:55"). Use
+    `python3 lib/logchange.py "what" "where" "why"`.
 L118. Folded into L90.
 L119. **Ask which products and tools the demo may show or name.** The scope moved three times after launch (security
     content, IQ, ServiceNow, third-party tools). Ask it in the interview (INTERVIEW.md question 6).
@@ -548,15 +532,9 @@ L120. **Only the owner's quoted words are instructions.** A supervisor note said
     whether recording could start. Notes quote the owner, anything else is confirmed first, a general remark is asked
     about, and an answer typed to the builder is copied word for word (see
     BUILDER_PROMPT_TEMPLATE.md § Orchestrator notes channel).
-L121. **Recheck what looks off; the environment changes.** In one session the Assistant reported five unreachable
-    access points and a health score of 93; minutes later the product showed none and a score of 87; Home's action count
-    fell from 319 to 115; the ThousandEyes launch worked, failed to a sign-in page, then worked again; an agent said a
-    fabric had no failed assertions while its page listed six. Explorers noted these and moved on. The owner:
-    "sometimes the cloud control environment can change, you should check things that seem off." Keep an anomalies
-    list, recheck each row live twice with times, and close it before the storyboard builds on either side
-    (BUILDER_PROMPT_TEMPLATE.md § Understand before you film, step 0; demo-explorer.md).
-L122. **One hung tab froze every agent.** Playwright's connect attaches to every open tab, so when one tab's page
-    stopped answering, every agent's browser calls stalled until someone found and closed it by hand. It happened four
-    times in one session, and each time explorers lost their last minutes. `capture/tabs.js` checks each tab on its
-    own socket; `cdp.js` runs it before every attach and closes a tab dead on two checks 20 s apart, naming it and its
-    tag in STATUS.md (PIPELINE.md, Check which tabs answer).
+L121. **Recheck what looks off; the environment changes.** Counts, health scores, and agent answers changed or
+    contradicted a page within minutes, and explorers moved on. Recheck such readings live twice with times and close
+    each in `research/ANOMALIES.md` before the storyboard builds on either side (demo-explorer.md).
+L122. **One hung tab froze every agent.** Playwright's connect attaches to every tab, so one dead tab stalled every
+    agent's browser calls, four times in one session. `cdp.js` checks each tab on its own first and closes one dead on
+    two checks (`capture/tabs.js`; PIPELINE.md § Browser commands).

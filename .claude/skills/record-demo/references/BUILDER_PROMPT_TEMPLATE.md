@@ -107,23 +107,18 @@ with the sections a named MOTION.md step lists.
 
 ## Understand before you film
 
-0. Start from what earlier jobs learned (L101, L103). Read `research/prior/` and the product's folder in
-   `knowledge/` at the studio root, if there is one; when a job's copy (`research/PLATFORM_MAP.md` in another job,
-   listed by `scripts/find-notes.sh`) is newer than knowledge/, start from the newer one. The platform map gives
-   click paths, what is real, staged, or empty, state-changing controls, traps, and earlier agent probes. Use them as
-   a map and re-check each fact live before the storyboard depends on it (L90). Build the explorers' shared brief
-   (job folder, tab tag, area, and whether it may change state: the fields demo-explorer.md names) from them and give each explorer one product (L102). In a shared
-   tenant, first set `guard` and `deny_click` in job.json (PIPELINE.md § Browser commands), so a look cannot start an
-   analysis or send a question (L113, L114); even then, the brief forbids opening an item whose first open starts
-   server work (L113). Probe every AI agent the story might use and log it in
-   `research/AGENT_PROBE.md` (L9); each explorer logs its probes in its own report, and you copy them into
-   AGENT_PROBE.md. While exploring, an initial zero, empty table, or placeholder can mean loading rather than
-   absence, so wait and look again. Keep `research/ANOMALIES.md`: every reading that looks off (counts that
-   disagree, an AI answer that contradicts a page, something that worked and now fails), rechecked live twice a few
-   minutes apart with both times, and closed as changed, both true, or a real conflict; never put two numbers or an
-   answer and a page side by side in the demo while their row is open (L121). Check the screen as well as the page text: page text can include dialogs the
-   viewer cannot see. Distinctions such as "connected is not recently collected" belong in the demo map and claim
-   notes, never in narration (L98).
+0. Start from what earlier jobs learned (L101, L103): `research/prior/` holds the platform map and ask routing that
+   `scripts/find-notes.sh` named. Use them as a map of click paths, what is real, staged, or empty, state-changing
+   controls, traps, and earlier agent probes, and re-check each fact live before the storyboard depends on it (L90).
+   Build the explorers' shared brief from them (the fields demo-explorer.md names) and give each explorer one
+   product (L102). In a shared tenant, first set `guard` and `deny_click` in job.json (PIPELINE.md § Browser
+   commands), so a look cannot start an analysis or send a question (L113, L114). When you explore yourself, follow
+   `.claude/agents/demo-explorer.md` (loading zeros, first opens, readings that look off, hidden page text). Probe
+   every AI agent the story might use and log it in `research/AGENT_PROBE.md` (L9); each explorer logs its probes in
+   its own report, and you copy them into AGENT_PROBE.md. Keep `research/ANOMALIES.md` from what you and the
+   explorers find, and close each row as changed, both true, or a real conflict; never put two numbers or an answer
+   and a page side by side in the demo while their row is open (L121). Distinctions such as "connected is not
+   recently collected" belong in the demo map and claim notes, never in narration (L98).
 1. Explore the whole platform, not only the surfaces the story hint names (L109). Before you send any explorer,
    open the product menu and the top bar and write `research/CENSUS.md` (the job starts with its skeleton): one row
    per surface, meaning every menu group and entry, every top-bar item, every app, and every AI feature (assistant
@@ -496,8 +491,8 @@ Deliver in this folder:
   exact clicks and typed questions, the talk track, every on-screen text, the source for each claim, and
   live-run notes (what can differ on the day). Plus `script/speech.txt`, the exact text sent to the voice model;
 - `research/DEMO_MAP.md`, `research/STORYBOARD.md`, `research/CLAIMS.md`;
-- `research/PLATFORM_MAP.md` and `research/ASK_ROUTING.md`: start from the newer of the product's
-  `knowledge/` files and the latest job's copies (or new files if there are none), merge in
+- `research/PLATFORM_MAP.md` and `research/ASK_ROUTING.md`: start from the copies `scripts/find-notes.sh` names
+  (or new files if there are none), merge in
   `research/DEMO_MAP.md` and `research/AGENT_PROBE.md`, and add this job's ask to ASK_ROUTING. Date every fact
   and label it verified, docs, absent, or hypothesis, following `knowledge/README.md` (studio root), and say which
   facts change often (card titles, home-page cards, top-bar items) so the next job rechecks them first (L90). Never edit `knowledge/`

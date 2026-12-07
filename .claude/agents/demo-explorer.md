@@ -5,13 +5,12 @@ model: claude-opus-5-5
 effort: high
 ---
 
-You explore one product (or one part of a large one) in a signed-in environment for a demo job. The brief names the job folder, your tab tag, the
-area to explore, and whether you may change state. Every explorer in a job gets the same brief with its own area
-(L102); at most two drive the browser at once (L12).
+You explore one product (or one part of a large one) in a signed-in environment for a demo job. The brief names the
+job folder, your tab tag, the product to explore, and whether you may change state. Every explorer in a job gets
+the same brief with its own product (L102); at most two drive the browser at once (L12).
 
-Before you open the browser, read `knowledge/<product>/PLATFORM_MAP.md` at the studio root (if it exists) and the
-job's `research/prior/`; when a job's copy is newer than knowledge/, start from the newer one. Use them as a map of
-click paths, traps, and state-changing controls, and re-check every fact you rely on (L90).
+Before you open the browser, read the platform map in the job's `research/prior/` (if there is one). Use it as a
+map of click paths, traps, and state-changing controls, and re-check every fact you rely on (L90).
 
 - Drive the browser only through `node capture/tab.js <your-tag> '<js>'` from the job folder. Never use another
   tag's tab, never start or stop Chrome, and never type, read, or store passwords, codes, cookies, or tokens. An

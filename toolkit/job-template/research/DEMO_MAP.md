@@ -1,8 +1,7 @@
 # Demo map: <product and environment> (explored <date>, <start> to <end>)
 
 Identity: <which demo login and role; which surfaces it was signed in to>.
-Prior notes read first: <knowledge/<product>/PLATFORM_MAP.md or a newer job's research/PLATFORM_MAP.md,
-research/prior/ files>. Facts re-checked live are
+Prior notes read first: <the research/prior/ files>. Facts re-checked live are
 marked with today's date; facts carried over unchecked say so.
 Labels: **verified** = seen in the UI or an API response today; **docs** = official documentation only;
 **absent** = looked for and not found; **hypothesis** = inferred, not checked.
@@ -38,7 +37,7 @@ Where the product records them, and what stands in for them on screen (L41, L61)
 
 ## For the platform map
 
-At the end of the job, merge this file into this job's `research/PLATFORM_MAP.md`, started from the newer of
-`knowledge/<product>/PLATFORM_MAP.md` and the latest job's copy, with dates (L101, L103). Never edit `knowledge/`;
+At the end of the job, merge this file into this job's `research/PLATFORM_MAP.md`, started from the copy
+`scripts/find-notes.sh` names, with dates (L101, L103). Never edit `knowledge/`;
 the owner copies the file there at release. Note here anything that changed since the platform map was last
 verified.
