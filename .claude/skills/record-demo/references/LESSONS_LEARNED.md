@@ -554,3 +554,10 @@ L120. **An owner's answer in the builder's chat counts.** The owner answered sto
     start. The builder copies such answers word for word into `ORCHESTRATOR_NOTES.md` under "Owner, direct to
     builder" and treats an explicit "approved" or "go ahead and record" as STORYBOARD APPROVED
     (BUILDER_PROMPT_TEMPLATE.md § Understand before you film, step 5).
+L121. **Recheck what looks off; the environment changes.** In one session the Assistant reported five unreachable
+    access points and a health score of 93; minutes later the product showed none and a score of 87; Home's action count
+    fell from 319 to 115; the ThousandEyes launch worked, failed to a sign-in page, then worked again; an agent said a
+    fabric had no failed assertions while its page listed six. Explorers noted these and moved on. The owner:
+    "sometimes the cloud control environment can change, you should check things that seem off." Keep an anomalies
+    list, recheck each row live twice with times, and close it before the storyboard builds on either side
+    (BUILDER_PROMPT_TEMPLATE.md § Understand before you film, step 0; demo-explorer.md).

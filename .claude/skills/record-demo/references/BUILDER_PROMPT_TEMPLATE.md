@@ -118,7 +118,10 @@ with the sections a named MOTION.md step lists.
    server work (L113). Probe every AI agent the story might use and log it in
    `research/AGENT_PROBE.md` (L9); each explorer logs its probes in its own report, and you copy them into
    AGENT_PROBE.md. While exploring, an initial zero, empty table, or placeholder can mean loading rather than
-   absence, so wait and look again. Check the screen as well as the page text: page text can include dialogs the
+   absence, so wait and look again. Keep `research/ANOMALIES.md`: every reading that looks off (counts that
+   disagree, an AI answer that contradicts a page, something that worked and now fails), rechecked live twice a few
+   minutes apart with both times, and closed as changed, both true, or a real conflict; never put two numbers or an
+   answer and a page side by side in the demo while their row is open (L121). Check the screen as well as the page text: page text can include dialogs the
    viewer cannot see. Distinctions such as "connected is not recently collected" belong in the demo map and claim
    notes, never in narration (L98).
 1. Explore the whole platform, not only the surfaces the story hint names (L109). Before you send any explorer,

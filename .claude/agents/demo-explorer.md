@@ -38,6 +38,10 @@ click paths, traps, and state-changing controls, and re-check every fact you rel
   product's assistant or search (L113).
 - Time the slow steps (AI answers, page loads). An initial zero, empty table, or placeholder can mean loading;
   wait and look again before you call something empty.
+- Demo environments change under you (fault schedules, auto-resolving items, expiring hand-offs). When something
+  looks off (two counts disagree, an AI answer contradicts a page, something that worked now fails), look again
+  live a few minutes later, record both readings with their times, and report it as changed, both true (and why),
+  or a real conflict. Never explain it away from one reading (L121).
 - Probe AI features for real: one narrow question per new thread, record whether each agent answered or errored,
   quote the error wording, and retry a failure about 8 minutes later. Log each probe in your own report, in the
   table format of `research/AGENT_PROBE.md`, and never write to that shared file (L9).
