@@ -67,7 +67,7 @@ with the sections a named MOTION.md step lists.
 | Step | Read | About |
 |---|---|---|
 | Understand and explore | PIPELINE.md § 0. Configure; PIPELINE.md § Browser commands; PIPELINE.md § When DevTools hangs; PIPELINE.md § Canvas apps | 630 |
-| Storyboard | PIPELINE.md § Review helpers; CISCO_CLAIM_RULES.md § Claim rules for Cisco; for patterns, never its narration: `STORYBOARD.md`, `SCRIPT.md`, `CLAIMS.md` in `examples/cloud-control-se-demo/` (studio root) | 12,320 |
+| Storyboard | PIPELINE.md § Review helpers; CISCO_CLAIM_RULES.md § Claim rules for Cisco; for patterns, never their words: `STORYBOARD.md` and `CLAIMS.md` in `examples/cloud-control-se-demo/` (studio root); for talk-track style, examples/cloud-control-se-demo/SCRIPT.md § 7. Verify in ThousandEyes | 6,330 |
 | Motion moments and storyboard, if any | MOTION.md § Order of work (steps 1 to 5) | 5,490 |
 | Capture takes | PIPELINE.md § Take scripts; PIPELINE.md § Sizing a take; PIPELINE.md § Links that open a new tab; PIPELINE.md § Single sign-on and parking; PIPELINE.md § Sign-in guard; only if the owner acts live, PIPELINE.md § Waiting for an owner action; PIPELINE.md § Responding to an owner action | 755 |
 | Talk track and copy check | PIPELINE.md § 2. Talk track | 160 |
@@ -77,7 +77,7 @@ with the sections a named MOTION.md step lists.
 | Call audio, if any | PIPELINE.md § Recorded call | 310 |
 | Sound and mix | PIPELINE.md § 5. Sound; STAGE_ENGINE.md § Sound (with motion) | 440, 550 with motion |
 | Critique and review | PIPELINE.md § Review helpers; MOTION.md § Order of work (step 7, with motion) | 110, 1,660 with motion |
-| Render and deliver | PIPELINE.md § 6. Render | 90 |
+| Render and deliver | PIPELINE.md § 6. Render; for `script/SCRIPT.md`, examples/cloud-control-se-demo/SCRIPT.md | 6,650 |
 | Final | knowledge/README.md § Rules for every fact; knowledge/README.md § Upkeep | 360 |
 
 ## Understand before you film
@@ -502,9 +502,9 @@ failure blocks the final, whatever the scores.
 
 Deliver in this folder:
 - `out/{{SLUG}}_final.mp4`, `.srt` and `.vtt` captions, and `player.html` that opens from disk;
-- `script/SCRIPT.md`, written so a human SE could also run this demo live from it: per chapter, the time, the
-  exact clicks and typed questions, the talk track, every on-screen text, the source for each claim, and
-  live-run notes (what can differ on the day). Plus `script/speech.txt`, the exact text sent to the voice model;
+- `script/SCRIPT.md`, in the example SCRIPT.md's layout so a human SE could also run this demo live from it, with each
+  claim's source and live-run notes (what can differ on the day). Plus `script/speech.txt`, the exact text sent to
+  the voice model;
 - `research/DEMO_MAP.md`, `research/STORYBOARD.md`, `research/CLAIMS.md`;
 - `research/PLATFORM_MAP.md`, `research/areas/`, and `research/ASK_ROUTING.md`, in the layout of
   `knowledge/README.md` (studio root): start from the copies `scripts/find-notes.sh` names (or new files if there are
