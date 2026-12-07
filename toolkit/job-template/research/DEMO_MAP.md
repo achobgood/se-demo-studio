@@ -6,6 +6,8 @@ marked with today's date; facts carried over unchecked say so.
 Labels: **verified** = seen in the UI or an API response today; **docs** = official documentation only;
 **absent** = looked for and not found; **hypothesis** = inferred, not checked.
 
+Per surface: the identity it needs, and whether the version on screen is the one live traffic uses (L46).
+
 | Surface | Exact path (clicks) | Demo data there | Actions available and whether they change state | Timing | Notes |
 |---|---|---|---|---|---|
 | | | | | | |
@@ -33,7 +35,8 @@ Which surfaces open a new tab, which direct links work, and the menu path to use
 
 ## Events the screen cannot show
 
-Where the product records them, and what stands in for them on screen (L41, L61).
+Where the product records them, and what stands in for them on screen (L41, L61). When that record masks an input,
+point at the result it produced, not the input (L41).
 
 ## For the platform map
 

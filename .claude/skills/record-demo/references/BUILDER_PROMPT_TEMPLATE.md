@@ -114,10 +114,11 @@ with the sections a named MOTION.md step lists.
    product (L102). In a shared tenant, first set `guard` and `deny_click` in job.json (PIPELINE.md § Browser
    commands), so a look cannot start an analysis or send a question (L113, L114). When you explore yourself, follow
    `.claude/agents/demo-explorer.md` (loading zeros, first opens, readings that look off, hidden page text). Probe
-   every AI agent the story might use and log it in `research/AGENT_PROBE.md` (L9); each explorer logs its probes in
-   its own report, and you copy them into AGENT_PROBE.md. Keep `research/ANOMALIES.md` from what you and the
-   explorers find, and close each row as changed, both true, or a real conflict; never put two numbers or an answer
-   and a page side by side in the demo while their row is open (L121). Distinctions such as "connected is not
+   every AI agent the story might use and log it in `research/AGENT_PROBE.md` (L9). After each explorer wave, run
+   the `research-consolidator` agent (brief: the job folder and the new reports): it folds them into the census,
+   DEMO_MAP.md, AGENT_PROBE.md, ANOMALIES.md, and STORY_CANDIDATES.md, and rewrites `research/INDEX.md`. Close each
+   ANOMALIES.md row as changed, both true, or a real conflict; never put two numbers or an answer and a page side by
+   side in the demo while their row is open (L121). Distinctions such as "connected is not
    recently collected" belong in the demo map and claim notes, never in narration (L98).
 1. Explore the whole platform, not only the surfaces the story hint names (L109). Before you send any explorer,
    open the product menu and the top bar and write `research/CENSUS.md` (the job starts with its skeleton): one row
@@ -153,12 +154,7 @@ with the sections a named MOTION.md step lists.
    undemonstrable (L85). Use the product's AI assistant to pick what to open, then confirm in the UI (L86).
    Navigate by clicking the product's links, not typed URLs, and ask the owner up front to allow any linked
    domain in the browser extension (L88).
-2. Write `research/DEMO_MAP.md` (the job starts with its skeleton): every surface with its exact name, what demo data lives there, what each
-   available action does and whether it changes state, how long slow steps take, which AI agents or features
-   actually answered (L9), and which incidents the data supports end to end. Also: which identity each surface
-   needs, which open in a new tab, which direct links work, and the menu path to use where a link is refused (L44,
-   L45), that the version on screen is the one live traffic uses (L46), and where the product records events the
-   screen cannot show; when that record masks an input, point at the result it produced, not the input (L41).
+2. Finish `research/DEMO_MAP.md`: the consolidator fills it wave by wave, and its skeleton names every section.
 3. Pick ONE story and build the whole demo around it (L1 to L3). {{STORY HINT FROM THE INTERVIEW, or "Choose the
    strongest story the data supports."}} Confirm its data is still there now and again just before final takes:
    instant demos reset, and scheduled workflows can change the data between takes (L1). The incident may be a
@@ -378,7 +374,7 @@ Shell: macOS has no `timeout` command; run long takes in the background and wait
 takes, clips, and render chunks with `python3 lib/clean.py`; anything else with absolute paths and no globs (the
 command safety check blocks `rm` after a `cd` or with a glob), and write re-runs to a fresh folder (L60).
 
-Subagents: use the studio's agents (`demo-explorer`, `demo-researcher`, `claim-checker`, and `blind-reader` for the
+Subagents: use the studio's agents (`demo-explorer`, `demo-researcher`, `research-consolidator`, `claim-checker`, and `blind-reader` for the
 words-off and Critique readings of motion segments; it opens images only, one reading per question set) or general
 subagents however helps. They run on Opus 5.5 at high effort, set in the studio settings; do not override the model.
 

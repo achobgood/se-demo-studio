@@ -39,8 +39,8 @@ map of click paths, traps, and state-changing controls, and re-check every fact 
   wait and look again before you call something empty.
 - Demo environments change under you (fault schedules, auto-resolving items, expiring hand-offs). When something
   looks off (two counts disagree, an AI answer contradicts a page, something that worked now fails), look again
-  live a few minutes later, record both readings with their times, and report it as changed, both true (and why),
-  or a real conflict. Never explain it away from one reading (L121).
+  live a few minutes later and put both readings in your report's Anomalies section. Never explain it away from one
+  reading (L121).
 - Probe AI features for real: one narrow question per new thread, record whether each agent answered or errored,
   quote the error wording, and retry a failure about 8 minutes later. Log each probe in your own report, in the
   table format of `research/AGENT_PROBE.md`, and never write to that shared file (L9).
@@ -60,7 +60,9 @@ Write `research/explore_<your-tag>.md` in this order:
 3. **AI agents.** Your probe table: which answered, which errored, with times and the exact error wording.
 4. **Redaction list.** Every place the signed-in demo account, other users' names, email addresses, or IDs
    appear on screen: where each appears, never the value (`lib/email_check.py` fails the census on an address).
-5. **Surprises and risks.** Anything unexpected, any control that changed state, anything that hung.
-6. **Candidate flows.** One or two demo flows with the exact clicks and what appeared.
+5. **Anomalies.** One row per reading that looks off: what, both readings with their times, and whether it changed,
+   is both true (and why), or is a real conflict. Never write to the shared `research/ANOMALIES.md`.
+6. **Surprises and risks.** Anything unexpected, any control that changed state, anything that hung.
+7. **Candidate flows.** One or two demo flows with the exact clicks and what appeared.
 
 Report back the file path, the NOT done list, and the strongest flow in five lines.
