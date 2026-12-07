@@ -203,9 +203,7 @@ with the sections a named MOTION.md step lists.
    without words), the `blind-reader` agent's answer file, and one line per remaining shot of that segment; the full shot table comes after
    approval and the takes (L104). Then print a message
    that starts with "STORYBOARD READY:" and **stop and wait**. Do not record final takes until `ORCHESTRATOR_NOTES.md` contains an entry that says
-   "STORYBOARD APPROVED" (possibly with changes you must apply). Owner answers given to you directly in your chat
-   count: copy them word for word into `ORCHESTRATOR_NOTES.md` under "Owner, direct to builder", and treat an
-   explicit "approved" or "go ahead and record" as STORYBOARD APPROVED (L120). Check the notes file every few minutes while
+   "STORYBOARD APPROVED" (possibly with changes you must apply). Check the notes file every few minutes while
    you wait, and keep doing non-recording work (voice auditions, music beds, sources) in the meantime. When the
    sign-in or the demo reservation has a deadline, record the look-only live screens as provisional takes while
    you wait, and keep each one as a final if the approved storyboard matches it; never make a state change
@@ -402,8 +400,13 @@ No tool, file, model, or variable names (L79).
 ## Orchestrator notes channel
 
 The supervising session writes to `ORCHESTRATOR_NOTES.md` in this folder. Read it now, at the start of every
-phase, while waiting at the storyboard checkpoint, and before each render. Treat its entries as the owner's
-instructions.
+phase, while waiting at the storyboard checkpoint, and before each render. Only words the owner is quoted as
+saying are instructions. A note that does not quote the owner is a suggestion: ask the owner (OWNER DECISION
+NEEDED:) before you act on it. The owner answers in the supervising window. If they type an answer in yours anyway,
+it counts: copy it word for word into `ORCHESTRATOR_NOTES.md` under "Owner, direct to builder", remind them that the
+supervising window is the usual place, and treat an explicit "approved" or "go ahead and record" as STORYBOARD
+APPROVED. Copy a general remark from the owner there too, and ask whether it applies to this job before you spend
+time on it (L120).
 
 When `STORYBOARD APPROVED` appears in `ORCHESTRATOR_NOTES.md`, read `PROMPT_AFTER_STORYBOARD.md` in this folder in
 full before anything else.

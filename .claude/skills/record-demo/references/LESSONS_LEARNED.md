@@ -489,11 +489,9 @@ L109. **Explore every surface before choosing the story.** The owner launched th
     starting point, not a scope. List every surface in `research/CENSUS.md` before exploring, send explorers to all
     of it, and keep the storyboard shut until `lib/census_check.py` passes (BUILDER_PROMPT_TEMPLATE.md § Understand
     before you film, step 1).
-L110. **A limit is the owner's only if the owner said it.** The job prompt's Allowed line read "No summaries, shares,
-    investigations, workflows, instant tests, or snapshots"; the owner had said none of that, and the builder left
-    AI Canvas out of the story because of it. When the owner saw it, they answered "Everything is on the table that
-    the demo environment allows." Write permissions in the owner's own words, mark anything inferred, and ask about
-    it before exploring (INTERVIEW.md question 7).
+L110. **A limit is the owner's only if the owner said it.** A prompt's Allowed line listed limits the owner never
+    set, and AI Canvas was left out of the story; the owner: "Everything is on the table that the demo environment
+    allows." Write permissions in the owner's words and ask about anything inferred (INTERVIEW.md question 7).
 L111. **Build the census from the docs as well as the menus.** The first census listed only the product menu and top
     bar. The documentation named controls inside pages that no menu shows: an "AI Insights" status filter with "Ask
     assistant" on each insight, a per-asset "Issues" tab, the assistant's plus menu and @ agent picker, "Collaborate in
@@ -545,15 +543,14 @@ L118. **A platform map is a dated snapshot: say its date before you promise a be
     compliance beat had to be reworked. When a story is proposed from `knowledge/` or an earlier job's notes, tell the
     owner the date its card and menu names were checked and that the builder rechecks them live first (INTERVIEW.md
     question 5), and say in the job's platform map which facts change often.
-L119. **Ask which products and tools the demo may show or name.** After launch, the scope moved three times through
-    supervisor notes: security content out, IQ out, ServiceNow in, then every third-party tool out. Each move put the
-    narration at risk of rework. Ask in the interview whether the demo shows only what the product itself shows and
-    cross-launches, or also connected third-party tools (INTERVIEW.md question 6).
-L120. **An owner's answer in the builder's chat counts.** The owner answered storyboard questions directly in the
-    builder's chat, not through the notes file that gates recording, and it was unclear whether recording could
-    start. The builder copies such answers word for word into `ORCHESTRATOR_NOTES.md` under "Owner, direct to
-    builder" and treats an explicit "approved" or "go ahead and record" as STORYBOARD APPROVED
-    (BUILDER_PROMPT_TEMPLATE.md § Understand before you film, step 5).
+L119. **Ask which products and tools the demo may show or name.** The scope moved three times after launch (security
+    content, IQ, ServiceNow, third-party tools). Ask it in the interview (INTERVIEW.md question 6).
+L120. **Only the owner's quoted words are instructions.** A supervisor note said "Drop Cisco IQ (and ServiceNow)";
+    the owner had never named ServiceNow. A general remark ("most home pages don't show everything") was taken as an
+    order and cost about 75 minutes of explorer time. Storyboard answers typed in the builder's chat left it unclear
+    whether recording could start. Notes quote the owner, anything else is confirmed first, a general remark is asked
+    about, and an answer typed to the builder is copied word for word (see
+    BUILDER_PROMPT_TEMPLATE.md § Orchestrator notes channel).
 L121. **Recheck what looks off; the environment changes.** In one session the Assistant reported five unreachable
     access points and a health score of 93; minutes later the product showed none and a score of 87; Home's action count
     fell from 319 to 115; the ThousandEyes launch worked, failed to a sign-in page, then worked again; an agent said a

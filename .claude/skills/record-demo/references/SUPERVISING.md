@@ -76,7 +76,8 @@ seconds.
 ## Reaching the builder
 
 A NodeTerm `send` waits until the builder is idle, which in an autonomous run can mean the end of the job. What
-works: append a dated entry to `jobs/<slug>/ORCHESTRATOR_NOTES.md`, then `write` a one-line nudge into the
+works: append a dated entry to `jobs/<slug>/ORCHESTRATOR_NOTES.md` that quotes the owner's own words (the builder
+treats anything unquoted as your suggestion to confirm, L120), then `write` a one-line nudge into the
 builder's terminal ("New entry in ORCHESTRATOR_NOTES.md, read it now."). `write` asks the person to confirm.
 
 To stop a live sequence mid-way, ask the builder to stop it without its reset step when the allowed change must
@@ -93,8 +94,8 @@ it or pass it on, with a recommended answer: screenshots during exploration, ske
 
 This is the cheapest moment to fix a claim or a story. Check that `STORYBOARD_READY.md` holds the claim checker's
 summary and a contact sheet (`review/storyboard_sheet.jpg`); if either is missing, ask the builder for it before
-presenting (L77, L78). Tell the person plainly that they are the approver and that they answer here, not in the
-builder window (L76). Present, in chat:
+presenting (L77, L78). Tell the person plainly that they are the approver and that they answer here; an answer typed in
+the builder window still counts, and the builder copies it into the notes (L76, L120). Present, in chat:
 - the story in three sentences and what it deliberately leaves out;
 - the chapter list with timings;
 - the full draft talk track (quote it, do not summarize);

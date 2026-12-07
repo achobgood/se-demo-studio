@@ -83,7 +83,8 @@ First time? Say **do a test run**. About 5 to 10 minutes, under 5 cents.
 
 You will see two Claude windows. The first, where you said "help me record a demo", is the one you talk to: it
 asks you questions, shows you the storyboard, and tells you when you are needed. The second is the builder. The
-only thing you ever do there is answer a yes or no question it shows (below).
+only thing you ever do there is answer a yes or no question it shows (below). If you type an answer to the
+builder there anyway, it counts, but the first window is the usual place.
 
 1. **Interview** (5 minutes): product, audience, story, how far the demo may act, redaction, budget. Name
    everything the video must show now; each addition after the final costs a new storyboard and new renders.
