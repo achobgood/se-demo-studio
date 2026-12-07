@@ -1,0 +1,115 @@
+{
+ "_about": [
+  "Read by scripts/reading-budget.sh, which scripts/check-repo.sh runs. Each role lists what it loads at the start",
+  "of its work (see that script for the entry forms). A budget is the 2026-12-07 figure plus about 10 percent; a role",
+  "over its budget prints WARN, never FAIL. Raise a budget only together with a cut, or with the owner's agreement."
+ ],
+ "roles": [
+  {
+   "role": "supervisor: interview",
+   "budget": 6690,
+   "reads": [
+    "CLAUDE.md",
+    ".claude/skills/record-demo/SKILL.md",
+    ".claude/skills/record-demo/references/INTERVIEW.md",
+    "largest knowledge/*/ASK_ROUTING.md"
+   ]
+  },
+  {
+   "role": "builder: exploration",
+   "budget": 28470,
+   "reads": [
+    "CLAUDE.md",
+    ".claude/skills/record-demo/references/BUILDER_PROMPT_TEMPLATE.md part 1",
+    ".claude/agents/demo-explorer.md",
+    "largest knowledge/*/PLATFORM_MAP.md",
+    "largest knowledge/*/ASK_ROUTING.md",
+    "examples/cloud-control-se-demo/PROMPT.md",
+    "examples/cloud-control-se-demo/STORYBOARD.md",
+    "examples/cloud-control-se-demo/SCRIPT.md",
+    "examples/cloud-control-se-demo/CLAIMS.md",
+    ".claude/skills/record-demo/references/PIPELINE.md \u00a7 0. Configure",
+    ".claude/skills/record-demo/references/PIPELINE.md \u00a7 Browser commands",
+    ".claude/skills/record-demo/references/PIPELINE.md \u00a7 When DevTools hangs",
+    ".claude/skills/record-demo/references/PIPELINE.md \u00a7 Canvas apps"
+   ]
+  },
+  {
+   "role": "builder: storyboard",
+   "budget": 3610,
+   "reads": [
+    ".claude/skills/record-demo/references/BUILDER_PROMPT_TEMPLATE.md part 2",
+    ".claude/skills/record-demo/references/PIPELINE.md \u00a7 Review helpers",
+    ".claude/skills/record-demo/references/CISCO_CLAIM_RULES.md \u00a7 Claim rules for Cisco"
+   ]
+  },
+  {
+   "role": "builder: after approval",
+   "budget": 4800,
+   "reads": [
+    ".claude/skills/record-demo/references/BUILDER_PROMPT_TEMPLATE.md part 3",
+    ".claude/skills/record-demo/references/PIPELINE.md \u00a7 Take scripts",
+    ".claude/skills/record-demo/references/PIPELINE.md \u00a7 Sizing a take",
+    ".claude/skills/record-demo/references/PIPELINE.md \u00a7 Links that open a new tab",
+    ".claude/skills/record-demo/references/PIPELINE.md \u00a7 Single sign-on and parking",
+    ".claude/skills/record-demo/references/PIPELINE.md \u00a7 Sign-in guard",
+    ".claude/skills/record-demo/references/PIPELINE.md \u00a7 2. Talk track",
+    ".claude/skills/record-demo/references/PIPELINE.md \u00a7 3. Voice",
+    ".claude/skills/record-demo/references/MODELS.md \u00a7 Models",
+    ".claude/skills/record-demo/references/PIPELINE.md \u00a7 Picture commands",
+    ".claude/skills/record-demo/references/PIPELINE.md \u00a7 Loading at a cut",
+    ".claude/skills/record-demo/references/PIPELINE.md \u00a7 Reruns and warnings",
+    ".claude/skills/record-demo/references/PIPELINE.md \u00a7 Camera keys near a click",
+    ".claude/skills/record-demo/references/PIPELINE.md \u00a7 5. Sound",
+    ".claude/skills/record-demo/references/PIPELINE.md \u00a7 Review helpers",
+    ".claude/skills/record-demo/references/PIPELINE.md \u00a7 6. Render",
+    "knowledge/README.md \u00a7 Rules for every fact",
+    "knowledge/README.md \u00a7 Upkeep"
+   ]
+  },
+  {
+   "role": "demo-explorer",
+   "budget": 6200,
+   "reads": [
+    "CLAUDE.md",
+    ".claude/agents/demo-explorer.md",
+    "largest knowledge/*/PLATFORM_MAP.md",
+    "largest knowledge/*/areas/*.md"
+   ]
+  },
+  {
+   "role": "demo-researcher",
+   "budget": 6560,
+   "reads": [
+    "CLAUDE.md",
+    ".claude/agents/demo-researcher.md",
+    "largest knowledge/*/PLATFORM_MAP.md",
+    "largest knowledge/*/ASK_ROUTING.md"
+   ]
+  },
+  {
+   "role": "research-consolidator",
+   "budget": 890,
+   "reads": [
+    "CLAUDE.md",
+    ".claude/agents/research-consolidator.md"
+   ]
+  },
+  {
+   "role": "claim-checker",
+   "budget": 1870,
+   "reads": [
+    "CLAUDE.md",
+    ".claude/agents/claim-checker.md",
+    ".claude/skills/record-demo/references/CISCO_CLAIM_RULES.md"
+   ]
+  },
+  {
+   "role": "blind-reader",
+   "budget": 2310,
+   "reads": [
+    ".claude/agents/blind-reader.md"
+   ]
+  }
+ ]
+}
