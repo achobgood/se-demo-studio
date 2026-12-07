@@ -32,12 +32,15 @@ sign-on app: no new tabs, adopt the signed-in one), `theme` (`light`, `dark`, or
 | Step | Command |
 |---|---|
 | Start this job's Chrome (owner signs in) | `scripts/chrome.sh <slug>` (root); stop with `--stop` |
-| Explore in your own tab | `node capture/tab.js <tag> '<async JS using page, C, shot, text, dtext, sleep, safeClick>'`; the addresses it prints have token values removed, so print `page.url()` through `C.safeUrl` too (L115) |
+| Explore in your own tab | `node capture/tab.js <tag> '<async JS using page, C, shot, text, dtext, sleep, safeClick>'`; the addresses it prints have token values removed, so print `page.url()` through `C.safeUrl` too (L115). `dtext({ visibleOnly: true })` keeps only text the viewer can see, and `shot()` warns when a screenshot is identical to the previous one in that tab: the page did not change (L116) |
+| Look at a large screenshot | `python3 lib/preview.py <image> [width] [out dir]` -> a JPEG copy, 1280 wide by default, in `review/preview/` |
+| Check the theme of each page | `node capture/themecheck.js <tag> ['<control name>' ...]` (clicks each by exact name) or `--file <image> ...`: dark or light from the median brightness of the whole screenshot, and `WRONG THEME` against job.json `theme` (L116) |
+| Log a state change | `python3 lib/logchange.py "what" "where" "why"`: appends the row to `logs/state_changes.md` with the real clock time; never type a time by hand (L117) |
 | Click one control | `await safeClick('button', 'Exact name')` (in a take, `safeClick(role, name, ms, opts)`): refuses when no control or several have that role and exact name, and prints what it matched with its ancestors (L114) |
 | Look without changing anything | `"guard": { "scope": "<regex>", "allow": ["<regex>", ...] }` in job.json (`scope` defaults to addresses containing `app_match`): `tab.js` and `rec.js` then abort the product's requests that are not GET and not on `allow`, and print each as `BLOCKED`; sign-in and token requests pass. It arms only on a loaded page that is not a sign-in page and pauses while a new page loads. `GUARD=off` for one run that makes an allowed change (L113). Cloud Control example from one job: `"guard": { "allow": ["alert-actions", "uai/query"] }`, so the actions list query and `uai/query` (both POSTs) still run |
 | Refuse state-changing clicks | `"deny_click": ["^Try again$", "^Review actions$"]` in job.json (anchored regexes of control names): `click`, `clickLoc`, and `safeClick` refuse a control that matches unless the call passes `{ allowDanger: true }` (L114) |
 | Adopt the signed-in tab (no page load) | `ADOPT=<part of its address> node capture/tab.js <tag> '...'` (also for `rec.js`, `park.js`); with `sso: true` and no `ADOPT`, no new tab is opened |
-| Close stray tabs a click opened | `node capture/closeuntagged.js [--list] [--all]` (untagged tabs only; keeps the untagged product tab unless `--all`) |
+| Close stray tabs a click opened | `node capture/closeuntagged.js [--list] [--all] [--match <part of an address>]` (untagged tabs only; keeps the untagged product tab unless `--all`; `--match` closes only tabs whose address contains it) |
 | Rehearse a take (nothing recorded) | `TAG=rec node capture/dry.js <take> capture/takes/<script>.js` -> `MARK` lines and `capture/dry/<take>.json` |
 | Park a tab in a take's starting state (not recorded) | `node capture/park.js <name>` (states listed in its `PARK`) |
 | Record a take | `TAG=rec node capture/rec.js <take> capture/takes/<script>.js` |

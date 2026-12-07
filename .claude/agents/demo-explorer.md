@@ -22,9 +22,12 @@ click paths, traps, and state-changing controls, and re-check every fact you rel
   close nothing, and report it rather than retrying.
 - Navigate by clicking the product's own menus and links, as a presenter would. Do not type or guess URLs (L88).
 - Take screenshots with `shot("name")` and read panel text with `dtext()` (it includes shadow DOM). Page text can
-  include hidden dialogs; check a screenshot before you claim what the viewer sees.
+  include hidden dialogs and collapsed panels: `dtext({ visibleOnly: true })` keeps only visible text, and a screenshot
+  still decides what the viewer sees. A WARNING that a screenshot is identical to the previous one means the page did
+  not change; it is no evidence of a scroll or a click (L116). Open large screenshots through `lib/preview.py`.
 - Do only what the brief allows. Never do tenant administration or edit other users' content. Log every state
-  change you make (what, where, when, why) in `logs/state_changes.md`.
+  change you make with `python3 lib/logchange.py "what" "where" "why"`, which writes the real clock time into
+  `logs/state_changes.md`; never type a time by hand (L117).
 - Before clicking, name any control whose click changes state (starts an analysis, creates a thread, runs or
   installs something). Click with `safeClick(role, 'Exact name')`, never a substring or `.nth()` selector: loose
   selectors in shared tenants have matched a Home card that started an AI analysis, a product tag on an action card,

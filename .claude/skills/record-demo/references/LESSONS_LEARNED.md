@@ -528,3 +528,14 @@ L115. **Never print an address as it is.** The ThousandEyes cross-launch address
     `#cl_token=`, and `tab.js` printed the full address on every call, so the token reached agent output. The capture
     scripts now print every address through `C.safeUrl`, which blanks token, code, and session values; do the same
     with `page.url()` in your own code.
+L116. **Judge what the viewer sees from the whole picture, not from one sample or the page text.** Inventory sometimes
+    came up light under the pinned dark theme. A check that sampled one pixel's background hit a light chart bar and
+    reported the opposite theme, and that wrong diagnosis went to the owner. Three "scrolled" screenshots were
+    byte-identical because the wheel was over a part that does not scroll; only the claim checker noticed. And
+    `dtext()` included a collapsed panel's thread titles, other users' among them, that the viewer never sees.
+    `capture/themecheck.js` judges the theme by the median brightness of a whole downscaled screenshot, `shot()`
+    warns when a screenshot matches the previous one in the same tab, and `dtext({ visibleOnly: true })` keeps only
+    visible text.
+L117. **Let the machine write the time.** State-change log times typed by hand were wrong several times (an event at
+    20:05 logged as "~20:55") until they were corrected from screenshot times. `python3 lib/logchange.py "what"
+    "where" "why"` appends the row with the real clock time; never type a time into `logs/state_changes.md`.

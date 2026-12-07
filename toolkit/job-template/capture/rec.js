@@ -33,7 +33,7 @@ const C = require('./cdp'); const fs = require('fs'); const path = require('path
     await cdp.send('Page.stopScreencast').catch(() => {}); fs.rmSync(dir, { recursive: true, force: true });
     try { fs.appendFileSync(path.join(C.JOB, 'logs', 'state_changes.md'), `| ${new Date().toISOString()} | Deleted raw take ${name} | capture/rec/${name} | A sign-in page appeared (${why}); sign-in screens are never kept |\n`); } catch (e) {}
     C.status(`LOGIN NEEDED: take ${name} stopped and its raw frames deleted, a sign-in page appeared (${why}). Sign in off camera, then rerun.`); process.exit(3); };
-  const dtext = async (n = 20000) => page.evaluate(C.DTEXT, n);
+  const dtext = async (n, o) => C.dtext(page, n, o);
   let cur = { x: 1700, y: 900 }; const log = { frames: [], cursor: [], marks: [] }; let t0 = null; let n = 0;
   if (!DRY) cdp.on('Page.screencastFrame', async f => {
     if (aborted) return;

@@ -258,7 +258,7 @@ imitate a product screen. A proposed product filmed from a local prototype follo
 - Capture with `capture/rec.js` (DevTools screencast, 1920x1080 CSS pixels at device scale 2, scrollbars hidden,
   theme pinned). Frames arrive only when the page changes; `lib/build_clips.py` resamples to 30 fps. The pinned
   theme is browser emulation only; if the app has its own account Theme setting, set it to match before the
-  first take (L14).
+  first take (L14), and check every page the takes visit with `capture/themecheck.js` (L116).
 - The capture has no cursor. `rec.js` logs pointer moves, clicks, and keys; the render draws the cursor from that
   log. Move along natural curves with short settles, and type with uneven, human timing (L16). Read the box back
   with `typed()` and press Enter only on an exact match.
@@ -270,7 +270,7 @@ imitate a product screen. A proposed product filmed from a local prototype follo
   (render stills print any push-in the frame edge clamps, L29). A callout is for the rare point a push-in cannot make.
 - Before the first rough cut, scan every text-heavy frame (terminal replays, long text panes) for banned strings:
   tool headers (version, plan, folder path), tokens and credentials, error and refusal wording, and anything the
-  owner excluded. Also look for clipped lines. Read the visible text at every shot in the take script (`dtext()`)
+  owner excluded. Also look for clipped lines. Read the visible text at every shot in the take script (`dtext({ visibleOnly: true })`, L116)
   and check the contact sheets; fix what you find while filming, by framing, a cut, or a new take (L73).
 - Contact sheets for routine checks (signed in, the right view, no dialog) use `lib/recsheet.py ... --small`; open
   full-size frames only where text must be read. A small sheet's cells have a quarter of the pixels, and image
@@ -316,7 +316,8 @@ imitate a product screen. A proposed product filmed from a local prototype follo
   deleting or editing other users' content. The only exceptions are changes named one by one in Owner decisions;
   make exactly those, reset each as its rule says, and log both the change and the reset (L42). If a shot would
   require anything else on this list, print "OWNER DECISION NEEDED:" with the question and keep working.
-- Log every state change (what, where, when, why) in `logs/state_changes.md`, and only after the take's own marks
+- Log every state change (what, where, when, why) in `logs/state_changes.md` with `python3 lib/logchange.py "what"
+  "where" "why"`, which writes the real clock time; never type a time by hand (L117). Log it only after the take's own marks
   confirm it happened. A script that runs several live takes runs one instance at a time and does not reset state
   on a failure that must be retried. Each runner writes its own output file, and a reset step logs a row only when
   it actually changed something (L53).

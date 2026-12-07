@@ -5,6 +5,7 @@
 // (regexes for control names a click refuses unless the call passes { allowDanger: true }).
 const path = require('path');
 const fs = require('fs');
+const crypto = require('crypto');
 const JOB = path.resolve(__dirname, '..');
 function studio() { let d = JOB; while (d !== path.dirname(d)) { if (fs.existsSync(path.join(d, '.demo-studio'))) return d; d = path.dirname(d); } throw new Error('studio root (.demo-studio) not found'); }
 const NM = path.join(studio(), 'toolkit', 'node_modules');
@@ -69,7 +70,9 @@ function status(line) {
   const ts = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
   try { fs.appendFileSync(path.join(JOB, 'STATUS.md'), `${ts} ${line}\n`); } catch (e) {}
 }
-// Screenshot with a raw-CDP fallback (Playwright screenshots can hang on "waiting for fonts").
+// Screenshot with a raw-CDP fallback (Playwright screenshots can hang on "waiting for fonts"). Warns when the file is
+// byte-identical to the previous screenshot in the same tab: the page did not change (a wheel over a part that does not
+// scroll, a click that missed), so it is no evidence of a change (L116).
 async function shot(page, name, dir) {
   const why = await signInReason(page);
   if (why) { status(`LOGIN NEEDED: screenshot "${name}" not taken, the page looks like a sign-in page (${why})`); return null; }
@@ -77,11 +80,23 @@ async function shot(page, name, dir) {
   fs.mkdirSync(path.dirname(f), { recursive: true });
   try { await page.screenshot({ path: f, timeout: 15000 }); }
   catch (e) { const s = await page.context().newCDPSession(page); const r = await s.send('Page.captureScreenshot', { format: 'png' }); fs.writeFileSync(f, Buffer.from(r.data, 'base64')); }
+  try {
+    const h = crypto.createHash('md5').update(fs.readFileSync(f)).digest('hex'), tag = await page.evaluate(() => window.name).catch(() => '?');
+    const sf = path.join(JOB, 'capture', '.last_shots.json'); let last = {}; try { last = JSON.parse(fs.readFileSync(sf, 'utf8')); } catch (e) {}
+    if (last[tag] && last[tag].h === h) console.log(`WARNING ${path.basename(f)} is identical to the previous screenshot in this tab (${last[tag].f}): the page did not change`);
+    last[tag] = { h, f: path.basename(f) }; fs.writeFileSync(sf, JSON.stringify(last));
+  } catch (e) {}
   return f;
 }
 // Visible text including open shadow roots (chat and assistant panels often live in shadow DOM, which
-// document.body.innerText misses).
-const DTEXT = n => { const out = []; const walk = r => { for (const c of r.childNodes) { if (c.nodeType === 3) out.push(c.textContent); else if (c.nodeType === 1) { const st = getComputedStyle(c); if (st.display === 'none') continue; if (c.shadowRoot) walk(c.shadowRoot); walk(c); if (/^(DIV|P|LI|TR|H\d|BR|SECTION)$/.test(c.tagName)) out.push('\n'); } } }; walk(document.body); return out.join('').replace(/\n\s*\n+/g, '\n').slice(-n); };
+// document.body.innerText misses). The argument is n, or { n, visibleOnly: true } to keep only what the viewer can see:
+// it skips elements with no box, hidden, transparent, aria-hidden, or inert, and boxes wholly outside the window, such
+// as a collapsed side panel whose text page text would otherwise include (L116). C.dtext(page, n, opts) wraps it.
+const DTEXT = a => { const n = typeof a === 'number' ? a : (a && a.n) || 20000, vo = !!(a && a.visibleOnly);
+  const gone = (c, st) => { if (st.display === 'contents') return false; if (st.opacity === '0' || c.getAttribute('aria-hidden') === 'true' || c.hasAttribute('inert') || !c.getClientRects().length) return true;
+    const b = c.getBoundingClientRect(); return ((b.width === 0 || b.height === 0) && /hidden|clip/.test(st.overflow)) || b.right <= 0 || b.bottom <= 0 || b.left >= innerWidth || b.top >= innerHeight; };
+  const out = []; const walk = (r, show) => { for (const c of r.childNodes) { if (c.nodeType === 3) { if (show) out.push(c.textContent); } else if (c.nodeType === 1) { const st = getComputedStyle(c); if (st.display === 'none') continue; if (vo && gone(c, st)) continue; const v = !vo || st.visibility === 'visible'; if (c.shadowRoot) walk(c.shadowRoot, v); walk(c, v); if (/^(DIV|P|LI|TR|H\d|BR|SECTION)$/.test(c.tagName)) out.push('\n'); } } }; walk(document.body, true); return out.join('').replace(/\n\s*\n+/g, '\n').slice(-n); };
+const dtext = (page, n = 20000, opts = {}) => page.evaluate(DTEXT, typeof n === 'object' ? { n: 20000, ...n } : { n, ...opts });
 // Find (or create) the tab tagged with window.name === tag, so parallel agents never share a tab.
 // With no such tab: ADOPT=<address fragment> (or opts.adoptUrl) tags the open untagged tab whose address contains
 // it, in place with no page load. With sso: true in job.json a new tab is refused (it would land on the sign-in page).
@@ -142,4 +157,4 @@ async function safeClick(page, role, name, opts = {}) {
   if (bad) throw new Error(`safeClick refused: "${name}" is on the deny list (job.json deny_click ${bad}); pass { allowDanger: true } only for a change the brief allows`);
   await loc.click(); return loc;
 }
-module.exports = { connect, setup, shot, status, tagged, signInReason, SIGNIN_URL, DTEXT, safeUrl, scrub, dangerAt, exactlyOne, safeClick, ffmpeg, HIDE_CSS, CFG, JOB, PORT, sleep };
+module.exports = { connect, setup, shot, status, tagged, signInReason, SIGNIN_URL, DTEXT, dtext, safeUrl, scrub, dangerAt, exactlyOne, safeClick, ffmpeg, HIDE_CSS, CFG, JOB, PORT, sleep };
