@@ -2,7 +2,7 @@
 // on the same profile). Settings come from job.json: chrome_port, app_url (landing page), app_match (a URL
 // fragment that identifies the product tab), theme ("light" | "dark" | null), sso (true: never open a new tab;
 // adopt the signed-in one with ADOPT=<part of its address>), guard (write blocking, capture/guard.js), deny_click
-// (regexes for control names a click refuses unless the call passes { allowDanger: true }).
+// (regexes for control names a click refuses unless the call passes { allowDanger: true }), own_tab (see connect).
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
@@ -29,7 +29,8 @@ const scrub = t => String(t).replace(/https?:\/\/[^\s"'<>]+/g, safeUrl);
 // tab would stall this call and every other agent's. A failing tab is first brought to the front (Chrome freezes
 // long-hidden tabs, which then fail the check while healthy); one that still fails, and again 20 s later, is closed
 // and named in STATUS.md (its owner reopens or re-adopts its tab); DEAD_TAB=keep refuses instead of closing (L122).
-// opts.tag (or TAG) names the caller's tab, which gets the focus back after a wake.
+// opts.tag (or TAG) names the caller's tab, which gets the focus back after a wake. With "own_tab": true in job.json
+// and a tag, Playwright attaches to that tab only (capture/owntab.js), so another agent's hung tab cannot stall it.
 async function connect(opts = {}) {
   const T = require('./tabs');
   try {
@@ -37,8 +38,9 @@ async function connect(opts = {}) {
     for (const t of dead) status(`${process.env.DEAD_TAB === 'keep' ? 'DEAD TAB' : 'DEAD TAB CLOSED'}: ${t.id.slice(0, 8)} ${t.tag || 'untagged'} ${t.host} stopped answering and blocked every browser call`);
     if (dead.length && process.env.DEAD_TAB === 'keep') throw new Error('dead tab left open (DEAD_TAB=keep); close it with node capture/tabs.js --close-dead');
   } catch (e) { if (/DEAD_TAB=keep/.test(e.message)) throw e; console.log('tab check skipped:', e.message); }
-  let browser, err;
-  for (let i = 0; i < 6; i++) { try { browser = await chromium.connectOverCDP('http://127.0.0.1:' + PORT); break; } catch (e) { err = e; await sleep(2500); } }
+  let browser, err, url = 'http://127.0.0.1:' + PORT; const tag = opts.tag || process.env.TAG;
+  if (CFG.own_tab && tag) { try { url = await require('./owntab').endpoint({ port: PORT, tag, adopt: process.env.ADOPT }); } catch (e) { console.log('own-tab connect skipped:', e.message); } }
+  for (let i = 0; i < 6; i++) { try { browser = await chromium.connectOverCDP(url); break; } catch (e) { err = e; await sleep(2500); } }
   if (!browser) throw new Error(`No Chrome on port ${PORT}. Start it with scripts/chrome.sh <job> and sign in. (${err && err.message})`);
   const ctx = browser.contexts()[0];
   const page = ctx.pages().find(p => CFG.app_match && p.url().includes(CFG.app_match)) || ctx.pages().find(p => /^https:/.test(p.url()));
