@@ -9,6 +9,8 @@
   "app_match": "example.com",
   "sso": false,
   "theme": "light",
+  "guard": null,
+  "deny_click": [],
   "respell": {},
   "music": {"file": "", "level_db": -9, "windows": [["intro", "plan"], ["close", null]]}
 }

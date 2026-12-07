@@ -112,7 +112,9 @@ with the sections a named MOTION.md step lists.
    listed by `scripts/find-notes.sh`) is newer than knowledge/, start from the newer one. The platform map gives
    click paths, what is real, staged, or empty, state-changing controls, traps, and earlier agent probes. Use them as
    a map and re-check each fact live before the storyboard depends on it (L90). Build the explorers' shared brief
-   (job folder, tab tag, area, and whether it may change state: the fields demo-explorer.md names) from them and give each explorer one product area (L102). Probe every AI agent the story might use and log it in
+   (job folder, tab tag, area, and whether it may change state: the fields demo-explorer.md names) from them and give each explorer one product area (L102). In a shared
+   tenant, first set `guard` and `deny_click` in job.json (PIPELINE.md § Browser commands), so a look cannot start an
+   analysis or send a question (L113, L114). Probe every AI agent the story might use and log it in
    `research/AGENT_PROBE.md` (L9); each explorer logs its probes in its own report, and you copy them into
    AGENT_PROBE.md. While exploring, an initial zero, empty table, or placeholder can mean loading rather than
    absence, so wait and look again. Check the screen as well as the page text: page text can include dialogs the

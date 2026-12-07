@@ -2,15 +2,19 @@
 // usage: TAG=rec node capture/rec.js <take_name> capture/takes/<script>.js
 // Rehearse with DRY=1 (or capture/dry.js): same pointer, typing and sign-in check, but no screencast, no frames, and
 // capture/rec/<take_name>/ is left alone; marks and clicks go to capture/dry/<take_name>.json (seconds from the run start).
-// The take script exports: async ({ page, C, mv, click, clickLoc, type, typed, wheel, mark, sleep, cdp, dtext }) => {}
+// The take script exports: async ({ page, C, mv, click, clickLoc, safeClick, type, typed, wheel, mark, sleep, cdp, dtext }) => {}
 // Output: capture/rec/<take_name>/00000.jpg ... and log.json (frame times, pointer track, clicks, keys).
 // click(x, y, ms, { mark: 'name' }) and clickLoc(loc, ms, { mark: 'name' }) add a named mark at the moment of the press.
+// safeClick(role, name, ms, opts) clicks the one element with that role and exact name, and refuses when none or several
+// match. A click whose target is on job.json deny_click throws unless opts has allowDanger: true (L114).
+// With "guard" in job.json, writes are blocked during the take (capture/guard.js); a take that makes an allowed change
+// runs with GUARD=off.
 // At the end every named mark is printed as a MARK line, in recording seconds (mark t minus the first frame t, the clock
 // lib/frameat.py uses) for a real take, or in seconds from the run start for a dry run.
 // Screencast frames arrive only when the page changes; lib/build_clips.py resamples to a steady 30 fps.
 // There is no real cursor in the capture: the pointer path is logged here and drawn in the render.
 // Sign-in pages are never recorded: it refuses to start on one (exit 2) and deletes a take that reaches one (exit 3).
-const C = require('./cdp'); const fs = require('fs'); const path = require('path');
+const C = require('./cdp'); const fs = require('fs'); const path = require('path'); const { guardWrites } = require('./guard');
 (async () => {
   const name = process.argv[2]; const body = require(path.resolve(process.argv[3]));
   const dir = path.join(C.JOB, 'capture', 'rec', name); const DRY = process.env.DRY === '1';
@@ -20,6 +24,7 @@ const C = require('./cdp'); const fs = require('fs'); const path = require('path
   // never start a take on a sign-in page (checked before an earlier take of the same name is replaced)
   const notSignedIn = await C.signInReason(page);
   if (notSignedIn) { C.status(`LOGIN NEEDED: take ${name} not started, the page looks like a sign-in page (${notSignedIn}). Sign in off camera, then rerun.`); process.exit(2); }
+  if (C.CFG.guard && process.env.GUARD !== 'off') await guardWrites(page, { settle: 0 });
   if (!DRY) { fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); }
   // if a sign-in page appears mid-take: stop, delete this take's raw frames, log the deletion, and exit (a dry run deletes nothing)
   let aborted = false;
@@ -48,9 +53,12 @@ const C = require('./cdp'); const fs = require('fs'); const path = require('path
       await page.mouse.move(cur.x, cur.y); log.cursor.push({ t: Date.now() / 1000, x: cur.x, y: cur.y }); await sleep(ms / steps); }
     await sleep(60 + Math.random() * 90); };
   // opts.mark names this press: a mark with the click's own timestamp
-  const click = async (x, y, ms, opts = {}) => { await mv(x, y, ms); await sleep(120); const t = Date.now() / 1000; log.marks.push({ t, k: 'click', x, y });
+  const click = async (x, y, ms, opts = {}) => { await mv(x, y, ms); await sleep(120);
+    if (!opts.allowDanger) { const bad = await C.dangerAt(page, x, y); if (bad) throw new Error(`click at ${Math.round(x)},${Math.round(y)} refused: ${bad}; pass { allowDanger: true } if the take means it`); }
+    const t = Date.now() / 1000; log.marks.push({ t, k: 'click', x, y });
     if (opts.mark) log.marks.push({ t, k: opts.mark }); await page.mouse.down(); await sleep(70); await page.mouse.up(); };
   const clickLoc = async (loc, ms, opts) => { const b = await loc.boundingBox(); if (!b) throw new Error('element not visible'); await click(b.x + b.width / 2, b.y + b.height / 2, ms, opts); };
+  const safeClick = async (role, name, ms, opts) => clickLoc(await C.exactlyOne(page, role, name), ms, opts);
   // human typing: 80 to 150 ms per key with jitter (fast typing drops characters in rich text boxes); every key is logged
   const type = async (str, d = 95) => { for (const ch of str) { await page.keyboard.type(ch); log.marks.push({ t: Date.now() / 1000, k: 'key' });
       let w = d * (.85 + Math.random() * .7); if (ch === ' ') w += Math.random() < .25 ? 140 : 30; if (/[.,?]/.test(ch)) w += 180; await sleep(w); } };
@@ -65,7 +73,7 @@ const C = require('./cdp'); const fs = require('fs'); const path = require('path
   t0 = Date.now();
   if (!DRY) await cdp.send('Page.startScreencast', { format: 'jpeg', quality: Number(process.env.JPGQ || 90), maxWidth: 3840, maxHeight: 2160, everyNthFrame: 1 });
   mark('start');
-  try { await body({ page, C, mv, click, clickLoc, type, typed, wheel, mark, sleep, cdp, dtext, cur: () => cur }); } catch (e) { console.log('TAKE SCRIPT ERROR', e.message); }
+  try { await body({ page, C, mv, click, clickLoc, safeClick, type, typed, wheel, mark, sleep, cdp, dtext, cur: () => cur }); } catch (e) { console.log('TAKE SCRIPT ERROR', e.message); }
   mark('end'); await sleep(500); await guard(); clearInterval(guardTimer);
   // named marks (not keys or clicks) in the clock the edit uses: first frame for a real take, run start for a dry run
   const named = log.marks.filter(m => m.k !== 'key' && m.k !== 'click');

@@ -1,7 +1,8 @@
 // Attach to this job's dedicated, signed-in Chrome over the DevTools protocol (never launch a second browser
 // on the same profile). Settings come from job.json: chrome_port, app_url (landing page), app_match (a URL
 // fragment that identifies the product tab), theme ("light" | "dark" | null), sso (true: never open a new tab;
-// adopt the signed-in one with ADOPT=<part of its address>).
+// adopt the signed-in one with ADOPT=<part of its address>), guard (write blocking, capture/guard.js), deny_click
+// (regexes for control names a click refuses unless the call passes { allowDanger: true }).
 const path = require('path');
 const fs = require('fs');
 const JOB = path.resolve(__dirname, '..');
@@ -13,6 +14,16 @@ const CFG = JSON.parse(fs.readFileSync(path.join(JOB, 'job.json'), 'utf8'));
 const PORT = CFG.chrome_port || 9333;
 const HIDE_CSS = `*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important} html,body,*{scrollbar-width:none!important}`;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+// An address safe to print: blanks query values and drops a #fragment whose keys look like a token, code, or session,
+// since a cross-launch address can carry a sign-in token (#cl_token=...) (L115). scrub() does it to every address in a text.
+const SECRET_KEY = /token|code|session|secret|password|passwd|auth|assertion|saml|ticket|sig|key|jwt|credential/i;
+function safeUrl(u) {
+  let x; try { x = new URL(u); } catch (e) { return String(u); }
+  for (const k of [...new Set(x.searchParams.keys())]) if (SECRET_KEY.test(k)) x.searchParams.set(k, 'REMOVED');
+  if (x.hash && /=/.test(x.hash) && x.hash.slice(1).split(/[&?]/).some(p => SECRET_KEY.test(p.split('=')[0]))) x.hash = 'REMOVED';
+  return x.toString();
+}
+const scrub = t => String(t).replace(/https?:\/\/[^\s"'<>]+/g, safeUrl);
 async function connect() {
   let browser, err;
   for (let i = 0; i < 6; i++) { try { browser = await chromium.connectOverCDP('http://127.0.0.1:' + PORT); break; } catch (e) { err = e; await sleep(2500); } }
@@ -37,7 +48,7 @@ const SIGNIN_URL = /^https?:\/\/((login|signin|sso|auth|accounts|idp|id|cloudsso
 async function signInReason(page) {
   if (process.env.SIGNIN_GUARD === 'off') return '';
   let u = ''; try { u = page.url(); } catch (e) {}
-  if (SIGNIN_URL.test(u)) return 'sign-in URL ' + u.split('?')[0];
+  if (SIGNIN_URL.test(u)) return 'sign-in URL ' + safeUrl(u).split('?')[0];
   // A password or code field, an email-first step (the page's only input asks for a username or email), or a
   // sign-in or verification page title (push and multi-factor pages often have no input at all).
   const why = await page.evaluate(() => {
@@ -49,7 +60,7 @@ async function signInReason(page) {
     if (/\b(sign[ -]?in|log[ -]?in|single sign-on|verify (it's|its|your identity)|two-factor|multi-factor)\b/i.test(document.title)) return 'sign-in page title';
     return '';
   }).catch(() => '');
-  return why ? why + ' on ' + u.split('?')[0] : '';
+  return why ? why + ' on ' + safeUrl(u).split('?')[0] : '';
 }
 // Print a marker line and append it with a timestamp to STATUS.md, which the supervisor watches (L75).
 function status(line) {
@@ -77,13 +88,13 @@ const DTEXT = n => { const out = []; const walk = r => { for (const c of r.child
 async function tagged(ctx, tag, opts = {}) {
   const tabs = [];
   for (const p of ctx.pages()) { let n = '?'; try { n = await p.evaluate(() => window.name); } catch (e) {} if (n === tag) return p; tabs.push({ p, n }); }
-  const open = () => tabs.map(t => `  ${t.p.url().slice(0, 80)}  tag ${JSON.stringify(t.n)}`).join('\n') || '  (none)';
+  const open = () => tabs.map(t => `  ${safeUrl(t.p.url()).slice(0, 80)}  tag ${JSON.stringify(t.n)}`).join('\n') || '  (none)';
   const frag = opts.adoptUrl || process.env.ADOPT;
   if (frag) {
     const t = tabs.find(t => t.n === '' && t.p.url().includes(frag));
     if (!t) throw new Error(`no untagged tab whose address contains "${frag}" to adopt as "${tag}". Open tabs:\n${open()}`);
     await t.p.evaluate(x => { window.name = x; }, tag);
-    console.log(`adopted ${t.p.url().slice(0, 100)} as "${tag}"`); return t.p;
+    console.log(`adopted ${safeUrl(t.p.url()).slice(0, 100)} as "${tag}"`); return t.p;
   }
   if (CFG.sso) throw new Error(`no tab tagged "${tag}" and job.json has sso: true, so no new tab is opened: a new tab would land on the sign-in page. Adopt the signed-in tab instead: ADOPT=<part of the signed-in tab's address> node capture/tab.js ${tag} '...'\nOpen tabs:\n${open()}`);
   const page = await ctx.newPage();
@@ -91,4 +102,44 @@ async function tagged(ctx, tag, opts = {}) {
   await page.evaluate(t => { window.name = t; }, tag); await sleep(6000);
   return page;
 }
-module.exports = { connect, setup, shot, status, tagged, signInReason, DTEXT, ffmpeg, HIDE_CSS, CFG, JOB, PORT, sleep };
+// Clicks that cannot hit the wrong control (L114). exactlyOne finds the element by role and exact accessible name, prints
+// it with its ancestors, and refuses when none or more than one matches (a loose selector once matched a product tag
+// and a chip that sent a question). safeClick clicks it, refusing a name on job.json deny_click unless opts.allowDanger.
+// dangerAt(page, x, y) is the deny check for a click by position: the names of the element under the point, up to its
+// nearest clickable ancestor. Write deny_click entries as anchored regexes, e.g. "^Try again$".
+const denyList = () => (CFG.deny_click || []).map(s => new RegExp(s, 'i'));
+const NAMES_AT = ([x, y]) => {
+  let e = document.elementFromPoint(x, y);
+  while (e && e.shadowRoot) { const i = e.shadowRoot.elementFromPoint(x, y); if (!i || i === e) break; e = i; }
+  const CLICKABLE = 'a,button,input,select,textarea,summary,[role=button],[role=link],[role=menuitem],[role=tab],[role=option],[role=checkbox],[role=radio],[role=switch],[onclick]';
+  const levels = [];
+  for (let n = e, d = 0; n && d < 8; d++, n = n.parentElement || (n.getRootNode().host || null)) {
+    levels.push([n.getAttribute('aria-label'), n.getAttribute('title'), n.value, n.innerText].filter(v => typeof v === 'string' && v.trim()).map(v => v.trim().slice(0, 200)));
+    if (n.matches(CLICKABLE)) return levels.flat();
+  }
+  return levels.length ? levels[0] : [];
+};
+async function dangerAt(page, x, y) {
+  const pats = denyList(); if (!pats.length) return '';
+  const names = await page.evaluate(NAMES_AT, [x, y]).catch(() => []);
+  for (const nm of names) for (const p of pats) if (p.test(nm)) return `"${nm.split('\n')[0].slice(0, 60)}" is on the deny list (job.json deny_click ${p})`;
+  return '';
+}
+const DESCRIBE = e => { const out = [];
+  for (let n = e, d = 0; n && d < 4; d++, n = n.parentElement || (n.getRootNode().host || null))
+    out.push(n.tagName.toLowerCase() + (n.getAttribute('role') ? `[role=${n.getAttribute('role')}]` : '') + ` "${(n.getAttribute('aria-label') || n.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 50)}"`);
+  return out.join(' < '); };
+async function exactlyOne(page, role, name) {
+  const loc = page.getByRole(role, { name, exact: true }); const n = await loc.count();
+  const desc = i => loc.nth(i).evaluate(DESCRIBE).catch(() => '?');
+  if (n !== 1) { const seen = []; for (let i = 0; i < Math.min(n, 5); i++) seen.push('  ' + await desc(i));
+    throw new Error(`safeClick refused: ${n} elements with role ${role} and exact name "${name}"${seen.length ? ':\n' + seen.join('\n') : ''}`); }
+  console.log(`safeClick ${role} "${name}": ${await desc(0)}`); return loc;
+}
+async function safeClick(page, role, name, opts = {}) {
+  const loc = await exactlyOne(page, role, name);
+  const bad = opts.allowDanger ? null : denyList().find(p => p.test(name));
+  if (bad) throw new Error(`safeClick refused: "${name}" is on the deny list (job.json deny_click ${bad}); pass { allowDanger: true } only for a change the brief allows`);
+  await loc.click(); return loc;
+}
+module.exports = { connect, setup, shot, status, tagged, signInReason, SIGNIN_URL, DTEXT, safeUrl, scrub, dangerAt, exactlyOne, safeClick, ffmpeg, HIDE_CSS, CFG, JOB, PORT, sleep };

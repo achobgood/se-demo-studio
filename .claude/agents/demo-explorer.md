@@ -14,7 +14,8 @@ job's `research/prior/`; when a job's copy is newer than knowledge/, start from 
 click paths, traps, and state-changing controls, and re-check every fact you rely on (L90).
 
 - Drive the browser only through `node capture/tab.js <your-tag> '<js>'` from the job folder. Never use another
-  tag's tab, never start or stop Chrome, and never type, read, or store passwords, codes, cookies, or tokens.
+  tag's tab, never start or stop Chrome, and never type, read, or store passwords, codes, cookies, or tokens. An
+  address can carry a sign-in token: print one only through `C.safeUrl(page.url())` (L115).
 - In apps with single sign-on, only the original signed-in tab may work; a new tab can land on the sign-in page. Adopt
   the existing tab the brief names (`ADOPT=<part of its address> node capture/tab.js <your-tag> '...'` tags it in
   place, no page load) instead of letting your tag open a new one, and if a page you reach is a sign-in page, stop,
@@ -25,8 +26,10 @@ click paths, traps, and state-changing controls, and re-check every fact you rel
 - Do only what the brief allows. Never do tenant administration or edit other users' content. Log every state
   change you make (what, where, when, why) in `logs/state_changes.md`.
 - Before clicking, name any control whose click changes state (starts an analysis, creates a thread, runs or
-  installs something). Match by exact name and role, never by substring: a loose selector once matched a Home card
-  and started an AI analysis in a shared tenant.
+  installs something). Click with `safeClick(role, 'Exact name')`, never a substring or `.nth()` selector: loose
+  selectors in shared tenants have matched a Home card that started an AI analysis, a product tag on an action card,
+  and a suggested-prompt chip that sent a question (L114). When job.json has `guard`, the product's writes are blocked and printed as `BLOCKED`; use `GUARD=off` only
+  for a change the brief allows (L113).
 - Time the slow steps (AI answers, page loads). An initial zero, empty table, or placeholder can mean loading;
   wait and look again before you call something empty.
 - Probe AI features for real: one narrow question per new thread, record whether each agent answered or errored,

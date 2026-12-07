@@ -20,7 +20,7 @@ async function startProblem(page, name) {
   const s = PARK[name]; if (!s) return `no starting state named "${name}" in capture/park.js`;
   const why = await C.signInReason(page); if (why) return 'sign-in page (' + why + ')';
   const e = s.expect || {};
-  if (e.url && !e.url.test(page.url())) return `address ${page.url().split('?')[0]} does not match ${e.url}`;
+  if (e.url && !e.url.test(page.url())) return `address ${C.safeUrl(page.url()).split('?')[0]} does not match ${e.url}`;
   if (e.text && !e.text.test(await page.evaluate(C.DTEXT, 200000))) return `${e.text} is not on screen`;
   return '';
 }

@@ -506,3 +506,25 @@ L112. **Audience and status are asked every time, never defaulted.** The intervi
     SE leadership and peers" and "internal draft" as defaults for the owner to confirm. The owner: "There should never
     be default audiences or status, those should be asked every time." Ask both in the interview (INTERVIEW.md
     questions 3 and 10) and write the owner's own answer into the prompt and job.json.
+
+## Look without touching (December 2026, the same Cloud Control pitch)
+
+L113. **Block writes only on a loaded, signed-in page, and know that a block is not a neutral observer.** Clicking
+    Home > Actions selected the newest action, and selecting an unopened action starts its first analysis. To read
+    the list safely the builder wrote its own request blocking, five times over. Armed before the page had loaded, the
+    block broke sign-in twice: the tab landed on an access-request page, once after a return from ThousandEyes had
+    reloaded the app. Blocking the action's context update may then have left two analyses failed ("Deep Network
+    Model could not complete its DTA call"). Set `guard` in job.json (`capture/guard.js`): it blocks the product's
+    writes except an allowlist, prints each block, arms only on a loaded page that is not a sign-in page, and pauses
+    while a new page loads. Even with it armed, do not open an item whose first open starts server work
+    (demo-explorer.md).
+L114. **Click by role and exact name, and refuse when more than one control matches.** `getByText("ThousandEyes")`
+    with the last match hit a product tag on an action card instead of the filter checkbox, and
+    `button[aria-label*=ser]` matched "users" in a suggested-prompt chip and sent a question to a shared thread.
+    `safeClick(role, name)` needs exactly one match and prints what it matched with its ancestors. `deny_click` in
+    job.json names the controls whose click changes state, and every click refuses them unless the call passes
+    `allowDanger` (PIPELINE.md § Browser commands).
+L115. **Never print an address as it is.** The ThousandEyes cross-launch address carries a sign-in token after
+    `#cl_token=`, and `tab.js` printed the full address on every call, so the token reached agent output. The capture
+    scripts now print every address through `C.safeUrl`, which blanks token, code, and session values; do the same
+    with `page.url()` in your own code.

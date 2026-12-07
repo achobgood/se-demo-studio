@@ -22,8 +22,8 @@ to `logs/costs.jsonl`. This order was tested end to end on 2026-09-28.
 
 `job.json`: `title`, `disclosure` (player page), `budget_usd`, `hours`, `chrome_port` (assigned by new-job.sh),
 `app_url` (landing page for new tabs), `app_match` (URL fragment of the product tab), `sso` (`true` for a single
-sign-on app: no new tabs, adopt the signed-in one), `theme` (`light`, `dark`, or `null`), `respell` (spoken form to
-written form, e.g. `{"S D WAN": "SD-WAN"}`), and `music` (see step 5).
+sign-on app: no new tabs, adopt the signed-in one), `theme` (`light`, `dark`, or `null`), `guard` and `deny_click`
+(see Browser commands), `respell` (spoken form to written form, e.g. `{"S D WAN": "SD-WAN"}`), and `music` (see step 5).
 
 ## 1. Browser, exploration, capture
 
@@ -32,7 +32,10 @@ written form, e.g. `{"S D WAN": "SD-WAN"}`), and `music` (see step 5).
 | Step | Command |
 |---|---|
 | Start this job's Chrome (owner signs in) | `scripts/chrome.sh <slug>` (root); stop with `--stop` |
-| Explore in your own tab | `node capture/tab.js <tag> '<async JS using page, C, shot, text, dtext, sleep>'` |
+| Explore in your own tab | `node capture/tab.js <tag> '<async JS using page, C, shot, text, dtext, sleep, safeClick>'`; the addresses it prints have token values removed, so print `page.url()` through `C.safeUrl` too (L115) |
+| Click one control | `await safeClick('button', 'Exact name')` (in a take, `safeClick(role, name, ms, opts)`): refuses when no control or several have that role and exact name, and prints what it matched with its ancestors (L114) |
+| Look without changing anything | `"guard": { "scope": "<regex>", "allow": ["<regex>", ...] }` in job.json (`scope` defaults to addresses containing `app_match`): `tab.js` and `rec.js` then abort the product's requests that are not GET and not on `allow`, and print each as `BLOCKED`; sign-in and token requests pass. It arms only on a loaded page that is not a sign-in page and pauses while a new page loads. `GUARD=off` for one run that makes an allowed change (L113). Cloud Control example from one job: `"guard": { "allow": ["alert-actions", "uai/query"] }`, so the actions list query and `uai/query` (both POSTs) still run |
+| Refuse state-changing clicks | `"deny_click": ["^Try again$", "^Review actions$"]` in job.json (anchored regexes of control names): `click`, `clickLoc`, and `safeClick` refuse a control that matches unless the call passes `{ allowDanger: true }` (L114) |
 | Adopt the signed-in tab (no page load) | `ADOPT=<part of its address> node capture/tab.js <tag> '...'` (also for `rec.js`, `park.js`); with `sso: true` and no `ADOPT`, no new tab is opened |
 | Close stray tabs a click opened | `node capture/closeuntagged.js [--list] [--all]` (untagged tabs only; keeps the untagged product tab unless `--all`) |
 | Rehearse a take (nothing recorded) | `TAG=rec node capture/dry.js <take> capture/takes/<script>.js` -> `MARK` lines and `capture/dry/<take>.json` |
@@ -50,8 +53,8 @@ The signed-in session survives a restart.
 
 ### Take scripts
 
-A take script (`capture/takes/example_take.js`) receives `page, C, mv, click, clickLoc, type, typed, wheel, mark,
-sleep, dtext`. `mark('name')` drops a labeled timestamp into `log.json` that you can find later, and `click(x, y, ms,
+A take script (`capture/takes/example_take.js`) receives `page, C, mv, click, clickLoc, safeClick, type, typed, wheel,
+mark, sleep, dtext`. A click on a `deny_click` control throws unless its options say `allowDanger: true`. `mark('name')` drops a labeled timestamp into `log.json` that you can find later, and `click(x, y, ms,
 { mark: 'name' })` (or `clickLoc(loc, ms, { mark })`) drops one at the moment of the press. Every take ends by
 printing its marks in recording seconds, the clock `build/edit.py` and `lib/frameat.py` use. Output:
 `capture/rec/<take>/NNNNN.jpg` plus `log.json` (frame times, pointer track, clicks, keys).
