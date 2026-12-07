@@ -18,6 +18,10 @@ Teammates only run `git pull` on `main`, so `main` must only ever hold tested, r
    fix that settles a contradiction or corrects a label, and new facts in `knowledge/`, need no blind test.
    If the release adds or moves guidance, give the guidance word count before and after (`scripts/check-repo.sh`
    prints it). Where you can, merge a new rule into an old one or replace the old one, rather than add it beside it.
+   When new lessons would add more than about 300 words of guidance, a fresh session that did not write them reads
+   each one before it goes in and answers three questions: does an existing rule already cover it, could code do it
+   instead of a sentence, and what is cut in exchange. A smaller release skips this. It is not the blind test: the
+   blind test checks whether a fresh session can follow the guidance, and this review checks whether it should exist.
    Maps point into a file as MOTION.md § Think 1 (a file name, then the start of one of its headings);
    `scripts/check-repo.sh` fails on a pointer that leads nowhere, so rename a heading only together with its pointers.
    If the release changes a file of kind `mixed` in `toolkit/job-template/TEMPLATE_FILES.json` (a template file jobs
