@@ -2,6 +2,8 @@
 // Playwright's connect attaches to every open tab, so one tab that stops answering (a hung renderer) stalls every
 // browser call from every agent. This checks each page tab on its own with a short timeout, so a dead tab is named
 // instead of freezing everyone. cdp.js connect() runs it first and closes a tab that stays dead (see there).
+// It also keeps the explorer limit: claim() gives a tag one of job.json max_explorers slots (default 4), and
+// closeTagged() closes a tag's tab and frees its slot (tab.js runs both).
 // usage (from the job folder): node capture/tabs.js            list tabs: id, ok or DEAD, tag, host
 //                              node capture/tabs.js --close-dead   also close tabs dead on two checks 20 s apart
 // Addresses are printed as host only (cross-launch addresses can carry a sign-in token).
@@ -19,13 +21,14 @@ function remember(targetId, tag) {
   if (!targetId || !tag) return; const r = registry(); r[targetId] = tag;
   try { fs.writeFileSync(REG, JSON.stringify(r)); } catch (e) {}
 }
-// One tab: evaluate window.name over its own socket. 'ok' with the tag, or 'DEAD' on timeout or socket error.
-function probe(t, ms) {
+// One tab: evaluate an expression (window.name unless given) over its own socket. 'ok' with the value, or 'DEAD' on
+// timeout or socket error.
+function probe(t, ms, expression = 'window.name') {
   return new Promise(res => {
     let ws; const done = (state, tag) => { clearTimeout(to); try { ws.close(); } catch (e) {} res({ state, tag }); };
     const to = setTimeout(() => done('DEAD', null), ms);
     try { ws = new WebSocket(t.webSocketDebuggerUrl); } catch (e) { return done('DEAD', null); }
-    ws.onopen = () => ws.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: { expression: 'window.name', returnByValue: true } }));
+    ws.onopen = () => ws.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: { expression, returnByValue: true } }));
     ws.onmessage = m => { let v = null; try { const d = JSON.parse(m.data); if (d.id !== 1) return; v = d.result && d.result.result ? d.result.result.value : null; } catch (e) {} done('ok', v); };
     ws.onerror = () => done('DEAD', null);
   });
@@ -37,7 +40,7 @@ async function health(ms = 5000) {
   const reg = registry(), out = [];
   for (const t of list.filter(t => t.type === 'page' && t.webSocketDebuggerUrl)) {
     const r = await probe(t, ms);
-    out.push({ id: t.id, state: r.state, tag: r.tag || reg[t.id] || '', host: host(t.url) });
+    out.push({ id: t.id, state: r.state, tag: r.tag || reg[t.id] || '', host: host(t.url), url: t.url, ws: t.webSocketDebuggerUrl });
   }
   return out;
 }
@@ -59,7 +62,34 @@ async function clearDead({ wait = 20000, keep = false, log = console.log } = {})
   }
   return dead;
 }
-module.exports = { health, clearDead, closeTab, remember, PORT };
+// The explorer limit (L12). A tag holds a slot from its first tab.js call until it closes its tab or makes no call for
+// 10 minutes. claim() returns null when the tag may drive, or the tags that hold every slot. A lock folder keeps two
+// explorers that start at the same moment from both taking the last slot.
+const DRIVERS = path.join(JOB, 'capture', '.drivers.json'), LOCK = DRIVERS + '.lock';
+async function withDrivers(fn) {
+  for (let i = 0; i < 50; i++) { try { fs.mkdirSync(LOCK); break; } catch (e) {
+    try { if (Date.now() - fs.statSync(LOCK).mtimeMs > 10000) fs.rmdirSync(LOCK); } catch (e2) {} await sleep(100); } }
+  try { let d = {}; try { d = JSON.parse(fs.readFileSync(DRIVERS, 'utf8')); } catch (e) {}
+    for (const k of Object.keys(d)) if (Date.now() - d[k] > 600000) delete d[k];
+    const out = fn(d); fs.writeFileSync(DRIVERS, JSON.stringify(d)); return out; }
+  finally { try { fs.rmdirSync(LOCK); } catch (e) {} }
+}
+const maxExplorers = () => (Number.isInteger(CFG.max_explorers) && CFG.max_explorers > 0 ? CFG.max_explorers : 4);
+const claim = tag => withDrivers(d => { const others = Object.keys(d).filter(k => k !== tag);
+  if (!(tag in d) && others.length >= maxExplorers()) return others; d[tag] = Date.now(); return null; });
+const release = tag => withDrivers(d => { delete d[tag]; });
+// Close the tab a tag owns and free its slot. With sso: true, a tab on the product's address may be the only signed-in
+// one, so it is untagged (left open for the next explorer to adopt) instead of closed.
+async function closeTagged(tag) {
+  const tabs = await health(); let said = 'no open tab is tagged ' + JSON.stringify(tag);
+  for (const t of (tabs || []).filter(t => t.tag === tag)) {
+    if (CFG.sso && CFG.app_match && t.url.includes(CFG.app_match)) {
+      await probe({ webSocketDebuggerUrl: t.ws }, 5000, "window.name = ''"); said = `untagged ${t.host} (sso: it may be the signed-in tab, so it stays open)`;
+    } else { await closeTab(t.id); said = `closed ${t.host}`; }
+  }
+  await release(tag); return said + '; explorer slot freed';
+}
+module.exports = { health, clearDead, closeTab, remember, claim, release, closeTagged, maxExplorers, PORT };
 if (require.main === module) (async () => {
   const tabs = await health();
   if (!tabs) { console.log('This Node has no built-in WebSocket; use Node 22 or later for tab checks.'); process.exit(1); }

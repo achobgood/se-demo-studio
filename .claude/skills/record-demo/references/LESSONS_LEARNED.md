@@ -51,11 +51,10 @@ L10. **Check what an integration actually shares before designing the story.** W
 L11. **One Chrome per job, on its own port and profile.** Two jobs in one Chrome break both. `scripts/new-job.sh`
     assigns a free port; `scripts/chrome.sh` starts it.
 L12. **Keep DevTools clients few.** With four exploring agents attached at once the endpoint hung twice (a
-    renderer spun at 100% CPU for 30 minutes; later `connectOverCDP` hung while attaching). At most two
-    browser-driving agents at once, each in its own tagged tab (`capture/tab.js`), and no exploring while
-    recording. Recovery: kill hung node processes, close runaway tabs with
-    `curl http://127.0.0.1:<port>/json/close/<id>`, and if needed restart that Chrome with the same profile
-    (`scripts/chrome.sh <job> --stop`, then start). The signed-in session survived every restart.
+    renderer spun at 100% CPU for 30 minutes; later `connectOverCDP` hung while attaching). Each agent drives its
+    own tagged tab (`capture/tab.js`), at most job.json `max_explorers` at once (default 4 since December 2026, when
+    the owner set it after five explorers ran), and none while recording. A Chrome restart with the same profile
+    kept the sign-in every time (PIPELINE.md § When DevTools hangs).
 L13. **Chrome can auto-update while running** and the DevTools endpoint then stops answering. A restart fixes it.
 L14. **Theme flips mid-take.** Apps follow the OS appearance (dark at night) and some have an account-level Theme
     preference that overrides the browser emulation. Pin `"theme"` in job.json, start every take from a known
@@ -439,7 +438,7 @@ L101. **Learn the platform yourself and write down what you learn.** The person 
 L102. **Send research out to subagents from the start.** Exploration and documentation research ran faster when
     separate agents took separate areas in parallel with one shared brief, and slower when one session did
     everything in sequence. Split exploration by product area and documentation by question, give each agent the
-    same brief and its own area, and keep at most two driving the browser at once (L12).
+    same brief and its own area (the explorer limit is in L12).
 L103. **Notes help only if the next session can find them at launch.** Lessons, platform maps, and research written
     in one job sat in folders no new session would look in. Every place knowledge is kept needs a pointer in the
     studio CLAUDE.md, which every session reads at launch, and a helper that finds prior notes for a product, so

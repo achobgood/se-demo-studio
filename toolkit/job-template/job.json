@@ -8,6 +8,7 @@
   "app_url": "https://example.com/",
   "app_match": "example.com",
   "sso": false,
+  "max_explorers": 4,
   "theme": "light",
   "guard": null,
   "deny_click": [],

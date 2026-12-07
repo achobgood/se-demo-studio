@@ -106,7 +106,7 @@ copy to start from. Copy the files this job will use into `jobs/<slug>/research/
 researcher brief as a map; every fact in them is re-checked live (L90, L103). Answer the ask from the live product and official docs, not from local notes alone (L89). Send
 documentation research to the researcher from the start, split by question (L102). The `demo-explorer` agents
 belong to the builder, which gives them one shared brief built from `research/prior/`, one product each;
-this step runs only the researcher and your own look, so no more than two agents drive the browser (L12).
+this step runs only the researcher and your own look.
 
 1. Launch the `demo-researcher` agent in the background with the product, the audience, the ask, the job path,
    and the files in `research/prior/`. It writes `research/SOURCES.md` (verbatim quotes, URLs, availability, contradictions) and

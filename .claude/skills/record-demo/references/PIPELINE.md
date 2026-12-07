@@ -22,7 +22,8 @@ to `logs/costs.jsonl`. This order was tested end to end on 2026-09-28.
 
 `job.json`: `title`, `disclosure` (player page), `budget_usd`, `hours`, `chrome_port` (assigned by new-job.sh),
 `app_url` (landing page for new tabs), `app_match` (URL fragment of the product tab), `sso` (`true` for a single
-sign-on app: no new tabs, adopt the signed-in one), `theme` (`light`, `dark`, or `null`), `guard` and `deny_click`
+sign-on app: no new tabs, adopt the signed-in one), `max_explorers` (how many tags may drive the browser at once,
+default 4; `tab.js` refuses more), `theme` (`light`, `dark`, or `null`), `guard` and `deny_click`
 (see Browser commands), `respell` (spoken form to written form, e.g. `{"S D WAN": "SD-WAN"}`), and `music` (see step 5).
 
 ## 1. Browser, exploration, capture
@@ -32,7 +33,7 @@ sign-on app: no new tabs, adopt the signed-in one), `theme` (`light`, `dark`, or
 | Step | Command |
 |---|---|
 | Start this job's Chrome (owner signs in) | `scripts/chrome.sh <slug>` (root); stop with `--stop` |
-| Explore in your own tab | `node capture/tab.js <tag> '<async JS using page, C, shot, text, dtext, sleep, safeClick>'`. It prints addresses with tokens removed; print `page.url()` through `C.safeUrl` too (L115). `dtext({ visibleOnly: true })` keeps only text the viewer sees; `shot()` warns when a screenshot is identical to the tab's previous one (L116) |
+| Explore in your own tab | `node capture/tab.js <tag> '<async JS using page, C, shot, text, dtext, sleep, safeClick>'`. It prints addresses with tokens removed; print `page.url()` through `C.safeUrl` too (L115). `dtext({ visibleOnly: true })` keeps only text the viewer sees; `shot()` warns when a screenshot is identical to the tab's previous one (L116). `node capture/tab.js <tag> --close` closes your tab when you finish and frees your explorer slot |
 | Click one control | `safeClick('button', 'Exact name')` (in a take, `safeClick(role, name, ms, opts)`): refuses none or several matches and prints the match. `click`, `clickLoc`, and `safeClick` refuse a name on job.json `deny_click` (anchored regexes such as `"^Try again$"`) unless passed `{ allowDanger: true }` (L114) |
 | Look without changing anything | job.json `"guard": { "scope": "<regex>", "allow": ["<regex>"] }` (scope defaults to `app_match`): `tab.js` and `rec.js` abort the product's non-GET requests not on `allow` and print each as `BLOCKED`; sign-in requests pass. It arms on a loaded, signed-in page and pauses while a page loads. `GUARD=off` for one allowed change (L113). Cloud Control: `"allow": ["alert-actions", "uai/query"]` |
 | Look at a large screenshot | `python3 lib/preview.py <image> [width] [out dir]` -> a 1280-wide JPEG in `review/preview/` |
@@ -49,10 +50,9 @@ sign-on app: no new tabs, adopt the signed-in one), `theme` (`light`, `dark`, or
 
 ### When DevTools hangs
 
-If the DevTools endpoint hangs (L12, L13): kill hung `node capture/...` processes, close runaway tabs with
-`curl -s http://127.0.0.1:<port>/json/close/<id>`, and if it still does not answer (Chrome may have updated itself
-while running), restart this job's Chrome with `scripts/chrome.sh <slug> --stop`, then `scripts/chrome.sh <slug>`.
-The signed-in session survives a restart.
+If the DevTools endpoint hangs (L12, L13): kill hung `node capture/...` processes and run `node capture/tabs.js
+--close-dead`. If it still does not answer (Chrome may have updated itself while running), restart this job's
+Chrome with `scripts/chrome.sh <slug> --stop`, then `scripts/chrome.sh <slug>`. The signed-in session survives.
 
 ### Take scripts
 

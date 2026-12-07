@@ -134,8 +134,8 @@ with the sections a named MOTION.md step lists.
    the AI assistant questions if there is one, open workflows, follow an incident from alert to resolution, and
    read existing threads, dashboards, and saved investigations: other demo users and the demo's authors show
    which questions the data answers well and how long answers take. Use subagents (the `demo-explorer` agent)
-   for parallel exploration, at most two driving the browser at once, each in its own tagged tab (L12; with single
-   sign-on, an adopted tab, see Signed-in capture), and
+   for parallel exploration, each in its own tagged tab (with single sign-on, an adopted tab, see Signed-in capture),
+   up to job.json `max_explorers` at once (`tab.js` refuses more), and
    only one at a time doing anything that changes state. You own the final flow. Zoom with the app's own zoom and
    pan controls when it has them, and with the edit's camera push-in and pan on dense pages that have none; click
    elements to open their settings panels (L38). Avoid browser zoom (it reflows the layout); captures are at
@@ -497,7 +497,7 @@ Deliver in this folder:
   and label it verified, docs, absent, or hypothesis, following `knowledge/README.md` (studio root), and say which
   facts change often (card titles, home-page cards, top-bar items) so the next job rechecks them first (L90). Never edit `knowledge/`
   itself; the owner copies these two files there at release. They will be public: no real people's names, email
-  addresses, or IDs (L101, L103);
+  addresses (`python3 lib/email_check.py` finds them), or IDs (L101, L103);
 - a README with: how it was made; every model call with cost and a running total (from `logs/costs.jsonl`); the
   claim table; public image sources; the redaction log; the state-change log; review dispositions; the evidence
   boundary (what was and was not checked, and that no human listen or SME, brand, or legal review has
