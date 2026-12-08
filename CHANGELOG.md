@@ -3,6 +3,13 @@
 What changed in each studio version, newest first. Your version is in the `VERSION` file and on the first line
 that `scripts/setup.sh` prints.
 
+## Unreleased
+
+- Storyboard gate (L123): the shot list names the story candidate each shot uses, and a "Not used" table gives every
+  other candidate a checkable reason (owner quote, quoted rule, or a live check within 24 hours with the fix tried).
+  New `lib/storyboard_check.py`; `lib/status.py` refuses STORYBOARD READY until it passes. Both are kind `template`.
+  Builder prompt § From exploration to storyboard, steps 4 and 5.
+
 ## 0.7.0 (2026-12-07)
 
 Released without a blind test or test run, at the owner's choice ("No test, it wasn't that large of a change").

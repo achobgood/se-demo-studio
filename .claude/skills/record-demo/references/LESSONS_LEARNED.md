@@ -531,3 +531,9 @@ L122. **One hung tab froze every agent.** Playwright's connect attaches to every
     agent's browser calls, four times in one session. Next morning six of seven tabs failed the same check while
     healthy: Chrome had frozen them in the background (hypothesis), and bringing each to the front woke it. `cdp.js`
     checks each tab on its own, wakes a failing one first, and closes only one that stays dead (`capture/tabs.js`).
+L123. **The storyboard shrank to what was seen today.** A supervisor note said to re-check a screen not seen today
+    before the storyboard depended on it; the builder told the owner the storyboard would use only today's screens,
+    a limit nobody gave, and beats were about to be dropped. The storyboard's shot list now names the story candidate
+    each shot uses, and a "Not used" table gives every other candidate a checkable reason: the owner's quoted words,
+    a quoted rule, or a live check from the last 24 hours with the fix that was tried. `lib/storyboard_check.py`
+    checks it and `lib/status.py` will not post STORYBOARD READY until it passes. A re-check is a step, not a limit.
