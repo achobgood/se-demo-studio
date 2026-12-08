@@ -3,6 +3,33 @@
 What changed in each studio version, newest first. Your version is in the `VERSION` file and on the first line
 that `scripts/setup.sh` prints.
 
+## 0.7.0 (2026-12-07)
+
+Released without a blind test or test run, at the owner's choice ("No test, it wasn't that large of a change").
+Lessons from the cloud-control-pitch job.
+
+- Census before any storyboard: one quick pass touching every surface (`research/CENSUS.md`,
+  `lib/census_check.py` must print CENSUS COMPLETE), an owner checkpoint, then depth where the owner picks; a "down"
+  status for outages. Audience, permissions, and internal-or-customer status are always asked, never defaulted.
+- Owner's words rule: only words quoted from the owner are instructions; the owner answers in the supervising window;
+  every decision is quoted with its time in `research/OWNER_DECISIONS.md`, the one home for them.
+- Explorers: up to 4 drive the browser at once (job.json explorer limit, default 4), one product each, each in its own
+  tagged tab that it closes when done; a research consolidator after each wave; anomalies listed and rechecked with
+  two timed readings (L121); a script-written research index.
+- Safety helpers in `capture/`: a write guard, clicks by exact name with a deny list, token-free addresses
+  (`guard.js`, `cdp.js` safeClick), a per-tab health check so one hung tab no longer freezes every agent (L122) and
+  wakes a frozen background tab first, `tabs.js`, `owntab.js` (attach only to your own tab, off by default),
+  `themecheck.js`; `lib/logchange.py` (clock-stamped state log), `lib/preview.py`, `lib/email_check.py`.
+- Reading at the right moment: the builder prompt is split in three (exploration, storyboard, after approval); each
+  agent file and prompt part opens with its must-never lines; the example job is read at the storyboard (one chapter
+  of its SCRIPT.md, the whole file at render and deliver) and its PROMPT.md is dropped; the storyboard reads a short
+  list of the job's research; the researcher reads the product index and ASK_ROUTING; `check-repo.sh` prints a
+  reading budget per role (warn only).
+- Platform map split by product behind a script-written index, with six product facts added.
+- Template files changed (all kind `template`, so `scripts/upgrade-job.sh` replaces them with no merge): capture/cdp.js,
+  closeuntagged.js, park.js, rec.js, tab.js; new capture/guard.js, owntab.js, tabs.js, themecheck.js, lib/census_check.py,
+  email_check.py, logchange.py, preview.py, research/CENSUS.md, research/OWNER_DECISIONS.md.
+
 ## 0.6.0 (2026-12-06)
 
 - Narrate in your own voice: `python3 lib/take.py T1_me heygen-voice-1 me` calls HeyGen directly with your instant
