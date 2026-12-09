@@ -1,9 +1,14 @@
 # Fit report: does each take's footage fit the narration over it? Run after editing build/edit.py, before
 # build_clips.py. Lists every pair of keys with its slope (recording seconds per timeline second) and the words
 # spoken over it, so a take that runs longer than its narration shows up here instead of after build_clips.
+# Then the cue map: every W() cue in build/edit.py and build/story.js with the sentence its word sits in now. A cue
+# whose word sits in a different sentence than at the last run, while that sentence is still in the narration, is
+# MOVED (a new word earlier in the segment took its count, or a line was reordered). build/cue_map.json keeps the
+# last run's map, so a MOVED line prints once: fix the cue, or accept the new word, before you run it again.
 # usage: python3 lib/fit_report.py [clip ...]
-import os, sys
+import json, os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'build'))
+import timeline
 from timeline import C
 import edit
 FAST, CUT = 1.5, 0.1       # slope over FAST is flagged unless a RAMPS entry covers it; spans under CUT s are cuts
@@ -27,3 +32,41 @@ for name in sys.argv[1:] or list(edit.CLIPS):
         print('  %6.2f-%-8.2f %6.2f-%-8.2f %6.2f  %-6s %d: %s%s' % (a, b, x, y, s, flag, len(w), ' '.join(w[:5]), note))
 print('\n%d key pairs checked, %d FAST%s' % (pairs, fast, ': slow the footage (more narration, a cut, a hold) or '
       'declare the stretch in RAMPS' if fast else ''))
+
+# ---------- cue map ----------
+FROM_EDIT = set(timeline.USED)
+CALL = re.compile(r"""\bW\(\s*(['"])(.+?)\1\s*(?:,\s*(?:(['"])(.*?)\3|null)\s*(?:,\s*(\{[^}]*\}|\d+)\s*(?:,\s*(true|false)\s*(?:,\s*(true|false)\s*)?)?)?)?\)""")
+missing = []
+if os.path.exists('build/story.js'):   # literal W() calls only; comment lines are skipped
+    for line in open('build/story.js', encoding='utf-8'):
+        if re.match(r'\s*//', line): continue
+        for m in CALL.finditer(re.sub(r'(?<![:\'"\\\w])//.*$', '', line)):
+            o = m.group(5) or ''; n = int(o) if o.isdigit() else int((re.search(r'\bn\s*:\s*(\d+)', o) or [0, 1])[1])
+            flag = lambda name, pos: (m.group(pos) == 'true') if m.group(pos) else bool(re.search(r'\b%s\s*:\s*true' % name, o))
+            try: timeline.W(m.group(2), m.group(4), n, flag('end', 6), flag('exact', 7))
+            except KeyError as e: missing.append('story.js %s: %s' % (m.group(0), e.args[0]))
+def sentence(i):
+    ws = C['words']; a = b = i
+    while a > 0 and ws[a - 1]['seg'] == ws[i]['seg'] and not re.search(r'[.?!]["\')]*$', ws[a - 1]['w']): a -= 1
+    while b + 1 < len(ws) and ws[b + 1]['seg'] == ws[i]['seg'] and not re.search(r'[.?!]["\')]*$', ws[b]['w']): b += 1
+    return ' '.join(w['w'] for w in ws[a:b + 1])
+now = {}
+for (w, seg, n, end, exact), (i, j) in timeline.USED.items():
+    key = 'W(%r, %r%s%s%s)' % (w, seg, ', n=%d' % n if n != 1 else '', ', end' if end else '', ', exact' if exact else '')
+    now[key] = {'from': 'edit.py' if (w, seg, n, end, exact) in FROM_EDIT else 'story.js', 'seg': C['words'][i]['seg'],
+                'word': ' '.join(x['w'] for x in C['words'][i:j + 1]), 't': C['words'][i]['t'], 'sentence': sentence(i)}
+prev = json.load(open('build/cue_map.json')) if os.path.exists('build/cue_map.json') else {}
+alive = {sentence(i) for i in range(len(C['words']))}
+moved = changed = 0
+print('\ncue map: %d cues (%s); the sentence each word sits in now' % (len(now), 'compared with build/cue_map.json' if prev else 'no build/cue_map.json yet, nothing to compare'))
+for key, v in sorted(now.items(), key=lambda kv: kv[1]['t']):
+    p = prev.get(key); flag = ''
+    if p and p['sentence'] != v['sentence']:
+        if p['sentence'] in alive: flag = 'MOVED'; moved += 1
+        else: flag = 'NEW LINE'; changed += 1
+    print('  %7.2f %-8s %-9s %s -> %r in "%s"' % (v['t'], v['from'], flag, key, v['word'], v['sentence'][:90]))
+    if flag == 'MOVED': print('           was in "%s"' % p['sentence'][:90])
+for m in missing: print('  NOT FOUND', m)
+json.dump(now, open('build/cue_map.json', 'w'), indent=1)
+print('%d MOVED, %d NEW LINE (its sentence was reworded: look at it), %d not found%s' % (moved, changed, len(missing),
+      '; treat MOVED as an error (PIPELINE.md, Reruns and warnings)' if moved else ''))

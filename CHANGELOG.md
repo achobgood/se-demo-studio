@@ -9,6 +9,19 @@ that `scripts/setup.sh` prints.
   other candidate a checkable reason (owner quote, quoted rule, or a live check within 24 hours with the fix tried).
   New `lib/storyboard_check.py`; `lib/status.py` refuses STORYBOARD READY until it passes. Both are kind `template`.
   Builder prompt § From exploration to storyboard, steps 4 and 5.
+- Edit and late changes (L124 to L128, the 2026-12-08 retro pass): the storyboard asks keep, shorten, or cut per
+  chapter, and the interview asks about the opening apart from motion inside the demo; `capture/probe.js` sends an
+  AI question several times off camera and prints GO or NO-GO before its take, each run logged; each retake of an AI
+  take gets its own name; the blur list is confirmed before the first redaction box; a late motion segment gets a
+  second builder with a file split and a handoff file (SUPERVISING.md); takes park next to the filmed state.
+- Cue words: `W()` in `lib/timeline.py` and `build/engine.js` matches a word the speech-to-text split in two or
+  three; `lib/fit_report.py` prints every cue with its sentence and flags MOVED against `build/cue_map.json`;
+  `lib/lint_timeline.py` flags a camera key at a literal time in `build/story.js`.
+- `lib/build_clips.py` skips a clip whose inputs did not change (`--force` rebuilds); `lib/redact.py` refuses a clip
+  it already blurred until it is rebuilt; `build/render.js` takes several times in one argument and stops on a time
+  that is not a number. Template files changed (all kind `template`): build/engine.js, render.js, capture/park.js,
+  lib/build_clips.py, fit_report.py, lint_timeline.py, redact.py, timeline.py, new capture/probe.js; the comment in
+  build/story.js (kind `job`, so existing jobs keep theirs).
 
 ## 0.7.0 (2026-12-07)
 

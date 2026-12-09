@@ -45,7 +45,8 @@ live Chrome), `theme` (`light`, `dark`, or `null`), `guard` and `deny_click`
 | Check which tabs answer | `node capture/tabs.js [--close-dead]`: each tab checked on its own (id, ok or DEAD, tag, host); `--close-dead` first brings a failing tab to the front (a frozen background tab wakes) and closes only one that still fails then and 20 s later. `cdp.js` runs this before every attach; `DEAD_TAB=keep` refuses instead of closing (L122) |
 | Rehearse a take (nothing recorded) | `TAG=rec node capture/dry.js <take> capture/takes/<script>.js` -> `MARK` lines and `capture/dry/<take>.json` |
 | Park a tab in a take's starting state (not recorded) | `node capture/park.js <name>` (states listed in its `PARK`) |
-| Record a take | `TAG=rec node capture/rec.js <take> capture/takes/<script>.js` |
+| Probe an AI step before its take (off camera) | `node capture/probe.js <tag> 3 capture/probes/<name>.js` (exports `ask`, `ok`, optional `fail`, `wait`, `need`; prints a `RUN` line each and `GO` or `NO-GO`; logs every run in `logs/state_changes.md`) |
+| Record a take | `TAG=rec node capture/rec.js <take> capture/takes/<script>.js` (replaces any take of that name: give each retake of an AI take a new name) |
 | Contact sheet of a take | `python3 lib/recsheet.py <take> 5 20 35 ... [--small]` (recording seconds) -> `review/sheet_<take>.jpg`; `--small` (`sheet_<take>_small.jpg`, 4 columns of 480x270) for routine checks, full size where text must be read |
 | Frame at a recording time | `python3 lib/frameat.py <take> <seconds>` |
 
@@ -93,7 +94,9 @@ and the address and text the start must show. `node capture/park.js <name>` gets
 `PARKED`, `WRONG_VIEW` (exit 1), or `LOGIN NEEDED:` (exit 2), and warns when a dialog is still open; a script that
 runs several takes starts a take only after `PARKED`. The take checks the same entry:
 `const { atStart } = require('../park'); if (!(await atStart(page, '<name>'))) { mark('wrong_view'); return; }`.
-Parking helps in any app whose takes need a prepared view, not only with single sign-on.
+Parking helps in any app whose takes need a prepared view, not only with single sign-on. Park as close to the
+filmed state as you can (open the item by its address or a direct button), so no take records a list page with
+other users' entries on its way unless the story needs that page (L128).
 
 ### Sign-in guard
 
@@ -179,9 +182,9 @@ raw PCM; take.py converts it.
 | Step | Command |
 |---|---|
 | Map takes to narration time | edit `build/edit.py` (CLIPS, RAMPS, SHOTS) using `S()`, `E()`, `W()` (`W('No', 'seg', exact=True)` in Python, `W('No', 'seg', { exact: true })` in story.js, for a whole-word match) |
-| Does the footage fit the words? | `python3 lib/fit_report.py [clip ...]` before `build_clips.py`: per key pair, timeline and recording spans, slope, words spoken; FAST (over 1.5x, no RAMPS label), RAMP, HOLD, CUT |
-| Build 30 fps clips | `python3 lib/build_clips.py` -> `assets/clips/<clip>/`, `build/footage.json` |
-| Blur redaction regions | `python3 lib/redact.py [clip ...]` (regions in `build/edit.py` REDACT; rerun after every `build_clips.py`, which rebuilds clips from the raw frames) |
+| Does the footage fit the words? | `python3 lib/fit_report.py [clip ...]` before `build_clips.py`: per key pair, timeline and recording spans, slope, words spoken; FAST (over 1.5x, no RAMPS label), RAMP, HOLD, CUT; then every `W()` cue in `edit.py` and `story.js` with the sentence its word sits in, MOVED when that is another sentence than at the last run (`build/cue_map.json`) |
+| Build 30 fps clips | `python3 lib/build_clips.py [--force]` -> `assets/clips/<clip>/`, `build/footage.json` (skips a clip whose take, keys measured from its first key, and REDACT rows are unchanged; `--force` rebuilds) |
+| Blur redaction regions | `python3 lib/redact.py [clip ...]` (regions in `build/edit.py` REDACT; run after `build_clips.py`; it skips a clip it already redacted since that clip's last build) |
 | Add cursor, clicks, keys | `python3 lib/cursor_tracks.py` -> `build/footage.js`, `build/cues.js` |
 | Words and camera | edit `build/story.js` (title, agenda, frame shots/urls/chapters/camera, value, close) |
 | Signature moment before any take | build it in `build/sketch.js` with literal times, then `node build/render.js stills review/sig_s3 2 4.5 7 --sketch` and, words off, `node build/render.js stills review/blind/s3_sig 2 4.5 7 --sketch --words-off` (for segment 3) (no voice take or footage needed; references/MOTION.md, Think 2) |
@@ -193,7 +196,7 @@ raw PCM; take.py converts it.
 | Check frames | `node build/render.js stills review/stills 3 42.5 118` then look at them (`python3 lib/grid.py`) |
 | One still per motion state | `node build/render.js motionsheet review/motion` -> `review/motion/<segment index>.jpg` (`STORY.motion`: each element's entry plus 0.6 s, each swap, each `moves` key; stages: each shot in `shots` just after it starts and at its middle) |
 | Frames around a fast moment | `node build/render.js strip review/strip 84.3 [n=12] [fps=30]` -> `review/strip/strip_<t>.jpg` (n consecutive frames centered on t; catches overlaps during swaps) |
-| Determinism checks (before the rough cut) | `python3 lib/lint_timeline.py` (flags `Math.random`, `Date.now`, `performance.now`, timers, `requestAnimationFrame`, CSS transitions or animations, `will-change` in `build/`; exit 1 on any) and `node build/render.js same review/same 12.5 80.2` (renders each time twice, prints SAME or DIFFERENT; exit 1 on any DIFFERENT) |
+| Determinism checks (before the rough cut) | `python3 lib/lint_timeline.py` (flags `Math.random`, `Date.now`, `performance.now`, timers, `requestAnimationFrame`, CSS transitions or animations, `will-change` in `build/`, and a camera key in `story.js` at a plain number of seconds instead of `S0`, `S1`, `W`; exit 1 on any) and `node build/render.js same review/same 12.5 80.2` (renders each time twice, prints SAME or DIFFERENT; exit 1 on any DIFFERENT) |
 
 ### Loading at a cut
 
@@ -211,10 +214,11 @@ How to find the concept first and the rules are in references/MOTION.md; the sta
 Rerun `lib/cursor_tracks.py` after any change to cues or clips; the page reads `footage.js` and `cues.js`.
 
 `W()` matches by prefix, so it prints `WARNING cue 'No' in <seg> matched 'Now' ...` (in story.js: a `CONSOLE` line) when
-the word it found is longer than the cue: pass `exact` or write the whole word. A camera key too near the edge for
+the word it found is longer than the cue: pass `exact` or write the whole word. A cue the speech-to-text split
+into two or three words still matches the script's spelling. A camera key too near the edge for
 its zoom prints `camera key <i> ... is clamped ... Paste [t, x, y, zoom]` on any still: paste that key.
 
-Treat these printed warnings as errors (L57): `WARNING <clip>: key ... dropped` (a cue word matched too early),
+Treat these printed warnings as errors (L57): `MOVED` in `fit_report.py`'s cue map (it prints once), `WARNING <clip>: key ... dropped` (a cue word matched too early),
 `WARNING shots: ... gap` and `WARNING shots: ... holds still` (from `build_clips.py`). A RAMPS label names what was
 compressed ("about 80 seconds of waiting"); a duration stated as fact comes from the system's timestamps (L51).
 

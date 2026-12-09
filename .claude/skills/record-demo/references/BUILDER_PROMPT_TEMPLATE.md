@@ -177,6 +177,8 @@ with the sections a named MOTION.md step lists.
   data may stay. Content belonging to other customers or projects, and test objects, stays off screen entirely:
   filter lists before they are visible, open records by direct link, avoid list pages (L43). If the owner said no
   blur is needed, still never narrate user names.}}
+  Before you measure the first REDACT box, ask once whether the blur list approved with the storyboard still stands
+  ("OWNER DECISION NEEDED:"), and write the answer, in the owner's words and dated, in the README's redaction log (L126).
   Bake any blur into edit copies only with `lib/redact.py` (regions in `build/edit.py` REDACT), keep raw captures
   untouched (sign-in frames are the exception: delete them), and log each region in the README.
 - Keep `.chrome-profile` (the owner's sign-in) until the owner says the job is finished: a change after the final
@@ -302,7 +304,9 @@ chose, then steps 2 to 5.
    in the interview gets motion: you may recommend "no" for it in the storyboard with your reason, but never drop
    it silently. Each yes goes through MOTION.md § Order of work, step by step.
 5. **Storyboard checkpoint (required).** Write `STORYBOARD_READY.md` with: the story in three sentences, the
-   shot list with timings, the full draft talk track, what the demo deliberately leaves out, every state change
+   shot list with timings grouped by chapter, with one question per chapter ("keep, shorten, or cut?") and the
+   opening (title, motion, or straight into the product) as its own question apart from motion inside the demo
+   (L124), the full draft talk track, what the demo deliberately leaves out, every state change
    you plan to make, what the screen shows while each live event happens off screen (L61), the Motion decisions
    list from step 4, the concrete list of
    identifiers that will be visible with a proposed blur for each (L58), the "Not used" table, and open questions.
@@ -442,8 +446,10 @@ This file continues `PROMPT.md` and `PROMPT_STORYBOARD.md` in this folder, and e
 
 - Rehearse the full click path once without recording, then record. Rehearse any owner action once with the owner
   too (L39). Record beats in story order: opening an item can auto-run an analysis, post notifications, or show up
-  in another view, so a later take may not find the state an earlier one saw (L19). Just before final takes, ask
-  every AI agent the story uses once more.
+  in another view, so a later take may not find the state an earlier one saw (L19). Just before final takes, probe
+  every AI step the story films with `capture/probe.js` (at least three runs off camera, in your own tag; each run is
+  logged as a state change) and record its take only on GO. Give each retake of an AI take its own name (`rec.js`
+  replaces a take of the same name), and pick the best afterwards (L125).
 {{OPTIONAL, only when the owner performs live actions during takes:
 - Owner actions: {{LIVE ACTIONS BY THE OWNER during takes, each with exact steps}}. When a take reaches
   one, print "OWNER ACTION NEEDED:" with the exact steps and when to do each ("wait until it says X, then press

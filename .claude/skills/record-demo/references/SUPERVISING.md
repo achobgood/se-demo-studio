@@ -83,6 +83,16 @@ a one-line nudge into the builder's terminal ("New entry, read it now."). `write
 To stop a live sequence mid-way, ask the builder to stop it without its reset step when the allowed change must
 hold for a retry; killing the runner yourself can reset that change between cause and effect (L53).
 
+## A second builder for a late motion segment
+
+When the owner asks for a motion segment (often an opening) after the edit has started, launch a second builder for
+it as in Launch, and let the first keep cutting (L127). Write the file split into both briefs before either starts:
+the motion builder owns `build/stages.js`, `build/sketch.js`, and its own folder (for example `intro/`), and renders
+only with `--sketch`; the main builder owns `build/story.js`, `build/edit.py`, `script/`, `audio/`, and every render
+of the cut. The motion builder's handoff file, in its folder, holds the exact lines to paste (the new paragraph, its
+`script/segments.json` entry, any `story.js` and `edit.py` lines), the literal times in those files the new segment
+will shift, the commands it ran with their output, and what it could not test before the new voice take.
+
 ## Holds from the owner
 
 When the owner sets a hold ("don't record or render until I approve"), ask which work it covers before you act on
@@ -97,7 +107,8 @@ summary and a contact sheet (`review/storyboard_sheet.jpg`); if either is missin
 presenting (L77, L78). Tell the person plainly that they are the approver and that they answer here; an answer typed in
 the builder window still counts, and the builder copies it into the notes (L76, L120). Present, in chat:
 - the story in three sentences and what it deliberately leaves out;
-- the chapter list with timings;
+- the chapter list with timings, asking one question per chapter ("keep, shorten, or cut?"), and the opening as
+  its own question, apart from motion inside the demo (L124);
 - the full draft talk track (quote it, do not summarize);
 - every claim that is not simply describing the screen, with its source;
 - the state changes the builder plans to make in the demo environment;

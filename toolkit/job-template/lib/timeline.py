@@ -2,7 +2,9 @@
 #   S('name') / E('name')  start / end of a segment on the final timeline
 #   W('word', 'segment', n=1, end=False, exact=False)  time of the n-th word starting with 'word' inside a segment;
 #       exact=True matches the whole word, so 'No' never lands on 'Now'. A prefix match on a longer word prints a
-#       WARNING once per distinct call.
+#       WARNING once per distinct call. A cue the speech-to-text split in two or three words ('DataHub' heard as
+#       'Data Hub') matches those words joined, exactly, and counts once.
+#   USED  every W() call so far -> (first, last) index of its words in C['words'], for lib/fit_report.py's cue map
 import json, os, re
 from common import JOB
 C = json.load(open(os.path.join(JOB, 'build', 'cues.json')))
@@ -11,17 +13,32 @@ _norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
 def S(n): return SEG[n]['t0']
 def E(n): return SEG[n]['t1']
 _warned = set()
+USED = {}
+def _run(i, k, exact):
+    # last index of a match starting at word i: the word itself, or it and up to two more words of its segment
+    # joined into exactly the cue; None for no match
+    ws = C['words']; v = _norm(ws[i]['w'])
+    if not v: return None
+    if (v == k) if exact else v.startswith(k): return i
+    for j in range(i + 1, min(i + 3, len(ws))):
+        if ws[j]['seg'] != ws[i]['seg'] or not k.startswith(v): return None
+        v += _norm(ws[j]['w'])
+        if v == k: return j
+    return None
 def W(word, seg=None, n=1, end=False, exact=False):
-    c, k = 0, _norm(word)
-    for x in C['words']:
-        v = _norm(x['w'])
-        if (seg is None or x['seg'] == seg) and (v == k if exact else v.startswith(k)):
-            c += 1
-            if c == n:
-                if len(v) > len(k) and (word, seg, n, end) not in _warned:
-                    _warned.add((word, seg, n, end))
-                    print("WARNING cue %r in %s matched %r at %.2f s; pass exact, or write the whole word" % (word, seg, x['w'], x['t']))
-                return x['e'] if end else x['t']
+    c, k, past = 0, _norm(word), -1
+    for i, x in enumerate(C['words']):
+        if i <= past or (seg is not None and x['seg'] != seg): continue
+        j = _run(i, k, exact)
+        if j is None: continue
+        c += 1; past = j
+        if c == n:
+            v = ''.join(_norm(w['w']) for w in C['words'][i:j + 1])
+            if len(v) > len(k) and (word, seg, n, end) not in _warned:
+                _warned.add((word, seg, n, end))
+                print("WARNING cue %r in %s matched %r at %.2f s; pass exact, or write the whole word" % (word, seg, x['w'], x['t']))
+            USED[(word, seg, n, end, exact)] = (i, j)
+            return C['words'][j]['e'] if end else x['t']
     raise KeyError('cue word not found: %r in segment %r (#%d)' % (word, seg, n))
 def mono(keys, clip=''):
     # drop keys that would run backwards in timeline time (an out-of-order pair snaps the picture for a frame),

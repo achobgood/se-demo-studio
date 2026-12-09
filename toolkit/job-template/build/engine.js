@@ -196,18 +196,31 @@ const S0 = n => SG(n).t0, S1 = n => SG(n).t1;
 // time of the n-th word starting with `w` (lowercased, a-z0-9 only), optionally inside one segment.
 // W(w, seg, n, end, exact) or W(w, seg, { n, end, exact }); exact matches the whole word, so 'No' never lands on 'Now'.
 // A prefix match on a longer word warns once per distinct call (console.error, which render.js prints as CONSOLE).
+// A cue the speech-to-text split in two or three words ('DataHub' heard as 'Data Hub') matches those words
+// joined, exactly, and counts once (the same rule as lib/timeline.py).
 const W_WARNED = new Set();
 const W = (w, seg = null, n = 1, end = false, exact = false) => {
   if (n && typeof n === 'object') ({ n = 1, end = false, exact = false } = n);
   const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
   if (!(CUES.words || []).length) throw new Error(NO_TAKE);
-  const k = norm(w); let c = 0;
-  for (const x of CUES.words) {
-    const v = norm(x.w);
-    if ((!seg || x.seg === seg) && (exact ? v === k : v.startsWith(k)) && ++c === n) {
-      const id = [w, seg, n, end].join('|');
+  const ws = CUES.words, k = norm(w); let c = 0, past = -1;
+  const run = i => {   // last index of a match starting at word i, or -1
+    let v = norm(ws[i].w); if (!v) return -1;
+    if (exact ? v === k : v.startsWith(k)) return i;
+    for (let j = i + 1; j < Math.min(i + 3, ws.length); j++) {
+      if (ws[j].seg !== ws[i].seg || !k.startsWith(v)) return -1;
+      v += norm(ws[j].w); if (v === k) return j;
+    }
+    return -1;
+  };
+  for (let i = 0; i < ws.length; i++) {
+    if (i <= past || (seg && ws[i].seg !== seg)) continue;
+    const j = run(i); if (j < 0) continue;
+    c++; past = j;
+    if (c === n) {
+      const x = ws[i], v = ws.slice(i, j + 1).map(y => norm(y.w)).join(''), id = [w, seg, n, end].join('|');
       if (v.length > k.length && !W_WARNED.has(id)) { W_WARNED.add(id); console.error(`cue '${w}' in ${seg} matched '${x.w}' at ${x.t.toFixed(2)} s; pass exact, or write the whole word`); }
-      return end ? x.e : x.t;
+      return end ? ws[j].e : x.t;
     }
   }
   throw new Error('cue not found: ' + w + ' in ' + seg);

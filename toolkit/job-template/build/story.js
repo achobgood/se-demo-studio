@@ -27,7 +27,10 @@ const STORY = {
     footer: 'Real product UI · demo environment, fictional data',
     lower: 'Virtual SE demo · AI-generated voice',
     // camera keys [time, x, y, zoom] in 1920x1080 capture pixels; zoom 1 = whole screen. Push in to make
-    // text readable instead of adding callouts. Keys must be in time order (checked at load).
+    // text readable instead of adding callouts. Keys must be in time order (checked at load). Key every time to the
+    // narration from the first draft, never to a number of seconds, so a narration edit moves the keys with it
+    // (lib/lint_timeline.py flags a literal time): e.g. [W('look', 'walkthrough') - 0.3, 960, 540, 1],
+    // [W('look', 'walkthrough') + 1.2, 1300, 400, 1.6]; near a click, the take's click time (PIPELINE.md).
     camera: [[S0('walkthrough') - 0.9, 960, 540, 1], [S1('walkthrough'), 960, 540, 1]],
   },
   // 4. Optional value recap. Set to null to skip.

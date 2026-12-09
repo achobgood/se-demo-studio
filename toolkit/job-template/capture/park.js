@@ -4,7 +4,8 @@
 //   const { atStart } = require('../park');
 //   if (!(await atStart(page, '<name>'))) { mark('wrong_view'); return; }
 // Prefer on-screen labels (page.getByText, page.getByRole) to click positions: positions break when the layout
-// shifts. Prints "PARKED <name>" (exit 0), "WRONG_VIEW <name>: ..." (exit 1), or "LOGIN NEEDED: ..." (exit 2), and
+// shifts. Park as close to the filmed state as you can: open the item by its address or a direct button, so the
+// take never passes a list page with other users' entries (names, creators, addresses) unless the story needs it. Prints "PARKED <name>" (exit 0), "WRONG_VIEW <name>: ..." (exit 1), or "LOGIN NEEDED: ..." (exit 2), and
 // a warning when a dialog is still open over the page.
 const C = require('./cdp');
 

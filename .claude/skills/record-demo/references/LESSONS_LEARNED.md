@@ -537,3 +537,21 @@ L123. **The storyboard shrank to what was seen today.** A supervisor note said t
     each shot uses, and a "Not used" table gives every other candidate a checkable reason: the owner's quoted words,
     a quoted rule, or a live check from the last 24 hours with the fix that was tried. `lib/storyboard_check.py`
     checks it and `lib/status.py` will not post STORYBOARD READY until it passes. A re-check is a step, not a limit.
+
+## The edit and late changes (December 2026, the same pitch demo, after the rough cut)
+
+L124. **Ask about each chapter, and about the opening, before anything is recorded.** A chapter was recorded,
+    edited, and rendered, then cut at the rough cut; an answer about motion between screens was taken to cover the
+    opening, so the opening was built last. Ask keep, shorten, or cut per chapter at the storyboard, and ask about the
+    opening on its own (INTERVIEW.md question 6). Example (cloud-control-pitch, 2026-12-08): "no motion graphics"
+    meant the gaps, not the intro.
+L125. **Probe an AI step that varies before filming it, and never overwrite a good take.** The same question gave a
+    result, then none, then a result, and each miss cost a full take; a retake under the same name deleted the only
+    good one. Example (cloud-control-pitch, 2026-12-08): an AI search gave 2 results, then 0 twice.
+L126. **Confirm the blur list before measuring any box.** A storyboard's blur list can go stale by the edit. Example
+    (cloud-control-pitch, 2026-12-08): hours of scroll-tracked boxes, then "we don't need to blur".
+L127. **A motion segment added late gets its own builder.** Example (cloud-control-pitch, 2026-12-08): a second
+    session built the opening in its own files while the main builder cut; a handoff file with exact lines took
+    about 20 minutes to integrate, with no fix (SUPERVISING.md § A second builder).
+L128. **Park next to the filmed state, not on the way to it.** Example (cloud-control-pitch, 2026-12-08): every take
+    of one flow recorded a list of other users' items and creator addresses before the part that was used.

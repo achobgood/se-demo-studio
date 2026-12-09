@@ -53,6 +53,8 @@ for a yes.
    connection that is not configured, an action the demo may not take). Recommend keeping the full length and
    bridging each such step with an abstract motion-graphics scene labeled illustrative, followed by the real
    screen that backs it up; list the steps by name in INTERVIEW.md (L92).
+   Ask about the opening as a question of its own: a title card, a motion opening, or straight into the product,
+   and what it should show. An answer about motion inside the demo ("no motion graphics") does not answer it (L124).
    Optional: ask whether they have a style reference for the motion graphics (a frame, a video, a folder of
    images, or a link to a video). Without one, the reference is the product's own UI. Ask what to take from it
    (pacing, type, color, how things move) and tell them the builder takes its style only, never its content,

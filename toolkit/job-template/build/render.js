@@ -1,5 +1,5 @@
 // Render the deterministic timeline in headless Chrome (installed Google Chrome, channel 'chrome').
-// usage: node build/render.js stills review/stills 3 42.5 118   (check frames at chosen seconds)
+// usage: node build/render.js stills review/stills 3 42.5 118   (check frames at chosen seconds; "3 42.5" or "3,42.5" as one argument also works)
 //        node build/render.js video out/part.mp4 30 FROM_FRAME TO_FRAME   (build/render_par.sh calls this)
 //        node build/render.js motionsheet review/motion   (one tile per motion element state, review/motion/<segment index>.jpg)
 //        node build/render.js strip review/strip 84.3 [n=12] [fps=30]   (n consecutive frames around a fast move, tiled)
@@ -27,6 +27,13 @@ const flag = f => { const i = process.argv.indexOf(f); if (i < 0) return false; 
 const opt = (f, d) => { const i = process.argv.indexOf(f); if (i < 0) return d; const v = process.argv[i + 1]; process.argv.splice(i, 2); return v; };
 const SKETCH = flag('--sketch'), WORDS_OFF = flag('--words-off'), BLIND = flag('--blind') || WORDS_OFF;
 const ONLY = opt('--stage', null), EVERY = +opt('--every', .5), BURST = opt('--burst', '-0.2,0,0.2').split(',').map(Number);
+// times for stills, same and state: one argument may hold several ("12 14.5" or "12,14.5": zsh passes "$T" as one
+// argument); anything that is not a number stops the run before Chrome starts
+const times = args => {
+  const ts = args.flatMap(a => a.split(/[\s,]+/)).filter(Boolean), bad = ts.filter(s => !Number.isFinite(Number(s)));
+  if (bad.length || !ts.length) { console.error(`render.js: ${bad.length ? 'not a time in seconds: ' + bad.join(', ') : 'no times given'}. Nothing was rendered.`); process.exit(1); }
+  return ts.map(Number);
+};
 // ---------- run inside the page (passed to page.evaluate, so each is self-contained) ----------
 // --words-off self-check: text in #stage that still paints (shown, on screen, glyph colour or stroke not transparent)
 const wordsLeft = () => {
@@ -80,6 +87,7 @@ const stateDump = () => {
 };
 (async () => {
   const mode = process.argv[2];
+  const TIMES = ['stills', 'same', 'state'].includes(mode) ? times(process.argv.slice(4)) : null;
   const missing = SKETCH ? [] : ['cues.js', 'footage.js'].filter(f => !fs.existsSync(path.join(__dirname, f)));
   if (missing.length) {
     console.error(`render.js needs build/${missing.join(' and build/')}, which lib/cursor_tracks.py writes once there is a voice take
@@ -128,9 +136,9 @@ segment's signature moment with --sketch (build/sketch.js; see references/MOTION
   };
   if (mode === 'stills') {
     const dir = process.argv[3]; fs.mkdirSync(dir, { recursive: true });
-    for (const t of process.argv.slice(4)) {
-      await render(+t);
-      await stage.screenshot({ path: path.join(dir, 't_' + (+t).toFixed(2).padStart(6, '0') + '.jpg'), type: 'jpeg', quality: 85 });
+    for (const t of TIMES) {
+      await render(t);
+      await stage.screenshot({ path: path.join(dir, 't_' + t.toFixed(2).padStart(6, '0') + '.jpg'), type: 'jpeg', quality: 85 });
     }
   } else if (mode === 'motionsheet') {
     const dir = process.argv[3] || 'review/motion'; fs.mkdirSync(dir, { recursive: true });
@@ -201,7 +209,7 @@ segment's signature moment with --sketch (build/sketch.js; see references/MOTION
       }
       return out;
     };
-    const dir = process.argv[3], ts = process.argv.slice(4).map(Number); fs.mkdirSync(dir, { recursive: true });
+    const dir = process.argv[3], ts = TIMES; fs.mkdirSync(dir, { recursive: true });
     const total = await p.evaluate(() => CUES.total), name = t => 't_' + t.toFixed(2).padStart(6, '0');
     const first = {}, firstState = {}; let bad = 0;
     for (const t of ts) { first[t] = await shot(t, 'png'); firstState[t] = await p.evaluate(stateDump); await p.evaluate(t => window.renderAt(t), (t * 1.7 + 13) % total); }
@@ -229,7 +237,7 @@ segment's signature moment with --sketch (build/sketch.js; see references/MOTION
     process.exitCode = bad ? 1 : 0;
   } else if (mode === 'state') {
     const dir = process.argv[3]; fs.mkdirSync(dir, { recursive: true });
-    for (const t of process.argv.slice(4).map(Number)) {
+    for (const t of TIMES) {
       await render(t); const s = await p.evaluate(stateDump), f = path.join(dir, 't_' + t.toFixed(2).padStart(6, '0') + '_state.json');
       fs.writeFileSync(f, JSON.stringify(s, null, 1)); console.log(t.toFixed(2), f, Object.keys(s).length, 'elements shown');
     }

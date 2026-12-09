@@ -4,7 +4,8 @@
 # scales .cam inside the frame), and that rule keeps Chrome's compositing the same on every render, so
 # render.js same gives byte-identical frames; without it, frames depend on which times were rendered before.
 # Scans build/*.js (not render.js, which runs in Node and only drives the page) and build/comp.html; whole-line
-# comments are skipped.
+# comments are skipped. Also flags a camera key in build/story.js whose time is a plain number other than 0: key it
+# to the narration (S0, S1, W, TOTAL) so it follows every narration edit.
 # usage: python3 lib/lint_timeline.py   (from the job folder)  -> file:line warnings; exit 1 if any
 import glob, os, re, sys
 RULES = [
@@ -31,6 +32,23 @@ for f in files:
         for m in list(CSS_ANIM.finditer(line)) + list(JS_ANIM.finditer(line)):
             if m.group(2).strip().lower() not in ('none', ''):
                 hits.append('%s:%d: CSS %s "%s": the browser animates between frames; drive it from t instead' % (f, n, m.group(1), m.group(2).strip()[:40]))
+# camera keys [time, x, y, zoom] in story.js: the time of each key, up to its first comma at the top level of the key
+if os.path.exists('build/story.js'):
+    src = ''.join(l if not COMMENT.match(l) else '\n' for l in open('build/story.js', encoding='utf-8', errors='replace'))
+    src = re.sub(r'(?<![:\'"\\\w])//[^\n]*', '', src)
+    for m in re.finditer(r'\bcamera\s*[:=]\s*\[', src):
+        i, depth, key = m.end(), 1, None
+        while i < len(src) and depth:
+            ch = src[i]
+            if ch == '[':
+                depth += 1
+                if depth == 2: key = i + 1
+            elif ch == ']': depth -= 1
+            elif ch == ',' and depth == 2 and key is not None:
+                t = src[key:i].strip(); key = None
+                if re.fullmatch(r'-?\d+(\.\d*)?', t) and float(t) != 0:
+                    hits.append('build/story.js:%d: camera key at a literal %s s: key it to the narration (S0, S1, W, TOTAL) so it moves with narration edits' % (src.count('\n', 0, i) + 1, t))
+            i += 1
 for h in hits: print(h)
 print('%d timeline warning%s in %d files' % (len(hits), '' if len(hits) == 1 else 's', len(files)))
 sys.exit(1 if hits else 0)
