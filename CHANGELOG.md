@@ -32,6 +32,17 @@ that `scripts/setup.sh` prints.
   mark, and one fresh read-through judges how the script sounds. `lib/fit_report.py` flags STILL (over 3 s with no
   new frame or cursor move). A "subsession" is a separate NodeTerm session (SUPERVISING.md, SKILL.md). Template
   files changed (kind `template`): lib/lint_copy.py, fit_report.py, new lib/word_budget.py.
+- Only the title card discloses (L136). Removed from the template: the frame footer and AI-voice lower third, value-
+  and close-card fine print (build/story.js, kind `job`, so existing jobs keep theirs); the "Sped up" chip
+  (build/scenes.js and build/comp.html, kind `mixed`: merge by hand); the required "Illustrative" line on motion
+  segments (build/stage.js and stage_demo.js kind `template`, build/motion.js kind `mixed`; a label line is now
+  optional); the player-page disclosure (lib/deliver.py and player_template.html, kind `template`; `disclosure` is
+  gone from job.json). RAMPS in build/edit.py still declares a speed-up so `lib/fit_report.py` tells it from a FAST
+  one, but nothing is shown on screen. Guidance: no "AI can make mistakes" footer rule, no "Proposed, not a shipping
+  product" line, no branding default or CISCO_CLAIM_RULES.md § Branding, no README line about legal, brand, or SME
+  review, no "Deliberately not said" list, and no "done is not approved" rule. The interview still asks internal or
+  for customers and says nothing is reviewed (question 10); the answer goes to INTERVIEW.md. The example job's
+  value and close fine print are gone.
 
 ## 0.7.0 (2026-12-07)
 

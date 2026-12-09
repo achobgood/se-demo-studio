@@ -14,6 +14,6 @@ module.exports = async ({ page, C, mv, click, clickLoc, type, typed, wheel, mark
   // await clickLoc(page.getByRole('link', { name: 'Actions' }));
   // await click(640, 980); await type('What is going on at the Mexico City site right now?');
   // if ((await typed()) === 'What is going on at the Mexico City site right now?') await page.keyboard.press('Enter');
-  // mark('asked'); await sleep(90000);                // long waits are sped up in the edit and labeled on screen
+  // mark('asked'); await sleep(90000);                // long waits are sped up in the edit
   await sleep(1500);
 };

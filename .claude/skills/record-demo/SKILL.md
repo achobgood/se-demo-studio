@@ -93,7 +93,7 @@ Create the job as soon as the product and environment are known, even before the
 at the product happens in the job's own Chrome and the person signs in once.
 
 1. `scripts/new-job.sh <slug>` (assigns a free Chrome port).
-2. Fill `jobs/<slug>/job.json`: title, disclosure, budget, hours, `app_url`, `app_match`, theme, respellings.
+2. Fill `jobs/<slug>/job.json`: title, budget, hours, `app_url`, `app_match`, theme, respellings.
 3. Write `INTERVIEW.md` in the job folder. Add a "Verified facts" section (exact names, values hidden behind
    variables or settings panels, which records exist, schedules, identities, each with where you saw it) and a
    "Still unverified" list that the builder's exploration must close before the storyboard.
@@ -158,8 +158,7 @@ decision back; check the rough cut; give the final report.
 - From the first hour, keep a resume prompt and a friction log in the job (L97). The resume prompt has the builder
   read PROMPT.md, plus `PROMPT_STORYBOARD.md` once the owner answered the census checkpoint, plus
   `PROMPT_AFTER_STORYBOARD.md` once `STORYBOARD APPROVED` is in `research/OWNER_DECISIONS.md`.
-- Keep "the video is done" separate from "the video is approved for customers". No brand, legal, SME, or human
-  listening review happens here unless the person does it.
+
 
 ## References
 

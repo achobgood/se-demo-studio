@@ -22,7 +22,7 @@ def changes(rec):          # recording seconds at which the picture changes: a n
 def in_ramp(a, b): return next((r[2] for r in edit.RAMPS if r[0] - 1e-3 <= a and b <= r[1] + 1e-3), None)
 def words(a, b): return [x['w'] for x in C['words'] if a <= x['t'] < b]
 print('slope = recording seconds per timeline second: 1.0 plays as recorded, 2.0 plays twice as fast as it was '
-      'recorded, 0 is a freeze. FAST = over %.1f with no RAMPS label; RAMP = labelled speed-up; HOLD = freeze; '
+      'recorded, 0 is a freeze. FAST = over %.1f with no RAMPS entry; RAMP = declared speed-up; HOLD = freeze; '
       'CUT = a jump between scenes (under %.1f s).' % (FAST, CUT))
 pairs = fast = still = 0
 for name in sys.argv[1:] or list(edit.CLIPS):

@@ -13,7 +13,6 @@ const STORY = {
                               // from an exploration capture (capture/explore/) with lib/sample_colors.py, mark it
                               // provisional, and resample from the clips into story.js after the takes; draw is
                               // optional (the stroke for drawings; line when left out)
-  motionLabel: 'Illustrative',
 };
 function sketch() {
   demoStage({ from: 0, to: 12 });   // the engine demo; replace with your own new Stage({...}) and its parts

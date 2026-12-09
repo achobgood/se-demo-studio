@@ -24,8 +24,6 @@ const STORY = {
     shots: [[S0('walkthrough') - 0.9, S1('walkthrough') + 1.0, 'take1']],          // [from, to, clip] (same as SHOTS in edit.py)
     urls: [[S0('walkthrough') - 0.9, 'app.example.com/home']],                        // [from, address-bar text]
     chapters: [['Start in one place', S0('walkthrough') - 0.9]],                      // [label, from]
-    footer: 'Real product UI · demo environment, fictional data',
-    lower: 'Virtual SE demo · AI-generated voice',
     // camera keys [time, x, y, zoom] in 1920x1080 capture pixels; zoom 1 = whole screen. Push in to make
     // text readable instead of adding callouts. Keys must be in time order (checked at load). Key every time to the
     // narration from the first draft, never to a number of seconds, so a narration edit moves the keys with it
@@ -37,7 +35,6 @@ const STORY = {
   value: {
     kicker: 'Where the value comes from',
     items: [['First value point, sourced', 'Qualifier in plain words', W('first', 'value')]],
-    fine: '',
   },
   // 5. Close
   close: {
@@ -46,7 +43,6 @@ const STORY = {
     sub: 'One plain line',
     cta: 'Learn more at <b style="color:#fff;font-weight:600">cisco.com</b>',
     cta_at: S0('close') + 1.0,
-    fine: 'Virtual SE demo with an AI-generated voice, recorded in a demo environment with fictional data. Not official marketing.',
   },
 };
 
@@ -61,8 +57,8 @@ const STORY = {
 // chips with plain-text product names; never a mock product screen, a logo, or a timing claim. Cut back to the
 // real screen that backs each segment. Example (times come from the narration, like everything else):
 // const card = (x, y, w, small, text, at, o = {}) => Object.assign({ cls: 'mg-card', html: `<small>${small}</small>${text}`, x, y, w, at }, o);
-// STORY.motionLabel = 'Illustrative · a pattern you configure';
-// STORY.motion = [{ from: S0('handoff') - 0.2, to: S1('handoff') + 0.6, kicker: 'Illustrative · not in this lab',
+// STORY.motionLabel = 'An optional label line for every segment';
+// STORY.motion = [{ from: S0('handoff') - 0.2, to: S1('handoff') + 0.6, kicker: 'How the handoff works',
 //   title: 'The handoff', els: [
 //     { cls: 'mg-lane', x: 120, y: 230, w: 800, h: 730 }, { cls: 'mg-lane-h', html: 'Product A', x: 150, y: 254 },
 //     card(160, 300, 668, 'Request · example', 'Contain client', W('request', 'handoff'), { sfx: 'pop' }),

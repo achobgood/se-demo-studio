@@ -11,7 +11,7 @@ function demoStage(c) {
   const st = new Stage({ name: 'Engine demo (no story)', from: c.from, to: c.to,
     cam: [[c.from, 960, 520, 1], [t(6.4), 1180, 520, 1.25], [t(10), 960, 540, .95]],
     titles: [[t(.2), t(3.2), 'Engine demo | no story here']],
-    label: [[c.from, 'Illustrative · engine demo']],
+    label: [[c.from, 'Engine demo']],
     shots: [[c.from, 'parts draw on'], [t(3.5), 'dial turns, panel slides'], [t(5.2), 'traveller crosses'], [t(8), 'morph back']] });
   // a drawn object: a dial whose needle turns about its centre, a panel that slides, a dashed outline that fades in
   art(st, { x: 260, y: 260, w: 560, h: 520, at: t(.4),
@@ -50,13 +50,13 @@ function demoStage(c) {
 // traveller stands, and C's traveller starts at the same place on screen, so one object carries the eye across. C holds
 // two sections (one stage, two segments on purpose), so the shot sheet gives it two sheets.
 function demoJoins(c) {
-  const t = k => c.from + k, label = [[c.from, 'Illustrative · engine demo']], hex = '<path d="M60 8 L112 38 V82 L60 112 L8 82 V38 Z" stroke="var(--st-acc)" stroke-width="6" fill="none"/>';
+  const t = k => c.from + k, label = [[c.from, 'Engine demo']], hex = '<path d="M60 8 L112 38 V82 L60 112 L8 82 V38 Z" stroke="var(--st-acc)" stroke-width="6" fill="none"/>';
   const A = new Stage({ name: 'Join demo A', from: t(0), to: t(4), label, titles: [[t(.2), t(2.6), 'Join demo | push, then a join of its own']] });
   box(A, { x: 200, y: 400, w: 520, h: 300, name: 'Stage A', sub: 'hands over with push', at: t(.5) });
   request(A, { born: t(1), enter: 'settle', pos: [900, 490], states: { shape: { kind: 'art', w: 120, h: 120, svg: hex } }, seq: [[t(1), 'shape']],
     moves: [[t(2), t(3), 1500, 490]] });
   // B: a wire whose far end tracks the traveller (a point that is a function of t), and a ring the traveller stops in
-  const B = new Stage({ name: 'Join demo B', from: t(4), to: t(8.2), label: [[t(4), 'Illustrative · engine demo']], join: { stage: A, how: 'push' } });
+  const B = new Stage({ name: 'Join demo B', from: t(4), to: t(8.2), label: [[t(4), 'Engine demo']], join: { stage: A, how: 'push' } });
   box(B, { x: 80, y: 380, w: 400, h: 300, name: 'Stage B', sub: 'hands over with its own join', at: t(4) });
   art(B, { name: 'ring', x: 1150, y: 230, w: 300, h: 300, at: t(4.3), svg: '<circle cx="150" cy="150" r="140"/>' });
   const trB = request(B, { born: t(4), enter: 'cut', pos: [560, 470], states: { shape: { kind: 'art', w: 120, h: 120, svg: hex } }, seq: [[t(4), 'shape']],
@@ -65,7 +65,7 @@ function demoJoins(c) {
   // C opens as a circle centred on B's traveller wherever it is on screen (toFrame), growing to cover the frame
   const iris = (k, a) => { const p = trB.at(a.t), [x, y] = a.toFrame([p.x + p.w / 2, p.y + p.h / 2]);
     return { b: { clip: `circle(${(k * 2300).toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)` } }; };
-  const C = new Stage({ name: 'Join demo C', from: t(8.2), to: c.to, label: [[t(8.2), 'Illustrative · engine demo']], join: { stage: B, how: iris, dur: .9 },
+  const C = new Stage({ name: 'Join demo C', from: t(8.2), to: c.to, label: [[t(8.2), 'Engine demo']], join: { stage: B, how: iris, dur: .9 },
     cam: [[t(8.2), 960, 540, 1], [t(10.6), 1180, 560, 1.1]],
     sections: [[t(8.2), 'first section'], [t(10.3), 'second section']], shots: [[t(8.2), 'circle opens'], [t(9.4), 'crosses'], [t(10.3), 'token']] });
   // C's traveller starts where B's stands on screen at the join, in C's world (toWorld)

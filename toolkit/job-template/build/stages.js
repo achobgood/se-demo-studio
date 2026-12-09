@@ -12,7 +12,7 @@
 //   const st = new Stage({ name: 'Segment name', from: T0, to: T1, pushIn: true, pushOut: true,
 //     cam: [[T0, 960, 540, 1], [w('cue') + .4, 1400, 540, 1.2]],          // arrival times
 //     titles: [[T0 + .15, w('cue') - .2, 'A short title']],
-//     label: [[T0, 'Illustrative · example values']],                      // required; defaults to 'Illustrative'
+//     label: [[T0, 'A label line']],                                      // optional; none by default
 //     evid: [[w('cue'), 'Source of the claim · Documented']],
 //     shots: [[T0, 'shot 1'], [w('cue'), 'shot 2']] });
 //   art(st, { ... });  request(st, { ... });  wire(st, [...], { ... });   // see STAGE_ENGINE.md

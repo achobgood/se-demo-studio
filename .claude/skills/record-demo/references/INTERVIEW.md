@@ -56,7 +56,7 @@ for a yes.
    show or name: only what the product itself shows and cross-launches, or also connected third-party tools (L119).
    Then ask which steps of the story the environment cannot show live (a product that is not in the demo, a
    connection that is not configured, an action the demo may not take). Recommend keeping the full length and
-   bridging each such step with an abstract motion-graphics scene labeled illustrative, followed by the real
+   bridging each such step with an abstract motion-graphics scene, followed by the real
    screen that backs it up; list the steps by name in INTERVIEW.md (L92).
    Ask about the opening as a question of its own: a title card, a motion opening, or straight into the product,
    and what it should show. An answer about motion inside the demo ("no motion graphics") does not answer it (L124).
@@ -85,11 +85,11 @@ for a yes.
    it shows as a caller. Treat this answer as a starting scope: the storyboard lists the exact identifiers that will
    be visible, and they confirm the blur list against that (scope often narrows once they see it).
 10. **Branding and distribution.** Internal draft, or intended for customers: always ask, there is no default (L112).
-    Put their answer in job.json's `disclosure`. Remind them that nothing
+    Write their answer in INTERVIEW.md for the builder prompt. Remind them that nothing
     here is brand, legal, or SME reviewed, and that customer-facing use is their decision after review.
 11. **Voice.** Default "a calm, assured, technical demo voice, not a marketing voice". Ask whether they want their
-    own HeyGen voice clone instead (SETUP.md, "HeyGen voice clone"); the disclosure still says the voice is
-    AI-generated. Any preference on gender, accent, or pace. Product names that are often mispronounced.
+    own HeyGen voice clone instead (SETUP.md, "HeyGen voice clone"). Any preference on gender, accent, or pace.
+    Product names that are often mispronounced.
 12. **Budget and time.** OpenRouter spend cap for the job (default $15; the 5-minute Cloud Control demo spent
     $2.66) and the time limit (default 4 hours). When they need it by.
 

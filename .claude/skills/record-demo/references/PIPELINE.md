@@ -20,7 +20,7 @@ to `logs/costs.jsonl`. This order was tested end to end on 2026-09-28.
 
 ## 0. Configure the job
 
-`job.json`: `title`, `disclosure` (player page), `budget_usd`, `hours`, `chrome_port` (assigned by new-job.sh),
+`job.json`: `title`, `budget_usd`, `hours`, `chrome_port` (assigned by new-job.sh),
 `app_url` (landing page for new tabs), `app_match` (URL fragment of the product tab), `sso` (`true` for a single
 sign-on app: no new tabs, adopt the signed-in one), `max_explorers` (how many tags may drive the browser at once,
 default 4; `tab.js` refuses more), `own_tab` (`true`: each call attaches to its caller's tab only; not yet tested on a
@@ -69,7 +69,7 @@ printing its marks in recording seconds, the clock `build/edit.py` and `lib/fram
 Size each take to the draft narration before recording it: the actions and waits between two cue words must fit
 the time those words take to say, about 0.4 s a word as a starting point (a 20-word paragraph is about 8 s of
 clicks). A take that runs much longer than its words gets squeezed by the edit (keys dropped, or a speed-up the
-narration never mentions) and usually has to be recorded again. Plan any long wait as a labelled speed-up. Rehearse
+narration never mentions) and usually has to be recorded again. Plan any long wait as a speed-up. Rehearse
 with `capture/dry.js` and compare its MARK times with the words, then check the edit with `lib/fit_report.py`.
 
 ### Links that open a new tab
@@ -221,8 +221,8 @@ into two or three words still matches the script's spelling. A camera key too ne
 its zoom prints `camera key <i> ... is clamped ... Paste [t, x, y, zoom]` on any still: paste that key.
 
 Treat these printed warnings as errors (L57): `MOVED` in `fit_report.py`'s cue map (it prints once), `WARNING <clip>: key ... dropped` (a cue word matched too early),
-`WARNING shots: ... gap` and `WARNING shots: ... holds still` (from `build_clips.py`). A RAMPS label names what was
-compressed ("about 80 seconds of waiting"); a duration stated as fact comes from the system's timestamps (L51).
+`WARNING shots: ... gap` and `WARNING shots: ... holds still` (from `build_clips.py`). A duration stated as fact comes
+from the system's timestamps (L51).
 
 ### Camera keys near a click
 

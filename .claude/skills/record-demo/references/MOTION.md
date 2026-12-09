@@ -12,7 +12,7 @@ box-and-arrow drafts (L107). Treat everything here except the firm rules as a hy
 is approved, and write down where it helped or failed you in the job's notes.
 
 **Firm, and everything else a default.** Four things are firm and are marked (firm) where they appear: honesty
-(the Illustrative line, example values marked, nothing a viewer could take for a product screen), legibility (every
+(nothing a viewer could take for a product screen), legibility (every
 line a viewer must read can be read, at its size and for its time on screen), determinism (every frame from its
 time alone), and read and relate (every drawn object can be named by a stranger with no label at its smallest size
 on screen, and stands for something real in that demo; L108). Everything else (counts, sizes, durations, kinds of shot or transition) is a starting point. Each
@@ -58,8 +58,7 @@ an idea comes from.
   the demo clearer than a real screen can. A demo that can show everything on real screens uses none.
 - Never use one as decoration, to fill time, or to make the video look busier. Real product UI stays the backbone.
 - The title, agenda card, value recap, and close are cards, not motion segments; the builder prompt covers them.
-  They may reuse a segment's concept. A card built on a stage takes `card: true` and no Illustrative line unless it
-  shows an illustration.
+  They may reuse a segment's concept. A card built on a stage takes `card: true`.
 - A segment the interview did not ask for is named in STORYBOARD_READY.md with the reason it helps, so the owner
   approves it at the storyboard.
 - The job's own PROMPT.md and INTERVIEW.md win over this file, except on the four firm rules (the top of this file).
@@ -88,8 +87,7 @@ needs something the engine cannot draw (for example Lottie or 3D), and say so at
 
 ## What a segment may show
 
-When the owner decides some steps cannot be shown in the environment, bridge each with an illustrative scene and
-on-screen text labeled illustrative, then cut to the real screen that backs it up (L92).
+When the owner decides some steps cannot be shown in the environment, bridge each with an illustrative scene, then cut to the real screen that backs it up (L92).
 
 Show the story with flat line drawings of real-world things (devices, doors, queues, clocks, maps, documents),
 simple places named in plain text, real documented field names, and example values.
@@ -97,12 +95,10 @@ simple places named in plain text, real documented field names, and example valu
 Honesty (firm):
 - No mock product screens, no logos, no timing claims.
 - Never animate over real UI as if the product acted: the traveller never appears to come out of the recorded screen.
-- The Illustrative line is on screen for the whole segment (the stage engine adds it if you forget).
-- Example values are marked: by the Illustrative line ("Illustrative · example values") while it is on screen and the
-  value is not cropped away from it by the camera, otherwise on the value itself.
+
 - Colour and type may match the product (they should, Style guide). Layout, window chrome, tables, buttons, menus,
-  and navigation never do. Test: crop the Illustrative line off a middle frame and ask a fresh reader whether it is a
-  screenshot of a product. If yes, it fails.
+  and navigation never do. Test: ask a fresh reader whether a middle frame is a screenshot of a
+  product. If yes, it fails.
 - Every picture of what the product does, or would have done, has a source, not just the text under it (Think 3).
 - People may appear as props: faceless line figures and hands (a caller holding a phone, a hand placing a parcel),
   with no face or features and never a likeness of a real person (owner decision, 2026-11-17). Anything they hold
@@ -301,12 +297,12 @@ Defaults (change any in the style guide, with a reason), except where marked fir
   the starting floor. Titles 4 to 9% of the frame height (64 px for segment titles). Monospace only for literal code,
   field names, and status names, never for labels or kickers. No kicker above a headline; no numbered labels.
 - Labels sit on the part they name, with a leader line if needed. No legends, no pills for labels.
-- The only corner text on a stage is the Illustrative line (bottom left, firm) and the evidence line (bottom right).
+- The only corner text on a stage is the optional label line (bottom left) and the evidence line (bottom right).
   `STORY.tags` chips may also show at top right; keep them clear of the title. stage.js measures these once the fonts
   load and prints the stage, the time window and the sizes when the two corner lines are on screen together less than
   56 px apart (they then read as one line) or overlap, and when a title runs under a chip. The fix is a writing or
   timing choice: shorten either line; move the evidence onto the object it backs for that shot; start the evidence
-  after a long Illustrative line changes; split the claim across two evidence lines in sequence; or, for a title,
+  after a long label line changes; split the claim across two evidence lines in sequence; or, for a title,
   shorten or break it, or time the chip after it.
 - Boxes: 2 px border, radius 18 px, no shadow. Margins 96 px left and right; keep world content out of the bottom
   110 px, where the two lines sit on a ground-coloured backing, and out of the top 170 px while a title is up.
@@ -349,8 +345,7 @@ one full-size still per shot (`node build/render.js stills review/stills <t>`), 
 (`--words-off`), and add them to the review package.
 
 The firm checks first; any failure blocks the final:
-- **Honesty**: the Illustrative line is visible for the whole segment; example values are marked; with the Illustrative
-  line cropped off, a fresh reader does not take a middle frame for a product screenshot; every picture of product
+- **Honesty**: with the corner lines cropped off, a fresh reader does not take a middle frame for a product screenshot; every picture of product
   behaviour has a source in the shot table, and no frame shows more than the concept card's honesty line allows.
   The crop: take a shot's middle still from `review/stills` (words on, 1920 x 1080 px) and cut off the bottom 110 px
   (Look), `mkdir -p review/blind/s3_hon && ../../toolkit/node_modules/ffmpeg-static/ffmpeg -v error -i <still> -vf crop=iw:ih-110:0:0 review/blind/s3_hon/frame_1.jpg`,

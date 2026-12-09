@@ -142,17 +142,14 @@ const vrKick = el('div', 'abs t-kick', VR, 'Where the value comes from'); vrKick
 const VITEMS = [
   ['Starts from the Cisco products you already run', 'Each product keeps its own console and specialized control', W('builds', 1, 'value')],
   ['Each connected product adds context', 'Data, tools, or actions from one more domain', W('every', 1, 'value')],
-  ['Included at no additional cost*', 'with eligible Cisco subscriptions', W('included', 1, 'cost')],
+  ['Included at no additional cost', 'with eligible Cisco subscriptions', W('included', 1, 'cost')],
 ];
 const vrRows = VITEMS.map(([a, b], i) => { const r = el('div', 'rc-item', VR, `<div class="ic"></div><div class="tx">${a}<small>${b}</small></div>`); r.style.top = (340 + i * 150) + 'px'; return r; });
-const vrFine = el('div', 'abs disc', VR, '*Generally available for customers managing US-based infrastructure. Included with eligible Cisco Essential and Advantage subscriptions; Cisco may change this.');
-vrFine.style.cssText += 'left:250px;top:850px;width:1420px;font-size:20px;';
 scene(t => {
   const a0 = T.frameOut - .3, a1 = T.closeIn + .3;
   const o = env(t, a0, a1, .6, .6); VR.style.opacity = o; if (o <= 0) return;
   set(vrKick, ramp(t, a0 + .2, a0 + .8));
   vrRows.forEach((r, i) => { const k = ramp(t, VITEMS[i][2] - .3, VITEMS[i][2] + .4, E.out); set(r, k, `translateY(${lerp(18, 0, k)}px)`); });
-  set(vrFine, ramp(t, VITEMS[2][2] + .4, VITEMS[2][2] + 1.1));
 });
 
 // ---------- 5. Close ----------
@@ -161,12 +158,9 @@ const clH = el('div', 'abs t-h', CL, 'Cisco Cloud Control'); clH.style.cssText +
 const clSub = el('div', 'abs t-sub', CL, 'Built on the Cisco products you already run'); clSub.style.cssText += 'left:0;width:1920px;text-align:center;top:488px;';
 const clCta = el('div', 'abs', CL, 'Learn more at <b style="color:#fff;font-weight:600">cisco.com</b>');
 clCta.style.cssText += 'left:960px;top:590px;padding:16px 32px;border-radius:999px;border:1.5px solid rgba(96,165,250,.6);background:rgba(59,130,246,.10);font:500 30px var(--sans);color:#d6e6ff;white-space:nowrap;';
-const clFine = el('div', 'abs disc', CL, 'Generally available for customers managing US-based infrastructure. Included at no additional cost with eligible Cisco Essential and Advantage subscriptions; Cisco may change this.<br>Capabilities depend on connected products, subscriptions, permissions, and region. AI responses can be wrong; verify them.<br>Virtual SE demo with an AI-generated voice, recorded in a Cisco dCloud demo environment with fictional data. Not official Cisco marketing.');
-clFine.style.cssText += 'left:160px;width:1600px;text-align:center;top:850px;font-size:19px;line-height:1.6;';
 scene(t => {
   const o = env(t, T.closeIn, TOTAL + 1, .8, .1); CL.style.opacity = o * (1 - ramp(t, TOTAL - 1.2, TOTAL)); if (o <= 0) return;
   const a = ramp(t, T.closeIn + .1, T.closeIn + 1.1, E.outx); set(clH, a, `translateY(${lerp(22, 0, a)}px)`);
   set(clSub, ramp(t, T.closeIn + .6, T.closeIn + 1.3));
   const c = ramp(t, W('account', 1, 'close') - .3, W('account', 1, 'close') + .4, E.out); set(clCta, c, `translateX(-50%) translateY(${lerp(14, 0, c)}px)`);
-  set(clFine, ramp(t, T.closeIn + 1.5, T.closeIn + 2.3));
 });

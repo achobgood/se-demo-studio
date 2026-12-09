@@ -4,7 +4,7 @@
 # first frame to its "end" mark in capture/rec/<take>/log.json, not to its last frame: frames arrive only when the
 # page changes, so the last frame can come many seconds before the end. Budget = usable seconds x spoken words per
 # second (default 2.5, about 150 a minute). OVER: the words outrun the footage and the picture would hold still, so
-# cut words or plan more footage. ROOM: footage with no words over it; add words, a labeled speed-up, or a cut.
+# cut words or plan more footage. ROOM: footage with no words over it; add words, a speed-up, or a cut.
 # usage: python3 lib/word_budget.py [--wps 2.5]   (from the job folder) -> one line per segment; exit 1 on any OVER
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

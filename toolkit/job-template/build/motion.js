@@ -13,11 +13,11 @@
 // Classes in comp.html: mg-lane, mg-lane-h, mg-card (with <small> kicker), mg-req (request or code block),
 // mg-chip (ok, fail, noop, ev), mg-arrow, mg-group, mg-group-h, mg-token, mg-note, mg-list.
 // The older engine; prefer stages (build/stage.js) and read references/MOTION.md first. Lanes, cards, tokens and
-// chips with plain-text product names. Never a product window, a logo, or a mock screen. Every segment shows a label (STORY.motionLabel, or the segment's own label) saying it is
-// illustrative. While a segment is up, the screen-share frame fades out (scenes.js reads motionCover(t)).
+// chips with plain-text product names. Never a product window, a logo, or a mock screen. A label line (STORY.motionLabel, or the segment's own
+// label) is optional. While a segment is up, the screen-share frame fades out (scenes.js reads motionCover(t)).
 // STORY.tags: [[from, to, text], ...] small chips at top right, for example "Customer question 1 of 3".
 const MOT = (STORY.motion || []);
-const MG_LABEL = STORY.motionLabel || 'Illustrative';
+const MG_LABEL = STORY.motionLabel || '';
 const MG_SFX = { whoosh: .25, tick: .3, pop: .3 };  // cue gains for motion sounds, well under the voice
 const MG = layer('mg'); MG.style.zIndex = 5;
 const mgKick = el('div', 'abs mg-kick', MG); const mgTitle = el('div', 'abs mg-title', MG);
@@ -54,7 +54,7 @@ scene(t => {
   const cur = MOT.find(m => t >= m.from - .6 && t < m.to + .6) || MOT[0];
   if (mgTitle._m !== cur) { mgKick.innerHTML = cur.kicker || ''; mgTitle.innerHTML = cur.title || ''; mgLabel.innerHTML = cur.label || MG_LABEL; mgTitle._m = cur; }
   set(mgKick, ramp(t, cur.from, cur.from + .6)); set(mgTitle, ramp(t, cur.from + .1, cur.from + .8), `translateY(${lerp(12, 0, ramp(t, cur.from + .1, cur.from + .9, E.out))}px)`);
-  set(mgLabel, ramp(t, cur.from + .2, cur.from + .9));
+  set(mgLabel, (cur.label || MG_LABEL) ? ramp(t, cur.from + .2, cur.from + .9) : 0);
   for (const s of mgSegs) {
     const on = s.m === cur; s.root.style.display = on ? 'block' : 'none'; if (!on) continue;
     for (const [e, d, { a, sp, mk }] of s.els) {

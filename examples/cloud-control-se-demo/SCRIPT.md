@@ -503,10 +503,8 @@ build.
   its own console and specialized control"
 - Row 2 (4:52.19, "every"): "Each connected product adds context" / "Data, tools, or actions from
   one more domain"
-- Row 3 (5:00.60, "included"): "Included at no additional cost*" / "with eligible Cisco
+- Row 3 (5:00.60, "included"): "Included at no additional cost" / "with eligible Cisco
   subscriptions"
-- Fine print (5:01.00): "*Generally available for customers managing US-based infrastructure.
-  Included with eligible Cisco Essential and Advantage subscriptions; Cisco may change this."
 
 **Talk track.**
 > (4:45.89 to 4:54.43) So where does the value come from? It builds on the Cisco products you already
@@ -539,21 +537,13 @@ build.
 - "Cisco Cloud Control"
 - "Built on the Cisco products you already run" (from 5:05.74)
 - "Learn more at cisco.com" (rises at 5:09.51, on "account")
-- Fine print (`clFine`, from 5:06.63): "Generally available for customers managing US-based
-  infrastructure. Included at no additional cost with eligible Cisco Essential and Advantage
-  subscriptions; Cisco may change this. / Capabilities depend on connected products, subscriptions,
-  permissions, and region. AI responses can be wrong; verify them. / Virtual SE demo with an
-  AI-generated voice, recorded in a Cisco dCloud demo environment with fictional data. Not official
-  Cisco marketing."
 
 **Talk track (5:05.74 to 5:13.76).**
 > That's the demo. If you'd like to see this on your own environment, talk with your Cisco account
 > team about connecting the products you already run. Thanks for your time.
 
 **Sources.** Next step: GA wording from the brief, not a product claim. "Built on ...": S1 (as in
-chapter 9). Fine print: S4 (US scope), S1 (tiers, may change), S2 ("Available capabilities depend on
-the products and integrations connected to Cloud Control, as well as customer subscriptions,
-permissions, configuration, and region."), UI footer plus A8.
+chapter 9).
 
 ---
 

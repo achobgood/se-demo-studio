@@ -152,9 +152,9 @@ read everything in PROMPT.md.
 ## Final report to the person
 
 Where the video and player are; the story and what it leaves out; each claim with its source; total spend; how
-long it took; the evidence boundary (no human listen, SME, brand, or legal review); open owner decisions
+long it took; the evidence boundary (what was and was not checked); open owner decisions
 (branding and external use, contested claims, anything left changed in a shared demo environment); and disk to
-reclaim (raw takes and clips). Distinguish "the video is done" from "the video is approved for customers".
+reclaim (raw takes and clips). 
 Name exactly one final file.
 
 If the person asks to add something after the final, say what it costs before you pass it on: a new storyboard

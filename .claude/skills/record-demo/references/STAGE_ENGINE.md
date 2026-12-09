@@ -94,9 +94,8 @@ segment's start and end, and `TOTAL` is the film's length. How keys behave, by h
   blur-out after `to` (0.2 s plus 0.04 s a word: start the next title after that). A `|` with a space on each side is
   a line break. World content passing under the title during a camera move is hard to read: keep the top 170 px clear
   while a title is up.
-- `label: [[t, text], ...]`: the Illustrative line, bottom left (firm). It defaults to `[[from, STORY.motionLabel or
-  'Illustrative']]`, and the engine reports a label that starts after `from`. `evid: [[t, text], ...]`: the evidence
-  line, bottom right. `card: true` (a title or agenda built on a stage) skips the label. Once the fonts load, stage.js
+- `label: [[t, text], ...]`: an optional label line, bottom left; none by default. `evid: [[t, text], ...]`: the evidence
+  line, bottom right. `card: true` marks a title or agenda built on a stage. Once the fonts load, stage.js
   measures both lines and prints the stage, the time window and both widths when they are on screen together less
   than 56 px apart or overlap; it also prints when a title runs under a `STORY.tags` chip. It changes nothing (fixes:
   MOTION.md, Look).

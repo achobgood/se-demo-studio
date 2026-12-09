@@ -498,7 +498,7 @@ L112. **Audience and status are asked every time, never defaulted.** The intervi
     the job template's disclosure began "Internal draft.", and the builder listed "audience: pitch-contest judges,
     SE leadership and peers" and "internal draft" as defaults for the owner to confirm. The owner: "There should never
     be default audiences or status, those should be asked every time." Ask both in the interview (INTERVIEW.md
-    questions 3 and 10) and write the owner's own answer into the prompt and job.json.
+    questions 3 and 10) and write the owner's own answer into the prompt.
 
 ## Look without touching (December 2026, the same Cloud Control pitch)
 
@@ -575,3 +575,7 @@ L134. **Hear the whole script once before voicing.** Example (cloud-control-pitc
 L135. **A subsession is a separate visible session.** Work handed to a "subsession" or "session" goes to a NodeTerm
     canvas session with the exact model id, never an in-process subagent (SUPERVISING.md § Launch). Asked for in
     the cloud-control-pitch studio pass, 2026-12-09.
+L136. **Only the title card discloses.** The template also put a frame footer, an AI-voice lower third, value- and
+    close-card fine print, an "Illustrative" line on every motion scene, "Sped up" chips, and a player-page line on
+    screen. The owner kept only the title card and said of the labels: "they are't important to disclose. They are
+    OBVIOUS" (studio pass, 2026-12-09). Add no other on-screen disclosure unless the owner asks for one.

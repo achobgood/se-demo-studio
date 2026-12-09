@@ -18,9 +18,8 @@ product.
 - Keep internal or confidential material (for example Trust Portal documents marked Cisco Confidential) out of
   anything spoken or on screen.
 - A proposed product that is not shipping may be filmed from a local prototype only when all of these hold: the
-  owner says yes in the interview; every prototype screen shows the line "Proposed, not a shipping product"; the
-  proposal document is the source, quoted verbatim like official material and listed in `research/SOURCES.md`
-  with its file path or URL; and nothing spoken or on screen claims availability, pricing, or a roadmap.
+  owner says yes in the interview; the proposal document is the source, quoted verbatim like official material and
+  listed in `research/SOURCES.md` with its file path or URL; and nothing spoken or on screen claims availability, pricing, or a roadmap.
 
 ## Wording
 
@@ -44,11 +43,7 @@ product.
 - Next step: generally available wording, such as "Learn more at cisco.com" or "talk with your Cisco account
   team". Not "request access" unless the source says so.
 
-## Branding
 
-Not official Cisco marketing unless the owner has approval: no Cisco logo, bridge mark, or Cisco brand typeface
-as a graphic element (the logo inside recorded product UI is fine, and on a prototype screen only while its "Proposed, not a shipping product" line is visible). Say in the README that brand, legal, and SME
-review have not happened.
 
 ## Learner-facing copy
 

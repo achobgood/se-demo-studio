@@ -255,14 +255,13 @@ chose, then steps 2 to 5.
 - **Picture.** Real product UI fills most of the frame for most of the runtime, in one continuous flow the way a
   screen share looks. Motion graphics are limited to a short title, at most one agenda card, a short value recap,
   and the close. When the owner decides some steps cannot be shown in the environment, bridge each with an
-  abstract motion-graphics scene and on-screen text labeled illustrative (no mock product screens, no logos, no
+  abstract motion-graphics scene (no mock product screens, no logos, no
   timing claims), then cut to the real screen that backs it up (L92). Use one anywhere else only where it clearly
   makes the demo clearer, never as decoration (see Visual style).
 - **Pace.** The cursor moves with purpose, questions are typed on screen, answers arrive, and the SE lets a key screen
   sit long enough to read, with a slow push-in or cursor motion: a picture that holds still for more than about 3 s is
-  a defect (`lib/fit_report.py` prints STILL). Speed up long waits and label them ("Sped up · the answer took about 75
-  seconds"). A label names what was compressed, and any duration stated as fact comes from the system's own timestamps
-  (L51). Never show polling or an idle screen waiting for an off-screen event; show something that follows the
+  a defect (`lib/fit_report.py` prints STILL). Speed up long waits; any duration stated as fact comes from the system's own
+  timestamps (L51). Never show polling or an idle screen waiting for an off-screen event; show something that follows the
   narration, then cut to the result (L50).
 - **Customer questions.** {{NUMBER, default two or three}} natural moments where the SE answers the question a
   customer would ask at that point, for example {{EXAMPLE QUESTIONS FROM THE INTERVIEW}}. Answer only from the
@@ -370,7 +369,7 @@ to a customer; these rules keep it true, not cautious.
   demo data (L8). Say only what the UI states; never infer a fact from a name or hostname (L7).
 - No invented SE experience: never "most customers tell me", "I see this every week", or a customer story.
 - AI helps investigate; people decide. Say "helps find the cause", never "finds the root cause", and never claim
-  autonomous fixing or that it sees everything. Keep any "AI can make mistakes" footer legible at least once.
+  autonomous fixing or that it sees everything. 
 - When two products' data does not line up (different sites, days, or start times), say what each one shows and
   let the viewer connect them; never join them into one cause (L3).
 - Anything labeled preview, beta, controlled availability, or in development is left out, or its label stays
@@ -379,18 +378,17 @@ to a customer; these rules keep it true, not cautious.
   ("included with eligible subscriptions"), never "free". No end-card fine print unless the owner asks.
 {{GUARDRAILS FROM research/PRODUCT_UNDERSTANDING.md section "Must not claim", e.g. product names
 to keep distinct, overclaims to avoid. For Cisco products also apply references/CISCO_CLAIM_RULES.md.}}
-- Branding: {{BRANDING DECISION, default: not official Cisco marketing; no Cisco logo, bridge mark, or Cisco brand
-  typeface as a graphic element (the logo inside recorded product UI is fine); the owner decides branding and
-  external use}}.
+- Branding: {{BRANDING DECISION, if the owner gave one; otherwise leave this line out}}.
+
 - Copy: no em dashes in narration or on-screen text. No slogan stacks, no "not X but Y" lines, no stacked
   rhetorical questions. One memorable line is fine; several in a row is not. On-screen text must not repeat the
   narration.
-- End the README with a "Deliberately not said" list, so a reviewer can see the boundaries.
+
 
 ## Footage: real UI is the backbone
 
 Generated art is only for the title, agenda, value recap,
-close, transitions, and labeled motion segments that show what the screen cannot (L92), and none of it may
+close, transitions, and motion segments that show what the screen cannot (L92), and none of it may
 imitate a product screen. A proposed product filmed from a local prototype follows CISCO_CLAIM_RULES.md § Sources.
 
 - Capture with `capture/rec.js` (DevTools screencast, 1920x1080 CSS pixels at device scale 2, scrollbars hidden,
@@ -403,8 +401,7 @@ imitate a product screen. A proposed product filmed from a local prototype follo
 - Record long continuous takes (L18). Check every take right away with `lib/recsheet.py`. Delete superseded and
   failed raw takes as you go with `python3 lib/clean.py rec <take>` (it deletes only inside this job, L60), and
   record long waits at `JPGQ=75` (L32).
-- Present footage in the slim browser frame (build/story.js) with chapter chips, the footer "{{FOOTER TEXT,
-  default: Real product UI · demo environment, fictional data}}", and gentle push-ins to make key text readable
+- Present footage in the slim browser frame (build/story.js) with chapter chips and gentle push-ins to make key text readable
   (render stills print any push-in the frame edge clamps, L29). A callout is for the rare point a push-in cannot make.
 - Before the first rough cut, scan every text-heavy frame (terminal replays, long text panes) for banned strings:
   tool headers (version, plan, folder path), tokens and credentials, error and refusal wording, and anything the
@@ -552,8 +549,7 @@ Deliver in this folder:
   addresses (`python3 lib/email_check.py` finds them), or IDs (L101, L103);
 - a README with: how it was made; every model call with cost and a running total (from `logs/costs.jsonl`); the
   claim table; public image sources; the redaction log; the state-change log; review dispositions; the evidence
-  boundary (what was and was not checked, and that no human listen or SME, brand, or legal review has
-  happened); open owner decisions; what you would fix with more time; the "Deliberately not said" list; and disk
+  boundary (what was and was not checked); open owner decisions; what you would fix with more time; and disk
   usage of raw captures and intermediates, with what can be deleted.
 Print "FINAL READY:" with the video and player paths when done.
 

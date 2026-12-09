@@ -62,8 +62,6 @@ const chipbar = el('div', 'chipbar', FT);
 const chips = FR.chapters.map(([c], i) => el('div', 'cchip', chipbar, `${i + 1} · ${c}`));
 const foot = el('div', 'foot', FT, FR.footer || '');
 const lower = el('div', 'lower', FT, FR.lower || ''); if (!FR.lower) lower.style.display = 'none';
-const rampChip = el('div', 'ramp', FT, '');
-const RAMPS = [].concat(...Object.values(FOOT).map(m => m.ramps || [])).filter((r, i, a) => a.findIndex(x => x[0] === r[0]) === i);
 const CAM = FR.camera;
 for (let i = 1; i < CAM.length; i++) if (CAM[i][0] < CAM[i - 1][0]) console.error('camera keys out of order at ' + i + ': ' + CAM[i - 1][0].toFixed(2) + ' > ' + CAM[i][0].toFixed(2));
 // Frame.camera clamps the center so the zoomed view never leaves the capture; a target nearer the edge than
@@ -93,8 +91,6 @@ scene(t => {
   chips.forEach((c, i) => c.classList.toggle('on', i === ci));
   set(chipbar, ramp(t, FR.in + .5, FR.in + 1.2)); set(foot, ramp(t, FR.in + .7, FR.in + 1.4));
   if (FR.lower) set(lower, env(t, FR.in + 1.2, FR.in + 7.5, .4, .5));
-  const r = RAMPS.find(r => t >= r[0] - .2 && t < r[1] + .3);
-  if (r) { rampChip.textContent = r[2]; set(rampChip, env(t, r[0] - .2, r[1] + .3, .25, .3)); } else set(rampChip, 0);
 });
 
 // ---------- 4. Value recap (optional) ----------

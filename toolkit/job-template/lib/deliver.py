@@ -49,7 +49,7 @@ mm = lambda t: '%d:%02d' % (int(t // 60), int(t % 60))
 chap_html = ''.join('<button class="chip" data-t="%.2f">%s<span>%s</span></button>' % (t, html.escape(c), mm(t)) for t, c in chaps)
 list_html = ''.join('<li><button data-t="%.2f"><span class="t">%s</span><span class="b"><em>%s</em>%s</span></button></li>' % (t, mm(t), html.escape(c), html.escape(p)) for t, c, p in items)
 page = (open('lib/player_template.html').read().replace('{{TITLE}}', html.escape(cfg.get('title', 'Demo')))
-        .replace('{{DISCLOSURE}}', html.escape(cfg.get('disclosure', ''))).replace('{{VIDEO}}', 'out/' + video)
+        .replace('{{VIDEO}}', 'out/' + video)
         # captions inline: Chrome will not load a .vtt file next to a page opened from disk
         .replace('{{VTT}}', 'data:text/vtt;base64,' + base64.b64encode('\n'.join(vtt).encode()).decode())
         .replace('{{CHAPTERS}}', chap_html).replace('{{LIST}}', list_html))

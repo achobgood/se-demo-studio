@@ -1,4 +1,4 @@
-// STAGES (optional): illustrative motion segments built as shots on a world larger than the frame, with a camera,
+// STAGES (optional): motion segments built as shots on a world larger than the frame, with a camera,
 // motion by role, several kinds of entrance, one travelling object that changes shape (the "request"), drawn
 // connectors whose receivers react, drawn line art, and a push between the screen share and the stage.
 // Read references/MOTION.md (studio root) before using it: it says how to find the concept first; the helpers, kinds,
@@ -213,11 +213,8 @@ class Stage {
     o.name = o.name || 'Stage ' + (STAGES.length + 1);
     if (!o.cam || !o.cam.length) o.cam = [[o.from, 960, 540, 1]];
     checkCam(o.cam, o.name);
-    // the Illustrative line is required on every segment (firm): default it; a card built on a stage sets card: true
-    if (!o.card) {
-      if (!o.label || !o.label.length) o.label = [[o.from, (typeof STORY !== 'undefined' && STORY.motionLabel) || 'Illustrative']];
-      if (o.label[0][0] > o.from + .01) console.error(`stage "${o.name}": its Illustrative line starts at ${o.label[0][0]}, after the stage starts at ${o.from}`);
-    }
+    // the label line (bottom left) is optional: none unless the stage or STORY.motionLabel gives one
+    if (!o.card && (!o.label || !o.label.length) && typeof STORY !== 'undefined' && STORY.motionLabel) o.label = [[o.from, STORY.motionLabel]];
     if (!STAGES.length && (typeof STORY === 'undefined' || !STORY.stagePalette)) console.error(`no STORY.stagePalette (${/sketch\.html$/.test(location.pathname) ? 'build/sketch.js' : 'story.js'}): stages use the Cloud Control sample colours; sample your product (lib/sample_colors.py)`);
     this.o = o; this.fns = [];
     this.root = el('div', P('stg')); for (const k in PAL) this.root.style.setProperty('--st-' + k, PAL[k]); this.root.style.zIndex = 4;
@@ -237,7 +234,7 @@ class Stage {
     this.ev(o.pushOut ? o.to - .6 : o.to, o.pushOut ? 'push out to the screen share' : 'stage ends (cut)');
     o.cam.forEach((q, i) => { if (!i) return; const p = o.cam[i - 1]; this.ev(Math.max(p[0], q[0] - camDur(p, q)), `camera moves to key ${i}`); this.ev(q[0], `camera arrives at key ${i}`); });
     for (const [a, b, txt] of o.titles || []) { this.ev(a, `title in: ${short(txt)}`); this.ev(b, `title out: ${short(txt)}`); }
-    evKeys(this, o.label, k => `Illustrative line: ${short(k[1])}`); evKeys(this, o.evid, k => k[1] ? `evidence line: ${short(k[1])}` : 'evidence line cleared');
+    evKeys(this, o.label, k => `label line: ${short(k[1])}`); evKeys(this, o.evid, k => k[1] ? `evidence line: ${short(k[1])}` : 'evidence line cleared');
     evKeys(this, o.shots, k => `shot: ${k[1]}`);
     (o.sections || []).forEach(([a, n], i, L) => {
       if (!(a >= o.from - .01 && a < o.to) || (i && !(a > L[i - 1][0]))) console.error(`stage "${o.name}": sections must be [[t, name], ...] in time order inside the stage (${fx2(o.from)} to ${fx2(o.to)} s); section ${i + 1} "${n}" is at ${a}`);
@@ -314,7 +311,7 @@ scene(t => {
       .cchip { color: ${PAL.ink2} !important; border-color: ${rgba(PAL.line, .5)} !important; background: ${rgba(PAL.ground, .88)} !important; } .cchip.on { color: ${PAL.ink} !important; border-color: ${PAL.acc} !important; background: ${mixc(PAL.ground, PAL.acc, .22)} !important; }`); }
   for (const s of STAGES) s.draw(t);
 });
-// the two corner lines (Illustrative bottom left, evidence bottom right) and the STORY.tags chips (top right, drawn over
+// the two corner lines (label bottom left, evidence bottom right) and the STORY.tags chips (top right, drawn over
 // stages) are measured once after the fonts load; a pair on screen at the same time that collides prints one message
 // with the stage, the time window and the size. It changes nothing: the fix is a writing or timing decision.
 function checkCorners() {
@@ -326,7 +323,7 @@ function checkCorners() {
     for (const [l, la, lb] of s.labels) for (const [r, ra, rb] of s.evid) {
       const [a, b] = both(la, lb, ra, rb, s), wl = wd(l), wr = wd(r); if (!(b > a) || !wl || !wr) continue;
       const gap = 1920 - 2 * 96 - wl - wr;
-      if (gap < GAP) console.error(`stage "${s.o.name}": the Illustrative line (${wl} px) and the evidence line (${wr} px) ${gap < 0 ? `overlap by ${-gap} px` : `are only ${gap} px apart (${GAP} px needed, or they read as one line)`} from ${f2(a)} to ${f2(b)} s: "${short(l.textContent)}" and "${short(r.textContent)}". Shorten one, move the evidence onto the object it backs for that shot, or time it to start after the Illustrative line changes.`);
+      if (gap < GAP) console.error(`stage "${s.o.name}": the label line (${wl} px) and the evidence line (${wr} px) ${gap < 0 ? `overlap by ${-gap} px` : `are only ${gap} px apart (${GAP} px needed, or they read as one line)`} from ${f2(a)} to ${f2(b)} s: "${short(l.textContent)}" and "${short(r.textContent)}". Shorten one, move the evidence onto the object it backs for that shot, or time it to start after the label line changes.`);
     }
     if (typeof tagEls !== 'undefined') for (const [e, ta, tb] of s.titles) for (const [c, ca, cb] of tagEls) {
       const [a, b] = both(ta, tb, ca, cb, s); if (!(b > a) || !c.offsetWidth) continue;
