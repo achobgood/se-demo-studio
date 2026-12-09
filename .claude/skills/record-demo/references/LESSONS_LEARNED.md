@@ -560,7 +560,8 @@ L128. **Park next to the filmed state, not on the way to it.** Example (cloud-co
 
 L129. **Sales voice, not legal.** The fact check passed "X describes..." as an attributed paraphrase, so
     attribution, hedges, and a pricing reservation reached the speech. Example (cloud-control-pitch, 2026-12-09):
-    the owner, "Quit being a lawyer." Claims are said in the SE's words; sources stay in the claim table.
+    the owner, "Quit being a lawyer." and "all things said should be said as the SE. They are one
+    "delivering" the demo." Sources stay in the claim table, never in the sentence.
 L130. **The SE talks to "you".** Example (cloud-control-pitch, 2026-12-09): the script greeted the customer, then
     talked about them in the third person.
 L131. **The customer story fits the footage.** Example (cloud-control-pitch, 2026-12-09): the story was copied from

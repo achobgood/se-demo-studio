@@ -24,9 +24,10 @@ product.
 
 ## Wording
 
-- A sales demo makes Cisco's value and marketing claims. Say each in the SE's own words and keep its source in the
-  claim table, never in the sentence ("Cisco describes...", "according to Cisco", "Cisco's guidance is"). No
-  disclaimers, hedges, fine print, or reservation sentences in speech.
+- A sales demo makes Cisco's value and marketing claims. The SE delivers the demo, so every spoken line is in the
+  SE's own words; keep each claim's source in the claim table, never in the sentence ("Cisco describes...",
+  "according to Cisco", "Cisco's guidance is"). No disclaimers, hedges, fine print, or reservation sentences in
+  speech.
 - Product names exactly as Cisco writes them, and keep similar products distinct (Cisco Cloud Control is not
   Cisco Security Cloud Control).
 - Licensing and price: one plain sentence that keeps the source's qualifier, never "free" and never "for every

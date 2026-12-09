@@ -1,6 +1,6 @@
 Hi, and thanks for making the time. I'm your Cisco systems engineer, and for the next few minutes I'm going to show you Cisco Cloud Control, running in a demo environment. The company is PseudoCo, a fictional enterprise. We'll follow one problem from start to finish. Something's wrong at their Mexico City campus.
 
-Here's the plan. We'll start from one place, triage the alert, investigate with the AI Assistant and AI Canvas, check the evidence in the product that owns it, and then hand it off. In Cisco's own words, teams are forced to move among specialized tools and reconstruct the same issue from different vantage points. That's the part we want to shorten.
+Here's the plan. We'll start from one place, triage the alert, investigate with the AI Assistant and AI Canvas, check the evidence in the product that owns it, and then hand it off. Right now your team probably jumps between specialized tools and pieces the same issue back together from each one. That's the part we want to shorten.
 
 So this is Cloud Control after I sign in. Across the top are the Cisco products this environment has connected. Intersight, Meraki, Thousand Eyes, and a few more. They stay right there as tabs.
 

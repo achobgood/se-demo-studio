@@ -359,10 +359,10 @@ to a customer; these rules keep it true, not cautious.
 - Keep the claim table
   (claim, quote, URL) in `research/CLAIMS.md` and summarize it in the README. It is your running list of claims
   and their sources; the claim checker's `review/claim_table.md` gives a verdict per sentence, citing its entries.
-- Say a sourced claim in your own words, as the SE. The source stays in the claim table, never in the sentence: no "X
-  describes...", "according to...", "X's guidance is", "in X's own words". No disclaimers, hedges, fine print, or
-  reservation sentences in speech ("we reserve the right", "subject to change"). `lib/lint_copy.py` flags these
-  (L129).
+- Everything spoken is said by the SE delivering the demo, in their own words, sourced claims included. The source
+  stays in the claim table, never in the sentence: no "X describes...", "according to...", "X's guidance is", "in X's
+  own words". No disclaimers, hedges, fine print, or reservation sentences in speech ("we reserve the right",
+  "subject to change"). `lib/lint_copy.py` flags these (L129).
 - What the demo visibly does on screen is shown, not claimed. The SE may describe what is happening in the
   footage; any general statement about what the product does for every customer needs a source.
 - No numbers by

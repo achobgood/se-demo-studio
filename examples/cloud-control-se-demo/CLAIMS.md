@@ -20,7 +20,7 @@ Source URLs:
 
 | # | Claim as spoken or shown | Verbatim quote | Source |
 |---|---|---|---|
-| C1 | "In Cisco's own words, teams are forced to move among specialized tools and reconstruct the same issue from different vantage points." | "Teams are forced to move among specialized tools, reconstruct the same issue from different vantage points, and coordinate across products and people before they can act." | S2 |
+| C1 | "Right now your team probably jumps between specialized tools and pieces the same issue back together from each one." | "Teams are forced to move among specialized tools, reconstruct the same issue from different vantage points, and coordinate across products and people before they can act." | S2 |
 | C2 | "That's the part we want to shorten." | "Early users are already investigating faster, acting earlier, and spending less time assembling information before they can address a problem." / "Move across products more easily: spend less time signing in, switching tools, and rebuilding context" | S2; S9 |
 | C3 | "Across the top are the Cisco products this environment has connected. ... They stay right there as tabs." and "I'll click ThousandEyes, in the same top bar." | "The top navigation bar remains available as you move between Cisco Cloud Control and onboarded products, so you can move across products without losing context." | S4 |
 | C4 | "there's a box where I can ask a question in plain language" | "Ask the AI Assistant anything about an alert, device, or domain in plain language." / "AI Assistant is the natural language entry point in Cisco Cloud Control." / "A user can ask AI Assistant a question or give it an instruction in everyday language." | A11 (S1); A12 (S4); A14 (S5) |

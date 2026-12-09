@@ -115,14 +115,14 @@ fictional data.
 
 **Talk track (0:22.83 to 0:42.39).**
 > Here's the plan. We'll start from one place, triage the alert, investigate with the AI Assistant
-> and AI Canvas, check the evidence in the product that owns it, and then hand it off. In Cisco's
-> own words, teams are forced to move among specialized tools and reconstruct the same issue from
-> different vantage points. That's the part we want to shorten.
+> and AI Canvas, check the evidence in the product that owns it, and then hand it off. Right now
+> your team probably jumps between specialized tools and pieces the same issue back together from
+> each one. That's the part we want to shorten.
 
 **Sources.**
-- "In Cisco's own words ...": S2, "Teams are forced to move among specialized tools, reconstruct
+- "Right now your team probably jumps between specialized tools ...": S2, "Teams are forced to move among specialized tools, reconstruct
   the same issue from different vantage points, and coordinate across products and people before
-  they can act." The spoken words match S2 verbatim up to "vantage points".
+  they can act." The SE says it in their own words; the source stays here, not in the sentence.
 - "That's the part we want to shorten": S2, "spending less time assembling information before they
   can address a problem"; S9, "Move across products more easily: spend less time signing in,
   switching tools, and rebuilding context". No number is given or implied.
