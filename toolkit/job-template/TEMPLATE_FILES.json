@@ -50,6 +50,7 @@
     "lib/grid.py":                    { "kind": "template", "needs": { "lib/common.py": ["run_ff"] } },
     "lib/img.py":                     { "kind": "template", "needs": { "lib/common.py": ["post", "log_cost", "check_budget"] } },
     "lib/lint_copy.py":               { "kind": "template" },
+    "lib/word_budget.py":             { "kind": "template", "needs": { "lib/speech.py": ["segments", "paragraphs", "tokens"] } },
     "lib/logchange.py":               { "kind": "template" },
     "lib/census_check.py":            { "kind": "template", "needs": { "lib/email_check.py": ["find"] } },
     "lib/email_check.py":             { "kind": "template" },

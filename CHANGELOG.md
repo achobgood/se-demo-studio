@@ -22,6 +22,16 @@ that `scripts/setup.sh` prints.
   that is not a number. Template files changed (all kind `template`): build/engine.js, render.js, capture/park.js,
   lib/build_clips.py, fit_report.py, lint_timeline.py, redact.py, timeline.py, new capture/probe.js; the comment in
   build/story.js (kind `job`, so existing jobs keep theirs).
+- Narration that sounds like a sales SE, by design (L129 to L135): the claim rules, CISCO_CLAIM_RULES.md, and the
+  claim checker expect vendor value claims, said in the SE's own words with the source kept in the claim table; no
+  attribution, hedges, fine print, or reservation sentences in speech, and no end-card fine print by default. The
+  checker flags only what is false, contradicted by the screen, or a real risk for the owner. `lib/lint_copy.py`
+  adds `attribution` and `disclaimer` hits. The SE speaks to the customer as "you" (interview question 3); the
+  customer story comes from the environment or fits the screens (question 5); the asked length is a floor
+  (question 2). Before voicing, new `lib/word_budget.py` fits each paragraph to its takes measured to their end
+  mark, and one fresh read-through judges how the script sounds. `lib/fit_report.py` flags STILL (over 3 s with no
+  new frame or cursor move). A "subsession" is a separate NodeTerm session (SUPERVISING.md, SKILL.md). Template
+  files changed (kind `template`): lib/lint_copy.py, fit_report.py, new lib/word_budget.py.
 
 ## 0.7.0 (2026-12-07)
 

@@ -555,3 +555,22 @@ L127. **A motion segment added late gets its own builder.** Example (cloud-contr
     about 20 minutes to integrate, with no fix (SUPERVISING.md § A second builder).
 L128. **Park next to the filmed state, not on the way to it.** Example (cloud-control-pitch, 2026-12-08): every take
     of one flow recorded a list of other users' items and creator addresses before the part that was used.
+
+## Narration that sounds like a sales SE (December 2026, the same pitch demo, three rewrites)
+
+L129. **Sales voice, not legal.** The fact check passed "X describes..." as an attributed paraphrase, so
+    attribution, hedges, and a pricing reservation reached the speech. Example (cloud-control-pitch, 2026-12-09):
+    the owner, "Quit being a lawyer." Claims are said in the SE's words; sources stay in the claim table.
+L130. **The SE talks to "you".** Example (cloud-control-pitch, 2026-12-09): the script greeted the customer, then
+    talked about them in the third person.
+L131. **The customer story fits the footage.** Example (cloud-control-pitch, 2026-12-09): the story was copied from
+    an unrelated meeting example and did not match the screens.
+L132. **The asked length is a floor.** Example (cloud-control-pitch, 2026-12-09): a story trim took a 7-minute ask
+    to 5 minutes.
+L133. **Fit the words to the footage before voicing.** Example (cloud-control-pitch, 2026-12-09): about 60 s of
+    speech on a take of 56.6 s, read as 47.2 s from its last frame instead of its end mark.
+L134. **Hear the whole script once before voicing.** Example (cloud-control-pitch, 2026-12-09): no review judged
+    how the script sounds as a whole, and the owner had it rewritten three times.
+L135. **A subsession is a separate visible session.** Work handed to a "subsession" or "session" goes to a NodeTerm
+    canvas session with the exact model id, never an in-process subagent (SUPERVISING.md § Launch). Asked for in
+    the cloud-control-pitch studio pass, 2026-12-09.

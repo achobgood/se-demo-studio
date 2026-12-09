@@ -24,12 +24,16 @@ product.
 
 ## Wording
 
+- A sales demo makes Cisco's value and marketing claims. Say each in the SE's own words and keep its source in the
+  claim table, never in the sentence ("Cisco describes...", "according to Cisco", "Cisco's guidance is"). No
+  disclaimers, hedges, fine print, or reservation sentences in speech.
 - Product names exactly as Cisco writes them, and keep similar products distinct (Cisco Cloud Control is not
   Cisco Security Cloud Control).
-- Licensing and price: Cisco's exact wording with its qualifiers, never "free" and never "for every customer".
-  For example Cloud Control is "included at no additional cost with eligible Cisco subscriptions".
-- Availability: region, tier, and status (GA, preview, beta, controlled availability) as the source states
-  them, in end-card fine print. Leave out anything not generally available, or keep its label visible on screen.
+- Licensing and price: one plain sentence that keeps the source's qualifier, never "free" and never "for every
+  customer". For example Cloud Control is "included at no additional cost with eligible Cisco subscriptions".
+- Availability: leave out anything not generally available (preview, beta, controlled availability), or keep its
+  label visible on screen. A region or tier limit is said in one plain line only when it changes what the viewer
+  gets; no end-card fine print unless the owner asks.
 - AI features: "helps investigate", "helps find the cause", "suggests". Never "finds the root cause", "fixes it
   automatically", or "sees everything". People review and approve changes, within their permissions.
 - Platforms that sit on top of product consoles do not replace them. Each product stays the authority for its

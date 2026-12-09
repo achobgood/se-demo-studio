@@ -150,13 +150,15 @@ mark('owner_done');
   Respellings go here ("S D WAN"), never in style instructions.
 - `script/segments.json`: one entry per paragraph, same order: `name` (used in the edit), `gap` (seconds of
   silence after it, room for typing, loading, reading), `chapter` (player chapter label). Also `intro_seconds`
-  (silence before the first word, under the title) and `tail_seconds` (after the last word).
+  (silence before the first word, under the title) and `tail_seconds` (after the last word). Optional `takes`: the
+  takes the paragraph plays over, `["t6"]` or `[["t6", 11.8, 63.5]]` in recording seconds, for the word budget.
 
 | Step | Command |
 |---|---|
-| Copy rules a pattern can check | `python3 lib/lint_copy.py [files...]` (default `script/speech.txt` and `build/story.js`; checks only the mechanical copy rules: em and en dashes, back-to-back questions, the banned phrases from references/CISCO_CLAIM_RULES.md, and stage directions in the spoken script; not mirrored pairs, "not X but Y" lines, or slogans, which need a reader; prints `file:line: rule: text` per hit; exit 1 on any hit; no paid calls) |
+| Copy rules a pattern can check | `python3 lib/lint_copy.py [files...]` (default `script/speech.txt` and `build/story.js`; checks only the mechanical copy rules: em and en dashes, back-to-back questions, the banned phrases from references/CISCO_CLAIM_RULES.md, a source named in the sentence ("according to", "X describes ... as") and disclaimers (in a `.md`, only inside double quotes), and stage directions in the spoken script; not mirrored pairs, "not X but Y" lines, or slogans, which need a reader; prints `file:line: rule: text` per hit; exit 1 on any hit; no paid calls) |
+| Words fit the footage (before voicing) | `python3 lib/word_budget.py [--wps 2.5]`: per segment with `takes`, its words against footage seconds (a take measured to its `end` mark, not its last frame) times words per second; OVER (exit 1) or ROOM |
 
-Run `lib/lint_copy.py` before each claim check and fix what it prints; when it exits 0, say "lib/lint_copy.py ran clean" in the claim checker's brief, and the checker does not re-check those four.
+Run `lib/lint_copy.py` before each claim check and fix what it prints; when it exits 0, say "lib/lint_copy.py ran clean" in the claim checker's brief, and the checker does not re-check those rules.
 
 ## 3. Voice
 
@@ -182,7 +184,7 @@ raw PCM; take.py converts it.
 | Step | Command |
 |---|---|
 | Map takes to narration time | edit `build/edit.py` (CLIPS, RAMPS, SHOTS) using `S()`, `E()`, `W()` (`W('No', 'seg', exact=True)` in Python, `W('No', 'seg', { exact: true })` in story.js, for a whole-word match) |
-| Does the footage fit the words? | `python3 lib/fit_report.py [clip ...]` before `build_clips.py`: per key pair, timeline and recording spans, slope, words spoken; FAST (over 1.5x, no RAMPS label), RAMP, HOLD, CUT; then every `W()` cue in `edit.py` and `story.js` with the sentence its word sits in, MOVED when that is another sentence than at the last run (`build/cue_map.json`) |
+| Does the footage fit the words? | `python3 lib/fit_report.py [clip ...]` before `build_clips.py`: per key pair, timeline and recording spans, slope, words spoken; FAST (over 1.5x, no RAMPS label), RAMP, HOLD, CUT, and STILL (over 3 s with no new frame or cursor move: add a slow push-in or cursor motion); then every `W()` cue in `edit.py` and `story.js` with the sentence its word sits in, MOVED when that is another sentence than at the last run (`build/cue_map.json`) |
 | Build 30 fps clips | `python3 lib/build_clips.py [--force]` -> `assets/clips/<clip>/`, `build/footage.json` (skips a clip whose take, keys measured from its first key, and REDACT rows are unchanged; `--force` rebuilds) |
 | Blur redaction regions | `python3 lib/redact.py [clip ...]` (regions in `build/edit.py` REDACT; run after `build_clips.py`; it skips a clip it already redacted since that clip's last build) |
 | Add cursor, clicks, keys | `python3 lib/cursor_tracks.py` -> `build/footage.js`, `build/cues.js` |

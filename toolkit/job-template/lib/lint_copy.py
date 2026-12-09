@@ -1,6 +1,7 @@
 # Copy lint: the copy rules a pattern can check without judgment, so neither the builder nor the claim checker
-# has to remember them. Slogans, tone, "not X but Y", mirrored pairs, metrics, and causal claims need a reader and
-# are left to the claim checker. Rules, with where each comes from (paths from the studio root):
+# has to remember them. Slogans, tone, "not X but Y", and mirrored pairs need a reader and are left to the script
+# read-through (BUILDER_PROMPT_TEMPLATE.md § Audio); metrics and causal claims to the claim checker.
+# Rules, with where each comes from (paths from the studio root):
 #   em-dash            an em dash (or the horizontal bar, two- and three-em dashes, &mdash;, —).
 #                      .claude/skills/record-demo/references/CISCO_CLAIM_RULES.md § Learner-facing copy "No em dashes.";
 #                      CLAUDE.md (copy bullet); .claude/skills/record-demo/references/BUILDER_PROMPT_TEMPLATE.md § Claim rules
@@ -12,11 +13,17 @@
 #   banned-phrase      "finds the root cause", "fixes it automatically", "sees everything"
 #                      (CISCO_CLAIM_RULES.md § Wording; BUILDER_PROMPT_TEMPLATE.md § Claim rules), "most customers tell me",
 #                      "I see this every week" (BUILDER_PROMPT_TEMPLATE.md § Claim rules)
+#   attribution        the source named in the sentence: "according to", "<X> describes ... as", "<X>'s guidance",
+#                      "in <X>'s own words", "in the words of". A sourced claim is said in the SE's own words and its
+#                      source stays in the claim table. BUILDER_PROMPT_TEMPLATE.md § Claim rules; CISCO_CLAIM_RULES.md § Wording
+#   disclaimer         fine print in speech: "reserve(s) the right", "subject to change", "results may vary",
+#                      "terms (and conditions) apply". The same two places.
 #   direction          [ ] { } < > or * in the talk track: lib/take.py sends script/speech.txt to the voice as is,
 #                      so a stage direction, tag, or leftover {{placeholder}} is read aloud.
 #                      BUILDER_PROMPT_TEMPLATE.md § Audio "Never put directions in the spoken text". Not checked in
 #                      a .md file (a storyboard draft), where Markdown uses * [ ] < > itself.
-# A .md file also skips code (fences and `spans`) and stacked-questions (table cells and notes are not speech).
+# A .md file also skips code (fences and `spans`) and stacked-questions (table cells and notes are not speech), and
+# checks attribution and disclaimer only inside double quotes, where a storyboard puts its talk-track lines.
 # A spaced hyphen is not checked: exact product and item names can contain one (CISCO_CLAIM_RULES.md § Wording).
 # script/speech.txt (and any file that is not .js) gets every rule. A .js file (build/story.js) gets the dash rules
 # only, inside string literals: comments and object keys are skipped, HTML tags are blanked first, and an em or en
@@ -32,6 +39,11 @@ DOUBLE_STORY = re.compile(r'[ \t]--[ \t]')
 PHRASES = ['finds the root cause', 'fixes it automatically', 'sees everything', 'most customers tell me',
            'I see this every week']
 PHRASE = re.compile(r'\b(?:%s)\b' % '|'.join(r'\s+'.join(map(re.escape, p.split())) for p in PHRASES), re.I)
+ATTRIBUTION = re.compile(r"\baccording\s+to\b|\bdescrib(?:es|ed|e)\b[^.?!\n]{0,60}?\bas\b|\b\w+['’]s\s+(?:own\s+)?guidance\b|"
+                         r"\bin\s+\w+['’]s\s+own\s+words\b|\bin\s+the\s+words\s+of\b", re.I)
+DISCLAIMER = re.compile(r"\breserves?\s+the\s+right\b|\bsubject\s+to\s+change\b|\bresults\s+may\s+vary\b|"
+                        r"\bterms(?:\s+and\s+conditions)?\s+apply\b", re.I)
+QUOTED = re.compile(r'"[^"\n]*"|“[^”\n]*”')
 DIRECTION = re.compile(r'\[[^\]\n]*\]|\{+[^}\n]*\}+|<[^>\n]*>|\*[^*\n]*\*|[\[\]{}<>*]')
 END = re.compile(r'[.!?…]+["\'”’)\]]*(?=\s|$)')   # a sentence end
 TAG = re.compile(r'<[^>]*>')
@@ -55,6 +67,13 @@ def speech(text, md=False):
     if md: text = mask_code(text)
     hits = [(i, r, t) for i, r, t in dash_hits(text, False)]
     hits += [(m.start(), 'banned-phrase', ' '.join(m.group(0).split())) for m in PHRASE.finditer(text)]
+    said = text   # where speech is: all of it, or in a .md only the quoted talk-track lines (same length, so offsets hold)
+    if md:
+        keep = [False] * len(text)
+        for m in QUOTED.finditer(text): keep[m.start():m.end()] = [True] * (m.end() - m.start())
+        said = ''.join(c if k or c == '\n' else ' ' for c, k in zip(text, keep))
+    for rule, pat in (('attribution', ATTRIBUTION), ('disclaimer', DISCLAIMER)):
+        hits += [(m.start(), rule, snip(text, m.start(), m.end())) for m in pat.finditer(said)]
     if not md:
         hits += [(m.start(), 'direction', m.group(0)[:40]) for m in DIRECTION.finditer(text)]
     for p in ([] if md else re.finditer(r'\S(?:.|\n(?!\s*\n))*', text)):   # paragraphs: blank lines separate them (lib/speech.py)

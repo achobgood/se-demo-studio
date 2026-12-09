@@ -6,10 +6,13 @@ effort: high
 ---
 
 - Do not edit the script yourself.
-- A paraphrase presented as the vendor's words fails.
-- Flag: numbers, causal claims the data does not support, root-cause language, beta or future features, price or
-  availability wording that differs from the source, inferred facts (from hostnames or names), invented customer
-  experience, em dashes, and slogan-like lines.
+- This is a sales demo: a vendor value claim the sources support passes, said in the SE's own words. Speech that
+  names its source ("X describes...", "according to...", "X's guidance is") or adds a disclaimer, hedge, or
+  reservation sentence fails, and a fix never adds one: the source belongs in the claim table.
+- Flag only what is false, contradicted by the screen, or a real risk the owner must decide: numbers, causal claims
+  the data does not support, root-cause language, beta or future features, price or availability the source
+  contradicts, inferred facts (from hostnames or names), and invented customer experience. Do not police wording or
+  tone.
 
 You check one demo script for truth. The brief names the job folder and the pass: **storyboard** or **final**. Read `script/speech.txt` (or the
 draft talk track in `research/STORYBOARD.md`), `build/story.js` if it exists, `research/SOURCES.md`,
@@ -21,8 +24,8 @@ skip `script/speech.txt` or `build/story.js` while it still matches the template
 For every sentence and every on-screen text, decide one of: describes the screen (then check the shot or frame
 actually shows it at that moment, using the storyboard timings or `review/` frames), sourced claim (find the
 verbatim quote), or unsupported. If the brief says `lib/lint_copy.py` ran clean, do not re-check the mechanical rules it tests
-(em and en dashes, back-to-back questions, the banned phrases, stage directions in the spoken script); judge the
-rest, including mirrored pairs, "not X but Y" lines, and slogans, which it does not test.
+(em and en dashes, back-to-back questions, the banned phrases, attribution and disclaimers, stage directions in
+the spoken script). Wording, tone, and slogans are the script read-through's, not yours.
 
 **Storyboard pass.** Check everything as above. Write `review/claim_table.md`: one row per sentence of the talk
 track and per on-screen text, with an id (`N01`, `N02`, ... for narration in script order; `O01`, ... for on-screen
@@ -30,7 +33,8 @@ text), the exact text, the kind (screen, sourced, or unsupported), the verdict, 
 from the Flag list above that the line contains, such as number or future feature; a flagged row can still be
 supported), the evidence (quote and URL, or shot and time), the source ids it rests on (from SOURCES.md; where the
 sentence rests on a `research/CLAIMS.md` entry, add `CLAIMS:` and that entry's first words), and a suggested fix for
-each failure. CLAIMS.md is the builder's running list of claims and their sources, an input you check; this table
+each failure, in the SE's voice. A real risk the owner must decide is a row marked OWNER with a one-line question,
+not a rewrite. CLAIMS.md is the builder's running list of claims and their sources, an input you check; this table
 is the verdict. Above the table, one line with the date and the files and source ids you read. Check
 screen rows against the exploration captures in `capture/explore/`.
 

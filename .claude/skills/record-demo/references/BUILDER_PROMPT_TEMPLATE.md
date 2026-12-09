@@ -28,9 +28,10 @@ claim in it must be true. Production value should be professional. Please spend 
 
 "{{OWNER'S ASK, VERBATIM FROM THE INTERVIEW}}"
 
-Audience: {{WHO WATCHES}}. After watching, they should understand {{WHAT THEY SHOULD UNDERSTAND}} and want to
-{{NEXT STEP FOR THE AUDIENCE}}. Tone: {{TONE, default: a calm, confident SE on a screen share; warm,
-conversational, specific; never an announcer, never hype}}.
+Audience: {{WHO WATCHES}}. The SE speaks to {{WHO THE SE ADDRESSES, default: the customer the demo is for, as "you",
+even when the real audience is judges or peers}}. After watching, they should understand {{WHAT THEY SHOULD
+UNDERSTAND}} and want to {{NEXT STEP FOR THE AUDIENCE}}. Tone: {{TONE, default: a calm, confident SE on a screen
+share; warm, conversational, specific; never an announcer, never hype}}.
 
 ## Owner decisions from the interview
 
@@ -233,7 +234,7 @@ before anything else.
 ## The storyboard
 
 - Never generate, redraw, or AI-imagine the product's UI.
-- Every spoken or on-screen claim traces to a verbatim quote in the claim authority.
+- Every spoken or on-screen claim traces to a verbatim quote in the claim authority, kept in the claim table.
 - No invented metrics, percentages, time savings, customers, quotes, testimonials, or logos.
 - Never fake a result or reorder cause and effect.
 - Do not record final takes until `research/OWNER_DECISIONS.md` contains an entry that says "STORYBOARD APPROVED"
@@ -244,22 +245,25 @@ chose, then steps 2 to 5.
 
 ## What makes this a demo, not an ad
 
-- **Voice.** First person, speaking to "you". The SE sets up what they will show, narrates what they click and
-  why, points at what matters on screen ("you'll see the related alerts here"), and bridges a load with a natural
-  line instead of dead air. Contractions, varied sentence length, the occasional short aside. No slogans, and no
-  mirrored pairs ("A decides. B acts."): search the draft narration and on-screen text for them before the
-  storyboard and rewrite each as one plain sentence (L98).
+- **Voice.** First person, speaking to "you": the customer named in the Audience line, from the greeting to the
+  close, never "they" or "their team" for them once greeted (L130). React to what the screen shows ("okay, that's the
+  gap") instead of reading its labels aloud, and never read device IDs or serial numbers. The SE sets up what they
+  will show, narrates what they click and why, points at what matters on screen ("you'll see the related alerts
+  here"), and bridges a load with a natural line instead of dead air. Contractions, varied sentence length, the
+  occasional short aside. No slogans, and no mirrored pairs ("A decides. B acts."): search the draft narration and
+  on-screen text for them before the storyboard and rewrite each as one plain sentence (L98).
 - **Picture.** Real product UI fills most of the frame for most of the runtime, in one continuous flow the way a
   screen share looks. Motion graphics are limited to a short title, at most one agenda card, a short value recap,
   and the close. When the owner decides some steps cannot be shown in the environment, bridge each with an
   abstract motion-graphics scene and on-screen text labeled illustrative (no mock product screens, no logos, no
   timing claims), then cut to the real screen that backs it up (L92). Use one anywhere else only where it clearly
   makes the demo clearer, never as decoration (see Visual style).
-- **Pace.** The cursor moves with purpose, questions are typed on screen, answers arrive, and the SE lets a key
-  screen sit long enough to read. Speed up long waits and label them ("Sped up · the answer took about 75
-  seconds"). A label names what was compressed, and any
-  duration stated as fact comes from the system's own timestamps (L51). Never show polling or an idle screen
-  waiting for an off-screen event; show something that follows the narration, then cut to the result (L50).
+- **Pace.** The cursor moves with purpose, questions are typed on screen, answers arrive, and the SE lets a key screen
+  sit long enough to read, with a slow push-in or cursor motion: a picture that holds still for more than about 3 s is
+  a defect (`lib/fit_report.py` prints STILL). Speed up long waits and label them ("Sped up · the answer took about 75
+  seconds"). A label names what was compressed, and any duration stated as fact comes from the system's own timestamps
+  (L51). Never show polling or an idle screen waiting for an off-screen event; show something that follows the
+  narration, then cut to the result (L50).
 - **Customer questions.** {{NUMBER, default two or three}} natural moments where the SE answers the question a
   customer would ask at that point, for example {{EXAMPLE QUESTIONS FROM THE INTERVIEW}}. Answer only from the
   sources. Phrase them as "A fair question here is...", never as a recounted conversation with a real customer.
@@ -282,7 +286,10 @@ chose, then steps 2 to 5.
    instant demos reset, and scheduled workflows can change the data between takes (L1). The incident may be a
    scheduled, injected fault: narrate no cause the data does not show, and prefer fixed, historical records to
    "right now" views so every take shows the same picture (L2). Decide what the demo will not investigate and
-   how the SE says so.
+   how the SE says so. The customer's situation comes from the environment's own story (a vendor demo guide's
+   persona and incident, the demo data's company) or is written to fit what the screens show. An example the owner
+   pasted (a meeting, another customer's case) is input for the angle, not the story. The setup names only a gap
+   the demo then shows being closed (L131).
 4. Write `research/STORYBOARD.md`: shot by shot, each shot with the click or typing, the value point it proves,
    the draft talk-track line over it, and the source for that line. Mark which requests or takes depend on which;
    takes that depend on an earlier one are recorded in story order (L19); independent ones run in parallel, two or
@@ -332,21 +339,30 @@ chose, then steps 2 to 5.
 
 ## Suggested structure (adapt it if a better one emerges)
 
-{{STRUCTURE: a numbered list of chapters with rough durations summing to the target length. Default for a
-5-minute demo: 1 Open (20 s) title card and disclosure, the SE says who they are and what they'll show;
-2 The situation (30 s) in the vendor's own framing, one agenda card at most; 3 The starting point (25 s);
-4 The core workflow (60 to 90 s) on real footage; 5 The AI or deep-dive moment (60 s); 6 The owning product or
-detail view (25 s); 7 Acting on it and handing off (40 s); 8 Value and close (30 s).}}
+{{STRUCTURE: a numbered list of chapters with rough durations summing to the target length. Default for a 5-minute
+demo: 1 Open (20 s) title card and disclosure, the SE says who they are and what they'll show; 2 The situation
+(30 s), the customer's problem as the screens will show it, and the plan, one agenda card at most; 3 The starting
+point (25 s); 4 The core workflow (60 to 90 s) on real footage; 5 The AI or deep-dive moment (60 s); 6 The owning
+product or detail view (25 s); 7 Acting on it and handing off (40 s); 8 Value and close (30 s).}}
 
 At a conversational pace, target roughly 140 to 165 spoken words per minute of runtime (the 5-minute Cloud Control demo used about 820 words), with room for typing,
-loading, and quiet reading beats. Runtime: about {{LENGTH_MINUTES}} minutes; {{RUNTIME CEILING, default: at most
-10 percent over the target}}.
+loading, and quiet reading beats. Runtime: at least {{LENGTH_MINUTES}} minutes, a floor and not a ceiling to trim
+under; {{RUNTIME CEILING, default: at most 10 percent over the target}}. When a cut or a shorter story drops the
+shot list below the floor, fill it with recorded footage that serves the story (a beat from the census or
+STORY_CANDIDATES.md, a closer look at a screen already in it), then propose new recordings to the owner; never pad
+with a frozen screen or slower speech (L132).
 
 ## Claim rules
 
+This is a sales demo. The vendor's value and marketing claims belong in it, said the way a confident SE says them
+to a customer; these rules keep it true, not cautious.
 - Keep the claim table
   (claim, quote, URL) in `research/CLAIMS.md` and summarize it in the README. It is your running list of claims
   and their sources; the claim checker's `review/claim_table.md` gives a verdict per sentence, citing its entries.
+- Say a sourced claim in your own words, as the SE. The source stays in the claim table, never in the sentence: no "X
+  describes...", "according to...", "X's guidance is", "in X's own words". No disclaimers, hedges, fine print, or
+  reservation sentences in speech ("we reserve the right", "subject to change"). `lib/lint_copy.py` flags these
+  (L129).
 - What the demo visibly does on screen is shown, not claimed. The SE may describe what is happening in the
   footage; any general statement about what the product does for every customer needs a source.
 - No numbers by
@@ -359,11 +375,10 @@ loading, and quiet reading beats. Runtime: about {{LENGTH_MINUTES}} minutes; {{R
   let the viewer connect them; never join them into one cause (L3).
 - Anything labeled preview, beta, controlled availability, or in development is left out, or its label stays
   visible if it appears on screen.
-- Put availability, licensing, and eligibility qualifiers in end-card fine print, worded exactly as the sources
-  word them.
+- Price and availability, only when the story needs them: one plain spoken sentence that keeps the source's qualifier
+  ("included with eligible subscriptions"), never "free". No end-card fine print unless the owner asks.
 {{GUARDRAILS FROM research/PRODUCT_UNDERSTANDING.md section "Must not claim", e.g. product names
-to keep distinct, overclaims to avoid, required pricing wording. For Cisco products also apply
-references/CISCO_CLAIM_RULES.md.}}
+to keep distinct, overclaims to avoid. For Cisco products also apply references/CISCO_CLAIM_RULES.md.}}
 - Branding: {{BRANDING DECISION, default: not official Cisco marketing; no Cisco logo, bridge mark, or Cisco brand
   typeface as a graphic element (the logo inside recorded product UI is fine); the owner decides branding and
   external use}}.
@@ -471,6 +486,14 @@ This file continues `PROMPT.md` and `PROMPT_STORYBOARD.md` in this folder, and e
 
 - Write the final talk track from the recorded takes: live AI answers change run to run, so the
   storyboard's lines are a draft (L4).
+- Before voicing, fit the words to the footage and hear the script as a whole. Give each segment in
+  `script/segments.json` the takes it plays over ("takes"), run `python3 lib/word_budget.py` (a take runs to its end
+  mark, not its last frame) and fit every OVER (L133), then run `python3 lib/lint_copy.py`. Then one read-through by
+  a fresh subagent (model `claude-opus-5-5`) given only `script/speech.txt`, one line per paragraph on what the
+  screen shows, the Audience line, and `examples/cloud-control-se-demo/speech.txt` (studio root) as the bar. It
+  answers, quoting lines: does the SE talk to "you" throughout, react instead of reading labels, follow one thread
+  from the plan to the handoff, and avoid repeats, device IDs read aloud, slogans or mirrored lines, and a recap-list
+  close? It writes `review/read_through.md`; fix once and voice, with no second read-through (L35, L134).
 - Voice: the SE should sound like a person talking over a screen share, not a narrator reading copy. Audition
   voices on a short paragraph first (`lib/take.py ... --dir audio/audition --text <file>`), then record several
   full takes of the talk track across the best two or three. Have an audio-capable model score them for

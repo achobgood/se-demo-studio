@@ -23,8 +23,10 @@ person, and makes the cheap checks. It does not build the video itself.
    can read its recent output with the `get-linked-context` skill when something looks stuck.
 
 Before launch, the person signs in to every surface the story uses in the job's Chrome, and signs out of
-single-session apps in any other browser. Other long-running work the person may want to watch (for example a
-studio improvement pass) also runs as its own NodeTerm session, not as a background subagent.
+single-session apps in any other browser. Whenever the person or this skill hands work to a "subsession", a
+"session", or a second builder (a late motion segment, a studio improvement pass, other long work they may want to
+watch), that is a separate NodeTerm canvas session opened as in step 2 with the exact id `claude-opus-5-5`, never an
+in-process subagent (L135); without NodeTerm, a second Terminal window as below.
 
 **Approvals.** The studio settings accept file edits and pre-approve the toolkit commands, so most of the build
 runs unattended. The builder's window can still ask to approve an unusual command; tell the person to glance at

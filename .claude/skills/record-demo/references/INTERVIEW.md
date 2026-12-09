@@ -26,7 +26,8 @@ for a yes.
    reconnaissance in the job's Chrome (SKILL.md Steps 2 and 3), so they sign in once and the facts you check land
    in INTERVIEW.md.
 2. **Kind and length.** A virtual SE walkthrough (default, about 5 minutes), a short customer ad (60 to 90
-   seconds), or an internal explainer. Ask whether it may run longer if the story needs it, and the hard ceiling. The template is built for the walkthrough; for an ad, also read
+   seconds), or an internal explainer. The length they give is a floor: the builder fills it with recorded footage
+   and never trims under it. Ask the hard ceiling. The template is built for the walkthrough; for an ad, also read
    `examples/cloud-control-se-demo/README.md` notes on how the 90-second ad differed (hook, reveal, more motion
    graphics, announcer-style voice). Before proposing a format, know the studio's tools: narration and music come
    from OpenRouter, and steps the environment cannot show are bridged with labeled motion graphics and on-screen
@@ -34,6 +35,8 @@ for a yes.
    say otherwise (L95).
 3. **Audience.** Customers (which roles), partners, or internal SEs. What they should understand after watching,
    and what they should do next. Always ask, every job; never assume an audience or offer one as a default (L112).
+   Tell them the SE always speaks to a customer as "you", even when the real audience is judges or peers, and ask
+   which customer role that is; write both in INTERVIEW.md.
 4. **Persona.** Default: an unnamed Cisco SE speaking to a generic customer, with a disclosure that the voice is
    AI-generated. Alternatives: a named clearly fictional SE, or a scenario built around one fictional customer.
 
@@ -41,9 +44,11 @@ for a yes.
 
 5. **Story.** Do they already have an incident, workflow, or use case in mind? If yes, get the specifics (site,
    user, alert, what should happen). If no, the builder picks the strongest story the demo data supports, and they
-   approve it at the storyboard checkpoint. When you propose a story from `knowledge/` or an earlier job's notes,
-   say the date its card and menu names were last verified, and that the builder rechecks them live before it
-   promises a beat (L90).
+   approve it at the storyboard checkpoint. Either way the customer's situation comes from the environment's own
+   story (a vendor demo guide's persona, the demo data's company) or fits what the screens show: an example they
+   paste from a meeting or another customer is input for the angle, not the story. When you propose a story from
+   `knowledge/` or an earlier job's notes, say the date its card and menu names were last verified, and that the
+   builder rechecks them live before it promises a beat (L90).
 6. **Must show / must avoid.** Features that must appear, listed per product area, with a length ceiling for the
    whole video, and anything to keep out (unreleased features, a competitor, a product that is not connected in
    the demo). Ask whether anything may be added after the final. Settle the whole list now: each addition after
