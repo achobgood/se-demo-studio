@@ -46,7 +46,7 @@ live Chrome), `theme` (`light`, `dark`, or `null`), `guard` and `deny_click`
 | Rehearse a take (nothing recorded) | `TAG=rec node capture/dry.js <take> capture/takes/<script>.js` -> `MARK` lines and `capture/dry/<take>.json` |
 | Park a tab in a take's starting state (not recorded) | `node capture/park.js <name>` (states listed in its `PARK`) |
 | Probe an AI step before its take (off camera) | `node capture/probe.js <tag> 3 capture/probes/<name>.js` (exports `ask`, `ok`, optional `fail`, `wait`, `need`; prints a `RUN` line each and `GO` or `NO-GO`; logs every run in `logs/state_changes.md`) |
-| Record a take | `TAG=rec node capture/rec.js <take> capture/takes/<script>.js` (an earlier take of that name is kept as `<take>.1`, `.2`, ...; delete unused ones with `lib/clean.py rec`) |
+| Record a take | `TAG=rec node capture/rec.js <take> capture/takes/<script>.js` (an earlier take of that name is kept as `<take>.1`, `.2`, ...; delete unused ones with `lib/clean.py rec`; it sets the window to 1920x1200 first, and exits 1 with WINDOW RESIZED if the window changed size mid-take: record it again) |
 | Contact sheet of a take | `python3 lib/recsheet.py <take> 5 20 35 ... [--small]` (recording seconds) -> `review/sheet_<take>.jpg`; `--small` (`sheet_<take>_small.jpg`, 4 columns of 480x270) for routine checks, full size where text must be read |
 | Frame at a recording time | `python3 lib/frameat.py <take> <seconds>` |
 

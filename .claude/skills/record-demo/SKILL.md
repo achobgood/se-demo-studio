@@ -102,7 +102,7 @@ at the product happens in the job's own Chrome and the person signs in once.
 
 Before launching anything, run `scripts/find-notes.sh <product words>` from the studio root. It lists what
 earlier jobs learned and names which copy to start from. Copy the files this job will use (the platform map's main
-file, the `areas/` files for the products in scope, and ask routing) into `jobs/<slug>/research/prior/` and name
+file, the `areas/` files for the products and large pages in scope, and ask routing) into `jobs/<slug>/research/prior/` and name
 them in the researcher brief as a map; every fact in them is re-checked live (L90, L103). Answer the ask from the live product and official docs, not from local notes alone (L89). Send
 documentation research to the researcher from the start, split by question (L102). The `demo-explorer` agents
 belong to the builder, which gives them one shared brief built from `research/prior/`, one product each;

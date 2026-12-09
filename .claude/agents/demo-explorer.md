@@ -20,7 +20,7 @@ Every explorer in a job gets the same brief with its own product (L102). If `tab
 tell the builder.
 
 Before you open the browser, read the platform map in the job's `research/prior/` (if there is one): its main file
-and your product's file in `areas/`. Use it as a map of click paths, traps, and state-changing controls, and re-check every fact you rely on (L90).
+and the `areas/` file for your product and for any large page you will drive (Home, Inventory). Use it as a map of click paths, traps, and state-changing controls, and re-check every fact you rely on (L90).
 
 - Drive the browser only through `node capture/tab.js <your-tag> '<js>'` from the job folder. Keep any script file
   under `capture/explore/<your-tag>/`, never at a shared path another explorer may overwrite.

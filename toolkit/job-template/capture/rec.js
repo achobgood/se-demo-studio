@@ -6,6 +6,9 @@
 // Output: capture/rec/<take_name>/00000.jpg ... and log.json (frame times, pointer track, clicks, keys).
 // A retake never deletes the earlier take of that name: it is kept as capture/rec/<take_name>.1 (then .2, ...), so
 // pick the best and delete the rest with lib/clean.py (L125).
+// The screencast follows the real window's width, so a window narrower than 1920 crops the right of every frame: the
+// window is set to 1920x1200 before the take, and a take whose frames change width (the window was resized or snapped
+// mid-take) ends with WINDOW RESIZED and exit 1.
 // click(x, y, ms, { mark: 'name' }) and clickLoc(loc, ms, { mark: 'name' }) add a named mark at the moment of the press.
 // safeClick(role, name, ms, opts) clicks the one element with that role and exact name, and refuses when none or several
 // match. A click whose target is on job.json deny_click throws unless opts has allowDanger: true (L114).
@@ -22,6 +25,17 @@ const C = require('./cdp'); const fs = require('fs'); const path = require('path
   const dir = path.join(C.JOB, 'capture', 'rec', name); const DRY = process.env.DRY === '1';
   const { ctx } = await C.connect({ tag: process.env.TAG || 'rec' }); const page = await C.tagged(ctx, process.env.TAG || 'rec');
   await page.bringToFront().catch(() => {});
+  // set the window before the page is set up, so the 1920x1080 capture size applies to the final window
+  const ws = await page.context().newCDPSession(page);
+  const win = await ws.send('Browser.getWindowForTarget').catch(() => null);
+  if (win && (win.bounds.windowState === 'minimized' || win.bounds.width < 1920 || win.bounds.height < 1200)) {
+    if (win.bounds.windowState !== 'normal') await ws.send('Browser.setWindowBounds', { windowId: win.windowId, bounds: { windowState: 'normal' } }).catch(() => {});
+    await ws.send('Browser.setWindowBounds', { windowId: win.windowId, bounds: { width: 1920, height: 1200 } }).catch(() => {});
+    await C.sleep(800); const now = (await ws.send('Browser.getWindowForTarget').catch(() => win)).bounds;
+    if (now.width < 1920) { console.log(`take ${name} not started: the Chrome window is ${now.width} wide and could not be set to 1920 (a screen too narrow?); every frame would be cropped.`); process.exit(1); }
+    console.log(`window was ${win.bounds.width}x${win.bounds.height}, set to ${now.width}x${now.height}`);
+  }
+  await ws.detach().catch(() => {});
   const cdp = await C.setup(page);
   // never start a take on a sign-in page (checked before an earlier take of the same name is moved aside)
   const notSignedIn = await C.signInReason(page);
@@ -43,10 +57,14 @@ const C = require('./cdp'); const fs = require('fs'); const path = require('path
     C.status(`LOGIN NEEDED: take ${name} stopped and its raw frames deleted, a sign-in page appeared (${why}). Sign in off camera, then rerun.`); process.exit(3); };
   const dtext = async (n, o) => C.dtext(page, n, o);
   let cur = { x: 1700, y: 900 }; const log = { frames: [], cursor: [], marks: [] }; let t0 = null; let n = 0;
+  const widths = {}; // frame width in pixels -> count, read from the JPEG header
+  const jpegWidth = b => { for (let i = 2; i + 9 < b.length;) { if (b[i] !== 0xff) return 0; const m = b[i + 1];
+      if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return b.readUInt16BE(i + 7); i += 2 + b.readUInt16BE(i + 2); } return 0; };
   if (!DRY) cdp.on('Page.screencastFrame', async f => {
     if (aborted) return;
     const fn = String(n++).padStart(5, '0') + '.jpg';
-    fs.writeFileSync(path.join(dir, fn), Buffer.from(f.data, 'base64'));
+    const buf = Buffer.from(f.data, 'base64'); fs.writeFileSync(path.join(dir, fn), buf);
+    const w = jpegWidth(buf); widths[w] = (widths[w] || 0) + 1;
     log.frames.push({ f: fn, t: f.metadata.timestamp });
     try { await cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }); } catch (e) {}
   });
@@ -98,5 +116,9 @@ const C = require('./cdp'); const fs = require('fs'); const path = require('path
   else { console.log('MARK clock: recording seconds (mark t minus the first frame t in log.json, as lib/frameat.py)'); for (const m of named) console.log('MARK', (m.t - f0).toFixed(2), m.k); }
   console.log(name, 'frames', n, 'secs', ((Date.now() - t0) / 1000).toFixed(1));
   console.log('check it: python3 lib/recsheet.py', name, '5 15 30 45 60');
+  const fw = Object.keys(widths).map(Number).sort((a, b) => b - a);
+  if (fw.length > 1) { const narrow = fw.slice(1).reduce((k, w) => k + widths[w], 0);
+    console.log(`WINDOW RESIZED: ${narrow} of ${n} frames are narrower than the rest (${fw.slice(1).join(', ')} px against ${fw[0]} px): the Chrome window changed size during the take, so those frames are cropped. Leave the window alone and record the take again.`);
+    process.exit(1); }
   process.exit(0);
 })();

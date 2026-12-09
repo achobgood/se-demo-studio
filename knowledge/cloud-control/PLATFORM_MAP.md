@@ -10,11 +10,11 @@
 - **Identity and role:** the shared dCloud demo login (`sec_ops_user_NN` pattern). Read-only for configuration in
   Cloud Control and in the cross-launched products (Intersight role "demo-role-read-only"; Collaboration Control Hub
   "Read-only admin"; Workflows editor fields disabled on 2026-11-16) [verified 2026-12-06 unless dated].
-- **Layout:** this file covers navigation, the Cloud Control shell, and its own pages (Home with Assistant, Canvas
-  and Actions; Topology; Inventory; Licensing; Workflows; Identity; Admin Console; Data Fabric; Marketplace, Studio,
-  Token Management and the Apps). Each product opened from it has its own file in `areas/` (Meraki, Catalyst
-  Center, Intersight, Nexus Hyperfabric, Nexus Dashboard, ThousandEyes, Security, Splunk, Collaboration Control
-  Hub), and `INDEX.md` (written by `scripts/index-notes.sh`) lists every file with its size and sections.
+- **Layout:** this file covers navigation, the Cloud Control shell, and its own pages (Topology; Licensing;
+  Workflows; Identity; Admin Console; Data Fabric; Marketplace, Studio, Token Management and the Apps). Home and
+  Inventory, the two largest pages, have their own files in `areas/` (`home.md`, `inventory.md`), and so does each
+  product opened from it (Meraki, Catalyst Center, Intersight, Nexus Hyperfabric, Nexus Dashboard, ThousandEyes,
+  Security, Splunk, Collaboration Control Hub), and `INDEX.md` (written by `scripts/index-notes.sh`) lists every file with its size and sections.
 - **Source jobs** (job folders in the jobs copy; `scripts/find-notes.sh cloud control` lists them):
   `cloud-control-se-demo` (2026-09-24), `cloud-control-platform-research` (2026-10-01, 2026-10-02, 2026-11-16),
   `splunk-ccc-remediation` (2026-11-16), and `cloud-control-pitch` (2026-12-06 to 2026-12-08: twenty-five census
@@ -33,7 +33,7 @@ in the tenant and not found on that date; **hypothesis** = inferred, not checked
 storyboard depends on it (L90). Paths in backticks help you recognize where you are; get there by clicking the
 product's own menus (L88).
 
-### Changed since 2026-11-19 (each is detailed below)
+### Changed since 2026-11-19 (each is detailed below or in its `areas/` file)
 
 - Top bar contents; Home lost its "top 3 actions" cards; the Licensing top-bar button is gone.
 - Product menu adds Data Fabric, Marketplace, Studio, Token Management under Platform Services.
@@ -194,229 +194,8 @@ Earlier cross-launch readings, kept with their dates:
 
 ### Home (Assistant, Canvas, Actions)
 
-- **Assistant** (`/home/assistant`): greeting with the demo user's first name and "There are N new actions that
-  require review." with a **Review actions** button (it opens the newest action). N read 319 at 19:27, 115 at about
-  20:40, then 132 steadily from 21:34 to 21:53 (lab adds and auto-resolves actions; A3 closed). Reload to
-  a clean Assistant about 10 s (17 s once to a usable plus menu) [verified 2026-12-06]. **Changed:** the "top 3
-  actions" cards are gone (present 2026-09-24).
-  **2026-12-07:** the reduced-bar build shows "Here are your top 3 actions that require review." with three action
-  cards (e.g. OSPF peering loss on Bangalore-Campus-Edge2; "Splunk Alert"; Leaf2 interface utilization) and footer
-  "Assistant disclosures"; the other build shows "There are 152 new actions that require review." and "AI Assistant
-  disclosures" [verified 2026-12-07]. The cards open actions (an unopened one starts an analysis): never click them.
-- Left rail: "Expand Threads", "New thread" (pencil), "Canvas overview". Threads panel collapsed by default; its
-  titles stay in the page text [verified 2026-12-06].
-  **2026-12-07 evening:** the Threads panel was **open** in every Assistant frame (rc2); with it open the new-thread
-  link reads **"Create new"**, with it collapsed the pencil button reads "New thread". Collapsing it persists
-  between loads (rehearsal). Its titles include the demo login's full name and another user's login ID: collapse it
-  before any take [verified 2026-12-07]. "Ask anything" no longer shows on Home (rehearsal, 2026-12-08 00:0x);
-  the greeting with the demo login's first name read "Hey, <first name>." on 2026-12-08
-  [verified 2026-12-08, take sheets].
-- **Typing can scramble:** one question typed about 2 to 3 s after Create new came out rotated (the caret jumped);
-  it was caught before Send. Wait about 3 s after Create new, then check the composer text before sending
-  [verified 2026-12-07, rc2].
-- Composer: contenteditable `div[aria-label="Message to AI Assistant"]`, placeholder "Ask anything, / for prompts,
-  # for knowledge"; buttons "Prompts, knowledge, agents, and attachments" (plus), "Select response mode" (Default
-  or Reasoning, "Answers right away" / "For complex queries"; the choice sticks for the next thread), "Start
-  speech-to-text", "Send". Typing one character at a time with the selection collapsed to the end matched every
-  prompt exactly [verified 2026-12-06].
-- Plus menu: **Default** lists Prompts /, Knowledge bases #, Agents @, Workflows, Add image or file. **Reasoning**
-  lists Prompts, Knowledge bases, Agents, **Skills**, Add image or file (no Workflows, matching S5) [verified
-  2026-12-06]. Knowledge bases loaded (folders created by other users, some with personal-looking names); Skills
-  opens "No skills yet / Add a Markdown (.md) skill file" [verified 2026-12-06]. Prompts, Agents, Workflows lists
-  failed during the AI outage (see Agent probe results).
-  **2026-12-07 (Default):** **Prompts** loads: categories Health & Availability, Performance, Incidents, Anomalies &
-  Alerts, Topology, Security, Policy & Access, Discovery & Inventory, each with a product list and counts, 139
-  prompts in all (full list: the cloud-control-pitch job's first AI session report); "/" in the composer opens the same list;
-  no prompt names Splunk, the Inventory, or a cross-product question ("Splunk (2)" showed once at 10:23 and was gone
-  after a reload, A49). **Knowledge bases**: about 47 folders, many named after people: never open on camera.
-  **Agents** ("Cisco agents", checkboxes, "Show more"): Aidefense Assets, Aidefense Investigate, Aidefense Protect,
-  Collaboration Control Hub, Deep Network Model, firewall, Hyperfabric, intersight, Network Platform,
-  NexusDashboard, sdwan-routing, secure-access, Splunk, ThousandEyes, Workflows (15; no Inventory, Meraki or Catalyst
-  Center agent by name). The **@ picker** lists the same. **Workflows** shows four skeleton rows for about 50 s, then
-  "Could not load items. Try again." / Back (10:26:12, by 10:50:45, about 13:35:48) while every question answers
-  [verified 2026-12-07]. Reasoning-mode menu not re-read.
-  **The @ picker (rc2, 2026-12-07 22:43):** typing "@" opens "Cisco agents" (3 rows and "Show more", then 15). The
-  rows are **checkboxes and the picker stays open** for more picks; Escape closes it and leaves one chip per agent
-  under the composer ("Remove Network Platform Agent", "Remove ThousandEyes Agent"). Text typed after "@" does not
-  filter the list: it goes into the composer and the picker closes. While the picker is open the composer shows grey
-  ghost text (a suggested prompt): **never press Tab**. The chips stay in the composer after sending [verified
-  2026-12-07; recorded the same way 2026-12-08]. The mode menu items read "Default / Answers right away" and
-  "Reasoning / For complex queries" [verified 2026-12-07].
-- Suggested prompt chips rotate per load and **send on click** (state change). Seen 2026-12-06: "How is the
-  overall health of my Catalyst sites?", "List the 10 worst performing Catalyst SD-WAN sites in the last 24 hours",
-  "Are any switches out of sync in my Nexus Dashboard environments?", "List all fabrics in my Hyperfabric
-  organization.", "Are any Nexus Dashboard certificates expired or expiring soon?", "Which users and devices are
-  connected to Secure Access?", "Assess UCS compute health and alarms in Intersight.", "Which users had Secure
-  Access authentication failures in the past 24 hours?" [verified 2026-12-06].
-- **Answer anatomy:** "Analyzing...", "Response started", one row per agent with logo, live status line ("Calling
-  API getLicenseUsage") and a running time chip; then "Completed / N steps completed, N agents used, Ns", bullets,
-  tables, "Download <tool>_<id>.json" links, thumbs, copy, a "Context N / Clear context" bar, and a "Create Canvas"
-  button (state change). Some answers add generated cards [verified 2026-12-06].
-- **Clarifying-question card** (new since 2026-09): yellow bar "This question expires in 1m 48s. The assistant will
-  continue if no action is taken.", checkbox options, free-text box, Submit. Seen for Nexus Dashboard (six cluster
-  names) and licensing (product list). Ignored, it continues after about 2 minutes with a default; it does not
-  appear every time for the same prompt [verified 2026-12-06]. Name the product and site in the prompt to avoid it.
-  **2026-12-08:** a Reasoning question that names no site ("Which of my Catalyst switches have critical security
-  advisories?") raised a clarifying question in the recorded take; it went unanswered and expired, and the answer
-  followed. With the card's wait, the take had about 2 minutes 20 seconds of waiting, which the edit speeds up and
-  cuts [verified 2026-12-08]. On 2026-12-07 (10:28, 22:54) the same question answered in under 37
-  s wall, so no card held it then [likely].
-- The top-bar **Assistant** button opens an Assistant side panel on other pages (seen from Nexus Dashboard and
-  Inventory in an explorer's log, 21:55 and 22:03); its questions create shared threads like Home's [verified
-  2026-12-06, log only]. On `admin.webex.com` the same button opens Control Hub's own "Cisco AI Assistant" instead.
-- **Earlier Assistant readings:** "top 3 actions" cards, a Default or Reasoning mode picker, and a Threads panel
-  shared by all demo users; load 10 to 12 s [verified 2026-09-24]. The composer menu listed Prompts, Knowledge bases,
-  Agents, Workflows, and Add image or file [verified 2026-10-02]. The first typing attempt in the contenteditable
-  composer moved a trailing period to the start; collapsing the selection to the end before each character fixed
-  it [verified 2026-09-24].
-
-- **Canvas** (Home > Canvas sub-tab, about 9 s): Pinned canvases and Recent tables (Title, Last modified, Created
-  by, Participants, Actions); filter All canvases / My canvases / Shared with me; 198 boards at 21:35, all created by
-  the shared demo address; 10 rows per page; "Integrations" link (not opened); "+ New"; grid and list toggles
-  [verified 2026-12-06]. Row menu: Rename, Duplicate, Share, Pin or Unpin, Schedule a refresh. **No Delete** in the
-  row menu or the board menu [verified 2026-12-06].
-  **2026-12-07:** about 10 s to the list (`/home/canvas/boards`); 197 results at 12:49 with no Dec 6 board on pages 1
-  to 6, then 199 at 13:37 with a new 11:05 board no logged session made (A50); no search field; "Created by" shows
-  the shared login address and auto-names show the demo login's full name: **never film the Canvas list**
-  [verified 2026-12-07]. "+ New" opened a board in about 8 s; inside a board the top bar loses its Assistant
-  and Canvas buttons; four suggestion skeletons send on click. A Default answer worked (12:50:34, 32 s; the Meraki
-  health card). **View activity:** "Activity timeline" with one entry (the shared login
-  created the canvas); the card and question are not listed. **Load template:** "You don't have any saved templates
-  yet." (a template is a saved set of prompts the assistant re-runs). **Generate summary fails:** "Generating
-  report..." for about 55 s, then the toast **"Bad Gateway"**, no report (12:51:33, 13:00:13, 13:37:34) [verified
-  2026-12-07].
-  **2026-12-08 (Canvas re-check and takes, one question "What is the current health of the switch BLR-Access1 and
-  the access point CW9178I-AP1?"):**
-  - **From an action, the DTA error:** Collaborate in Canvas from the BLR-Access1 action, then that question on the
-    action's board: no clarifying question, and after about 4 minutes the reply was "Deep Network Model could not
-    complete its DTA call. Please retry.", saved in the shared action board's conversation. The same question on a
-    new board worked (29 s, a card) [verified 2026-12-08]. Ask on a new board.
-  - **A clarifying question asks for the Meraki organization:** on a new board the question raised a clarifying
-    question for the Meraki organization with PseudoCo + Bangalore pre-selected; Submit kept that choice and the
-    answer followed ("2 steps completed, 1 agents used, 29s"). In the chosen take the question appeared at 166 s and
-    the card was on the board from about 208 s [verified 2026-12-08].
-  - **No card on 1 of 3 runs:** of three new-board runs (the re-check and two takes), one gave a text answer in 28 s
-    with no card; the other two added the card "Device Health: BLR-Access1 & CW9178I-AP1". Probe off camera and
-    retake on a miss [verified 2026-12-08].
-  - **Generate summary, Bad Gateway 4 of 4:** on the re-check board "Generating report..." for about 55 s, then the
-    toast "Bad Gateway", no report: 4 failures in 4 tries across 2026-12-07 and 2026-12-08 [verified 2026-12-08].
-  - **Boards are renamed by the product:** after the answer a new board's "HH:MM MM/DD <demo user's full name>"
-    auto-name changed to a topic title: "Device Health Analysis", "Switch and Access Point Health Check", and "Device
-    Health Analysis (1)" for a second board with a title already used [verified 2026-12-08].
-  - Open a board: 12 to 15 s. Left conversation panel; right infinite board at 80% zoom; cards with a product or
-    agent tag, minimize, expand, "...", "Last refreshed". Right-hand dock (labels show on hover): Auto layout, Stack
-    cards, Add image, Add text annotation, Lock cards, Generate summary, View activity, Show minimap, Expand
-    [verified 2026-12-06]. Board menu: Load template, Edit template, Save as template, Rename, Auto-rename,
-    Duplicate, Pin canvas, Schedule a refresh, Clear canvas [verified 2026-12-06].
-  - "+ New" opens an empty board in under 3 s with "Canvas created successfully", **auto-named "HH:MM MM/DD <demo
-    user's full name>"** (rename before any take) [verified 2026-12-06].
-  - Canvas plus menu (Default): Prompts, Knowledge bases, Agents, **Workflows**, Add image or file [verified
-    2026-12-06]. **Changed:** no Workflows item on 2026-09-24.
-  - Saved board "Network Health Overview (1)" (pinned, Nov 4): Meraki-only cards (Network Overall Health with
-    Organization Health 93% "Good", 14 networks; Degraded Networks; Buenos Aires Access Policies; Top Clients by
-    Bandwidth) and a careful conversation ("This is my inference, not something the data confirms.") about port 6
-    on Buenos-Aires-MS130 blocked by an 802.1X policy with no RADIUS servers [verified 2026-12-06].
-  - Saved Reasoning board (Dec 4, a 7-day alert review): "3 steps completed, 2 agents used, 1m 54s"; SD-WAN
-    "rate-limited", Catalyst Center "no agent for it was available in this session", ThousandEyes data returned. Card
-    "7-Day Site Alert History Review" tagged **DeepAgent** under "Deep Reasoning": KPI tiles, yellow "Partial
-    review" banner, Recommended actions, Key evidence, **"Investigation limitations (3)"**, "Analysis status:
-    Partial" [verified 2026-12-06]. **Changed:** no "Investigation limitations" section was seen on 2026-09-24.
-  - A saved board from 2026-09-30 kept a ThousandEyes packet-loss card and an SD-WAN BFD card [verified 2026-10-02].
-  - **Earlier Canvas readings:** Share, cards grouped by type with product tags, a conversation panel, and a
-    toolbar with Auto layout, Add image, Add text annotation, Lock cards, Generate summary, View activity [verified
-    2026-09-24]. The 2026-09-30 board's cards were each marked "Added to canvas", with an activity timeline [verified
-    2026-10-02]. The canvas plus menu had no Workflows item in Default or Reasoning on 2026-09-24; the Workflows entry
-    in the Assistant composer menu is a different control: re-check both live before a story depends on starting a
-    workflow from a canvas [verified 2026-09-24].
-
-- **Actions** (Home > Actions sub-tab, about 10 s with the selected action): tabs **Open** (132 at 21:43; 319 at
-  about 19:45), **Resolved** (18,081 "Past 90 days" at 21:44, screenshot), **Dismissed** (3,153 at 21:44). The
-  builder read Resolved 7,138 and Dismissed 65 at about 19:45 (no screenshot found); see Evidence that is easy to
-  overstate [verified 2026-12-06]. **Clicking the Actions tab, any of the three tabs, a product filter, or a search
-  auto-selects the first row** (see Actions that change state). **So does "Reset all"** (it clears the search): at
-  22:48:52 on 2026-12-07 it selected a brand-new action and started its first-open analysis [verified 2026-12-07,
-  rc2]. Licensing's own "Reset all" clears only Licensing filters [verified 2026-12-07, rehearsal].
-  - **Filters** ("Filter actions"): Sort by Severity or Time; Severity Critical to Informational; **Product:
-    Catalyst Center, Intersight, Meraki, Nexus Dashboard, Nexus Hyperfabric, SD-WAN, Security, Splunk,
-    ThousandEyes**; Assigned to: Assigned to me, Unassigned, then raw user IDs and "Show 3369 more..." [verified
-    2026-12-06]. **Changed:** Catalyst Center and SD-WAN are new to the Product list (2026-09-24 had seven sources).
-  - **Product = ThousandEyes, Open: 1 result**, "Splunk Alert" (a ThousandEyes HTTP Server test alert with that
-    rule name, Low priority, 7:27 PM) [verified 2026-12-06].
-  - Search matches title and summary text: "Mexico" returned 20, led by Bangalore-titled multi-product actions
-    whose summaries mention a Mexico City AP ("32 devices across catalyst_center, sdwan, and meraki"; "41 devices
-    across catalyst_center, SD-WAN, Meraki and security") [verified 2026-12-06].
-  - **Action detail:** title, priority pill, time, Copy link, **Collaborate in Canvas**, Summary, "Related assets /
-    View all in Inventory", "Related alerts" table (Product, Title, Description, Tenant, First logged, Last updated,
-    Status; Tenant shows org numbers), the saved analysis, a composer with "Deep Network Model" and "Workflows"
-    chips [verified 2026-12-06]. No Assign, Resolve, or Dismiss for this login (docs: only Environment Admins assign,
-    S4; permissions govern resolve and dismiss, S7).
-  - **Strong saved analysis:** "Repeated interface down events on BLR-Access1 affecting AP connectivity" (Catalyst
-    Center, High; the lab rewrites its title and time, A12): 100 related Catalyst Center alerts
-    (Fi1/0/1 down, AP disconnects); Catalyst Center CLI evidence (port up/up, 43,008 interface resets, 0 CRC, PoE
-    15.4 W, access VLAN, portfast, bpduguard), an open Catalyst Center issue switch_port_flaps, an "Affected device /
-    port" table, four numbered recommendations [verified 2026-12-06].
-    **Regenerated since (A52):** on 2026-12-07 22:47 (rc2) the title read "Repeated Interface Down Events on
-    BLR-Access1 Affecting Access Point Connectivity" (High, "Today, 10:41 PM"): port **down/down (notconnect)**,
-    43,221 interface resets, 0 CRC, 1 input error, no PoE figure, open issues P1 infra_link_down and P3
-    switch_port_flaps, peer CW9178I-AP1, **five** recommendations. On 2026-12-08 (take sheet) it read "Repeated
-    Interface Down Events on BLR-Access1 Causing AP Disconnections" ("Today, 2:57 PM"): down/down (notconnect),
-    42,668 interface resets, 1 input error, 0 CRC; "The repeated AP outage was driven by physical/link/PoE
-    instability"; **four** numbered recommendations; related alerts all Catalyst Center 'Interface
-    "FiveGigabitEthernet1/0/1"' rows, Status Resolved. The switch is a C9300-48UN, not the C3850 pair in Inventory's
-    lifecycle card. The conversation ends with two failed follow-up turns that no logged session made ("Something
-    went wrong"): never scroll to the end on camera [verified 2026-12-07 and 2026-12-08]. Read it right before a
-    take and narrate only that reading.
-  - **Meraki briefing:** "Meraki assurance incident in Forde" (Low, 7:42 PM) shows a "Briefing" tagged meraki_rca:
-    "Trunk port VLAN allow list on Forde-C9350 excludes VLAN 14 used by the wireless SSID on Forde-CW9172-2", with
-    Impact and one recommended action "Update the VLAN settings" [verified 2026-12-06, screenshot].
-  - **Weak saved analysis:** "Repeated Access Point Connectivity and Interface Down Issues on BLR-Access1 Switch"
-    (Critical, Dec 3, Catalyst Center + SD-WAN + Meraki) holds only a Workflows Agent (Beta) analysis that "read only
-    the first part of the record" and "didn't query any product tools" [verified 2026-12-06].
-  - **Auto-resolved Meraki alert:** Resolved > "Unreachable device" (Meraki, High): related alert C9200-Access-1
-    first logged 8:49 PM, resolved 8:55 PM, "This action was resolved on Sunday, 12/6" [verified 2026-12-06,
-    screenshot]. Matches the docs line "Open and resolved Meraki alerts are now synchronized in Actions." [docs S7].
-  - **Failed saved analyses:** "Splunk Alert" and "Application performance degradation detected by ThousandEyes"
-    (Meraki, Buenos-Aires-Edge MX75, Dec 2; search returns two rows with that title) show only "Something went
-    wrong" with no Retry. At 19:58 the first read "Deep Network Model could not complete its DTA call. Please retry."
-    (A13, cause unknown) [verified 2026-12-06].
-  - Dismissed > "Hyperfabric - <device MAC>" (Critical, 9:40 PM) holds an analysis "Priority 1: BGP Peer Not
-    Established (rtp-hf-spine1)" [verified 2026-12-06].
-  - The Open list is mostly Nexus Dashboard (Leaf2 buffer drops, GPU utilization on SNG-AI1-Leaf1), Catalyst
-    Center (BLR-Access1), and Meraki (Forde) items, many created minutes earlier [verified 2026-12-06].
-  - **2026-12-07:** Open 156 at 12:53. The tab auto-selected "Meraki assurance incident in Forde" (12:53) and the
-    BLR-Access1 "Repeated Interface Down Events" action (13:02, its time moved 12:42 to 12:58 PM, A12); at 13:39 a
-    search typed while the list was still a skeleton selected only the searched action. **Follow-ups fail:** in
-    "Repeated Access Point Connectivity and Interface Down Issues on BLR-Access1 Switch" (Critical, December 3, 12:48
-    AM; a census explorer's 2026-12-06 follow-up is not saved in it), sends with the preselected chips Deep Network Model and
-    Workflows ended "Deep Network Model could not complete its DTA call. Please retry." / "Error / Internal Server
-    Error" at about 36 s (12:54:44, 13:03:19); saved turns then read "Something went wrong". With "Remove Deep Network
-    Model Agent" clicked (13:39:55) it answered in about 18 s with no completion line and declined: "I can't check
-    that. BLR-Access1 looks like a Catalyst-type switch, not a Meraki device, and the tools I have here only cover
-    Meraki and Security-Sdwan." The chip returns when the conversation reopens. An action conversation also appears
-    in Home Threads under an AI-written title [verified 2026-12-07].
-  - **2026-12-07 evening (rc1, rc2):** three brand-new Nexus Dashboard actions led Home's top-3 cards at 22:27, so
-    new unopened actions arrive constantly and the Actions tab click is riskier than before. Open 116, then 117 at
-    22:48. **No open action carries ThousandEyes evidence for Mexico City:** search "MEXICO-UPLINK" returned "No
-    matches found"; Product = ThousandEyes returned only "Splunk Alert" (saved "Something went wrong"); two
-    Meraki-sourced "Application performance degradation detected by ThousandEyes" rows (Dec 2) were not opened. The
-    action auto-selected by Reset all, "Unreachable device" (Meraki, C9200-Access-1, Mexico City switch, 10:48 PM),
-    failed its first-open analysis with "Deep Network Model could not complete its DTA call. Please retry." /
-    "Internal Server Error" by 22:49:29, with **no request blocking in that tab**, which weakens the A13 blocking
-    hypothesis; the failure is saved in the shared action [verified 2026-12-07].
-  - **Safe way in (used for the 2026-12-08 take):** click the Actions tab and type the search (for example
-    "BLR-Access1") at once, while the list is still loading, so only the searched action is selected (the 13:39
-    method); to change a search, type over it, never Reset all [verified 2026-12-07 and 2026-12-08]. Never click the
-    Home top-3 action cards.
-  - **Earlier Actions readings:** Source filter values Intersight, Meraki, Nexus Dashboard, Nexus Hyperfabric,
-    Security, Splunk, ThousandEyes; the Open list was mostly single-product ThousandEyes and Nexus Dashboard items,
-    and multi-product actions surfaced through search or filters; the action detail had Copy link and Collaborate in
-    Canvas, no Assign, Resolve, or Dismiss [verified 2026-09-24].
-
-- **Notifications** (bell, top right; no aria-label): panel in about 4.5 s, "114,229 total", "Today ... 102", "77
-  unread"; entries from Assistant (activity completed with errors), Nexus Hyperfabric (BGP peer, VLAN traffic
-  assertion), Meraki (Forde VLAN allow list; Mexico City access-policy port), ThousandEyes, Nexus Dashboard, Catalyst
-  Center, Splunk. One Meraki entry shows a raw Markdown link to a dashboard address. Opening the panel clears the red
-  dot for the shared login [verified 2026-12-06].
+Moved to `areas/home.md`: the Assistant, Canvas, Actions, and the notifications bell. The Assistant's agent probe
+results stay below under Agent probe results.
 
 ### Topology (top bar Topology, or product menu > Platform Services > Topology; `/topology`)
 
@@ -427,146 +206,7 @@ Earlier cross-launch readings, kept with their dates:
 
 ### Inventory (top bar Inventory; `/inventory`)
 
-- Load 2.6 to 10 s; insights view by default, table view by the top-right toggle (about 7 s) [verified 2026-12-06].
-- **Insights header:** "Status type" dropdown (Critical (5), Warning (0), Info (0)), "5 results", "Last analyzed 1
-  minute ago" [verified 2026-12-06]. The documented "AI Insights" status type with "Ask assistant" (S3) is not in
-  this build [absent 2026-12-06, two readings].
-- The table view is headed **"Assets"** (insights view "Insights"); since about 21:5x the five insight cards also
-  sit above the table in table view [verified 2026-12-06].
-- **Five Critical cards** (exact titles, 2026-12-06 about 19:30), each with source chips and "Show devices":
-
-| Card | Body | Show devices |
-|---|---|---|
-| Devices that don't pass quantum readiness assessments | "2 assets have Quantum Readiness assessment findings." | 2 Meraki Dashboard rows (an ISR4431 among them), last collected 11/15/2026 |
-| Devices affected by known Cisco security advisories | "105 assets with known Cisco security advisories (42 critical, 87 high, 16 medium)." Chips: 44 Nexus Dashboard, 38 Intersight, 20 Meraki Dashboard, 2 Catalyst Center, 1 Identity. At 21:56 and 22:09: "104 assets ... (41 critical, 87 high, 16 medium)" | 105 rows, Nexus leaves and spines first. The severity numbers overlap: of 103 distinct names (21:59), 24 have both critical and high chips, so the three numbers never add to the total (A2, closed both true). Read again at 23:00: 104 / 41, chips 43 Nexus Dashboard, 38 Intersight. Say "104 assets, 41 of them with critical advisories" only from a live reading |
-| Devices reported offline by their management source | "829 assets reported offline or unreachable ... (816 ThousandEyes, 5 Meraki Dashboard, 5 Security Cloud Control, 1 Collaboration Control Hub, 1 Nexus Hyperfabric, 1 Secure Access)" (829 again at 23:19) | Show devices (1.7 s) at 23:20: "1-30 of 827", lon-hf-leaf1 Major, Unreachable among them. The card's 829 and its own list's 827 differ a minute apart (A43, open): never narrate the offline count |
-| Active network anomalies need investigation | "147 assets affected." (146 at 19:44) | not opened |
-| Devices at or past software vulnerability and security support | "2 assets ... (EOVSS): 2 already past software support end, 0 with software support ending within 90 days." | BLR-C3850-Access1 and -Access2 (Catalyst Center) |
-
-- **Later readings of the same five cards:** 2026-12-07 22:27 (rc1) advisories "105 assets ... (42 critical, 84
-  high, 16 medium)", chips 44 Nexus Dashboard, 38 Intersight, 20 Meraki Dashboard, 2 Catalyst Center, 1 Identity;
-  offline 831; anomalies 149; EOVSS 2; donut 1,517. Rehearsal 23:39: anomalies 148, donut 1,521. 2026-12-08 take:
-  the same five chips [verified]. Titles unchanged since 2026-12-06.
-- **Offline list order changed (A54):** lon-hf-leaf1 was the first row of "Devices reported offline by their
-  management source" (rc1, 22:3x); from 23:42 on 2026-12-07 six Security Cloud Control firewalls (collected 10:48 PM)
-  sort above it and it is row 7, so a take scrolls the table to it [verified 2026-12-07, rehearsal].
-- "Show devices" switches the page to table view with the cards still above it [verified 2026-12-07, rehearsal].
-- **Changed:** the 2026-10-02 cards (non-compliant assets 40, stale telemetry 66, missing version tracking 40) are
-  gone, and there is no compliance card, column, or filter field [absent 2026-12-06].
-- "Show devices" filters the table in about 5.5 s and adds an "Insights: <card>" chip and an insight summary panel
-  with "Dismiss insight summary" (not clicked) [verified 2026-12-06].
-- Charts: "Asset class mix" (Observability Agent 948, Network Device 152, Compute Server 125, Processor 50, Network
-  Firewall 33; 23 classes) and "Cisco platform" donut "1,515 ASSETS" (ThousandEyes 948, Intersight 154, SDWAN 126,
-  Catalyst Center 82, Nexus Dashboard 76, Meraki Dashboard 52, Secure Access 28, Security Cloud Control 21,
-  Collaboration Control Hub 15, Nexus Hyperfabric 12, Identity 1) [verified 2026-12-06]. The donut read 1,516 at
-  21:56 and 22:09. It counts components (fans, power supplies, processors) as well as devices; the table counts
-  top-level assets with components nested under them, so 1,321 vs 1,516 are both true (A1, closed).
-  Narrate one number only. The chart's class names differ from the table's Class filter (chart "Network Device
-  152"; filter values Network Switch, Network Router, Network Access Point, Line Card, and so on, 40 values).
-- **Table view:** "Search with AI using natural language", Filters, Actions (holds only "Generate report"), two
-  chips "Show assets with critical security advisories" and "Show assets with high security risks". Columns Name,
-  Health, Reachability, Security Advisories ("C:7" "H:94" chips), Class, Site, Source, Metadata updated, Last
-  collected; 30 rows per page, **"1-30 of 1,320"** (1,321 at 21:57 and 22:09); rows with components expand
-  [verified 2026-12-06].
-- **Search box history:** focusing the search box shows **"Recent searches"** with "Clear history": earlier users'
-  and explorers' queries on the shared login (one is a licensed AP serial). No saved-search control. Keep the box
-  unfocused on camera and never click Clear history (other users' history) [verified 2026-12-06].
-- Health values seen: Healthy, Warning, Major, Critical, None, "Conflict Detected", "Non-Compliant". Nexus leaf
-  health changed within minutes (Major 19:31, Healthy 19:38) [verified 2026-12-06].
-- **Filter fields:** Asset Environment, Hostname, IP Address, Network Anomaly Status, Operating System and Version,
-  Owner, Reachability Status, Role, Software Version, Class, Last Day of Support, Model, Name, Realm, Realm Type,
-  Security Advisories, Serial, Site, Site Hierarchy, Site Type, Software End of Vulnerability/Security Support,
-  Source, Source Tenant, Topology Scope, Type. No Health or Compliance field [verified 2026-12-06].
-- **Source values:** Catalyst Center, Identity, Intersight, Meraki Dashboard, Nexus Dashboard, Nexus Hyperfabric,
-  Sdwan, Secure Access, Security Cloud Control, ThousandEyes, Webex. Source = Catalyst Center gives **15 rows**, all
-  Bangalore (BLR switches, four CW9178I APs, BLR-C9800-WLC, and "node-0") in about 6 s [verified 2026-12-06, again
-  22:03 and 22:14]. **node-0** is a Network Controller with no health, reachability, or site; model DN-SW-APL,
-  created in Cloud Control 10/30/2026. It is likely the Catalyst Center appliance itself (A17; the part
-  number reading is from memory, not a source), which is why Cloud Control shows 15 Bangalore assets and Catalyst
-  Center 14. Keep the blank row off camera. Collaboration Control Hub assets use the Source value "Webex".
-- **Asset drawer** (click a Name; 7.6 to 8.1 s at 19:3x, 1.1 to 1.8 s at 22:0x): network devices have tabs General,
-  Interfaces & ports, Asset Hierarchy; ThousandEyes agents, Security Cloud Control, Secure Access, Identity, Webex
-  and Hyperfabric assets have General and Asset Hierarchy only. **No "Issues" tab** on any of 11 drawers (S3
-  documents one) [absent 2026-12-06]; Overview
-  (Health, Reachability, Security Advisories), Asset information, Asset metadata, Topology preview (network devices;
-  off limits this job), footer "View in Topology" and "View in <product>" [verified 2026-12-06]. Opened from an AI
-  search, it adds "AI Match Explanation" with "Relevant Fields". Every drawer read lists **one Source**; none showed
-  several sources for one asset [absent in four drawers, 2026-12-06].
-  - **BLR-C3850-Access1.dev.pseudoco.com** (best drawer): WS-C3850-24P-E, Healthy, Reachable, "7 critical, 94 high";
-    Created in Cloud Control 9/17/2026, Updated 12/2/2026, **Last collected 31m ago**, **Source Catalyst Center**,
-    Source Tenant "PseudoCo + Bangalore.<org number>", Site Hierarchy Global/India/Bangalore, Last Day of Support
-    4/29/2027, **Software End of Vulnerability/Security Support 7/30/2021**, software 16.6.2. Interfaces & ports "33
-    reported ports, 3 Up, 30 Down". Asset Hierarchy 9 rows (stack ports, fans, power supply, uplink module). Its twin
-    -Access2 has the same values [verified 2026-12-06]. Re-read 2026-12-07 (rc1) and 2026-12-08 (take): Healthy,
-    Reachable, "7 critical, 94 high", EoVSS 7/30/2021, Source Catalyst Center. "Last collected" read "2h ago" at
-    22:28 just before the hourly sync landed, "1h ago" at 23:41, "8m ago" on the 2026-12-08 take: never narrate it
-    as fresh without reading it [verified].
-  - **Drawer sections (rehearsal, 2026-12-07 23:4x):** Overview, Asset information (collapsed by default; it holds
-    EoVSS, Source, Last collected, Source Tenant, serial and IP), Asset metadata, and **Topology preview, expanded by
-    default and collapsible** (the "Topology preview" button). **It re-expands on every drawer open**: collapse it
-    each time, and cut the frames before (for lon-hf-leaf1 it draws a fabric diagram). The footer buttons "View in
-    Topology" and "View in product" stay at the drawer bottom: never hover them [verified 2026-12-07].
-  - **sng-ai1-srv5** (Intersight): Health "Non-compliant" with no reason given, "2 high"; metadata includes a
-    real-looking street address and "Total Memory 2097152 GiB" (implausible) [verified 2026-12-06].
-  - **C9200-Access-1** (Meraki Dashboard): Site Mexico City, but metadata latitude and longitude point to
-    California [verified 2026-12-06].
-  - **SNG-AI1-Leaf3** (Nexus Dashboard): Critical, "1 critical", Realm SNG-ND-AI, "Hardware Conformance healthy,
-    Software Conformance healthy", vPC "Consistent Status false"; footer View in Topology only [verified 2026-12-06].
-  - **MexicoCity-Campus-Edge1 / Edge2**: SD-WAN Network Routers (C8200-1N-4T parts beneath, Site SITE_105, Warning,
-    Reachable), each with a **nested ThousandEyes Observability Agent of the same name** (Site "Mexico City, Mexico,
-    MX", Health "Conflict Detected"). Forde-C9300-1, -C9300-2, -C9350 appear twice: Meraki switch and ThousandEyes
-    agent [verified 2026-12-06]. That the agents run on those routers is a hypothesis (the nesting suggests it).
-- **Search with AI** (table view, typed, Enter): answers show "Results are AI-generated and may not be fully
-  accurate. Please verify critical information." and "N results found in X ms". Created no Assistant thread
-  [likely, 2026-12-06]. Results on 2026-12-06:
-
-| Query | Result | Time |
-|---|---|---|
-| non-compliant switches | 0 | 501 ms |
-| devices with critical security advisories | 44 | 2,022 ms |
-| switches in Bangalore | 9 (all Catalyst Center BLR switches) | 2,716 ms |
-| devices past end of software support | 2 (the BLR-C3850 pair) | 2,015 ms |
-| SNG-AI1-Leaf3 | 1 | 1,388 ms |
-| access points | 13 (CW9162/9164/9172 Meraki, CW9178I Catalyst Center) | 2,027 ms |
-| MexicoCity | 3 (two edge routers with nested agents, MexicoCity-Campus-HA firewall) | 1,531 ms |
-| licensed AP models or a licensed AP serial | 0 | about 2 s |
-
-  Docs say AI search needs queries "longer than three words" (S3); one-word and three-word queries worked tonight.
-  Keep on-camera queries at four or more words.
-  **2026-12-07 22:46 (rc2):** "Mexico City edge routers with ThousandEyes agents" returned "2 results found in
-  2998ms", "30 search matches in table": MexicoCity-Campus-Edge2 (auto-expanded, with its nested ThousandEyes
-  Observability Agent and 12 C8200 component rows, which push Edge1 below the fold: collapse it first) and
-  MexicoCity-Campus-Edge1. No MexicoCity-Campus-HA row this time; no Assistant thread saved (Threads list checked)
-  [verified 2026-12-07]. **2026-12-08:** the same query was sent four times for the take: one returned "2 results
-  found in 2666ms" with both edges and their agents, and at least one retake returned 0 results. The search is not
-  repeatable; keep the first good take [verified 2026-12-08, take sheet]. Each search may
-  land in the shared Recent searches list. The table and insights toggles have raw-key accessible names
-  (`inventory.tableView`, `inventory.insights.title`); the visible UI is English [verified 2026-12-07].
-- **No "Ask assistant" on Inventory cards or drawers**: hovered a card and searched every element, aria-label, and
-  title [absent 2026-12-06, two explorers]. Docs place it on AI Insights (S3), which is not in this build either.
-- The documented suggested search "Show assets with critical PSIRTS" (S3) is not there; only the two chips above
-  [absent 2026-12-06]. The chips were not clicked (they likely run AI search).
-- **"View in" targets per source** (captured at 21:5x to 22:0x with the new-tab call stubbed, so nothing opened;
-  whether each target signs in by itself is not verified):
-
-| Source | Drawer footer | Where the click would go |
-|---|---|---|
-| Catalyst Center | View in Topology, View in product | Meraki's crossLaunch address (organization, destination, device parameters); landed on a Meraki sign-in at 19:3x |
-| Meraki Dashboard | View in Topology, View in Meraki | the Meraki dashboard device page, with a sign-in token |
-| Intersight | View in Intersight | Intersight's external-launch address, with a sign-in token. Visited at 23:0x for sng-ai1-srv5: a new tab on the server's General page in 2.2 s, no sign-in |
-| Security Cloud Control | View in Security Cloud Control | `security.cisco.com` firewall devices, with a sign-in token |
-| Nexus Hyperfabric | View in Topology, View in Nexus Hyperfabric | Hyperfabric's login address with a token. Visited at 23:20 for lon-hf-leaf1: a new tab on the switch page in 6.2 s, no sign-in |
-| Identity (ise) | View in ISE | a Cloud Control page (`/identity/ise-monitoring/...`): stays inside Cloud Control, likely the safest one to film (not visited) |
-| Nexus Dashboard, SD-WAN | View in Topology only | none |
-| ThousandEyes, Secure Access, Webex, node-0 | none | none |
-
-  Every token-carrying address must stay off camera.
-- **Earlier Inventory readings:** insight cards for security advisories, active anomalies, non-compliant assets,
-  stale telemetry, missing version tracking, and management-source offline read 87, 78, 40, 66, 40, and 5 on
-  2026-10-02. "Search with AI using natural language" returned 12 Mexico City assets in about 5 s [verified
-  2026-09-24]. Opening "Non-Compliant Assets at Risk" filtered the table, but some rows read Partial or missing
-  rather than Non Compliant; the filter's meaning was not established [verified 2026-10-02]. Page load about 11 s
-  [verified 2026-09-24].
+Moved to `areas/inventory.md`: insight cards, table view, search, filters, the asset drawer, and "View in" targets.
 
 ### Licensing (product menu > Platform Services > Licensing; `/licensing`)
 
@@ -773,7 +413,8 @@ Earlier cross-launch readings, kept with their dates:
 
 ### Products
 
-Each product opened from Cloud Control has its own file in `areas/`: `meraki.md`, `catalyst-center.md`,
+Home and Inventory are in `areas/home.md` and `areas/inventory.md`. Each product opened from Cloud Control has its
+own file in `areas/`: `meraki.md`, `catalyst-center.md`,
 `intersight.md`, `nexus-hyperfabric.md`, `nexus-dashboard.md`, `thousandeyes.md`, `security.md`, `splunk.md`, and
 `collaboration-control-hub.md`. `INDEX.md` lists them with their sections.
 
