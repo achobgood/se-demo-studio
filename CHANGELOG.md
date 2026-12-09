@@ -73,6 +73,11 @@ that `scripts/setup.sh` prints.
   its copies of the sales-voice and numbers rules. Template: build/scenes.js (kind `mixed`) no longer draws a frame
   footer, lower third, or value- or close-card fine print even when story.js sets them; build/story.js (kind `job`)
   has an empty agenda note.
+- The per-role reading budget is removed (`scripts/reading-budget.sh`, `scripts/reading-budgets.json`, and its line in
+  `scripts/check-repo.sh`). It counted knowledge/ notes as if they were instructions, so every knowledge merge would
+  trip it, and its hand-kept list of what each role reads could drift from the instructions unnoticed. The guidance
+  words line stays as the size signal for instructions. Cloud Control knowledge is merged from cloud-control-pitch
+  (2026-12-08): the shell plus nine area files, three new (Catalyst Center, Nexus Hyperfabric, Security).
 
 ## 0.7.0 (2026-12-07)
 
