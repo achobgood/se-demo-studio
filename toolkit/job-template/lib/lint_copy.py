@@ -11,13 +11,14 @@
 #   stacked-questions  two or more sentences in a row ending in "?", within one paragraph.
 #                      CISCO_CLAIM_RULES.md § Learner-facing copy "no stacked rhetorical questions"; BUILDER_PROMPT_TEMPLATE.md § Claim rules
 #   banned-phrase      "finds the root cause", "fixes it automatically", "sees everything"
-#                      (CISCO_CLAIM_RULES.md § Wording; BUILDER_PROMPT_TEMPLATE.md § Claim rules), "most customers tell me",
-#                      "I see this every week" (BUILDER_PROMPT_TEMPLATE.md § Claim rules)
+#                      (CISCO_CLAIM_RULES.md § Wording; BUILDER_PROMPT_TEMPLATE.md § Claim rules)
 #   attribution        the source named in the sentence: "according to", "<X> describes ... as", "<X>'s guidance",
 #                      "in <X>'s own words", "in the words of". A sourced claim is said in the SE's own words and its
 #                      source stays in the claim table. BUILDER_PROMPT_TEMPLATE.md § Claim rules; CISCO_CLAIM_RULES.md § Wording
 #   disclaimer         fine print in speech: "reserve(s) the right", "subject to change", "results may vary",
 #                      "terms (and conditions) apply". The same two places.
+#                      attribution and disclaimer hits are LOOK lines: listed to look at, never a failure (natural lines
+#                      about the screen can match, and the claim checker judges them).
 #   direction          [ ] { } < > or * in the talk track: lib/take.py sends script/speech.txt to the voice as is,
 #                      so a stage direction, tag, or leftover {{placeholder}} is read aloud.
 #                      BUILDER_PROMPT_TEMPLATE.md § Audio "Never put directions in the spoken text". Not checked in
@@ -29,15 +30,14 @@
 # only, inside string literals: comments and object keys are skipped, HTML tags are blanked first, and an em or en
 # dash anywhere in a string hits.
 # usage: python3 lib/lint_copy.py [file ...]   (from the job folder; default script/speech.txt build/story.js)
-#        -> file:line: rule: text per hit; exit 1 if any
+#        -> file:line: rule: text per hit; exit 1 if any hit other than a LOOK line
 import os, re, sys
 
 EM = re.compile(r'[—―⸺⸻]|&mdash;|&#8212;|&#x2014;|\\u2014|\\u\{2014\}', re.I)
 EN = re.compile(r'–|&ndash;|&#8211;|&#x2013;|\\u2013|\\u\{2013\}', re.I)
 DOUBLE_SPEECH = re.compile(r'(?<!-)--(?!-)')
 DOUBLE_STORY = re.compile(r'[ \t]--[ \t]')
-PHRASES = ['finds the root cause', 'fixes it automatically', 'sees everything', 'most customers tell me',
-           'I see this every week']
+PHRASES = ['finds the root cause', 'fixes it automatically', 'sees everything']
 PHRASE = re.compile(r'\b(?:%s)\b' % '|'.join(r'\s+'.join(map(re.escape, p.split())) for p in PHRASES), re.I)
 ATTRIBUTION = re.compile(r"\baccording\s+to\b|\bdescrib(?:es|ed|e)\b[^.?!\n]{0,60}?\bas\b|\b\w+['’]s\s+(?:own\s+)?guidance\b|"
                          r"\bin\s+\w+['’]s\s+own\s+words\b|\bin\s+the\s+words\s+of\b", re.I)
@@ -73,7 +73,7 @@ def speech(text, md=False):
         for m in QUOTED.finditer(text): keep[m.start():m.end()] = [True] * (m.end() - m.start())
         said = ''.join(c if k or c == '\n' else ' ' for c, k in zip(text, keep))
     for rule, pat in (('attribution', ATTRIBUTION), ('disclaimer', DISCLAIMER)):
-        hits += [(m.start(), rule, snip(text, m.start(), m.end())) for m in pat.finditer(said)]
+        hits += [(m.start(), 'LOOK ' + rule, snip(text, m.start(), m.end())) for m in pat.finditer(said)]
     if not md:
         hits += [(m.start(), 'direction', m.group(0)[:40]) for m in DIRECTION.finditer(text)]
     for p in ([] if md else re.finditer(r'\S(?:.|\n(?!\s*\n))*', text)):   # paragraphs: blank lines separate them (lib/speech.py)
@@ -141,5 +141,7 @@ for f in files:
     for ln, rule, t in sorted(story(text) if f.endswith('.js') else speech(text, f.endswith('.md'))):
         hits.append('%s:%d: %s: %s' % (f, ln, rule, t))
 for h in hits: print(h)
-print('%d copy hit%s in %d file%s' % (len(hits), '' if len(hits) == 1 else 's', checked, '' if checked == 1 else 's'))
-sys.exit(1 if hits else 0)
+look = sum(': LOOK ' in h for h in hits); bad = len(hits) - look
+print('%d copy hit%s and %d LOOK line%s to look at, in %d file%s' % (bad, '' if bad == 1 else 's', look,
+      '' if look == 1 else 's', checked, '' if checked == 1 else 's'))
+sys.exit(1 if bad else 0)

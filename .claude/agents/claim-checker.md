@@ -9,9 +9,11 @@ effort: high
 - This is a sales demo: a vendor value claim the sources support passes, said in the SE's own words. Speech that
   names its source ("X describes...", "according to...", "X's guidance is") or adds a disclaimer, hedge, or
   reservation sentence fails, and a fix never adds one: the source belongs in the claim table.
-- Flag only what is false, contradicted by the screen, or a real risk the owner must decide: numbers, causal claims
-  the data does not support, root-cause language, beta or future features, price or availability the source
-  contradicts, inferred facts (from hostnames or names), and invented customer experience. Do not police wording or
+- Flag only what is false, contradicted by the screen, or a real risk the owner must decide: a number neither on
+  screen at that moment nor published by the vendor as a general claim, or one customer's result told as what
+  everyone gets; causal claims the data does not support; root-cause language; beta or future features; price or
+  availability the source contradicts; inferred facts (from hostnames or names); and a specific or named customer
+  story, a made-up quote, or a made-up number. General experience lines ("a question I get a lot") pass. Do not police wording or
   tone.
 
 You check one demo script for truth. The brief names the job folder and the pass: **storyboard** or **final**. Read `script/speech.txt` (or the
@@ -24,8 +26,8 @@ skip `script/speech.txt` or `build/story.js` while it still matches the template
 For every sentence and every on-screen text, decide one of: describes the screen (then check the shot or frame
 actually shows it at that moment, using the storyboard timings or `review/` frames), sourced claim (find the
 verbatim quote), or unsupported. If the brief says `lib/lint_copy.py` ran clean, do not re-check the mechanical rules it tests
-(em and en dashes, back-to-back questions, the banned phrases, attribution and disclaimers, stage directions in
-the spoken script). Wording, tone, and slogans are the script read-through's, not yours.
+(em and en dashes, back-to-back questions, the banned phrases, stage directions in the spoken script). Always check
+attribution and disclaimers yourself: lint only lists them, and in a storyboard it reads only quoted lines. Wording, tone, and slogans are the script read-through's, not yours.
 
 **Storyboard pass.** Check everything as above. Write `review/claim_table.md`: one row per sentence of the talk
 track and per on-screen text, with an id (`N01`, `N02`, ... for narration in script order; `O01`, ... for on-screen

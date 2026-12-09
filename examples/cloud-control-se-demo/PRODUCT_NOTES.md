@@ -7,7 +7,6 @@ The newer platform map and ask routing for this product are in `knowledge/cloud-
 
 ## Claim rules
 
-- Keep the UI footer "Assistant can make mistakes. Verify responses." legible at least once.
 - Workflows cannot run inside a Reasoning investigation ("AI Canvas workflows are available in Default mode.
   They are not supported in Reasoning mode.").
 - Contested, keep out of narration: whether one connected product is enough to start. Say "start with the Cisco

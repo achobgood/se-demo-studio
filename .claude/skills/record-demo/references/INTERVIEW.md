@@ -87,11 +87,12 @@ for a yes.
 10. **Branding and distribution.** Internal draft, or intended for customers: always ask, there is no default (L112).
     Write their answer in INTERVIEW.md for the builder prompt. Remind them that nothing
     here is brand, legal, or SME reviewed, and that customer-facing use is their decision after review.
-11. **Voice.** Default "a calm, assured, technical demo voice, not a marketing voice". Ask whether they want their
+11. **Voice.** Default "a warm, personable SE talking to one customer, not a narrator or a marketing voice". Ask whether they want their
     own HeyGen voice clone instead (SETUP.md, "HeyGen voice clone"). Any preference on gender, accent, or pace.
     Product names that are often mispronounced.
 12. **Budget and time.** OpenRouter spend cap for the job (default $15; the 5-minute Cloud Control demo spent
-    $2.66) and the time limit (default 4 hours). When they need it by.
+    $2.66) and the time limit: ask, with no default (the 5-minute Cloud Control demo took about 4 hours; a longer video
+    takes longer). When they need it by.
 
 ## Round 4: sources (only if not obvious)
 

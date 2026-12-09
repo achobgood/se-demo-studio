@@ -38,10 +38,11 @@ product.
   automatically", or "sees everything". People review and approve changes, within their permissions.
 - Platforms that sit on top of product consoles do not replace them. Each product stays the authority for its
   own domain unless Cisco says otherwise.
-- No metrics. Cisco figures in blogs are usually one customer's anecdote or a hypothetical ("a four-hour incident
-  into a forty-minute one" is a hypothetical). Demo data counts are not claims.
-- Next step: generally available wording, such as "Learn more at cisco.com" or "talk with your Cisco account
-  team". Not "request access" unless the source says so.
+- Numbers: one on screen at that moment, or a figure Cisco publishes as a general claim (sourced in the claim
+  table). Never an invented number, and never one customer's result or a hypothetical ("a four-hour incident into a
+  forty-minute one") told as what everyone gets (L137).
+- Next step: the owner's next step from the interview, in generally available wording, such as "talk with your
+  Cisco account team". Not "request access" unless the source says so.
 
 
 

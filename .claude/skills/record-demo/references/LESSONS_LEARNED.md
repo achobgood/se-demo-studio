@@ -36,7 +36,8 @@ L5. **Every sentence about the screen must match what is visible at that moment*
 L6. **Paraphrase is not a quote.** Claim tables must carry verbatim source text. A paraphrased Cisco sentence
     presented as Cisco's words was caught and removed.
 L7. **Do not infer facts from names** ("data center router" from a hostname). Say only what the UI states.
-L8. **Counts in demo data are not claims.** Do not narrate them.
+L8. **Counts in demo data are not claims.** Do not narrate them. Changed by L137: a number on screen at that
+    moment may be said.
 L9. **An AI product's agents can be unavailable on the day.** In one session only one of eight product agents
     answered in Default mode; others returned "tools are not available". The Webex job's call-quality agent
     errored on four different prompts. Probe every agent you plan to show, build only on what answers, and
@@ -579,3 +580,9 @@ L136. **Only the title card discloses.** The template also put a frame footer, a
     close-card fine print, an "Illustrative" line on every motion scene, "Sped up" chips, and a player-page line on
     screen. The owner kept only the title card and said of the labels: "they are't important to disclose. They are
     OBVIOUS" (studio pass, 2026-12-09). Add no other on-screen disclosure unless the owner asks for one.
+L137. **Sales voice, owner's answers (2026-12-09).** Asked by the hardcoded-rules advisor: numbers, "Screen + vendor
+    figures" (a number on screen at that moment, or one the vendor publishes as a general claim; never invented,
+    never one customer's result as everyone's); experience lines, "General lines yes, stories no"; still pictures,
+    "Remove that concept as a defect entirely. a 5-10 second pause is fine if there is relevant talking."; the
+    runtime ceiling, "Ask me each job". With "There should be no guidance for word count as an overall rule because
+    every video could be a different length", the speaking rate comes from the job's own voice, not a fixed number.

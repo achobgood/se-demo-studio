@@ -282,7 +282,6 @@ plainly what the screen shows instead.
 - A catalog listing, a "Validated" badge, or an "Added" badge is not a configured integration or a working
   action.
 - A Studio-reported build result (for example "61 passing tests") is the product's claim, not a check we ran.
-- Keep the AI footer "Assistant can make mistakes. Verify responses." legible at least once [verified 2026-09-24].
 - Contested, keep out of narration: whether one connected product is enough to start. Say "start with the Cisco
   products you already run" and "every product you connect adds context".
 - Leave out, or keep on screen with its label: the Workflows agent (beta), Agent Studio, Cloud Control Studio

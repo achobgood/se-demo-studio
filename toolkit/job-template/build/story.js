@@ -41,7 +41,7 @@ const STORY = {
     from: S0('close') - 0.6,
     heading: 'Product name',
     sub: 'One plain line',
-    cta: 'Learn more at <b style="color:#fff;font-weight:600">cisco.com</b>',
+    cta: 'The next step from the interview',          // the owner's next step, not a generic link
     cta_at: S0('close') + 1.0,
   },
 };

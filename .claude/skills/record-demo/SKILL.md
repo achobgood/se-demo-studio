@@ -172,7 +172,7 @@ decision back; check the rough cut; give the final report.
 - references/STAGE_ENGINE.md: the stage engine's helpers, palette, sound, and render commands for motion segments;
   MOTION.md says when to read it.
 - references/LESSONS_LEARNED.md: the history behind each rule's (L7) citation; not required reading.
-- references/CISCO_CLAIM_RULES.md: sourcing, wording, and branding for Cisco products.
+- references/CISCO_CLAIM_RULES.md: sourcing and wording for Cisco products.
 - references/MODELS.md: which OpenRouter models worked.
 - references/AI_CALLER.md: a live phone call placed and held by ChatGPT voice mode, no human on the line.
 - examples/cloud-control-se-demo/ (studio root): a finished 5-minute demo, end to end.

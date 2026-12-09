@@ -5,7 +5,7 @@
 // In apps with single sign-on, do not load a page here: the load can pass through the sign-in page and the guard
 // ends the take. Park the tab with capture/park.js and start with an atStart check instead (PIPELINE.md, L49).
 // Size the take to the draft narration: the clicks and waits between two cue words must fit the time those words
-// take to say (about 0.4 s a word to start). Longer waits only where the edit speeds them up and says so.
+// take to say (at the chosen voice's speed). Longer waits only where the edit speeds them up.
 module.exports = async ({ page, C, mv, click, clickLoc, type, typed, wheel, mark, sleep, dtext }) => {
   await page.goto(C.CFG.app_url, { waitUntil: 'domcontentloaded' });
   await sleep(6000);                                   // let the page settle; this stretch is trimmed in the edit

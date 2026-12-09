@@ -30,8 +30,8 @@ claim in it must be true. Production value should be professional. Please spend 
 
 Audience: {{WHO WATCHES}}. The SE speaks to {{WHO THE SE ADDRESSES, default: the customer the demo is for, as "you",
 even when the real audience is judges or peers}}. After watching, they should understand {{WHAT THEY SHOULD
-UNDERSTAND}} and want to {{NEXT STEP FOR THE AUDIENCE}}. Tone: {{TONE, default: a calm, confident SE on a screen
-share; warm, conversational, specific; never an announcer, never hype}}.
+UNDERSTAND}} and want to {{NEXT STEP FOR THE AUDIENCE}}. Tone: {{TONE, default: a warm, personable SE on a screen
+share, talking to one customer; conversational, specific; never an announcer, never hype}}.
 
 ## Owner decisions from the interview
 
@@ -259,13 +259,13 @@ chose, then steps 2 to 5.
   timing claims), then cut to the real screen that backs it up (L92). Use one anywhere else only where it clearly
   makes the demo clearer, never as decoration (see Visual style).
 - **Pace.** The cursor moves with purpose, questions are typed on screen, answers arrive, and the SE lets a key screen
-  sit long enough to read, with a slow push-in or cursor motion: a picture that holds still for more than about 3 s is
-  a defect (`lib/fit_report.py` prints STILL). Speed up long waits; any duration stated as fact comes from the system's own
+  sit long enough to read; a hold of 5 to 10 s is fine while the SE talks about what is on it. Speed up long waits; any duration stated as fact comes from the system's own
   timestamps (L51). Never show polling or an idle screen waiting for an off-screen event; show something that follows the
   narration, then cut to the result (L50).
 - **Customer questions.** {{NUMBER, default two or three}} natural moments where the SE answers the question a
   customer would ask at that point, for example {{EXAMPLE QUESTIONS FROM THE INTERVIEW}}. Answer only from the
-  sources. Phrase them as "A fair question here is...", never as a recounted conversation with a real customer.
+  sources. Raise each in the SE's own words, a different
+  lead-in each time, never as a recounted conversation with a real customer.
 - **Disclosure.** The title card says plainly that this is a virtual SE demo with an AI-generated voice,
   recorded in {{ENVIRONMENT, e.g. a Cisco dCloud demo environment}} with fictional data. The SE is {{PERSONA,
   default: unnamed, with no face, avatar, photo, or name}}. If the owner performs live actions, do not call all
@@ -319,7 +319,7 @@ chose, then steps 2 to 5.
    Before you write it, run `python3 lib/census_check.py` (it must exit 0; L109) and `python3 lib/storyboard_check.py`
    (it must exit 0; `lib/status.py` refuses STORYBOARD READY until it does; L123), then
    run `python3 lib/lint_copy.py research/STORYBOARD.md` from the job folder and fix its hits in the talk track and
-   on-screen text (when it exits 0, add "lib/lint_copy.py ran clean" to the brief), then
+   on-screen text, and look at its LOOK lines (when it exits 0, add "lib/lint_copy.py ran clean" to the brief), then
    run the `claim-checker` agent (brief: the job folder and "storyboard pass") on the draft talk track and on-screen
    text, fix what it finds, and put its summary in the file (L77); it writes `review/claim_table.md`, which the final
    pass starts from.
@@ -338,15 +338,14 @@ chose, then steps 2 to 5.
 
 ## Suggested structure (adapt it if a better one emerges)
 
-{{STRUCTURE: a numbered list of chapters with rough durations summing to the target length. Default for a 5-minute
-demo: 1 Open (20 s) title card and disclosure, the SE says who they are and what they'll show; 2 The situation
-(30 s), the customer's problem as the screens will show it, and the plan, one agenda card at most; 3 The starting
-point (25 s); 4 The core workflow (60 to 90 s) on real footage; 5 The AI or deep-dive moment (60 s); 6 The owning
-product or detail view (25 s); 7 Acting on it and handing off (40 s); 8 Value and close (30 s).}}
+{{STRUCTURE: a numbered list of chapters with rough durations summing to the asked length, set from that length and
+the story. Default arc: open (title card, the SE says who they are and what they'll show); the customer's problem as
+the screens will show it, and the plan, one agenda card at most; follow it through the product on real footage; act
+on it and hand off; value and close. The close card's call to action is the owner's next step
+from the interview, not a generic link.}}
 
-At a conversational pace, target roughly 140 to 165 spoken words per minute of runtime (the 5-minute Cloud Control demo used about 820 words), with room for typing,
-loading, and quiet reading beats. Runtime: at least {{LENGTH_MINUTES}} minutes, a floor and not a ceiling to trim
-under; {{RUNTIME CEILING, default: at most 10 percent over the target}}. When a cut or a shorter story drops the
+Leave room for typing, loading, and quiet reading beats. Runtime: at least {{LENGTH_MINUTES}} minutes, a floor and not
+a ceiling to trim under; {{RUNTIME CEILING FROM THE INTERVIEW, or no ceiling if the owner gave none}}. When a cut or a shorter story drops the
 shot list below the floor, fill it with recorded footage that serves the story (a beat from the census or
 STORY_CANDIDATES.md, a closer look at a screen already in it), then propose new recordings to the owner; never pad
 with a frozen screen or slower speech (L132).
@@ -361,13 +360,14 @@ to a customer; these rules keep it true, not cautious.
 - Everything spoken is said by the SE delivering the demo, in their own words, sourced claims included. The source
   stays in the claim table, never in the sentence: no "X describes...", "according to...", "X's guidance is", "in X's
   own words". No disclaimers, hedges, fine print, or reservation sentences in speech ("we reserve the right",
-  "subject to change"). `lib/lint_copy.py` flags these (L129).
+  "subject to change"). `lib/lint_copy.py` lists these to look at (L129).
 - What the demo visibly does on screen is shown, not claimed. The SE may describe what is happening in the
   footage; any general statement about what the product does for every customer needs a source.
-- No numbers by
-  default: published figures are usually anecdotes, hypotheticals, or internal counts. Do not narrate counts in
-  demo data (L8). Say only what the UI states; never infer a fact from a name or hostname (L7).
-- No invented SE experience: never "most customers tell me", "I see this every week", or a customer story.
+- Numbers: say a number that is on screen at that moment, or a figure the vendor publishes as a general claim (in
+  the claim table). Never an invented number, and never one customer's result told as what everyone gets (L8,
+  L137). Say only what the UI states; never infer a fact from a name or hostname (L7).
+- General experience lines are fine ("a question I get a lot", "this is usually where teams get stuck"); never a
+  specific or named customer story, a made-up quote, or a made-up number (L137).
 - AI helps investigate; people decide. Say "helps find the cause", never "finds the root cause", and never claim
   autonomous fixing or that it sees everything. 
 - When two products' data does not line up (different sites, days, or start times), say what each one shows and
@@ -378,7 +378,8 @@ to a customer; these rules keep it true, not cautious.
   ("included with eligible subscriptions"), never "free". No end-card fine print unless the owner asks.
 {{GUARDRAILS FROM research/PRODUCT_UNDERSTANDING.md section "Must not claim", e.g. product names
 to keep distinct, overclaims to avoid. For Cisco products also apply references/CISCO_CLAIM_RULES.md.}}
-- Branding: {{BRANDING DECISION, if the owner gave one; otherwise leave this line out}}.
+- Branding: {{BRANDING, default: a Cisco demo; the title, agenda, value, and close cards may use the Cisco logo and
+  brand look}}.
 
 - Copy: no em dashes in narration or on-screen text. No slogan stacks, no "not X but Y" lines, no stacked
   rhetorical questions. One memorable line is fine; several in a row is not. On-screen text must not repeat the
@@ -460,7 +461,8 @@ This file continues `PROMPT.md` and `PROMPT_STORYBOARD.md` in this folder, and e
   too (L39). Record beats in story order: opening an item can auto-run an analysis, post notifications, or show up
   in another view, so a later take may not find the state an earlier one saw (L19). Just before final takes, probe
   every AI step the story films with `capture/probe.js` (at least three runs off camera, in your own tag; each run is
-  logged as a state change) and record its take only on GO. Give each retake of an AI take its own name (`rec.js`
+  logged as a state change; set its `wait` from the answer time in `research/AGENT_PROBE.md` plus a margin) and
+  record its take only on GO (most runs OK). Give each retake of an AI take its own name (`rec.js`
   replaces a take of the same name), and pick the best afterwards (L125).
 {{OPTIONAL, only when the owner performs live actions during takes:
 - Owner actions: {{LIVE ACTIONS BY THE OWNER during takes, each with exact steps}}. When a take reaches
@@ -484,13 +486,20 @@ This file continues `PROMPT.md` and `PROMPT_STORYBOARD.md` in this folder, and e
 - Write the final talk track from the recorded takes: live AI answers change run to run, so the
   storyboard's lines are a draft (L4).
 - Before voicing, fit the words to the footage and hear the script as a whole. Give each segment in
-  `script/segments.json` the takes it plays over ("takes"), run `python3 lib/word_budget.py` (a take runs to its end
-  mark, not its last frame) and fit every OVER (L133), then run `python3 lib/lint_copy.py`. Then one read-through by
-  a fresh subagent (model `claude-opus-5-5`) given only `script/speech.txt`, one line per paragraph on what the
-  screen shows, the Audience line, and `examples/cloud-control-se-demo/speech.txt` (studio root) as the bar. It
-  answers, quoting lines: does the SE talk to "you" throughout, react instead of reading labels, follow one thread
-  from the plan to the handoff, and avoid repeats, device IDs read aloud, slogans or mirrored lines, and a recap-list
-  close? It writes `review/read_through.md`; fix once and voice, with no second read-through (L35, L134).
+  `script/segments.json` the takes it plays over ("takes"), audition the voice (below), and run
+  `python3 lib/word_budget.py --voice audio/audition/<chosen>.wav --text <the text it read>` (it measures that voice's
+  speed; a take runs to its end mark, not its last frame). Fit every segment it fails, words more than 10 s past the
+  footage (L133); a shorter OVER is a hold while the SE talks. Run `python3 lib/lint_copy.py` and look at what it
+  lists. Then one read-through by a fresh subagent (model `claude-opus-5-5`) given only `script/speech.txt`, one
+  line per paragraph on what the screen shows, the Audience line, and `examples/cloud-control-se-demo/speech.txt`
+  (studio root) as the bar, to judge against its qualities, never its wording. It answers, quoting lines: is the
+  plan said up front; is a gap set up early and paid off later; does the SE talk to "you" throughout, react like a
+  person at the moments that matter instead of reading labels, and follow one thread; is the close a real handoff
+  with a next step; and are there repeats, device IDs read aloud, slogans or mirrored lines, a recap-list close, or
+  phrases shared with the example? Last, it quotes every line a real SE would not say out loud to a customer, and
+  says why. It writes `review/read_through.md`. Fix once and voice. Only if it finds the script fails as a whole (no
+  thread, talks about the customer, reads like copy), rewrite and give one more fresh read; never more than two
+  (L35, L134).
 - Voice: the SE should sound like a person talking over a screen share, not a narrator reading copy. Audition
   voices on a short paragraph first (`lib/take.py ... --dir audio/audition --text <file>`), then record several
   full takes of the talk track across the best two or three. Have an audio-capable model score them for
@@ -523,7 +532,7 @@ the claim list, the state-change log, and the mix. Send it to a model different 
 script, and a different one again for round 2 (see references/MODELS.md). Ask each reviewer: does this feel like a
 real SE running a real demo (pace, naturalness, words matching the screen, could a customer follow it), and is
 every claim supported? Also check timing drift, legibility, visual consistency, and redaction misses. In addition,
-run `python3 lib/lint_copy.py` from the job folder and fix what it prints (when it exits 0, add "lib/lint_copy.py ran
+run `python3 lib/lint_copy.py` from the job folder and fix its hits (LOOK lines are to look at; when it exits 0, add "lib/lint_copy.py ran
 clean" to the brief), then run the `claim-checker` agent (brief: the job folder and "final pass") over the final talk track and on-screen text;
 it starts from `review/claim_table.md` and re-checks only new or changed text, screen descriptions against the
 rendered video's frames in the review package, and rows whose source changed. Verify each finding before acting

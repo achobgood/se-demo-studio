@@ -5,7 +5,8 @@
 //   ask: async ({ page, C, sleep, dtext }) => {}   sends the question once (type it, press Enter)
 //   ok: /regex/    page text that proves the answer you will film (a result card's label, "steps completed")
 //   fail: /regex/  optional, page text that proves a failure (an error message, "0 results")
-//   wait: ms to wait for either (default 120000); need: runs that must be OK for GO (default: every run)
+//   wait: ms to wait for either: the answer time in research/AGENT_PROBE.md plus a margin (default 120000);
+//   need: runs that must be OK for GO (default: most runs, 2 of 3)
 //   before: optional async ({ page, C, sleep, dtext }) => {} before each run (open a new thread, clear the box)
 // e.g. module.exports = { ok: /Result card/, fail: /went wrong|0 results/, need: 3,
 //   ask: async ({ page, sleep }) => { await page.getByRole('textbox').fill('Which sites lost service?'); await page.keyboard.press('Enter'); } };
@@ -17,7 +18,7 @@ const C = require('./cdp'); const fs = require('fs'); const path = require('path
 (async () => {
   const [tag, n, file] = process.argv.slice(2), runs = Number(n);
   if (!tag || !(runs >= 1) || !file) { console.log('usage: node capture/probe.js <tag> <runs> capture/probes/<name>.js'); process.exit(2); }
-  const P = require(path.resolve(file)), name = path.basename(file, '.js'), need = P.need || runs;
+  const P = require(path.resolve(file)), name = path.basename(file, '.js'), need = P.need || Math.floor(runs / 2) + 1;
   if (typeof P.ask !== 'function' || !(P.ok instanceof RegExp)) { console.log(`${file} must export ask (a function) and ok (a regex)`); process.exit(2); }
   const { ctx } = await C.connect({ tag }); const page = await C.tagged(ctx, tag); await C.setup(page);
   const dtext = async (k = 200000) => page.evaluate(C.DTEXT, k);

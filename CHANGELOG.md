@@ -43,6 +43,23 @@ that `scripts/setup.sh` prints.
   review, no "Deliberately not said" list, and no "done is not approved" rule. The interview still asks internal or
   for customers and says nothing is reviewed (question 10); the answer goes to INTERVIEW.md. The example job no
   longer has card fine print, a footer, a lower third, or "Sped up" chips; its RAMPS entries are plain notes.
+- Hardcoded-rules review (advisor report in reviews/, owner answers in L137), with the owner's rule to prefer removing
+  a check over adding a step. Fit checks no longer cut the talk: `lib/fit_report.py` drops STILL; `lib/word_budget.py`
+  takes the speaking rate from the job's chosen voice (`--voice <audition wav> --text <its text>`, or `--wps`), with
+  no fixed default, and fails only when words run more than 10 s past the footage (a shorter OVER is a note); the
+  140 to 165 words a minute, "about 820 words", and "0.4 s a word" lines are gone. Sales voice in all five places
+  (builder prompt, CISCO_CLAIM_RULES.md, claim checker, copy check, L8): numbers on screen or published by the vendor
+  may be said; general experience lines pass, made-up stories do not; no fixed "A fair question here is" lead-in.
+  `lib/lint_copy.py` lists attribution and disclaimer hits as LOOK lines that never fail, and the claim checker
+  always checks both itself. The read-through asks the bar's own questions plus "every line a real SE would not
+  say", judges against the example's qualities, never its wording, and allows one more read only after a full
+  rewrite. One-video numbers removed: chapter seconds (an arc instead), the 10% ceiling (asked each job), the 4-hour
+  default (asked each job); `capture/probe.js` GO needs most runs (2 of 3) and its wait comes from AGENT_PROBE.md;
+  the close card's call to action is the owner's next step. Owner answers: the test run has no footer, lower third,
+  or close fine print; cards may use Cisco branding by default; the "AI can make mistakes" footer rule is out of the
+  Cloud Control notes (knowledge/ and the example); the default voice brief is warm and personable. Template files
+  changed (kind `template`): lib/fit_report.py, word_budget.py, lint_copy.py, capture/probe.js; build/story.js and
+  capture/takes/example_take.js comments (kind `job`).
 
 ## 0.7.0 (2026-12-07)
 
