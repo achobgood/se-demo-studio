@@ -41,7 +41,8 @@ that `scripts/setup.sh` prints.
   one, but nothing is shown on screen. Guidance: no "AI can make mistakes" footer rule, no "Proposed, not a shipping
   product" line, no branding default or CISCO_CLAIM_RULES.md § Branding, no README line about legal, brand, or SME
   review, no "Deliberately not said" list, and no "done is not approved" rule. The interview still asks internal or
-  for customers and says nothing is reviewed (question 10); the answer goes to INTERVIEW.md. The example job no
+  for customers (question 10), no longer adds that nothing is reviewed, and the answer goes to INTERVIEW.md and the
+  prompt. The example job no
   longer has card fine print, a footer, a lower third, or "Sped up" chips; its RAMPS entries are plain notes.
 - Hardcoded-rules review (advisor report in reviews/, owner answers in L137), with the owner's rule to prefer removing
   a check over adding a step. Fit checks no longer cut the talk: `lib/fit_report.py` drops STILL; `lib/word_budget.py`

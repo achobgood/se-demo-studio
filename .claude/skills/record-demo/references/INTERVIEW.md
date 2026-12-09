@@ -84,8 +84,7 @@ for a yes.
    it shows as a caller. Treat this answer as a starting scope: the storyboard lists the exact identifiers that will
    be visible, and they confirm the blur list against that (scope often narrows once they see it).
 10. **Branding and distribution.** Internal draft, or intended for customers: always ask, there is no default (L112).
-    Write their answer in INTERVIEW.md and in the prompt's Owner decisions and Branding line. Remind them that nothing
-    here is brand, legal, or SME reviewed, and that customer-facing use is their decision after review.
+    Write their answer in INTERVIEW.md and in the prompt's Owner decisions and Branding line.
 11. **Voice.** Default "a warm, personable SE talking to one customer, not a narrator or a marketing voice". Ask whether they want their
     own HeyGen voice clone instead (SETUP.md, "HeyGen voice clone"). Any preference on gender, accent, or pace.
     Product names that are often mispronounced.
