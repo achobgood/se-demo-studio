@@ -269,9 +269,8 @@ chose, then steps 2 to 5.
 - **Disclosure.** The title card says plainly that this is a virtual SE demo with an AI-generated voice,
   recorded in {{ENVIRONMENT, e.g. a Cisco dCloud demo environment}} with fictional data. The SE is {{PERSONA,
   default: unnamed, with no face, avatar, photo, or name}}. If the owner performs live actions, do not call all
-  the data fictional: say the company, its customers, and the story data are fictional (L59). The SE may say once,
-  in the greeting, that the company is fictional. Nothing else on screen, in speech, or on the player page
-  discloses unless the owner asks (L136).
+  the data fictional: say the company, its customers, and the story data are fictional (L59). Introducing the
+  demo company as fictional once, in the greeting, is story setup, not a disclaimer. Nothing else on screen, in speech, or on the player page discloses unless the owner asks (L136).
 - **Sound.** Music only under the title and the close. Sound effects only for the recorded clicks and
   keystrokes and for motion segment elements that set `sfx`, all kept subtle and well under the voice.
 
@@ -463,8 +462,7 @@ This file continues `PROMPT.md` and `PROMPT_STORYBOARD.md` in this folder, and e
   too (L39). Record beats in story order: opening an item can auto-run an analysis, post notifications, or show up
   in another view, so a later take may not find the state an earlier one saw (L19). Just before final takes, probe
   every typed AI step the story films off camera with `capture/probe.js` (PIPELINE.md § 1. Browser) and record its
-  take only on GO; an owner's call is checked by the rehearsal. Give each retake of a take that cannot be repeated
-  freely (an AI answer, an owner action, a live call) its own name: `rec.js` replaces a take of the same name (L125).
+  take only on GO; an owner's call is checked by the rehearsal (L125).
 {{OPTIONAL, only when the owner performs live actions during takes:
 - Owner actions: {{LIVE ACTIONS BY THE OWNER during takes, each with exact steps}}. When a take reaches
   one, print "OWNER ACTION NEEDED:" with the exact steps and when to do each ("wait until it says X, then press

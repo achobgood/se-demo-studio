@@ -11,8 +11,7 @@ that `scripts/setup.sh` prints.
   Builder prompt § From exploration to storyboard, steps 4 and 5.
 - Edit and late changes (L124 to L128, the 2026-12-08 retro pass): the storyboard asks keep, shorten, or cut per
   chapter, and the interview asks about the opening apart from motion inside the demo; `capture/probe.js` sends an
-  AI question several times off camera and prints GO or NO-GO before its take, each run logged; each retake of an AI
-  take gets its own name; the blur list is confirmed before the first redaction box; a late motion segment gets a
+  AI question several times off camera and prints GO or NO-GO before its take, each run logged; the blur list is confirmed before the first redaction box; a late motion segment gets a
   second builder with a file split and a handoff file (SUPERVISING.md); takes park next to the filmed state.
 - Cue words: `W()` in `lib/timeline.py` and `build/engine.js` matches a word the speech-to-text split in two or
   three; `lib/fit_report.py` prints every cue with its sentence and flags MOVED against `build/cue_map.json`;
@@ -63,12 +62,14 @@ that `scripts/setup.sh` prints.
   capture/takes/example_take.js comments (kind `job`).
 - Release review (a blind test on brightline-utility-wxcc and a fresh review of L124 to L137): L126, L128, L130,
   L131, and L132 fold into L58, L43, L129, L1, and L92; L50, L51, L84, and L92 lose their on-screen label advice
-  (L136). The builder prompt's Disclosure bullet says nothing else discloses, and the SE may say once that the company
-  is fictional; a number that measures or promises something is a claim, story data such as a ZIP code is not; any
-  take that cannot be repeated freely gets a new name on a retake; the read-through judges against "What makes this a
+  (L136); L84's fix is now the talk track: say what a do-nothing workflow really does, or leave it out. The builder
+  prompt's Disclosure bullet says nothing else discloses, and introducing the demo company as fictional once in the
+  greeting is story setup, not a disclaimer; a number that measures or promises something is a claim, story data such
+  as a ZIP code is not; `capture/rec.js` (kind `template`) never deletes an earlier take of the same name, it keeps it
+  as `<take>.1`, `.2` (L125), so no naming rule is needed; the read-through judges against "What makes this a
   demo, not an ad"; the opening is asked at the interview, not again at the storyboard; the word budget reruns for
-  the winning voice; the addressee slot has no default. A late motion builder gets its own launch line and
-  `MOTION_BRIEF.md` (SUPERVISING.md). The subsession rule moves from SKILL.md to CLAUDE.md. CISCO_CLAIM_RULES.md drops
+  the winning voice; the addressee slot has no default. A late motion builder gets its own launch line and a
+  short `MOTION_BRIEF.md` (SUPERVISING.md). L137 names its source, the hardcoded-rules review after cloud-control-pitch. The subsession rule moves from SKILL.md to CLAUDE.md. CISCO_CLAIM_RULES.md drops
   its copies of the sales-voice and numbers rules. Template: build/scenes.js (kind `mixed`) no longer draws a frame
   footer, lower third, or value- or close-card fine print even when story.js sets them; build/story.js (kind `job`)
   has an empty agenda note.

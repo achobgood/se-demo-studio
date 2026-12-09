@@ -87,17 +87,14 @@ hold for a retry; killing the runner yourself can reset that change between caus
 ## A second builder for a late motion segment
 
 When the owner asks for a motion segment (often an opening) after the edit has started, launch a second builder for
-it and let the first keep cutting (L127). Do not reuse the job's LAUNCH.txt: its line runs the whole job. Write
-`jobs/<slug>/<folder>/MOTION_BRIEF.md` and `jobs/<slug>/<folder>/LAUNCH.txt` (the folder is the motion builder's
-own, for example `intro/`), the launch line being:
+it and let the first keep cutting (L127). Give it its own folder (for example `intro/`) with a `MOTION_BRIEF.md` and
+a `LAUNCH.txt` whose line is
 `Read jobs/<slug>/<folder>/MOTION_BRIEF.md in full and execute it. You build one motion segment only; do not run the steps in PROMPT.md and do not use the job's Chrome.`
-Launch it as in Launch step 2 with that prompt file, and rename the node `Motion builder: <slug>`. The brief holds:
-the owner's request in their words (record it in `research/OWNER_DECISIONS.md` too); that every rule in PROMPT.md and
-PROMPT_STORYBOARD.md still holds; every step of MOTION.md § Order of work; the file split below; that its concept card
-and signature stills go to the owner with "OWNER DECISION NEEDED:" and it builds only after their approval is in
-`research/OWNER_DECISIONS.md` (MOTION.md step 5); and that the text after each of its status markers starts with
-"Motion builder:", since both builders write to the same `STATUS.md`. Before it starts, append the main builder's
-half of the split to `ORCHESTRATOR_NOTES.md` and nudge the main builder (it confirms the note with the owner, L120).
+(the job's own LAUNCH.txt would run the whole job), and launch it as in Launch step 2. The brief holds the owner's
+request in their words; that the rules in PROMPT.md and PROMPT_STORYBOARD.md hold and it follows MOTION.md § Order
+of work, approval step included; the file split below; and that each of its `STATUS.md` lines starts with "Motion
+builder:". Before it starts, put the main builder's half of the split in `ORCHESTRATOR_NOTES.md` and nudge the main
+builder (it confirms the note with the owner, L120).
 The file split: the motion builder owns `build/stages.js`, `build/sketch.js`, and its own folder (for example `intro/`), and renders
 only with `--sketch`; the main builder owns `build/story.js`, `build/edit.py`, `script/`, `audio/`, and every render
 of the cut. The motion builder's handoff file, in its folder, holds the exact lines to paste (the new paragraph, its

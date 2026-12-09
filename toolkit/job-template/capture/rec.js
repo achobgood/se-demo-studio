@@ -4,6 +4,8 @@
 // capture/rec/<take_name>/ is left alone; marks and clicks go to capture/dry/<take_name>.json (seconds from the run start).
 // The take script exports: async ({ page, C, mv, click, clickLoc, safeClick, type, typed, wheel, mark, sleep, cdp, dtext }) => {}
 // Output: capture/rec/<take_name>/00000.jpg ... and log.json (frame times, pointer track, clicks, keys).
+// A retake never deletes the earlier take of that name: it is kept as capture/rec/<take_name>.1 (then .2, ...), so
+// pick the best and delete the rest with lib/clean.py (L125).
 // click(x, y, ms, { mark: 'name' }) and clickLoc(loc, ms, { mark: 'name' }) add a named mark at the moment of the press.
 // safeClick(role, name, ms, opts) clicks the one element with that role and exact name, and refuses when none or several
 // match. A click whose target is on job.json deny_click throws unless opts has allowDanger: true (L114).
@@ -21,11 +23,17 @@ const C = require('./cdp'); const fs = require('fs'); const path = require('path
   const { ctx } = await C.connect({ tag: process.env.TAG || 'rec' }); const page = await C.tagged(ctx, process.env.TAG || 'rec');
   await page.bringToFront().catch(() => {});
   const cdp = await C.setup(page);
-  // never start a take on a sign-in page (checked before an earlier take of the same name is replaced)
+  // never start a take on a sign-in page (checked before an earlier take of the same name is moved aside)
   const notSignedIn = await C.signInReason(page);
   if (notSignedIn) { C.status(`LOGIN NEEDED: take ${name} not started, the page looks like a sign-in page (${notSignedIn}). Sign in off camera, then rerun.`); process.exit(2); }
   if (C.CFG.guard && process.env.GUARD !== 'off') await guardWrites(page, { settle: 0 });
-  if (!DRY) { fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); }
+  if (!DRY) {
+    if (fs.existsSync(dir) && fs.readdirSync(dir).length) {
+      let n = 1; while (fs.existsSync(`${dir}.${n}`)) n++; fs.renameSync(dir, `${dir}.${n}`);
+      console.log(`kept the earlier take as capture/rec/${name}.${n}; when you have picked, delete the unused one: python3 lib/clean.py rec ${name}.${n}`);
+    } else fs.rmSync(dir, { recursive: true, force: true });
+    fs.mkdirSync(dir, { recursive: true });
+  }
   // if a sign-in page appears mid-take: stop, delete this take's raw frames, log the deletion, and exit (a dry run deletes nothing)
   let aborted = false;
   const guard = async () => { if (aborted) return; const why = await C.signInReason(page); if (!why || aborted) return; aborted = true;

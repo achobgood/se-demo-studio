@@ -358,8 +358,8 @@ L83. **Break the customer's ask into links and mark each one before exploring sc
 L84. **Open the steps before trusting a workflow's name.** Demo catalogs contain validated, well-described
     "remediation" workflows whose steps are wait timers with no target: a storyboard, not enforcement. Another
     workflow's "quarantine" step only stored a variable. Before building a story on any automation, open two or
-    three of its action steps and read the step type and target, and check its run history. Never narrate one as
-    enforcement.
+    three of its action steps and read the step type and target, and check its run history. Never film or narrate
+    one as if it acts: say what its steps really do, or leave it out.
 L85. **Search the product's marketplace for verified items before calling a capability undemonstrable.** The only
     real, documented example of the pattern the customer asked about was an uninstalled, vendor-verified item in the
     product's exchange. Its details page carried the request body, the outcomes, the release path, and the limits,
@@ -580,8 +580,8 @@ L136. **Only the title card discloses.** The template also put a frame footer, a
     print, an "Illustrative" line on every motion scene, "Sped up" chips, and a player-page line on screen. The owner
     kept only the title card and said of the labels: "they are't important to disclose. They are OBVIOUS"
     (cloud-control-pitch studio pass, 2026-12-09).
-L137. **Sales voice, owner's answers (cloud-control-pitch studio pass, 2026-12-09).** Asked by the hardcoded-rules
-    advisor: numbers, "Screen + vendor figures"; experience lines, "General lines yes, stories no"; still pictures,
+L137. **Sales voice, owner's answers.** Example (the hardcoded-rules review after cloud-control-pitch, 2026-12-09),
+    the owner's answers to the advisor: numbers, "Screen + vendor figures"; experience lines, "General lines yes, stories no"; still pictures,
     "Remove that concept as a defect entirely. a 5-10 second pause is fine if there is relevant talking."; the
     runtime ceiling, "Ask me each job"; word count, "There should be no guidance for word count as an overall rule
     because every video could be a different length", so the speaking rate comes from the job's own voice.
