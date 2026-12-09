@@ -3,7 +3,7 @@
 What changed in each studio version, newest first. Your version is in the `VERSION` file and on the first line
 that `scripts/setup.sh` prints.
 
-## Unreleased
+## 0.8.1 (2026-12-09)
 
 - `capture/rec.js` sets the Chrome window to 1920x1200 before a take (a narrower window cropped the right of every
   frame), and a take whose frames change width because the window was resized mid-take ends with WINDOW RESIZED and
