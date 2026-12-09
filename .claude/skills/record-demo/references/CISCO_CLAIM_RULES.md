@@ -23,10 +23,6 @@ product.
 
 ## Wording
 
-- A sales demo makes Cisco's value and marketing claims. The SE delivers the demo, so every spoken line is in the
-  SE's own words; keep each claim's source in the claim table, never in the sentence ("Cisco describes...",
-  "according to Cisco", "Cisco's guidance is"). No disclaimers, hedges, fine print, or reservation sentences in
-  speech.
 - Product names exactly as Cisco writes them, and keep similar products distinct (Cisco Cloud Control is not
   Cisco Security Cloud Control).
 - Licensing and price: one plain sentence that keeps the source's qualifier, never "free" and never "for every
@@ -38,9 +34,8 @@ product.
   automatically", or "sees everything". People review and approve changes, within their permissions.
 - Platforms that sit on top of product consoles do not replace them. Each product stays the authority for its
   own domain unless Cisco says otherwise.
-- Numbers: one on screen at that moment, or a figure Cisco publishes as a general claim (sourced in the claim
-  table). Never an invented number, and never one customer's result or a hypothetical ("a four-hour incident into a
-  forty-minute one") told as what everyone gets (L137).
+- Numbers: a Cisco blog figure is often one customer's result or a hypothetical ("a four-hour incident into a
+  forty-minute one"); never say it as what everyone gets (L137).
 - Next step: the owner's next step from the interview, in generally available wording, such as "talk with your
   Cisco account team". Not "request access" unless the source says so.
 

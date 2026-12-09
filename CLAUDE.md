@@ -8,7 +8,8 @@ This folder is a studio for recording narrated virtual SE product demos from a l
 - Start sessions from this folder: the studio's agents in `.claude/agents` only register here.
 - Run on Opus 5.5 at high effort (`claude-opus-5-5`, set in `.claude/settings.json`). If the session is on
   another model or effort, ask the person to run `/model claude-opus-5-5` and `/effort high` before continuing.
-  Subagents and NodeTerm sessions use the same exact model id, never the `opus` alias.
+  Subagents and NodeTerm sessions use the same exact model id, never the `opus` alias. Work handed to a
+  "subsession" or "session" runs as a separate NodeTerm session, never an in-process subagent (L135).
 - Never read `.env`, never ask for or print the OpenRouter key, and never type or store passwords, codes,
   cookies, or tokens for the person. Never record or screenshot a sign-in page.
 - Demo environments with fictional data only (dCloud, a lab, or the person's own sandbox). Never a customer's

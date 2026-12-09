@@ -18,7 +18,9 @@ has no lesson here.
 
 L1. **One story the data supports end to end beats a feature tour.** Pick one incident (one site, one user, one
     call) and prove it exists before storyboarding. Check it again right before recording: instant demos reset,
-    and scheduled demo workflows can re-trigger or change the data between takes.
+    and scheduled demo workflows can re-trigger or change the data between takes. The customer's situation must fit
+    the footage too. Example (cloud-control-pitch, 2026-12-09): the story was copied from an unrelated meeting
+    example and did not match the screens.
 L2. **Demo tenants inject faults on a schedule.** The Cloud Control demo ran an "AP-Reboot" workflow every two
     hours "to trigger device unrechability events", plus a switch power-cycle workflow. The incident you film may
     be synthetic. Never narrate a root cause the data does not show, and prefer historical, fixed records over
@@ -146,7 +148,8 @@ L42. **Allowed state changes are named one by one.** "No administration" blocked
 L43. **Other people's content shares the environment.** Other customers' and projects' records and test objects sat
     beside the demo data. Filter or search every list before it is visible, open records by direct link, and avoid
     list pages that cannot be filtered. Blur the owner's own identifiers too, such as their phone number shown as a
-    caller.
+    caller. Park next to the filmed state, not on the way to it. Example (cloud-control-pitch, 2026-12-08): every
+    take of one flow recorded a list of other users' items and creator addresses before the part that was used.
 L44. **Map surfaces and identities before recording.** An admin console and an operator app needed one identity
     that covered both; the operator app allowed one session at a time, so it had to be signed out elsewhere; one
     surface opened in a new tab. Before each take, check every surface is ready: signed in, stray dialogs closed
@@ -174,12 +177,11 @@ L50. **Never show polling or idle waiting.** A first cut showed a list's refresh
     voice described the owner's live action. The person running that job: "That doesn't show well in a demo". While an event happens off
     screen, show something meaningful that follows the narration (for example walk the path the event takes in the
     configuration), then cut to the result already present, starting at the first frame where it is listed. The
-    same goes for an empty screen waiting for something to arrive: cut it to a short beat. Keep labeled speed-ups
-    for on-screen progress worth watching, such as an answer being generated.
-L51. **A speed-up label describes the footage, not the event.** "Sped up · the call took about 80 seconds" was the
-    length of the sped-up footage, waiting included; the system's own timestamps showed the call lasted about 45
-    seconds. Name what was compressed ("about 80 seconds of waiting"), and take any duration stated as a fact from
-    the system's own timestamps.
+    same goes for an empty screen waiting for something to arrive: cut it to a short beat. Keep speed-ups for
+    on-screen progress worth watching, such as an answer being generated.
+L51. **A duration stated as fact comes from the system's own timestamps.** A speed-up label read "the call took
+    about 80 seconds", the length of the sped-up footage with waiting included; the system's own timestamps showed
+    the call lasted about 45 seconds. Changed by L136: no speed-up labels.
 L55. **A paragraph's last word can be cut off.** Speech-to-text put a paragraph's last word into the gap after it,
     so the voice cut dropped "queue" while the caption kept it. `lib/build_voice.py` now ends with an edge check that
     prints `EDGE MISMATCH <segment>` when a segment's first or last aligned word differs from its script paragraph;
@@ -199,7 +201,9 @@ L57. **Edit keys fail quietly** (with L28). `W(word, seg)` takes the first match
 L58. **Keep redaction as data, and confirm its scope with a concrete list.** The owner narrowed the scope three times,
     ending at "Only blur caller numbers". Regions kept in `build/edit.py` REDACT and applied by `lib/redact.py` made
     each change a one-minute rerun. After exploration, show the owner the exact items that will be visible on screen
-    and ask which to blur, rather than asking in the abstract.
+    and ask which to blur, rather than asking in the abstract. The approved list can go stale by the edit: confirm it
+    again before measuring the first box. Example (cloud-control-pitch, 2026-12-08): hours of scroll-tracked boxes,
+    then "we don't need to blur".
 L60. **Shell small print.** `ffmpeg` inside a `while read` loop eats the loop's input unless it has `-nostdin` (the
     toolkit's `run_ff` now passes it). The command safety check blocks `rm` after a `cd` or with a glob: use absolute
     paths without globs, and write re-runs to a fresh folder instead of clearing one. macOS has no `timeout` command;
@@ -354,8 +358,8 @@ L83. **Break the customer's ask into links and mark each one before exploring sc
 L84. **Open the steps before trusting a workflow's name.** Demo catalogs contain validated, well-described
     "remediation" workflows whose steps are wait timers with no target: a storyboard, not enforcement. Another
     workflow's "quarantine" step only stored a variable. Before building a story on any automation, open two or
-    three of its action steps and read the step type and target, and check its run history. Say "illustrative" on
-    screen for anything that is a storyboard.
+    three of its action steps and read the step type and target, and check its run history. Never narrate one as
+    enforcement.
 L85. **Search the product's marketplace for verified items before calling a capability undemonstrable.** The only
     real, documented example of the pattern the customer asked about was an uninstalled, vendor-verified item in the
     product's exchange. Its details page carried the request body, the outcomes, the release path, and the limits,
@@ -391,9 +395,10 @@ L91. **Know the studio's own tools before proposing a format.** The session prop
     PIPELINE.md, and the setup output before proposing any deliverable.
 L92. **Cover what cannot be shown; do not shrink the video to fit.** The session proposed 25 seconds, then 90; the
     owner wanted the full 5 minutes, with motion graphics and on-screen text standing in for the parts the
-    environment could not demonstrate. Keep the default length and bridge each missing step with an abstract
-    motion-graphics scene (now built as a stage, MOTION.md) and on-screen text labeled illustrative: no mock product screens, no
-    logos, no timing claims, and a cut back to the real screen that backs it up.
+    environment could not demonstrate. Keep the asked length and bridge each missing step with an abstract
+    motion-graphics scene (now built as a stage, MOTION.md): no mock product screens, no logos, no timing claims, and
+    a cut back to the real screen that backs it up. The asked length is a floor, not a ceiling to trim under.
+    Example (cloud-control-pitch, 2026-12-09): a story trim took a 7-minute ask to 5 minutes.
 L93. **Read a shared reference for what it changes in the build.** A video about motion-graphics technique was
     judged unrelated because it was not about the product; the owner meant it as input on technique. Ask what a
     reference changes in technique, style, or process, not only whether its topic matches.
@@ -542,33 +547,28 @@ L123. **The storyboard shrank to what was seen today.** A supervisor note said t
 ## The edit and late changes (December 2026, the same pitch demo, after the rough cut)
 
 L124. **Ask about each chapter, and about the opening, before anything is recorded.** A chapter was recorded,
-    edited, and rendered, then cut at the rough cut; an answer about motion between screens was taken to cover the
-    opening, so the opening was built last. Ask keep, shorten, or cut per chapter at the storyboard, and ask about the
-    opening on its own (INTERVIEW.md question 6). Example (cloud-control-pitch, 2026-12-08): "no motion graphics"
-    meant the gaps, not the intro.
+    edited, and rendered, then cut at the rough cut, and the opening was built last because an answer about motion
+    between screens was taken to cover it. Example (cloud-control-pitch, 2026-12-08): "no motion graphics" meant the
+    gaps, not the intro.
 L125. **Probe an AI step that varies before filming it, and never overwrite a good take.** The same question gave a
     result, then none, then a result, and each miss cost a full take; a retake under the same name deleted the only
     good one. Example (cloud-control-pitch, 2026-12-08): an AI search gave 2 results, then 0 twice.
-L126. **Confirm the blur list before measuring any box.** A storyboard's blur list can go stale by the edit. Example
-    (cloud-control-pitch, 2026-12-08): hours of scroll-tracked boxes, then "we don't need to blur".
+L126. Folded into L58.
 L127. **A motion segment added late gets its own builder.** Example (cloud-control-pitch, 2026-12-08): a second
-    session built the opening in its own files while the main builder cut; a handoff file with exact lines took
-    about 20 minutes to integrate, with no fix (SUPERVISING.md § A second builder).
-L128. **Park next to the filmed state, not on the way to it.** Example (cloud-control-pitch, 2026-12-08): every take
-    of one flow recorded a list of other users' items and creator addresses before the part that was used.
+    session built the opening in its own files while the main builder cut; its handoff file of exact lines took about
+    20 minutes to paste in and needed no fixes (SUPERVISING.md § A second builder).
+L128. Folded into L43.
 
 ## Narration that sounds like a sales SE (December 2026, the same pitch demo, three rewrites)
 
-L129. **Sales voice, not legal.** The fact check passed "X describes..." as an attributed paraphrase, so
-    attribution, hedges, and a pricing reservation reached the speech. Example (cloud-control-pitch, 2026-12-09):
-    the owner, "Quit being a lawyer." and "all things said should be said as the SE. They are one
-    "delivering" the demo." Sources stay in the claim table, never in the sentence.
-L130. **The SE talks to "you".** Example (cloud-control-pitch, 2026-12-09): the script greeted the customer, then
-    talked about them in the third person.
-L131. **The customer story fits the footage.** Example (cloud-control-pitch, 2026-12-09): the story was copied from
-    an unrelated meeting example and did not match the screens.
-L132. **The asked length is a floor.** Example (cloud-control-pitch, 2026-12-09): a story trim took a 7-minute ask
-    to 5 minutes.
+L129. **Sales voice, not legal, spoken to "you".** The fact check passed "X describes..." as an attributed
+    paraphrase, so attribution, hedges, and a pricing reservation reached the speech. Example (cloud-control-pitch,
+    2026-12-09): the owner, "Quit being a lawyer." and "all things said should be said as the SE. They are one
+    "delivering" the demo." Sources stay in the claim table, never in the sentence. In the same script the SE
+    greeted the customer, then talked about them in the third person.
+L130. Folded into L129.
+L131. Folded into L1.
+L132. Folded into L92.
 L133. **Fit the words to the footage before voicing.** Example (cloud-control-pitch, 2026-12-09): about 60 s of
     speech on a take of 56.6 s, read as 47.2 s from its last frame instead of its end mark.
 L134. **Hear the whole script once before voicing.** Example (cloud-control-pitch, 2026-12-09): no review judged
@@ -576,13 +576,12 @@ L134. **Hear the whole script once before voicing.** Example (cloud-control-pitc
 L135. **A subsession is a separate visible session.** Work handed to a "subsession" or "session" goes to a NodeTerm
     canvas session with the exact model id, never an in-process subagent (SUPERVISING.md § Launch). Asked for in
     the cloud-control-pitch studio pass, 2026-12-09.
-L136. **Only the title card discloses.** The template also put a frame footer, an AI-voice lower third, value- and
-    close-card fine print, an "Illustrative" line on every motion scene, "Sped up" chips, and a player-page line on
-    screen. The owner kept only the title card and said of the labels: "they are't important to disclose. They are
-    OBVIOUS" (studio pass, 2026-12-09). Add no other on-screen disclosure unless the owner asks for one.
-L137. **Sales voice, owner's answers (2026-12-09).** Asked by the hardcoded-rules advisor: numbers, "Screen + vendor
-    figures" (a number on screen at that moment, or one the vendor publishes as a general claim; never invented,
-    never one customer's result as everyone's); experience lines, "General lines yes, stories no"; still pictures,
+L136. **Only the title card discloses.** The template also put a frame footer, an AI-voice lower third, card fine
+    print, an "Illustrative" line on every motion scene, "Sped up" chips, and a player-page line on screen. The owner
+    kept only the title card and said of the labels: "they are't important to disclose. They are OBVIOUS"
+    (cloud-control-pitch studio pass, 2026-12-09).
+L137. **Sales voice, owner's answers (cloud-control-pitch studio pass, 2026-12-09).** Asked by the hardcoded-rules
+    advisor: numbers, "Screen + vendor figures"; experience lines, "General lines yes, stories no"; still pictures,
     "Remove that concept as a defect entirely. a 5-10 second pause is fine if there is relevant talking."; the
-    runtime ceiling, "Ask me each job". With "There should be no guidance for word count as an overall rule because
-    every video could be a different length", the speaking rate comes from the job's own voice, not a fixed number.
+    runtime ceiling, "Ask me each job"; word count, "There should be no guidance for word count as an overall rule
+    because every video could be a different length", so the speaking rate comes from the job's own voice.

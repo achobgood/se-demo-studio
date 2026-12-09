@@ -28,8 +28,8 @@ claim in it must be true. Production value should be professional. Please spend 
 
 "{{OWNER'S ASK, VERBATIM FROM THE INTERVIEW}}"
 
-Audience: {{WHO WATCHES}}. The SE speaks to {{WHO THE SE ADDRESSES, default: the customer the demo is for, as "you",
-even when the real audience is judges or peers}}. After watching, they should understand {{WHAT THEY SHOULD
+Audience: {{WHO WATCHES}}. The SE speaks to {{CUSTOMER ROLE THE SE ADDRESSES AS "you", from
+INTERVIEW.md question 3}}. After watching, they should understand {{WHAT THEY SHOULD
 UNDERSTAND}} and want to {{NEXT STEP FOR THE AUDIENCE}}. Tone: {{TONE, default: a warm, personable SE on a screen
 share, talking to one customer; conversational, specific; never an announcer, never hype}}.
 
@@ -179,7 +179,7 @@ with the sections a named MOTION.md step lists.
   filter lists before they are visible, open records by direct link, avoid list pages (L43). If the owner said no
   blur is needed, still never narrate user names.}}
   Before you measure the first REDACT box, ask once whether the blur list approved with the storyboard still stands
-  ("OWNER DECISION NEEDED:"), and write the answer, in the owner's words and dated, in the README's redaction log (L126).
+  ("OWNER DECISION NEEDED:"), and write the answer, in the owner's words and dated, in the README's redaction log (L58).
   Bake any blur into edit copies only with `lib/redact.py` (regions in `build/edit.py` REDACT), keep raw captures
   untouched (sign-in frames are the exception: delete them), and log each region in the README.
 - Keep `.chrome-profile` (the owner's sign-in) until the owner says the job is finished: a change after the final
@@ -245,16 +245,16 @@ chose, then steps 2 to 5.
 
 ## What makes this a demo, not an ad
 
-- **Voice.** First person, speaking to "you": the customer named in the Audience line, from the greeting to the
-  close, never "they" or "their team" for them once greeted (L130). React to what the screen shows ("okay, that's the
+- **Voice.** First person, speaking to "you": the customer role after "The SE speaks to", from the greeting to
+  the close, never "they" or "their team" for them once greeted (L129). React to what the screen shows ("okay, that's the
   gap") instead of reading its labels aloud, and never read device IDs or serial numbers. The SE sets up what they
   will show, narrates what they click and why, points at what matters on screen ("you'll see the related alerts
   here"), and bridges a load with a natural line instead of dead air. Contractions, varied sentence length, the
   occasional short aside. No slogans, and no mirrored pairs ("A decides. B acts."): search the draft narration and
   on-screen text for them before the storyboard and rewrite each as one plain sentence (L98).
 - **Picture.** Real product UI fills most of the frame for most of the runtime, in one continuous flow the way a
-  screen share looks. Motion graphics are limited to a short title, at most one agenda card, a short value recap,
-  and the close. When the owner decides some steps cannot be shown in the environment, bridge each with an
+  screen share looks. Motion graphics are limited to a short title, at most one agenda card, a short card on where
+  the value comes from (not a list of what the viewer just saw), and the close. When the owner decides some steps cannot be shown in the environment, bridge each with an
   abstract motion-graphics scene (no mock product screens, no logos, no
   timing claims), then cut to the real screen that backs it up (L92). Use one anywhere else only where it clearly
   makes the demo clearer, never as decoration (see Visual style).
@@ -269,7 +269,9 @@ chose, then steps 2 to 5.
 - **Disclosure.** The title card says plainly that this is a virtual SE demo with an AI-generated voice,
   recorded in {{ENVIRONMENT, e.g. a Cisco dCloud demo environment}} with fictional data. The SE is {{PERSONA,
   default: unnamed, with no face, avatar, photo, or name}}. If the owner performs live actions, do not call all
-  the data fictional: say the company, its customers, and the story data are fictional (L59).
+  the data fictional: say the company, its customers, and the story data are fictional (L59). The SE may say once,
+  in the greeting, that the company is fictional. Nothing else on screen, in speech, or on the player page
+  discloses unless the owner asks (L136).
 - **Sound.** Music only under the title and the close. Sound effects only for the recorded clicks and
   keystrokes and for motion segment elements that set `sfx`, all kept subtle and well under the voice.
 
@@ -285,10 +287,9 @@ chose, then steps 2 to 5.
    instant demos reset, and scheduled workflows can change the data between takes (L1). The incident may be a
    scheduled, injected fault: narrate no cause the data does not show, and prefer fixed, historical records to
    "right now" views so every take shows the same picture (L2). Decide what the demo will not investigate and
-   how the SE says so. The customer's situation comes from the environment's own story (a vendor demo guide's
-   persona and incident, the demo data's company) or is written to fit what the screens show. An example the owner
-   pasted (a meeting, another customer's case) is input for the angle, not the story. The setup names only a gap
-   the demo then shows being closed (L131).
+   how the SE says so. The customer's situation comes from the environment's own story or fits what the screens
+   show; an example the owner pasted is input for the angle, not the story, and the setup names only a gap the demo
+   then closes (L1).
 4. Write `research/STORYBOARD.md`: shot by shot, each shot with the click or typing, the value point it proves,
    the draft talk-track line over it, and the source for that line. Mark which requests or takes depend on which;
    takes that depend on an earlier one are recorded in story order (L19); independent ones run in parallel, two or
@@ -310,8 +311,7 @@ chose, then steps 2 to 5.
    in the interview gets motion: you may recommend "no" for it in the storyboard with your reason, but never drop
    it silently. Each yes goes through MOTION.md § Order of work, step by step.
 5. **Storyboard checkpoint (required).** Write `STORYBOARD_READY.md` with: the story in three sentences, the
-   shot list with timings grouped by chapter, with one question per chapter ("keep, shorten, or cut?") and the
-   opening (title, motion, or straight into the product) as its own question apart from motion inside the demo
+   shot list with timings grouped by chapter, with one question per chapter ("keep, shorten, or cut?")
    (L124), the full draft talk track, what the demo deliberately leaves out, every state change
    you plan to make, what the screen shows while each live event happens off screen (L61), the Motion decisions
    list from step 4, the concrete list of
@@ -348,7 +348,7 @@ Leave room for typing, loading, and quiet reading beats. Runtime: at least {{LEN
 a ceiling to trim under; {{RUNTIME CEILING FROM THE INTERVIEW, or no ceiling if the owner gave none}}. When a cut or a shorter story drops the
 shot list below the floor, fill it with recorded footage that serves the story (a beat from the census or
 STORY_CANDIDATES.md, a closer look at a screen already in it), then propose new recordings to the owner; never pad
-with a frozen screen or slower speech (L132).
+with a frozen screen or slower speech (L92).
 
 ## Claim rules
 
@@ -363,11 +363,12 @@ to a customer; these rules keep it true, not cautious.
   "subject to change"). `lib/lint_copy.py` lists these to look at (L129).
 - What the demo visibly does on screen is shown, not claimed. The SE may describe what is happening in the
   footage; any general statement about what the product does for every customer needs a source.
-- Numbers: say a number that is on screen at that moment, or a figure the vendor publishes as a general claim (in
-  the claim table). Never an invented number, and never one customer's result told as what everyone gets (L8,
+- Numbers that measure or promise something (results, counts, durations, prices): say one that is on screen at that
+  moment, or a figure the vendor publishes as a general claim (in the claim table). Story data such as a ZIP code or
+  a menu key is not a claim. Never an invented number, and never one customer's result told as what everyone gets (L8,
   L137). Say only what the UI states; never infer a fact from a name or hostname (L7).
 - General experience lines are fine ("a question I get a lot", "this is usually where teams get stuck"); never a
-  specific or named customer story, a made-up quote, or a made-up number (L137).
+  specific or named customer story or a made-up quote (L137).
 - AI helps investigate; people decide. Say "helps find the cause", never "finds the root cause", and never claim
   autonomous fixing or that it sees everything. 
 - When two products' data does not line up (different sites, days, or start times), say what each one shows and
@@ -377,7 +378,8 @@ to a customer; these rules keep it true, not cautious.
 - Price and availability, only when the story needs them: one plain spoken sentence that keeps the source's qualifier
   ("included with eligible subscriptions"), never "free". No end-card fine print unless the owner asks.
 {{GUARDRAILS FROM research/PRODUCT_UNDERSTANDING.md section "Must not claim", e.g. product names
-to keep distinct, overclaims to avoid. For Cisco products also apply references/CISCO_CLAIM_RULES.md.}}
+to keep distinct, overclaims to avoid. For Cisco products, write one line pointing to
+references/CISCO_CLAIM_RULES.md; do not paste it.}}
 - Branding: {{BRANDING, default: a Cisco demo; the title, agenda, value, and close cards may use the Cisco logo and
   brand look}}.
 
@@ -460,10 +462,9 @@ This file continues `PROMPT.md` and `PROMPT_STORYBOARD.md` in this folder, and e
 - Rehearse the full click path once without recording, then record. Rehearse any owner action once with the owner
   too (L39). Record beats in story order: opening an item can auto-run an analysis, post notifications, or show up
   in another view, so a later take may not find the state an earlier one saw (L19). Just before final takes, probe
-  every AI step the story films with `capture/probe.js` (at least three runs off camera, in your own tag; each run is
-  logged as a state change; set its `wait` from the answer time in `research/AGENT_PROBE.md` plus a margin) and
-  record its take only on GO (most runs OK). Give each retake of an AI take its own name (`rec.js`
-  replaces a take of the same name), and pick the best afterwards (L125).
+  every typed AI step the story films off camera with `capture/probe.js` (PIPELINE.md § 1. Browser) and record its
+  take only on GO; an owner's call is checked by the rehearsal. Give each retake of a take that cannot be repeated
+  freely (an AI answer, an owner action, a live call) its own name: `rec.js` replaces a take of the same name (L125).
 {{OPTIONAL, only when the owner performs live actions during takes:
 - Owner actions: {{LIVE ACTIONS BY THE OWNER during takes, each with exact steps}}. When a take reaches
   one, print "OWNER ACTION NEEDED:" with the exact steps and when to do each ("wait until it says X, then press
@@ -477,7 +478,7 @@ This file continues `PROMPT.md` and `PROMPT_STORYBOARD.md` in this folder, and e
   cannot, prints "OWNER ACTION NEEDED:" again at once with what the owner should do now (L48).}}
 {{OPTIONAL, only when an AI caller places the calls (references/AI_CALLER.md):
 - AI caller: ChatGPT voice mode places each call through `node capture/caller.js` and Claude in Chrome, with
-  persona file {{script/caller_persona_<name>.txt}} and number {{NUMBER}}. Follow the run order in
+  persona file {{script/caller_persona_<name>.txt}} and number {{NUMBER TO DIAL}}. Follow the run order in
   `.claude/skills/record-demo/references/AI_CALLER.md` exactly. Do not dial unless `caller.js loopback` printed
   PASS right before that dial (L74); on a FAIL, follow that file's Run order step 5. Keep `audio/calls/<name>_{agent,caller}.wav` and the transcript for the edit.}}
 
@@ -486,20 +487,17 @@ This file continues `PROMPT.md` and `PROMPT_STORYBOARD.md` in this folder, and e
 - Write the final talk track from the recorded takes: live AI answers change run to run, so the
   storyboard's lines are a draft (L4).
 - Before voicing, fit the words to the footage and hear the script as a whole. Give each segment in
-  `script/segments.json` the takes it plays over ("takes"), audition the voice (below), and run
-  `python3 lib/word_budget.py --voice audio/audition/<chosen>.wav --text <the text it read>` (it measures that voice's
-  speed; a take runs to its end mark, not its last frame). Fit every segment it fails, words more than 10 s past the
-  footage (L133); a shorter OVER is a hold while the SE talks. Run `python3 lib/lint_copy.py` and look at what it
-  lists. Then one read-through by a fresh subagent (model `claude-opus-5-5`) given only `script/speech.txt`, one
-  line per paragraph on what the screen shows, the Audience line, and `examples/cloud-control-se-demo/speech.txt`
-  (studio root) as the bar, to judge against its qualities, never its wording. It answers, quoting lines: is the
-  plan said up front; is a gap set up early and paid off later; does the SE talk to "you" throughout, react like a
-  person at the moments that matter instead of reading labels, and follow one thread; is the close a real handoff
-  with a next step; and are there repeats, device IDs read aloud, slogans or mirrored lines, a recap-list close, or
-  phrases shared with the example? Last, it quotes every line a real SE would not say out loud to a customer, and
-  says why. It writes `review/read_through.md`. Fix once and voice. Only if it finds the script fails as a whole (no
-  thread, talks about the customer, reads like copy), rewrite and give one more fresh read; never more than two
-  (L35, L134).
+  `script/segments.json` the takes it plays over ("takes"), audition the voice (below), run `lib/word_budget.py`
+  (PIPELINE.md § 2. Talk track) with the audition you expect to win, and fit every segment it fails (L133); rerun it
+  for the winning voice and after the read-through's fix. Run `python3 lib/lint_copy.py` and look at what it lists.
+  Then one read-through by a fresh subagent (model `claude-opus-5-5`) given only `script/speech.txt`, one line per
+  paragraph on what the screen shows, the Audience line, the "What makes this a demo, not an ad" section
+  (PROMPT_STORYBOARD.md), and `examples/cloud-control-se-demo/speech.txt` (studio root) as the bar for its qualities,
+  never its wording. Quoting lines, it names each break of that section, each repeat, and each line a real SE would
+  not say out loud to a customer, with why, and says whether one thread runs from a gap set up early to a close that
+  hands off a next step, not a recap list. It writes `review/read_through.md`. Fix once and voice. Only if the
+  script fails as a whole (no thread, talks about the customer, reads like copy), rewrite and give one more fresh
+  read; never more than two (L35, L134).
 - Voice: the SE should sound like a person talking over a screen share, not a narrator reading copy. Audition
   voices on a short paragraph first (`lib/take.py ... --dir audio/audition --text <file>`), then record several
   full takes of the talk track across the best two or three. Have an audio-capable model score them for

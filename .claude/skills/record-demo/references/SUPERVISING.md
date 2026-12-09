@@ -24,8 +24,7 @@ person, and makes the cheap checks. It does not build the video itself.
 
 Before launch, the person signs in to every surface the story uses in the job's Chrome, and signs out of
 single-session apps in any other browser. Whenever the person or this skill hands work to a "subsession", a
-"session", or a second builder (a late motion segment, a studio improvement pass, other long work they may want to
-watch), that is a separate NodeTerm canvas session opened as in step 2 with the exact id `claude-opus-5-5`, never an
+"session", or a second builder, that is a separate NodeTerm canvas session opened as in step 2 with the exact id `claude-opus-5-5`, never an
 in-process subagent (L135); without NodeTerm, a second Terminal window as below.
 
 **Approvals.** The studio settings accept file edits and pre-approve the toolkit commands, so most of the build
@@ -88,8 +87,18 @@ hold for a retry; killing the runner yourself can reset that change between caus
 ## A second builder for a late motion segment
 
 When the owner asks for a motion segment (often an opening) after the edit has started, launch a second builder for
-it as in Launch, and let the first keep cutting (L127). Write the file split into both briefs before either starts:
-the motion builder owns `build/stages.js`, `build/sketch.js`, and its own folder (for example `intro/`), and renders
+it and let the first keep cutting (L127). Do not reuse the job's LAUNCH.txt: its line runs the whole job. Write
+`jobs/<slug>/<folder>/MOTION_BRIEF.md` and `jobs/<slug>/<folder>/LAUNCH.txt` (the folder is the motion builder's
+own, for example `intro/`), the launch line being:
+`Read jobs/<slug>/<folder>/MOTION_BRIEF.md in full and execute it. You build one motion segment only; do not run the steps in PROMPT.md and do not use the job's Chrome.`
+Launch it as in Launch step 2 with that prompt file, and rename the node `Motion builder: <slug>`. The brief holds:
+the owner's request in their words (record it in `research/OWNER_DECISIONS.md` too); that every rule in PROMPT.md and
+PROMPT_STORYBOARD.md still holds; every step of MOTION.md § Order of work; the file split below; that its concept card
+and signature stills go to the owner with "OWNER DECISION NEEDED:" and it builds only after their approval is in
+`research/OWNER_DECISIONS.md` (MOTION.md step 5); and that the text after each of its status markers starts with
+"Motion builder:", since both builders write to the same `STATUS.md`. Before it starts, append the main builder's
+half of the split to `ORCHESTRATOR_NOTES.md` and nudge the main builder (it confirms the note with the owner, L120).
+The file split: the motion builder owns `build/stages.js`, `build/sketch.js`, and its own folder (for example `intro/`), and renders
 only with `--sketch`; the main builder owns `build/story.js`, `build/edit.py`, `script/`, `audio/`, and every render
 of the cut. The motion builder's handoff file, in its folder, holds the exact lines to paste (the new paragraph, its
 `script/segments.json` entry, any `story.js` and `edit.py` lines), the literal times in those files the new segment
@@ -109,8 +118,7 @@ summary and a contact sheet (`review/storyboard_sheet.jpg`); if either is missin
 presenting (L77, L78). Tell the person plainly that they are the approver and that they answer here; an answer typed in
 the builder window still counts, and the builder copies it into the notes (L76, L120). Present, in chat:
 - the story in three sentences and what it deliberately leaves out;
-- the chapter list with timings, asking one question per chapter ("keep, shorten, or cut?"), and the opening as
-  its own question, apart from motion inside the demo (L124);
+- the chapter list with timings, asking one question per chapter ("keep, shorten, or cut?") (L124);
 - the full draft talk track (quote it, do not summarize);
 - every claim that is not simply describing the screen, with its source;
 - the state changes the builder plans to make in the demo environment;

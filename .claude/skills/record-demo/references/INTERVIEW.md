@@ -49,9 +49,8 @@ for a yes.
    paste from a meeting or another customer is input for the angle, not the story. When you propose a story from
    `knowledge/` or an earlier job's notes, say the date its card and menu names were last verified, and that the
    builder rechecks them live before it promises a beat (L90).
-6. **Must show / must avoid.** Features that must appear, listed per product area, with a length ceiling for the
-   whole video, and anything to keep out (unreleased features, a competitor, a product that is not connected in
-   the demo). Ask whether anything may be added after the final. Settle the whole list now: each addition after
+6. **Must show / must avoid.** Features that must appear, listed per product area, and anything to keep out
+   (unreleased features, a competitor, a product that is not connected in the demo). Ask whether anything may be added after the final. Settle the whole list now: each addition after
    the final costs a new storyboard, a new sign-in, and new renders (L67). Ask which products and tools the demo may
    show or name: only what the product itself shows and cross-launches, or also connected third-party tools (L119).
    Then ask which steps of the story the environment cannot show live (a product that is not in the demo, a
@@ -85,7 +84,7 @@ for a yes.
    it shows as a caller. Treat this answer as a starting scope: the storyboard lists the exact identifiers that will
    be visible, and they confirm the blur list against that (scope often narrows once they see it).
 10. **Branding and distribution.** Internal draft, or intended for customers: always ask, there is no default (L112).
-    Write their answer in INTERVIEW.md for the builder prompt. Remind them that nothing
+    Write their answer in INTERVIEW.md and in the prompt's Owner decisions and Branding line. Remind them that nothing
     here is brand, legal, or SME reviewed, and that customer-facing use is their decision after review.
 11. **Voice.** Default "a warm, personable SE talking to one customer, not a narrator or a marketing voice". Ask whether they want their
     own HeyGen voice clone instead (SETUP.md, "HeyGen voice clone"). Any preference on gender, accent, or pace.

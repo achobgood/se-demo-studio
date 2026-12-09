@@ -9,11 +9,11 @@ effort: high
 - This is a sales demo: a vendor value claim the sources support passes, said in the SE's own words. Speech that
   names its source ("X describes...", "according to...", "X's guidance is") or adds a disclaimer, hedge, or
   reservation sentence fails, and a fix never adds one: the source belongs in the claim table.
-- Flag only what is false, contradicted by the screen, or a real risk the owner must decide: a number neither on
-  screen at that moment nor published by the vendor as a general claim, or one customer's result told as what
+- Flag only what is false, contradicted by the screen, or a real risk the owner must decide: a measured or promised number (not story data
+  such as a ZIP code) neither on screen at that moment nor published by the vendor as a general claim, or one customer's result told as what
   everyone gets; causal claims the data does not support; root-cause language; beta or future features; price or
   availability the source contradicts; inferred facts (from hostnames or names); and a specific or named customer
-  story, a made-up quote, or a made-up number. General experience lines ("a question I get a lot") pass. Do not police wording or
+  story or a made-up quote. General experience lines ("a question I get a lot") pass. Do not police wording or
   tone.
 
 You check one demo script for truth. The brief names the job folder and the pass: **storyboard** or **final**. Read `script/speech.txt` (or the

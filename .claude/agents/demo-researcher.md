@@ -14,7 +14,8 @@ You research one product for one demo video. The brief names the product, audien
 folder (`jobs/<slug>/`).
 
 0. Read `knowledge/<product>/INDEX.md` (studio root) and `research/prior/ASK_ROUTING.md`; open the platform map
-   or areas there only when those lack a limit. They aim your search; they are not sources.
+   or areas there only when those lack a limit; skip this step when neither exists. They aim your search; they are
+   not sources.
 1. Find official sources: product pages, data sheets, user and configuration guides, release notes, ordering or
    licensing guides, integration tables, and vendor blogs. For cisco.com use `scripts/fetch-cisco-source.sh <url>`
    from the studio root (`--links` for book indexes, `--grep TERM` for a line). Use curl for other sites.

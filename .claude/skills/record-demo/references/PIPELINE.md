@@ -46,7 +46,7 @@ live Chrome), `theme` (`light`, `dark`, or `null`), `guard` and `deny_click`
 | Rehearse a take (nothing recorded) | `TAG=rec node capture/dry.js <take> capture/takes/<script>.js` -> `MARK` lines and `capture/dry/<take>.json` |
 | Park a tab in a take's starting state (not recorded) | `node capture/park.js <name>` (states listed in its `PARK`) |
 | Probe an AI step before its take (off camera) | `node capture/probe.js <tag> 3 capture/probes/<name>.js` (exports `ask`, `ok`, optional `fail`, `wait`, `need`; prints a `RUN` line each and `GO` or `NO-GO`; logs every run in `logs/state_changes.md`) |
-| Record a take | `TAG=rec node capture/rec.js <take> capture/takes/<script>.js` (replaces any take of that name: give each retake of an AI take a new name) |
+| Record a take | `TAG=rec node capture/rec.js <take> capture/takes/<script>.js` (replaces any take of that name: give each retake that cannot be repeated freely a new name) |
 | Contact sheet of a take | `python3 lib/recsheet.py <take> 5 20 35 ... [--small]` (recording seconds) -> `review/sheet_<take>.jpg`; `--small` (`sheet_<take>_small.jpg`, 4 columns of 480x270) for routine checks, full size where text must be read |
 | Frame at a recording time | `python3 lib/frameat.py <take> <seconds>` |
 
@@ -95,8 +95,7 @@ and the address and text the start must show. `node capture/park.js <name>` gets
 runs several takes starts a take only after `PARKED`. The take checks the same entry:
 `const { atStart } = require('../park'); if (!(await atStart(page, '<name>'))) { mark('wrong_view'); return; }`.
 Parking helps in any app whose takes need a prepared view, not only with single sign-on. Park as close to the
-filmed state as you can (open the item by its address or a direct button), so no take records a list page with
-other users' entries on its way unless the story needs that page (L128).
+filmed state as you can, opening the item by its address or a direct button (L43).
 
 ### Sign-in guard
 
@@ -156,7 +155,7 @@ mark('owner_done');
 | Step | Command |
 |---|---|
 | Copy rules a pattern can check | `python3 lib/lint_copy.py [files...]` (default `script/speech.txt` and `build/story.js`; checks only the mechanical copy rules: em and en dashes, back-to-back questions, the banned phrases from references/CISCO_CLAIM_RULES.md, and, as LOOK lines that never fail, a source named in the sentence ("according to", "X describes ... as") and disclaimers (in a `.md`, only inside double quotes), and stage directions in the spoken script; not mirrored pairs, "not X but Y" lines, or slogans, which need a reader; prints `file:line: rule: text` per hit; exit 1 on any hit; no paid calls) |
-| Words fit the footage (before voicing) | `python3 lib/word_budget.py --voice audio/audition/<chosen>.wav --text <its text>` (or `--wps N`): per segment with `takes`, its words against footage seconds (a take measured to its `end` mark, not its last frame) times the voice's own words per second; OVER (exit 1 only past 10 s) or ROOM, both notes otherwise |
+| Words fit the footage (before voicing) | `python3 lib/word_budget.py --voice audio/audition/<chosen>.wav --text <its text>` (or `--wps N`): per segment with `takes`, its words against footage seconds (a take measured to its `end` mark, not its last frame) times the voice's own words per second; OVER (exit 1 only past 10 s, or when no segment lists its takes) or ROOM, both notes otherwise |
 
 Run `lib/lint_copy.py` before each claim check and fix its hits (LOOK lines are to look at); when it exits 0, say "lib/lint_copy.py ran clean" in the claim checker's brief, and the checker does not re-check those rules (it always checks attribution and disclaimers itself).
 

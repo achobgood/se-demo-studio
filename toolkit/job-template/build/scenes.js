@@ -60,8 +60,6 @@ const F = new Frame(FT, FR.urls[0][1], FR.width || 1720);
 [...new Set(FR.shots.map(s => s[2]))].forEach(c => { if (!FOOT[c]) throw new Error('clip not built: ' + c + ' (run lib/build_clips.py)'); F.clip(c); });
 const chipbar = el('div', 'chipbar', FT);
 const chips = FR.chapters.map(([c], i) => el('div', 'cchip', chipbar, `${i + 1} · ${c}`));
-const foot = el('div', 'foot', FT, FR.footer || '');
-const lower = el('div', 'lower', FT, FR.lower || ''); if (!FR.lower) lower.style.display = 'none';
 const CAM = FR.camera;
 for (let i = 1; i < CAM.length; i++) if (CAM[i][0] < CAM[i - 1][0]) console.error('camera keys out of order at ' + i + ': ' + CAM[i - 1][0].toFixed(2) + ' > ' + CAM[i][0].toFixed(2));
 // Frame.camera clamps the center so the zoomed view never leaves the capture; a target nearer the edge than
@@ -89,8 +87,7 @@ scene(t => {
   placeFrame(F, 1, 960, 541 + lerp(40, 0, e) + 30 * x, lerp(.94, 1, e) * lerp(1, .95, x));
   const ci = FR.chapters.filter(c => t >= c[1]).length - 1;
   chips.forEach((c, i) => c.classList.toggle('on', i === ci));
-  set(chipbar, ramp(t, FR.in + .5, FR.in + 1.2)); set(foot, ramp(t, FR.in + .7, FR.in + 1.4));
-  if (FR.lower) set(lower, env(t, FR.in + 1.2, FR.in + 7.5, .4, .5));
+  set(chipbar, ramp(t, FR.in + .5, FR.in + 1.2));
 });
 
 // ---------- 4. Value recap (optional) ----------
@@ -98,12 +95,10 @@ if (VAL) {
   const VR = layer();
   const kick = el('div', 'abs t-kick', VR, VAL.kicker); kick.style.cssText += 'left:250px;top:250px;';
   const rows = VAL.items.map(([a, b], i) => { const r = el('div', 'rc-item', VR, `<div class="ic"></div><div class="tx">${a}<small>${b || ''}</small></div>`); r.style.top = (340 + i * 150) + 'px'; return r; });
-  const fine = el('div', 'abs disc', VR, VAL.fine || ''); fine.style.cssText += 'left:250px;top:850px;width:1420px;font-size:20px;';
   scene(t => {
     const o = env(t, valueFrom, valueTo, .6, .6); VR.style.opacity = o; if (o <= 0) return;
     set(kick, ramp(t, valueFrom + .2, valueFrom + .8));
     rows.forEach((r, i) => { const at = VAL.items[i][2]; const k = ramp(t, at - .3, at + .4, E.out); set(r, k, `translateY(${lerp(18, 0, k)}px)`); });
-    const last = VAL.items[VAL.items.length - 1][2]; set(fine, ramp(t, last + .4, last + 1.1));
   });
 }
 
@@ -114,14 +109,11 @@ const clSub = el('div', 'abs t-sub', CL, CLS.sub); clSub.style.cssText += 'left:
 const clCta = el('div', 'abs cta', CL, CLS.cta || '');
 clCta.style.cssText += 'left:960px;top:590px;padding:16px 32px;border-radius:999px;border:1.5px solid rgba(96,165,250,.6);background:rgba(59,130,246,.10);font:500 30px var(--sans);color:#d6e6ff;white-space:nowrap;';
 if (!CLS.cta) clCta.style.display = 'none';
-const clFine = el('div', 'abs disc', CL, CLS.fine || '');
-clFine.style.cssText += 'left:160px;width:1600px;text-align:center;top:850px;font-size:19px;line-height:1.6;';
 scene(t => {
   const o = env(t, CLS.from, TOTAL + 1, .8, .1); CL.style.opacity = o * (1 - ramp(t, TOTAL - 1.2, TOTAL)); if (o <= 0) return;
   const a = ramp(t, CLS.from + .1, CLS.from + 1.1, E.outx); set(clH, a, `translateY(${lerp(22, 0, a)}px)`);
   set(clSub, ramp(t, CLS.from + .6, CLS.from + 1.3));
   const at = CLS.cta_at || CLS.from + 1.5; const c = ramp(t, at - .3, at + .4, E.out); set(clCta, c, `translateX(-50%) translateY(${lerp(14, 0, c)}px)`);
-  set(clFine, ramp(t, CLS.from + 1.5, CLS.from + 2.3));
 });
 
 // ---------- 6. Recorded call (optional): call card with speaker-labelled captions, and rings on the lines it matches ----------

@@ -3,7 +3,7 @@
 What changed in each studio version, newest first. Your version is in the `VERSION` file and on the first line
 that `scripts/setup.sh` prints.
 
-## Unreleased
+## 0.8.0 (2026-12-09)
 
 - Storyboard gate (L123): the shot list names the story candidate each shot uses, and a "Not used" table gives every
   other candidate a checkable reason (owner quote, quoted rule, or a live check within 24 hours with the fix tried).
@@ -60,6 +60,17 @@ that `scripts/setup.sh` prints.
   Cloud Control notes (knowledge/ and the example); the default voice brief is warm and personable. Template files
   changed (kind `template`): lib/fit_report.py, word_budget.py, lint_copy.py, capture/probe.js; build/story.js and
   capture/takes/example_take.js comments (kind `job`).
+- Release review (a blind test on brightline-utility-wxcc and a fresh review of L124 to L137): L126, L128, L130,
+  L131, and L132 fold into L58, L43, L129, L1, and L92; L50, L51, L84, and L92 lose their on-screen label advice
+  (L136). The builder prompt's Disclosure bullet says nothing else discloses, and the SE may say once that the company
+  is fictional; a number that measures or promises something is a claim, story data such as a ZIP code is not; any
+  take that cannot be repeated freely gets a new name on a retake; the read-through judges against "What makes this a
+  demo, not an ad"; the opening is asked at the interview, not again at the storyboard; the word budget reruns for
+  the winning voice; the addressee slot has no default. A late motion builder gets its own launch line and
+  `MOTION_BRIEF.md` (SUPERVISING.md). The subsession rule moves from SKILL.md to CLAUDE.md. CISCO_CLAIM_RULES.md drops
+  its copies of the sales-voice and numbers rules. Template: build/scenes.js (kind `mixed`) no longer draws a frame
+  footer, lower third, or value- or close-card fine print even when story.js sets them; build/story.js (kind `job`)
+  has an empty agenda note.
 
 ## 0.7.0 (2026-12-07)
 

@@ -15,7 +15,7 @@ const STORY = {
     from: S0('plan') - 0.4,
     kicker: 'Today', heading: 'The plan for today',
     items: [['Start in one place', W('start', 'plan')], ['Investigate', W('investigate', 'plan')], ['Hand off', W('hand', 'plan')]],
-    note: 'Demo company: fictional.',
+    note: '',          // no disclosure here: only the title card discloses (L136)
   },
   // 3. The screen share: recorded takes in a slim browser frame
   frame: {
