@@ -1,8 +1,8 @@
 # Cisco Cloud Control: Nexus Dashboard area
 
 - **Last verified:** 2026-12-08. Opened inside the Cloud Control shell from the top bar (Nexus Dashboard,
-  or the "+2" overflow) or the product menu (Products > Nexus Dashboard). Navigation, cross-launch timing, and the Assistant are in
-  `../PLATFORM_MAP.md`; its header explains the labels, the name tags (rc1, rc2, rehearsal, take), and the
+  or the "+2" overflow) or the product menu (Products > Nexus Dashboard). Navigation and cross-launch timing are in `../PLATFORM_MAP.md`, the
+  Assistant in `home.md`; the main file's header explains the labels, the name tags (rc1, rc2, rehearsal, take), and the
   A-numbers and S-numbers. The rules for every fact are in `knowledge/README.md`.
 
 ## Navigation

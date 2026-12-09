@@ -1,8 +1,8 @@
 # Cisco Cloud Control: ThousandEyes area
 
 - **Last verified:** 2026-12-08. Opened from the Cloud Control top bar (ThousandEyes) in the same tab, with
-  the Cloud Control top bar kept. Navigation, cross-launch timing, and the Assistant are in
-  `../PLATFORM_MAP.md`; its header explains the labels, the name tags (rc1, rc2, rehearsal, take), and the
+  the Cloud Control top bar kept. Navigation and cross-launch timing are in `../PLATFORM_MAP.md`, the
+  Assistant in `home.md`; the main file's header explains the labels, the name tags (rc1, rc2, rehearsal, take), and the
   A-numbers and S-numbers. The rules for every fact are in `knowledge/README.md`.
 
 ## Navigation

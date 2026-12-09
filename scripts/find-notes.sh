@@ -44,8 +44,9 @@ echo "Notes for: $(printf '%s ' "$@")(studio root: $ROOT)"
 echo "These are maps, not facts: re-check every fact live before you build on it (L90)."
 echo
 
-# 1. knowledge/<product>/: the folder whose name holds every word is the product; a folder where only a file's
-#    text holds every word is listed separately, as one that mentions these words
+# 1. knowledge/<product>/: the folder is the product when its name holds every word, or every word of its name is
+#    among the words ("splunk cloud control" finds cloud-control); a folder where only a file's text holds every word
+#    is listed separately, as one that mentions these words
 echo "Knowledge folder:"
 KFOUND=0; MENTIONS=""
 for d in knowledge/*/; do
@@ -53,8 +54,11 @@ for d in knowledge/*/; do
   name=$(basename "$d" | tr '_-' '  ')
   hit=1
   while IFS= read -r w; do printf '%s' "$name" | grep -qiF -- "$w" || { hit=0; break; }; done <<< "$WORDS"
+  if [ $hit = 0 ]; then  # every word of the folder name is one of the words
+    hit=1; for nw in $name; do printf '%s\n' "$WORDS" | grep -qixF -- "$nw" || { hit=0; break; }; done
+  fi
   if [ $hit = 0 ]; then
-    for f in "$d"*.md; do [ -f "$f" ] && has_all "$f" && MENTIONS="$MENTIONS $d"; done
+    for f in "$d"*.md "$d"areas/*.md; do [ -f "$f" ] && has_all "$f" && MENTIONS="$MENTIONS $d"; done
     continue
   fi
   KFOUND=1
@@ -68,7 +72,7 @@ if [ -n "$MENTIONS" ]; then
   echo
   echo "Knowledge folders that mention these words (another product's notes, not this product's folder):"
   printf '%s\n' $MENTIONS | sort -u | while read -r d; do
-    for f in "$d"*.md; do [ -f "$f" ] && has_all "$f" && row "$f"; done
+    for f in "$d"*.md "$d"areas/*.md; do [ -f "$f" ] && has_all "$f" && row "$f"; done
   done
 fi
 echo
@@ -115,5 +119,6 @@ for name in PLATFORM_MAP.md ASK_ROUTING.md; do
   fi
 done
 echo
-echo "Next: copy what the new job will use into jobs/<slug>/research/prior/, name it in the researcher brief (the"
+echo "Next: copy what the new job will use into jobs/<slug>/research/prior/ (the platform map, the areas/ files for the"
+echo "products and large pages in scope from the same folder, and ask routing), name it in the researcher brief (the"
 echo "builder gives the same files to its explorers), and re-check each fact live before it reaches the storyboard."

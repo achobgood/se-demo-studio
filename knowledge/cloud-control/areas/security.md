@@ -1,8 +1,8 @@
 # Cisco Cloud Control: Security area
 
 - **Last verified:** 2026-12-06. Opened from the product menu (Products > Security) at `security.cisco.com`, same
-  tab, inside the Cloud Control top bar. Navigation, cross-launch timing, and the Assistant are in
-  `../PLATFORM_MAP.md`; its header explains the labels, the name tags (rc1, rc2, rehearsal, take), and the
+  tab, inside the Cloud Control top bar. Navigation and cross-launch timing are in `../PLATFORM_MAP.md`, the
+  Assistant in `home.md`; the main file's header explains the labels, the name tags (rc1, rc2, rehearsal, take), and the
   A-numbers and S-numbers. The rules for every fact are in `knowledge/README.md`.
 
 ## Navigation

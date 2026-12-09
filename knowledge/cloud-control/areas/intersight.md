@@ -1,8 +1,8 @@
 # Cisco Cloud Control: Intersight area
 
 - **Last verified:** 2026-12-07. Opened from the product menu (Products > Intersight) in the same tab, or from a
-  Cloud Control Inventory drawer's "View in Intersight" (new tab). Navigation, cross-launch timing, and the Assistant are in
-  `../PLATFORM_MAP.md`; its header explains the labels, the name tags (rc1, rc2, rehearsal, take), and the
+  Cloud Control Inventory drawer's "View in Intersight" (new tab). Navigation and cross-launch timing are in `../PLATFORM_MAP.md`, the
+  Assistant in `home.md`; the main file's header explains the labels, the name tags (rc1, rc2, rehearsal, take), and the
   A-numbers and S-numbers. The rules for every fact are in `knowledge/README.md`.
 
 ## Navigation

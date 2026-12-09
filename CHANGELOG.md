@@ -11,6 +11,10 @@ that `scripts/setup.sh` prints.
 - Cloud Control notes: Home (Assistant, Canvas, Actions, notifications) and Inventory moved out of
   `PLATFORM_MAP.md` into `areas/home.md` and `areas/inventory.md`, no fact changed (the main file drops from 17,738
   to 12,323 words). Explorers and the job setup read those files only when the story drives those pages.
+- `scripts/find-notes.sh` finds a product's knowledge folder when the words add another product to its name
+  ("splunk cloud control" finds `cloud-control`), lists `areas/` files for a folder that only mentions the words, and
+  its last line names the `areas/` files. Cloud Control area files point to `home.md` for the Assistant (found by
+  the 0.8.1 blind test).
 
 ## 0.8.0 (2026-12-09)
 

@@ -83,8 +83,8 @@ with the sections a named MOTION.md step lists.
 
 ## Understand before you film
 
-0. Start from what earlier jobs learned (L101, L103): `research/prior/` holds the platform map and ask routing that
-   `scripts/find-notes.sh` named. Use them as a map of click paths, what is real, staged, or empty, state-changing
+0. Start from what earlier jobs learned (L101, L103): `research/prior/` holds the platform map (its main file and the
+   `areas/` files in scope) and ask routing that `scripts/find-notes.sh` named. Use them as a map of click paths, what is real, staged, or empty, state-changing
    controls, traps, and earlier agent probes, and re-check each fact live before the storyboard depends on it (L90).
    Build the explorers' shared brief from them (the fields demo-explorer.md names) and give each explorer one
    product (L102). In a shared tenant, first set `guard` and `deny_click` in job.json (PIPELINE.md § Browser

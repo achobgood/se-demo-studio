@@ -1,9 +1,9 @@
-# Cisco Cloud Control: Inventory area
+# Cisco Cloud Control: Inventory area (insight cards, table view, AI search, asset drawer)
 
-- **Last verified:** 2026-12-08. Opened from the top bar Inventory (`/inventory`). Moved out of `../PLATFORM_MAP.md` on 2026-12-09 with no fact changed; that
-  file holds navigation, the other shell pages, and every cross-page section (state changes, slow steps, traps).
-  Its header explains the labels, the name tags (rc1, rc2, rehearsal, take), and the A-numbers and
-  S-numbers. The rules for every fact are in `knowledge/README.md`.
+- **Last verified:** 2026-12-08. Opened from the top bar Inventory (`/inventory`). Moved out of `../PLATFORM_MAP.md`
+  on 2026-12-09 with no fact changed. The main file keeps navigation, the other shell pages, and every cross-page
+  section (state changes, slow steps, traps); its header explains the labels, the name tags (rc1, rc2, rehearsal,
+  take), and the A-numbers and S-numbers. The rules for every fact are in `knowledge/README.md`.
 
 ## What lives where
 

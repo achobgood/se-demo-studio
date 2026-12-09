@@ -21,8 +21,9 @@ One folder per product, named with a short slug (`knowledge/cloud-control/`). Ea
   panel on an overview page, for example) gets a line under Navigation, where the next build plans its click path,
   as well as under Traps: filmed by accident, it becomes a licensing claim on screen.
 - `areas/<area>.md`: one file per product or large area reached from the shell (for Cloud Control: Meraki,
-  ThousandEyes, Splunk, and so on), with the same section names, used only where it has content. An explorer reads
-  the shell file and its own area's file, not the whole map. A product with no areas keeps everything in
+  ThousandEyes, Splunk, and so on, plus the shell's two largest pages, Home and Inventory), with the same section
+  names, used only where it has content; each file's title names what it holds, so `INDEX.md` shows it. An explorer
+  reads the shell file, its own product's file, and the file for any large page it drives, not the whole map. A product with no areas keeps everything in
   `PLATFORM_MAP.md`.
 - `ASK_ROUTING.md`: customer asks mapped to candidate demo paths, in a table with the columns Customer ask,
   Candidate path, Evidence we have, and Recheck and stopping point. Read it at interview Step 1.

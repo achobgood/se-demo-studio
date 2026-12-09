@@ -1,9 +1,11 @@
-# Cisco Cloud Control: Home area
+# Cisco Cloud Control: Home area (Assistant, Canvas, Actions, notifications)
 
-- **Last verified:** 2026-12-08. Home is the landing page (Assistant, with the Canvas and Actions sub-tabs) and the notifications bell. Moved out of `../PLATFORM_MAP.md` on 2026-12-09 with no fact changed; that
-  file holds navigation, the other shell pages, and every cross-page section (state changes, slow steps, traps).
-  The agent probe results for the Assistant are in its Agent probe results section. Its header explains the labels, the name tags (rc1, rc2, rehearsal, take), and the A-numbers and
-  S-numbers. The rules for every fact are in `knowledge/README.md`.
+- **Last verified:** 2026-12-08. Home is the landing page (Assistant, with the Canvas and Actions sub-tabs) and the
+  notifications bell. Moved out of `../PLATFORM_MAP.md` on 2026-12-09 with no fact changed. The main file keeps
+  navigation, the other shell pages, every cross-page section (state changes, slow steps, traps), and the
+  Assistant's agent probe results (its section Agent probe results). The main file's header explains the labels,
+  the name tags (rc1, rc2, rehearsal, take), and the A-numbers and S-numbers. The rules for every fact are in
+  `knowledge/README.md`.
 
 ## What lives where
 

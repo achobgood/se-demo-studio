@@ -157,7 +157,7 @@ product's own menus (L88).
 | Security | Same tab, `security.cisco.com`, top bar kept (search, Assistant, Canvas, "+4"), about 15 s. Renders dark. The Chrome extension needed that site allowed separately on 2026-11-16 | 2026-12-06 |
 | Splunk (ITSI, ES) | Same tab inside the top bar, dark, about 22 s; ITSI panels finish later (episode count 0 at 22 s, 1,425 at about 40 s). ES shows a "Welcome to Splunk Enterprise Security 8.7" modal every session (45 s launch at 22:38). The base stack opens Secure Networking Essentials, whose tiles read 0 until about 40 s; ITSI Service Analyzer renders light | 2026-12-06 |
 | Collaboration Control Hub | `admin.webex.com` inside the top bar, about 22 s, no sign-in typed; a "Read-only Mode" modal ("No changes will be accepted.") needs Ok first. Renders dark | 2026-12-06 |
-| Inventory asset drawer, "View in product" | On a Catalyst Center switch it opened a **new tab on a Meraki Dashboard sign-in page** about 13 s later (19:3x). The target is Meraki's crossLaunch address, because Catalyst Center reaches Cloud Control through a Meraki organization (likely). Targets per source are in Inventory below (captured at 21:5x to 22:0x without opening them). Never on camera | 2026-12-06 |
+| Inventory asset drawer, "View in product" | On a Catalyst Center switch it opened a **new tab on a Meraki Dashboard sign-in page** about 13 s later (19:3x). The target is Meraki's crossLaunch address, because Catalyst Center reaches Cloud Control through a Meraki organization (likely). Targets per source are in `areas/inventory.md` (captured at 21:5x to 22:0x without opening them). Never on camera | 2026-12-06 |
 
 Earlier cross-launch readings, kept with their dates:
 
