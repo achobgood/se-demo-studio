@@ -43,7 +43,7 @@ different piece. Hold these differences throughout:
   change my network on its own?", and "What does this cost?". Answer only from the sources.
   Phrase them as "A fair question here is...", never as a recounted conversation with a real
   customer.
-- **Disclosure.** The opening card or a lower third says plainly that this is a virtual SE demo
+- **Disclosure.** The opening card says plainly that this is a virtual SE demo
   with an AI-generated voice, recorded in a Cisco dCloud demo environment with fictional data.
   The SE is unnamed. No face, avatar, photo, or name for the SE.
 - **Sound.** Music only under the title and the close, and at most a very quiet bed under the
@@ -186,8 +186,7 @@ agenda, value recap, close, and transitions, and none of it may imitate a produc
 - Record long continuous takes per segment rather than many short clips, so the edit reads as one
   screen share. Cut only where a real SE would switch views.
 - Present footage in a slim, calm browser frame that fills most of the 1920x1080 canvas, with a
-  small chapter chip that tracks the agenda and a small footer "Real product UI · Cisco dCloud
-  demo, fictional data". Use gentle push-ins to make key text readable instead of heavy callouts;
+  small chapter chip that tracks the agenda. Use gentle push-ins to make key text readable instead of heavy callouts;
   a callout is for the rare point that a push-in cannot make.
 - Capture everything you need early, then edit from the captures.
 

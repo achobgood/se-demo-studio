@@ -47,10 +47,10 @@ CLIPS={'t6':dict(rec='t6',keys=[
  (S('share'),161.4),(S('share')+1.75,168.0),(S('share')+3.2,177.8),(S('share')+3.6,180.1),
  (S('share')+4.5,181.8),(S('share')+5.5,184.4),(S('share')+6.9,188.5),(E('share'),191.0),
  (T_frameOut,193.0)])}
-RAMPS=[(Wo+0.3,S('related')-0.3,'Sped up · the analysis took about 2 minutes 40 seconds'),
-       (S('ask')+8.5,S('answer')-0.3,'Sped up · the answer took about 75 seconds'),
-       (S('q1')+1.2,E('q1')+0.5,'Sped up · the Reasoning run took about 1 minute 30 seconds'),
-       (S('te')+3.3,E('te'),'Sped up · loading ThousandEyes')]
+RAMPS=[(Wo+0.3,S('related')-0.3,'the analysis, about 2 minutes 40 seconds'),
+       (S('ask')+8.5,S('answer')-0.3,'the answer, about 75 seconds'),
+       (S('q1')+1.2,E('q1')+0.5,'the Reasoning run, about 1 minute 30 seconds'),
+       (S('te')+3.3,E('te'),'loading ThousandEyes')]
 for c in CLIPS.values(): c['keys']=mono(c['keys'])
 def interp(keys,t):
   if t<=keys[0][0]: return keys[0][1]

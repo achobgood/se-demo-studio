@@ -47,11 +47,8 @@ These sit over the product footage from 0:42.39 (frame in) to 4:45.89 (frame out
 
 | Element | Text | When (timeline) |
 |---|---|---|
-| Footer | "Real product UI · Cisco dCloud demo, fictional data" | fades in from 0:43.09, stays until the frame exits |
-| Lower third | "Virtual SE demo · AI-generated voice" | 0:43.59 to 0:49.89 |
 | Chapter chips (`CHAP`) | "1 · Start in one place", "2 · Triage the action", "3 · Investigate with AI", "4 · Verify at the source", "5 · Hand off" | highlighted chip changes at 0:42.39, 1:02.85, 2:05.49, 3:43.65, 4:24.52 (`CH_AT`) |
 | Browser frame URL (`URLS`) | "cloud.cisco.com/home/assistant" (0:42.39), "cloud.cisco.com/home/actions" (1:04.26), "cloud.cisco.com/home/canvas/boards" (2:39.59), "app.thousandeyes.com/dashboard" (3:45.78), "app.thousandeyes.com/network-app-synthetics/views" (3:55.62), "cloud.cisco.com/home/canvas/boards" (4:26.42) | as listed |
-| Speed-ramp chips (`RAMPS`) | "Sped up · the analysis took about 2 minutes 40 seconds" (1:20.69 to 1:34.67); "Sped up · the answer took about 75 seconds" (2:13.79 to 2:16.09); "Sped up · the Reasoning run took about 1 minute 30 seconds" (2:56.71 to 3:11.61); "Sped up · loading ThousandEyes" (3:46.75 to 3:53.69) | chip shows from 0.2 s before to 0.3 s after each ramp |
 
 Ramp durations checked against the recording logs: automatic analysis, click on the action at
 t6 rec 73.9 s, analysis text complete by about rec 226 to 234 s, stability check fired at 235.1 s
@@ -211,7 +208,6 @@ rec 41.2 to 322.0 s, with the automatic analysis sped up (rec 74.3 to 235.0 s sh
   during the same window [em dash] the AP experienced a power event/reboot at ~01:23 UTC ... indicating
   that the control-plane disruption also interrupted security service connectivity ..."; then
   **Recommendation** (UTD/AMP Cloud checks on the San Jose edges).
-- Overlay: ramp chip "Sped up · the analysis took about 2 minutes 40 seconds" (1:20.69 to 1:34.67).
 
 **Talk track.**
 > (1:02.85 to 1:13.74) Let's go to Actions. This is the team's work list. Related notifications get
@@ -279,7 +275,6 @@ link". Scroll the page (not the table) to show the Analysis while you describe i
   appliance is present in the Mexico City wireless network, so WAN uplink health for this site
   cannot be validated from the Meraki side").
 - "Summary" table (C9200-Access-1 Online; CW9162-AP-2 Offline); "What Needs Attention".
-- Overlay: ramp chip "Sped up · the answer took about 75 seconds" (2:13.79 to 2:16.09).
 
 **Talk track.**
 > (2:05.49 to 2:09.59) So I'll ask it right here. What's going on at the site right now?
@@ -340,8 +335,6 @@ footer from 3:34.05 to 3:43.25. Cut to take t7 at 3:43.45.
 - No "Investigation limitations" section appeared in this answer.
 - Footer (close-up): "Assistant can make mistakes. Verify responses. Learn how the AI Assistant
   handles data at AI Assistant disclosures."
-- Overlay: ramp chip "Sped up · the Reasoning run took about 1 minute 30 seconds" (2:56.71 to
-  3:11.61).
 
 **Talk track.**
 > (2:32.84 to 2:43.66) We still don't know why, and it might span more than one product. That's what
@@ -414,7 +407,6 @@ push-in. Dashboard load sped up 3:46.95 to 3:53.39.
 - Node tooltip: "Node in Agent's Network (with forwarding loss)", "rt-bl-1-enet-1-9.or1.ne.adobe.net",
   "3 traces terminate here", "Locations Morrisville, North Carolina, United States", "Forwarding Loss
   100% (36 of 36 packets)".
-- Overlay: ramp chip "Sped up · loading ThousandEyes" (3:46.75 to 3:53.69).
 
 **Talk track.**
 > (3:43.65 to 3:53.39) I'll click ThousandEyes, in the same top bar. ThousandEyes monitors this

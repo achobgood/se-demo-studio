@@ -7,7 +7,7 @@ list. The final file is `out/cloud_control_se_demo_v4.mp4` (1920x1080, 30 fps, H
 **This is not official Cisco marketing.** It uses no Cisco logo, bridge mark, or Cisco brand typeface as
 a graphic element (the Cisco logo appears only inside the recorded product UI, in its own header). Type
 is Inter and IBM Plex Mono (Google Fonts, open licenses). Branding, footage rights, and any external use
-are the owner's decision. The video discloses in its opening card and lower third that this is
+are the owner's decision. The video discloses in its opening card that this is
 a virtual SE demo with an AI-generated voice; the SE is unnamed and has no face, avatar, or photo.
 
 ## What is here

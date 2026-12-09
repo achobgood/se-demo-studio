@@ -75,10 +75,6 @@ const chipbar = el('div', 'chipbar', FT);
 const CHAP = ['Start in one place', 'Triage the action', 'Investigate with AI', 'Verify at the source', 'Hand off'];
 const chips = CHAP.map((c, i) => el('div', 'cchip', chipbar, `${i + 1} · ${c}`));
 const CH_AT = [T.frameIn, S0('actions'), S0('ask'), S0('te'), S0('handoff')];
-const foot = el('div', 'foot', FT, 'Real product UI · Cisco dCloud demo, fictional data');
-const lower = el('div', 'lower', FT, 'Virtual SE demo · AI-generated voice');
-const rampChip = el('div', 'ramp', FT, '');
-const RAMPS = FOOT.t6.ramps.map(r => [r[0], r[1], r[2]]);
 const T7_CUT = FOOT.t7.t0; // t6 (main walkthrough) hands off to t7 (light-theme re-record of the tail) here
 const SHOTS = [[T.frameIn, T7_CUT, 't6'], [T7_CUT, T.frameOut + 1, 't7']];
 const CK = [...FOOT.t6.clicks, ...FOOT.t7.clicks].sort((a, b) => a - b); // timeline times of recorded clicks, both takes
@@ -130,10 +126,7 @@ scene(t => {
   placeFrame(F, 1, 960, 541 + lerp(40, 0, e) + 30 * x, lerp(.94, 1, e) * lerp(1, .95, x));
   const ci = CH_AT.filter(c => t >= c).length - 1;
   chips.forEach((c, i) => c.classList.toggle('on', i === ci));
-  set(chipbar, ramp(t, T.frameIn + .5, T.frameIn + 1.2)); set(foot, ramp(t, T.frameIn + .7, T.frameIn + 1.4));
-  set(lower, env(t, T.frameIn + 1.2, T.frameIn + 7.5, .4, .5));
-  const r = RAMPS.find(r => t >= r[0] - .2 && t < r[1] + .3);
-  if (r) { rampChip.textContent = r[2]; set(rampChip, env(t, r[0] - .2, r[1] + .3, .25, .3)); } else set(rampChip, 0);
+  set(chipbar, ramp(t, T.frameIn + .5, T.frameIn + 1.2));
 });
 
 // ---------- 4. Value recap (short, one card) ----------

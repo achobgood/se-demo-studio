@@ -45,7 +45,6 @@ Source URLs:
 | C23 | Card sub-line "Each product keeps its own console and specialized control" | "Each Cisco product continues to provide the specialized control customers expect." / "without replacing individual product dashboards" | S2; S4 |
 | C24 | "Cloud Control and AI Canvas are included at no additional cost with eligible Cisco subscriptions." / card "Included at no additional cost" / "with eligible Cisco subscriptions" | "Cisco Cloud Control and AI Canvas are included with your existing Cisco product subscriptions, available in both Essential and Advantage tiers at no additional cost. We reserve the right to change this in the future." / "AI Canvas is included with your eligible Cisco license at no additional cost." / "Cisco Cloud Control and AI Canvas are included in the subscription licenses for eligible Cisco products" | S1; S12; S9 |
 | C28 | Next step: "talk with your Cisco account team about connecting the products you already run" and "Learn more at cisco.com" | Wording required by the brief (GA next step). Not a product claim. | PROMPT.md |
-| C29 | Disclosures, lower third, footer, ramp chips ("Sped up · the analysis took about 2 minutes 40 seconds", "... the answer took about 75 seconds", "... the Reasoning run took about 1 minute 30 seconds", "Sped up · loading ThousandEyes") | Production facts, checked against the logs: analysis about 161 s, Default answer about 75 s (frames), Reasoning 93 s (header "1m 21s"). | `capture/rec/t6/log.json`, frames |
 
 ## 2. Shown, not claimed
 
