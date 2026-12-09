@@ -184,7 +184,7 @@ raw PCM; take.py converts it.
 | Step | Command |
 |---|---|
 | Map takes to narration time | edit `build/edit.py` (CLIPS, RAMPS, SHOTS) using `S()`, `E()`, `W()` (`W('No', 'seg', exact=True)` in Python, `W('No', 'seg', { exact: true })` in story.js, for a whole-word match) |
-| Does the footage fit the words? | `python3 lib/fit_report.py [clip ...]` before `build_clips.py`: per key pair, timeline and recording spans, slope, words spoken; FAST (over 1.5x, no RAMPS label), RAMP, HOLD, CUT, and STILL (over 3 s with no new frame or cursor move: add a slow push-in or cursor motion); then every `W()` cue in `edit.py` and `story.js` with the sentence its word sits in, MOVED when that is another sentence than at the last run (`build/cue_map.json`) |
+| Does the footage fit the words? | `python3 lib/fit_report.py [clip ...]` before `build_clips.py`: per key pair, timeline and recording spans, slope, words spoken; FAST (over 1.5x, no RAMPS entry), RAMP, HOLD, CUT, and STILL (over 3 s with no new frame or cursor move: add a slow push-in or cursor motion); then every `W()` cue in `edit.py` and `story.js` with the sentence its word sits in, MOVED when that is another sentence than at the last run (`build/cue_map.json`) |
 | Build 30 fps clips | `python3 lib/build_clips.py [--force]` -> `assets/clips/<clip>/`, `build/footage.json` (skips a clip whose take, keys measured from its first key, and REDACT rows are unchanged; `--force` rebuilds) |
 | Blur redaction regions | `python3 lib/redact.py [clip ...]` (regions in `build/edit.py` REDACT; run after `build_clips.py`; it skips a clip it already redacted since that clip's last build) |
 | Add cursor, clicks, keys | `python3 lib/cursor_tracks.py` -> `build/footage.js`, `build/cues.js` |

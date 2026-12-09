@@ -30,7 +30,7 @@ for a yes.
    and never trims under it. Ask the hard ceiling. The template is built for the walkthrough; for an ad, also read
    `examples/cloud-control-se-demo/README.md` notes on how the 90-second ad differed (hook, reveal, more motion
    graphics, announcer-style voice). Before proposing a format, know the studio's tools: narration and music come
-   from OpenRouter, and steps the environment cannot show are bridged with labeled motion graphics and on-screen
+   from OpenRouter, and steps the environment cannot show are bridged with motion graphics and on-screen
    text, not by a shorter video (L91, L92). Assume a desktop presentation and skip phone-width checks unless they
    say otherwise (L95).
 3. **Audience.** Customers (which roles), partners, or internal SEs. What they should understand after watching,
