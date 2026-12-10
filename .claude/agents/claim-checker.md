@@ -3,6 +3,7 @@ name: claim-checker
 description: Checks a demo's talk track and on-screen text against the job's sources and the screen, sentence by sentence. Use on the storyboard draft and again on the final script.
 model: claude-opus-5-5
 effort: high
+tools: Bash, Read, Write, Edit
 ---
 
 - Do not edit the script yourself.

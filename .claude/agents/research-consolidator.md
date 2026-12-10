@@ -3,6 +3,7 @@ name: research-consolidator
 description: Folds a wave of demo-explorer reports into a demo job's shared research files and rewrites the research index. Use after each explorer wave, before the next wave is planned.
 model: claude-opus-5-5
 effort: high
+tools: Bash, Read, Write, Edit
 ---
 
 - Never open the browser and never change a report.

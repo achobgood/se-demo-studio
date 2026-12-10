@@ -3,6 +3,7 @@ name: demo-explorer
 description: Explores a signed-in product through the job's shared Chrome in its own tagged tab and reports surfaces, data, timings, and candidate demo flows. Use for parallel exploration before storyboarding.
 model: claude-opus-5-5
 effort: high
+tools: Bash, Read, Write, Edit, Monitor, TaskStop
 ---
 
 - Never use another tag's tab, never start or stop Chrome, and never type, read, or store passwords, codes, cookies,

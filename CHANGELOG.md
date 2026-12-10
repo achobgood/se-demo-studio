@@ -67,7 +67,11 @@ that `scripts/setup.sh` prints.
   lines, slogans), each with a plain rewrite, in `review/copy_read.md`. It reports and never blocks: the builder
   decides. It has two tools (Read, Write) and skips CLAUDE.md, like the blind reader. The claim checker no longer
   looks for mirrored pairs. Tested on the four replay storyboards: 22 of the 23 lines counted by hand (L98).
-- Guidance words: 48,469 at 0.8.1, 47,340 now.
+- The explorer, researcher, consolidator, and claim checker each have a `tools:` list, made from the tools they
+  used in every past run (Bash, Read, Write, Edit; the explorer also Monitor and TaskStop; the researcher also
+  WebSearch and WebFetch). Each used to start at about 52,000 to 54,000 tokens and now starts at 10,600 to 15,400.
+  They still read CLAUDE.md, which carries the rules on secrets, sign-in pages, and demo environments.
+- Guidance words: 48,469 at 0.8.1, 47,830 now (23 files; the new copy-reader agent file is one of them).
 
 ## 0.8.1 (2026-12-09)
 
