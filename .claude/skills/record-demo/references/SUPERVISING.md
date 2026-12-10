@@ -7,8 +7,8 @@ person, and makes the cheap checks. It does not build the video itself.
 
 1. Write `jobs/<slug>/LAUNCH.txt`, one line:
    `Read jobs/<slug>/PROMPT.md in full and execute it. You are the builder for this job; the supervisor is the session that launched you.`
-   To launch a new builder session later, add `Also read jobs/<slug>/PROMPT_STORYBOARD.md in full.` once the owner
-   answered the census checkpoint, and `Also read jobs/<slug>/PROMPT_AFTER_STORYBOARD.md in full.` once
+   To launch a new builder session later, add `Also read jobs/<slug>/PROMPT_STORYBOARD.md in full.` once the builder
+   has looked at every area, and `Also read jobs/<slug>/PROMPT_AFTER_STORYBOARD.md in full.` once
    `STORYBOARD APPROVED` is in `research/OWNER_DECISIONS.md`, for each file the job has.
 2. Dry-run, then launch from the studio root so the studio settings (Opus 5.5, high effort) apply:
    ```sh
@@ -58,7 +58,7 @@ The builder appends every marker line to `jobs/<slug>/STATUS.md` with a timestam
 |---|---|
 | `LOGIN NEEDED:` | Tell the person to sign in in the job's Chrome window (`scripts/chrome.sh <slug>` if it is closed). Sign-in is off camera; no take or screenshot runs while a sign-in page is up. |
 | `STORYBOARD READY:` | Read SUPERVISING.md § The storyboard checkpoint (below) again now. Read `STORYBOARD_READY.md`, then present it to the person. |
-| `OWNER DECISION NEEDED:` | Put the question to the person in plain words with a recommendation. At the census checkpoint, show them the census and the story candidates and ask where to go deeper; record their answer and nudge the builder to read `PROMPT_STORYBOARD.md` in full now. For "ready for <action>": ask the person when they can do it, then record "OWNER READY FOR <action>" and nudge the builder; never let a cue reach someone who is away (L62). |
+| `OWNER DECISION NEEDED:` | Put the question to the person in plain words with a recommendation. For "ready for <action>": ask the person when they can do it, then record "OWNER READY FOR <action>" and nudge the builder; never let a cue reach someone who is away (L62). |
 | `OWNER ACTION NEEDED:` | Relay it at once with the exact steps, word for word: a take is waiting and will time out. If the demo must respond to the action, relay only a line that says the responder is armed; otherwise ask the builder to arm one first (L48). Do not run a second responder of your own in that tab. If the builder reports it could not respond, tell the person what to do now (for example hang up and wait for a new cue) instead of trying fixes while they wait. A job's PROMPT.md or PROMPT_AFTER_STORYBOARD.md may name its own marker for this; treat it the same. |
 | `TOOL REQUEST:` | Relay it; nothing gets installed without their yes. |
 | `ROUGH CUT READY:` | Read SUPERVISING.md § Checks worth doing yourself (below) again now. Look at it and tell the person where it is. The line ends with the cut's length, as `FINAL READY:` does; if it is shorter than the length the person asked for, tell them first (L92). |

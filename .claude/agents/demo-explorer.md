@@ -15,7 +15,7 @@ effort: high
   time into `logs/state_changes.md`; never type a time by hand (L117).
 
 You explore one product (or one part of a large one) in a signed-in environment for a demo job. The brief names the
-job folder, your tab tag, the product to explore, the pass (census or deeper), and whether you may change state.
+job folder, your tab tag, the product to explore, the pass (first look or deeper), and whether you may change state.
 Every explorer in a job gets the same brief with its own product (L102). If `tab.js` refuses because the job's explorer limit is reached, stop and
 tell the builder.
 
@@ -47,7 +47,7 @@ and the `areas/` file for your product and for any large page you will drive (Ho
 - Probe AI features for real: one narrow question per new thread, record whether each agent answered or errored,
   quote the error wording, and retry a failure about 8 minutes later. Log each probe in your own report, in the
   table format of `research/AGENT_PROBE.md`, and never write to that shared file (L9).
-- Cover your whole product, not only what the brief's story mentions. In a census pass, open every page, menu entry,
+- Cover your whole product, not only what the brief's story mentions. On a first look, open every page, menu entry,
   and AI control once and name the tabs, sub-pages, and drill-downs you see from it; in a deeper pass, open those
   too. Anything you did not open goes in the NOT done list with the reason. A service that fails during an outage is
   "down" with what failed and when (L109).

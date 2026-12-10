@@ -467,20 +467,22 @@ L108. **Every drawn object must be recognisable without a label and stand for so
 
 ## Know the whole platform first (December 2026, a Cloud Control pitch demo)
 
-L109. **Touch every surface quickly before choosing the story, then let the owner pick the depth.**
+L109. **Look once at every area before choosing the story, then go deeper by your own judgement.**
     The builder explored only the surfaces the owner's proposed story named and posted a storyboard; the owner
     scratched it: "How can you ever build a demo without knowing what a platform shows?" The census that followed had
-    no depth limit and ran past four hours with 25 explorer reports; the owner: "we can't boil the ocean." When the AI
-    went down, its rows had no status. One quick pass over every surface, then the owner sees the census and story
-    candidates and picks where to go deeper (BUILDER_PROMPT_TEMPLATE.md § Understand before you film, step 1).
+    no depth limit and ran past four hours with 25 explorer reports; the owner: "we can't boil the ocean."
+    2026-12-10: the row-by-row census, its script, and the owner stop before the storyboard are gone. The owner: "The
+    demo doesn't have to show every surface but if it's not learned how can it be decided if it's needed to be shown?"
+    and "I want the model to act like a human SE here and use discretion and judgement ultimately"
+    (BUILDER_PROMPT_TEMPLATE.md § Understand before you film, step 1).
 L110. **A limit is the owner's only if the owner said it.**
     A prompt's Allowed line listed limits the owner never set, and AI Canvas was left out of the story; the owner:
     "Everything is on the table that the demo environment allows." Write permissions in the owner's words and ask
     about anything inferred (INTERVIEW.md question 7).
-L111. **Build the census from the docs as well as the menus.**
+L111. **Use the docs as well as the menus to know where to look.**
     The docs named controls no menu shows (an "AI Insights" filter, a per-asset "Issues" tab, the assistant's @ agent
-    picker), and an explorer called one absent without opening the filter the docs name. Give each documented feature
-    its own row and look where the docs put it.
+    picker), and an explorer called one absent without opening the filter the docs name. Look where the docs put each
+    documented feature.
 L112. **Audience and status are asked every time, never defaulted.**
     The interview offered "Internal draft (default)", and the builder listed "audience: pitch-contest judges, SE
     leadership and peers" and "internal draft" as defaults for the owner to confirm. The owner: "There should never be

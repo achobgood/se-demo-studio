@@ -30,8 +30,8 @@ folder (`jobs/<slug>/`).
    names to keep distinct, beta or future features, required wording for price and availability), each with the
    quote that sets the limit; 6 demo moments worth filming, each with the value it proves and its source; 7 likely
    customer questions with sourced answers; 8 features named in the docs and marketing: every named page, tab,
-   control, filter, AI feature, and integration, one line each with its source, so the builder can add each to
-   `research/CENSUS.md` (L111).
+   control, filter, AI feature, and integration, one line each with its source, so the builder knows where to
+   look for each (L111).
 4. Label anything not directly quoted as inference.
 
 Report back the file paths, the five most important limits, and any source you could not open.

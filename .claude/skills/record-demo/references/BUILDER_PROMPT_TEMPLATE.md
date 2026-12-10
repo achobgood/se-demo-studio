@@ -94,24 +94,15 @@ with the sections a named MOTION.md step lists.
    commands), so a look cannot start an analysis or send a question (L113, L114). When you explore yourself, follow
    `.claude/agents/demo-explorer.md` (loading zeros, first opens, readings that look off, hidden page text). Probe
    every AI agent the story might use and log it in `research/AGENT_PROBE.md` (L9). After each explorer wave, run
-   the `research-consolidator` agent (brief: the job folder and the new reports): it folds them into the census,
+   the `research-consolidator` agent (brief: the job folder and the new reports): it folds them into
    DEMO_MAP.md, AGENT_PROBE.md, ANOMALIES.md, and STORY_CANDIDATES.md, and rewrites `research/INDEX.md`. Close each
    ANOMALIES.md row as changed, both true, or a real conflict; never put two numbers or an answer and a page side by
    side in the demo while their row is open (L121). Distinctions such as "connected is not
    recently collected" belong in the demo map and claim notes, never in narration (L98).
-1. Explore the whole platform in two passes, not only the surfaces the story hint names (L109). Census pass: before
-   you send any explorer, open the product menu and the top bar and write `research/CENSUS.md`: one row per surface
-   (every menu group and entry, top-bar item, app, and AI feature), plus one row for every feature the documentation
-   and marketing name (item 8 of `research/PRODUCT_UNDERSTANDING.md`, and `research/SOURCES.md`), even inside a page
-   already listed (L111). Give each row to an explorer, one product each, for one quick look: the surface opened and
-   its tabs, sub-pages, and drill-downs named. A row closes as "covered" (with the report), "covered: not in this
-   build" once an explorer has looked where the docs put it, or "skipped: owner said ..." with the owner's own words.
-   A surface that fails during an outage is "down: <what failed, when>" and stays open until a retry covers it or the
-   owner skips it. You do not decide that a surface is irrelevant. When `python3 lib/census_check.py` exits 0, print
-   "OWNER DECISION NEEDED:" with the census and the top story candidates, and go deeper only where the owner
-   chooses; keep doing work that needs no choice meanwhile. The docs rank which moments matter; they never narrow
-   the census, and the screen decides what the demo shows.
-   Work through this job's Chrome (see Signed-in capture). In the deeper pass, try things: ask
+1. Before choosing a story, look once at every area of the product, using the docs and recent notes as your
+   map, then go deeper only where it could change your choice or prove the chosen workflow works end to end with
+   the demo data (L109, L111). The screen decides what the demo shows.
+   Work through this job's Chrome (see Signed-in capture). When you go deeper, try things: ask
    the AI assistant questions if there is one, open workflows, follow an incident from alert to resolution, and
    read existing threads, dashboards, and saved investigations: other demo users and the demo's authors show
    which questions the data answers well and how long answers take. Use subagents (the `demo-explorer` agent)
@@ -221,7 +212,7 @@ the same way, remind them that the supervising window is the usual place, and tr
 ahead and record" as STORYBOARD APPROVED. Add a general remark from the owner there too, and ask whether it applies
 to this job before you spend time on it (L120).
 
-When the owner has answered the census checkpoint (step 1), read `PROMPT_STORYBOARD.md` in this folder in full
+When you have looked at every area and are ready to choose the story (step 1), read `PROMPT_STORYBOARD.md` in this folder in full
 before anything else.
 
 ===== AFTER EXPLORATION =====
@@ -271,7 +262,7 @@ chose, then steps 2 to 5.
 
 2. Finish `research/DEMO_MAP.md`: the consolidator fills it wave by wave, and its skeleton names every section.
    The consolidator folds every explorer report into the shared files, so for steps 3 to 5 read from the job's
-   research only OWNER_DECISIONS.md, STORY_CANDIDATES.md, CENSUS.md, ANOMALIES.md, PRODUCT_UNDERSTANDING.md items
+   research only OWNER_DECISIONS.md, STORY_CANDIDATES.md, ANOMALIES.md, PRODUCT_UNDERSTANDING.md items
    4 to 7, SOURCES.md, and the DEMO_MAP.md rows and sections the story needs (headings in
    `research/INDEX.md`). Open a report only for one beat's evidence, and name that beat.
 3. Pick ONE story and build the whole demo around it (L1 to L3). {{STORY HINT FROM THE INTERVIEW, or "Choose the
@@ -308,7 +299,7 @@ chose, then steps 2 to 5.
    you plan to make, what the screen shows while each live event happens off screen (L50), the Motion decisions
    list from step 4, the concrete list of
    identifiers that will be visible with a proposed blur for each (L58), the "Not used" table, and open questions.
-   Before you write it, run `python3 lib/census_check.py` (it must exit 0; L109) and `python3 lib/storyboard_check.py`
+   Before you write it, run `python3 lib/storyboard_check.py`
    (it must exit 0; `lib/status.py` refuses STORYBOARD READY until it does; L123), then
    run `python3 lib/lint_copy.py research/STORYBOARD.md` from the job folder and fix its hits in the talk track and
    on-screen text, and look at its LOOK lines (when it exits 0, add "lib/lint_copy.py ran clean" to the brief), then
@@ -338,7 +329,7 @@ from the interview, not a generic link.}}
 
 Leave room for typing, loading, and quiet reading beats. Runtime: at least {{LENGTH_MINUTES}} minutes, a floor and not
 a ceiling to trim under; {{RUNTIME CEILING FROM THE INTERVIEW, or no ceiling if the owner gave none}}. When a cut or a shorter story drops the
-shot list below the floor, fill it with recorded footage that serves the story (a beat from the census or
+shot list below the floor, fill it with recorded footage that serves the story (a beat from
 STORY_CANDIDATES.md, a closer look at a screen already in it), then propose new recordings to the owner; never pad
 with a frozen screen or slower speech (L92).
 
