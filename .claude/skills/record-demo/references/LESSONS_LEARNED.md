@@ -44,9 +44,7 @@ L9. **An AI product's agents can be unavailable on the day.** In one session onl
     errored on four different prompts. Probe every agent you plan to show, build only on what answers, and
     re-check just before recording. If the feature the story depends on does not work, stop and tell the owner
     rather than building a thinner story around it.
-L10. **Check what an integration actually shares before designing the story.** Webex Control Hub gives Cloud
-    Control inventory only (no alerts, no topology), so no Webex alert could ever start a Cloud Control story.
-    Read the product's integration table first.
+L10. Moved: the fact is in `knowledge/cloud-control/areas/collaboration-control-hub.md`, the rule in demo-researcher.md.
 
 ## Browser and capture
 
@@ -80,11 +78,7 @@ L21. **A take's first seconds may still be loading.** At one cut the next take s
 
 ## Voice and audio
 
-L22. **Voice that worked:** `google/gemini-3.8-flash-tts`, voice Iapetus, scored 9/10 for a "calm, assured,
-    technical demo voice, not a marketing voice", ahead of Charon, which suited the ad better. One call held a
-    whole 820-word script (about 4.5 minutes, about $0.08). Gemini TTS has no working style field. Fish Audio
-    needs a voice id; Sesame returned 400; MAI Harper said "won" for WAN. Check the catalog
-    (`python3 lib/models.py speech`) because newer voices appear often.
+L22. Moved to MODELS.md, which lists the demo voice and the voices that failed.
 L23. **Pronunciation lives in the speech text**, never in style instructions: "S D WAN", "Thousand Eyes",
     "inter-sight", ISE as the word "ice". When a voice keeps saying the wrong word, reword the line.
 L24. **Whisper mishears** ("loss chart" became "last chart"; "Generate summary" became one token). Confirm with a
@@ -442,16 +436,8 @@ L104. **Find the picture of the outcome before designing any motion.** The first
 L105. **A clean checklist is a floor, not the finish.** The same draft stopped at 47 of its 150 minutes because no
     P0 was open. Passing the rules proved it was not broken, not that it was good. Before stopping, look at the
     middle frames and ask whether anyone would remember them; spend the time left on the signature moment.
-L106. **Put what research taught into the studio's own files.** The ideas behind L104, the stage engine, and the
-    numbers in MOTION.md came from articles and repositories read during one job. A later session never reads those
-    sites, only this project. When outside research changes how the studio works, write the rule, its numbers, and
-    a worked example into the reference file a session will read (MOTION.md, PIPELINE.md, the job template), not a
-    link and not a job's research folder.
-L107. **Test new guidance blind, on a different job, before trusting it.** After the motion guidance was rewritten, a
-    fresh session given only the studio files and another job's script found its own concept, but two of its first
-    drafts were still boxes and arrows, and it copied a worked example that happened to match its topic. The guidance
-    had also carried the original job's own answer as an example. When guidance changes, have a fresh session use it
-    on a job it was not written from, and read where it struggled; keep worked examples on topics no real job uses.
+L106. Moved to RELEASING.md step 1 (a rule for whoever edits the studio: outside research goes into its files).
+L107. Moved to RELEASING.md step 1 (a rule for whoever edits the studio: the blind test).
 
 ## Read and relate (November 2026, a Contact Center AI agent redo with motion segments)
 
