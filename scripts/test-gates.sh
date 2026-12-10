@@ -42,12 +42,6 @@ gate cue-exact    cues,cue_exact   0 "0 MOVED"                               pyt
 VOICE="python3 mkwav.py && python3 lib/check_take.py T1 && python3 lib/build_voice.py T1"
 gate voice-digits  voice,voice_digits 0 "EDGE NUMBER route"              bash -c "$VOICE"
 
-# L17: a tab the take's page opens ends the take with a mark (the screencast records only the take's own tab).
-gate rec-newtab    browser                   1 "NEW TAB OPENED during take t1 !! FAKE CLICK at 500"  env TAG=rec FAKE_PAGE='{"name":"rec"}' node capture/rec.js t1 capture/takes/newtab.js
-gate rec-newtab-dry browser                  1 "TAKE ENDED EARLY"                                    env DRY=1 TAG=rec FAKE_PAGE='{"name":"rec"}' node capture/rec.js t1 capture/takes/newtab.js
-gate rec-noopener  browser                   0 "the take goes on !! TAKE ENDED"                     env TAG=rec FAKE_PAGE='{"name":"rec"}' node capture/rec.js t1 capture/takes/noopener.js
-gate rec-newtab-ok browser,browser_newtab_ok 0 "allowed by job.json new_tab_ok"                     env TAG=rec FAKE_PAGE='{"name":"rec"}' node capture/rec.js t1 capture/takes/newtab.js
-
 # L114, L115: an explorer's own clicks get the deny_click check, and what its script returns is printed with tokens removed.
 TABPAGE='{"name":"x1","names":[{"box":[90,90,130,130],"names":["Delete all"]}],"boxes":{"#purge":[100,100,20,20],"#list":[400,400,20,20],"role=button[name=\"Delete all\"]":[100,100,20,20]}}'
 gate tab-click       browser 0 "UNSAFE CLICK !! FAKE CLICK"          env FAKE_PAGE="$TABPAGE" node capture/tab.js x1 'await page.click("#purge")'

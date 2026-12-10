@@ -19,13 +19,7 @@
 // Screencast frames arrive only when the page changes; lib/build_clips.py resamples to a steady 30 fps.
 // There is no real cursor in the capture: the pointer path is logged here and drawn in the render.
 // Sign-in pages are never recorded: it refuses to start on one (exit 2) and deletes a take that reaches one (exit 3).
-// A new tab the take's page opens ends the take (L17): the screencast records only this tab, so the viewer would see
-// nothing happen. It prints NEW TAB OPENED, adds a 'new tab' mark, keeps the frames so far, refuses the script's next
-// pointer or key action, and exits 1 (a dry run too). Set target=_self on the link and record again; an address part
-// listed in job.json "new_tab_ok" is a tab meant to open off camera and is let through with a line saying so. A tab
-// with no opener (a rel=noopener link, or another agent's tab in the shared Chrome) is only noted: check the footage.
 const C = require('./cdp'); const fs = require('fs'); const path = require('path'); const { guardWrites } = require('./guard');
-const K = require('./checks');
 (async () => {
   const name = process.argv[2]; const body = require(path.resolve(process.argv[3]));
   const dir = path.join(C.JOB, 'capture', 'rec', name); const DRY = process.env.DRY === '1';
@@ -75,19 +69,9 @@ const K = require('./checks');
     try { await cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }); } catch (e) {}
   });
   const sleep = C.sleep;
-  let ended = '', endTake; const endP = new Promise(r => { endTake = r; });
-  const halt = () => { if (ended) throw new Error('take ended: a new tab opened'); };
-  page.context().on('page', async p => { const t = Date.now() / 1000;
-    const op = await p.opener().catch(() => null); await p.waitForLoadState('domcontentloaded', { timeout: 3000 }).catch(() => {});
-    const url = C.safeUrl(p.url()), v = K.newTabVerdict({ url: p.url(), opener: op === page ? 'this' : op ? 'other' : 'none', ok: C.CFG.new_tab_ok });
-    if (v === 'other') return console.log(`a new tab opened that this take's page did not open (another agent's, or a link with no opener), the take goes on: ${url}. If this take's click opened it, check the footage after that click.`);
-    if (v === 'allowed') return console.log(`a new tab opened, allowed by job.json new_tab_ok: ${url}`);
-    if (ended) return; log.marks.push({ t, k: 'new tab' });
-    ended = `NEW TAB OPENED during take ${name}: ${url}. The screencast records only this tab, so the viewer would see nothing happen. Set target=_self on the link (PIPELINE.md, Links that open a new tab) and record the take again; a tab meant to open off camera goes in job.json new_tab_ok (L17).`;
-    console.log(ended); endTake(); });
   const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
   // natural pointer move: eased quadratic curve with a small bow, then a short settle
-  const mv = async (x, y, ms = 700) => { halt(); const a = { ...cur }; const dx = x - a.x, dy = y - a.y, d = Math.hypot(dx, dy);
+  const mv = async (x, y, ms = 700) => { const a = { ...cur }; const dx = x - a.x, dy = y - a.y, d = Math.hypot(dx, dy);
     if (d < 2) return; const bow = (Math.random() < .5 ? -1 : 1) * Math.min(90, d * .12);
     const mx = a.x + dx / 2 - dy / d * bow, my = a.y + dy / 2 + dx / d * bow; const steps = Math.max(10, Math.round(ms / 16));
     for (let i = 1; i <= steps; i++) { const k = ease(i / steps), u = 1 - k;
@@ -102,11 +86,11 @@ const K = require('./checks');
   const clickLoc = async (loc, ms, opts) => { const b = await loc.boundingBox(); if (!b) throw new Error('element not visible'); await click(b.x + b.width / 2, b.y + b.height / 2, ms, opts); };
   const safeClick = async (role, name, ms, opts) => clickLoc(await C.exactlyOne(page, role, name), ms, opts);
   // human typing: 80 to 150 ms per key with jitter (fast typing drops characters in rich text boxes); every key is logged
-  const type = async (str, d = 95) => { for (const ch of str) { halt(); await page.keyboard.type(ch); log.marks.push({ t: Date.now() / 1000, k: 'key' });
+  const type = async (str, d = 95) => { for (const ch of str) { await page.keyboard.type(ch); log.marks.push({ t: Date.now() / 1000, k: 'key' });
       let w = d * (.85 + Math.random() * .7); if (ch === ' ') w += Math.random() < .25 ? 140 : 30; if (/[.,?]/.test(ch)) w += 180; await sleep(w); } };
   // read back the focused text box; press Enter only when it matches exactly what you typed
   const typed = async (sel = '[contenteditable=true], textarea, input[type=text]') => (await page.locator(sel).first().evaluate(e => e.value ?? e.innerText)).trim();
-  const wheel = async (dy, steps = 30, ms = 1500) => { for (let i = 0; i < steps; i++) { halt(); await page.mouse.wheel(0, dy / steps); await sleep(ms / steps); } };
+  const wheel = async (dy, steps = 30, ms = 1500) => { for (let i = 0; i < steps; i++) { await page.mouse.wheel(0, dy / steps); await sleep(ms / steps); } };
   const mark = k => log.marks.push({ t: Date.now() / 1000, k });
   await page.addStyleTag({ content: C.HIDE_CSS + ' #onetrust-banner-sdk,.cookie-banner{display:none!important}' }).catch(() => {});
   await page.mouse.move(cur.x, cur.y);
@@ -115,7 +99,7 @@ const K = require('./checks');
   t0 = Date.now();
   if (!DRY) await cdp.send('Page.startScreencast', { format: 'jpeg', quality: Number(process.env.JPGQ || 90), maxWidth: 3840, maxHeight: 2160, everyNthFrame: 1 });
   mark('start');
-  try { await Promise.race([body({ page, C, mv, click, clickLoc, safeClick, type, typed, wheel, mark, sleep, cdp, dtext, cur: () => cur }), endP]); } catch (e) { console.log('TAKE SCRIPT ERROR', e.message); }
+  try { await body({ page, C, mv, click, clickLoc, safeClick, type, typed, wheel, mark, sleep, cdp, dtext, cur: () => cur }); } catch (e) { console.log('TAKE SCRIPT ERROR', e.message); }
   mark('end'); await sleep(500); await guard(); clearInterval(guardTimer);
   // named marks (not keys or clicks) in the clock the edit uses: first frame for a real take, run start for a dry run
   const named = log.marks.filter(m => m.k !== 'key' && m.k !== 'click');
@@ -124,7 +108,6 @@ const K = require('./checks');
     console.log('MARK clock: seconds from the run start (dry run, no frames)');
     for (const m of named) console.log('MARK', (m.t - t0 / 1000).toFixed(2), m.k);
     console.log(name, 'dry run, no frames', 'secs', ((Date.now() - t0) / 1000).toFixed(1)); console.log('wrote', path.relative(C.JOB, out));
-    if (ended) { console.log('TAKE ENDED EARLY: ' + ended); process.exit(1); }
     process.exit(0); }
   await cdp.send('Page.stopScreencast');
   fs.writeFileSync(path.join(dir, 'log.json'), JSON.stringify(log));
@@ -137,6 +120,5 @@ const K = require('./checks');
   if (fw.length > 1) { const narrow = fw.slice(1).reduce((k, w) => k + widths[w], 0);
     console.log(`WINDOW RESIZED: ${narrow} of ${n} frames are narrower than the rest (${fw.slice(1).join(', ')} px against ${fw[0]} px): the Chrome window changed size during the take, so those frames are cropped. Leave the window alone and record the take again.`);
     process.exit(1); }
-  if (ended) { console.log('TAKE ENDED EARLY: ' + ended); process.exit(1); }
   process.exit(0);
 })();
