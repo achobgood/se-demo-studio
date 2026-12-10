@@ -56,7 +56,10 @@ that `scripts/setup.sh` prints.
   3 audience, 5 story, 6 must show or avoid, 7 how far the demo may act, 10 internal or for customers). The other
   ten use their defaults, read back in a few lines for the person to correct, and are asked only when the story needs
   them. Question numbers are unchanged.
-- Guidance words: 48,469 at 0.8.1, 47,110 now.
+- The builder reads the lessons file once at the start, before it launches any explorer (owner decision): background
+  for its judgement, not a checklist. Before this, the builder prompt said to read a lesson only before departing
+  from its rule, and builders almost never opened the file.
+- Guidance words: 48,469 at 0.8.1, 47,166 now.
 
 ## 0.8.1 (2026-12-09)
 

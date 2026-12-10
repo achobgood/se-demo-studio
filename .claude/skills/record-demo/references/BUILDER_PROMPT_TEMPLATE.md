@@ -51,8 +51,10 @@ content to keep off screen, branding, budget, deadline, story constraints.}}
 {{OPTIONAL, delete unless this job redoes a finished one: 3a. `research/WHAT_CHANGED.md`: what survives of the old
    job, what the owner wants changed, and what to re-check. Read it before the old job's files, and open its README
    and script only for what it points to.}}
-4. `.claude/skills/record-demo/references/LESSONS_LEARNED.md` (studio root) explains the rules that cite it as (L1).
-   Read a lesson only before you depart from its rule.
+4. `.claude/skills/record-demo/references/LESSONS_LEARNED.md` (studio root): read it once now, before you launch
+   any explorer, leaving out the sections headed "read only if" that do not fit this job. It tells what went wrong
+   on earlier jobs and why each rule cited as (L1) exists. It is background for your judgement, not a checklist;
+   the rules themselves are in this prompt.
 5. "What to read, and when", at the end of this section: which part of the toolkit and motion references to read at
    each step.
 {{OPTIONAL, delete when the owner supplied no material: 6. Any owner-supplied material, e.g. a field-direction

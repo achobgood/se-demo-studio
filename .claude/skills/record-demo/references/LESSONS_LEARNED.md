@@ -4,7 +4,8 @@ Collected from real demo jobs since September 2026 (Cloud Control, Webex Contact
 CLI product, among others). L1 to L36 come from jobs in September and October 2026; later sections name their job
 and month.
 
-This file is history, not required reading. Each lesson's rule now sits at the step where it applies (the builder
+This file is history. The builder reads it once at the start of a job, as background for its judgement (owner
+decision 2026-12-10); nobody else has to. Each lesson's rule sits at the step where it applies (the builder
 prompt template, PIPELINE.md, SUPERVISING.md, INTERVIEW.md, AI_CALLER.md, or the toolkit code), and that rule
 cites the lesson by number, as (L7). Read a lesson to see why its rule exists, or before departing from the rule.
 Every lesson applies to any product; products are named only as the example a lesson came from. What jobs learned
