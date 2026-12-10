@@ -80,7 +80,7 @@ for a yes.
 9. **Redaction.** Blur names, emails, and tenant identifiers (default), or none because the data is fictional
    and the video is internal. Also ask what else lives in the same environment: content belonging to other
    customers or projects, and test objects, stays off screen entirely (filter lists before they are visible, open
-   records by direct link, avoid list pages). Their own identifiers count too, for example their phone number when
+   records by their own address, avoid list pages). Their own identifiers count too, for example their phone number when
    it shows as a caller. Treat this answer as a starting scope: the storyboard lists the exact identifiers that will
    be visible, and they confirm the blur list against that (scope often narrows once they see it).
 10. **Branding and distribution.** Internal draft, or intended for customers: always ask, there is no default (L112).

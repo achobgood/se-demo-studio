@@ -129,8 +129,8 @@ with the sections a named MOTION.md step lists.
    automation, open a few of its action steps and read their type and target, and check its run history; name
    tells you nothing (L84). Search the product's marketplace for verified items before calling a capability
    undemonstrable (L85). Use the product's AI assistant to pick what to open, then confirm in the UI (L86).
-   Navigate by clicking the product's links, not typed URLs, and ask the owner up front to allow any linked
-   domain in the browser extension (L88).
+   While exploring, navigate by clicking the product's links, never a guessed or built address, and ask the owner
+   up front to allow any linked domain in the browser extension (L88).
 
 ## Signed-in capture
 
@@ -176,7 +176,8 @@ with the sections a named MOTION.md step lists.
   and session ID, including the signed-in demo account and other users' names in thread titles and share
   dialogs, and the owner's own identifiers (for example their phone number shown as a caller); fictional demo
   data may stay. Content belonging to other customers or projects, and test objects, stays off screen entirely:
-  filter lists before they are visible, open records by direct link, avoid list pages (L43). If the owner said no
+  filter lists before they are visible, park on a record by the address the product gave you (in a single sign-on
+  app, by in-app clicks), avoid list pages (L43). If the owner said no
   blur is needed, still never narrate user names.}}
   Before you measure the first REDACT box, ask once whether the blur list approved with the storyboard still stands
   ("OWNER DECISION NEEDED:"), and write the answer, in the owner's words and dated, in the README's redaction log (L58).
@@ -238,7 +239,8 @@ before anything else.
 - No invented metrics, percentages, time savings, customers, quotes, testimonials, or logos.
 - Never fake a result or reorder cause and effect.
 - Do not record final takes until `research/OWNER_DECISIONS.md` contains an entry that says "STORYBOARD APPROVED"
-  (possibly with changes you must apply), and never make a state change before approval (L99).
+  (possibly with changes you must apply). Provisional look-only takes are allowed before then; a state change
+  never is (L99).
 
 This file continues `PROMPT.md` in this folder, and every rule there still holds. Finish the deeper pass the owner
 chose, then steps 2 to 5.

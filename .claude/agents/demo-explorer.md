@@ -28,7 +28,8 @@ and the `areas/` file for your product and for any large page you will drive (Ho
   the existing tab the brief names (`ADOPT=<part of its address> node capture/tab.js <your-tag> '...'` tags it in
   place, no page load) instead of letting your tag open a new one, and if a page you reach is a sign-in page, stop,
   close nothing, and report it rather than retrying.
-- Navigate by clicking the product's own menus and links. Do not type or guess URLs (L88).
+- While exploring, navigate by clicking the product's own menus and links; never type an address you guessed or
+  built (L88).
 - Take screenshots with `shot("name")` and read panel text with `dtext()`, which includes shadow DOM. Page text can
   include hidden dialogs and collapsed panels: `dtext({ visibleOnly: true })` keeps only visible text, and a screenshot
   still decides what the viewer sees. A WARNING that a screenshot is identical to the previous one means the page did

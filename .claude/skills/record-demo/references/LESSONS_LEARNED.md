@@ -125,8 +125,9 @@ L42. **Allowed state changes are named one by one.** "No administration" blocked
     allowed one exact change. Make only that change, reset it after every take, and log both in
     `logs/state_changes.md`.
 L43. **Other people's content shares the environment.** Other customers' and projects' records and test objects sat
-    beside the demo data. Filter or search every list before it is visible, open records by direct link, and avoid
-    list pages that cannot be filtered. Blur the owner's own identifiers too, such as their phone number shown as a
+    beside the demo data. Filter or search every list before it is visible; when parking before a take, open a
+    record by an address the product gave you (copied from the record, never guessed, never in a single sign-on app);
+    and avoid list pages that cannot be filtered. Blur the owner's own identifiers too, such as their phone number shown as a
     caller. Park next to the filmed state, not on the way to it. Example (cloud-control-pitch, 2026-12-08): every
     take of one flow recorded a list of other users' items and creator addresses before the part that was used.
 L44. **Map surfaces and identities before recording.** An admin console and an operator app needed one identity
@@ -319,7 +320,7 @@ L86. **Treat the product's AI assistant as a lead, not a source.** It listed mat
     pick what to open, then confirm in the editor or settings page. Its quoted documentation still needs the real
     page.
 L87. Folded into L102.
-L88. **Click the product's own links; do not type or guess URLs while exploring.** Guessed paths returned "page not
+L88. **While exploring, click the product's own links; never type a guessed or built address.** Guessed paths returned "page not
     found" twice where the menu path worked, and the owner stopped a constructed search URL. Clicking is also the
     path a presenter uses on camera. The browser extension may also refuse a linked domain until the owner allows
     that site in the extension; ask for it at the start, since spoken permission does not change the setting.
