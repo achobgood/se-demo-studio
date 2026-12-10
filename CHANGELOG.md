@@ -3,6 +3,37 @@
 What changed in each studio version, newest first. Your version is in the `VERSION` file and on the first line
 that `scripts/setup.sh` prints.
 
+## 0.9.0 (2026-12-10)
+
+- Owner decisions: the title card draws its kicker, heading, and sub line only. `build/scenes.js` (kind `mixed`:
+  merge by hand) no longer draws the "About this video" block, and `build/story.js` (kind `job`, so existing jobs
+  keep theirs) no longer has the line for it. No "simulated" label on a caller a model plays (`lib/call_lines.py`
+  comment, PIPELINE.md, L136). Guidance no longer says every subagent runs Opus, and `.claude/settings.json` no longer
+  sets `CLAUDE_CODE_SUBAGENT_MODEL`. `lib/frozen_time.py` lists a still picture only when it is longer than 10 s
+  (was 3 s or more). No working-time limit: `hours` is gone from job.json, the interview, and the builder prompt.
+- Lessons file: 22 more lessons that are out of date, done by a tool, or folded into another lesson are one-line
+  stubs (28 of 137 in all; numbers are never reused), 27 that a tool or a step rule now carries are two lines each,
+  and L10, L22, L106, and L107 moved to knowledge/, MODELS.md, and RELEASING.md. The file drops from 8,729 to 7,466
+  words. Its header says where a new lesson goes, in three lines.
+- Reading order: the orchestrator and the builder start a product's knowledge from its `INDEX.md`. The redo steps,
+  the test run, and the second-builder section moved out of INTERVIEW.md, SKILL.md, and SUPERVISING.md into new
+  `references/REDO.md`, `TEST_RUN.md`, and `SECOND_BUILDER.md`, read only when used. The how-to-capture bullets
+  moved to the builder prompt's part 3 § Takes. Marker rows in SUPERVISING.md send the supervisor back to the
+  section for that step. CLAUDE.md is 429 words (was 517).
+- Three rules that failed again in real jobs now sit at the step that uses them: the builder keeps the friction log
+  from the first hour (new jobs start with an empty `logs/friction.md`), a job in the wrong folder is a stop, and the
+  claim checker checks the storyboard for story fit and for mirrored pairs (L98).
+- `lib/timeline.py`: a camera key that is not later than the key before it stops the build with `STOP <clip>: key
+  ...` (it was dropped with a warning). A cue found inside a longer word still only warns.
+- `lib/check_take.py`: up to three words heard differently inside one paragraph ("three" as "3", "ISE" as "ice")
+  line up by position, so the voice cut keeps a paragraph's first or last word (L55). The difference still prints.
+- `capture/tab.js` removes tokens from what an explorer script returns (L115). `lib/status.py` adds the video's
+  length to the end of a `ROUGH CUT READY:` or `FINAL READY:` line that names an `.mp4`. It never refuses the line.
+- New `scripts/test-gates.sh` with four small cases for the tool changes above; `scripts/check-repo.sh` runs it.
+  Template files changed (kind `template`): capture/tab.js, lib/call_lines.py, check_take.py, frozen_time.py,
+  status.py, timeline.py.
+- Guidance words: 48,469 at 0.8.1, 47,350 now.
+
 ## 0.8.1 (2026-12-09)
 
 - `capture/rec.js` sets the Chrome window to 1920x1200 before a take (a narrower window cropped the right of every
