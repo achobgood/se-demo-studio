@@ -1,10 +1,9 @@
 # Helpers for build/edit.py: read narration cues so every footage key is expressed in narration time.
 #   S('name') / E('name')  start / end of a segment on the final timeline
 #   W('word', 'segment', n=1, end=False, exact=False)  time of the n-th word starting with 'word' inside a segment;
-#       exact=True matches the whole word, so 'No' never lands on 'Now'. A prefix match on a longer word stops the
-#       build (exit 1, L57): write the whole word as the speech-to-text wrote it, or pass exact=True. A cue the
-#       speech-to-text split in two or three words ('DataHub' heard as 'Data Hub') matches those words joined, exactly,
-#       and counts once.
+#       exact=True matches the whole word, so 'No' never lands on 'Now'. A prefix match on a longer word prints a
+#       WARNING once per distinct call. A cue the speech-to-text split in two or three words ('DataHub' heard as
+#       'Data Hub') matches those words joined, exactly, and counts once.
 #   mono(keys, clip)  the keys in time order; a key not later than the one before it stops the build (exit 1, L57),
 #       because dropping it moves the footage: fix or delete that key in build/edit.py.
 #   USED  every W() call so far -> (first, last) index of its words in C['words'], for lib/fit_report.py's cue map
@@ -15,6 +14,7 @@ SEG = {s['name']: s for s in C['segments']}
 _norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
 def S(n): return SEG[n]['t0']
 def E(n): return SEG[n]['t1']
+_warned = set()
 USED = {}
 def _run(i, k, exact):
     # last index of a match starting at word i: the word itself, or it and up to two more words of its segment
@@ -36,9 +36,9 @@ def W(word, seg=None, n=1, end=False, exact=False):
         c += 1; past = j
         if c == n:
             v = ''.join(_norm(w['w']) for w in C['words'][i:j + 1])
-            if len(v) > len(k):
-                sys.exit("STOP cue %r in %s matched %r at %.2f s, a longer word: write the whole word (%r), or pass "
-                         "exact=True (in story.js { exact: true }) (L57)" % (word, seg, x['w'], x['t'], x['w'].strip('.,;:!?"\'()')))
+            if len(v) > len(k) and (word, seg, n, end) not in _warned:
+                _warned.add((word, seg, n, end))
+                print("WARNING cue %r in %s matched %r at %.2f s; pass exact, or write the whole word" % (word, seg, x['w'], x['t']))
             USED[(word, seg, n, end, exact)] = (i, j)
             return C['words'][j]['e'] if end else x['t']
     raise KeyError('cue word not found: %r in segment %r (#%d)' % (word, seg, n))

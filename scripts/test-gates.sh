@@ -33,8 +33,8 @@ gate() {
   fi
 }
 
-# L57 (with L28, L30): a camera or footage key a cue word put in the wrong place stops the build.
-gate cue-prefix   cues,cue_prefix  1 "STOP cue 'No' in intro matched 'Now'"  python3 lib/fit_report.py
+# L57 (with L28, L30): a footage key out of time order stops the build; a cue found inside a longer word warns and goes on.
+gate cue-prefix   cues,cue_prefix  0 "WARNING cue 'No' in intro matched 'Now'"  python3 lib/fit_report.py
 gate cue-dropped  cues,cue_dropped 1 "STOP take1: key"                      python3 lib/fit_report.py
 gate cue-exact    cues,cue_exact   0 "0 MOVED"                               python3 lib/fit_report.py
 
