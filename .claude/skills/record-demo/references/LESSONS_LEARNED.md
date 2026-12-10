@@ -11,7 +11,7 @@ Every lesson applies to any product; products are named only as the example a le
 about one product lives in `knowledge/<product>/`, which `scripts/find-notes.sh` finds.
 
 Before a new lesson goes in, ask these in order; the first yes decides. During a job the builder only writes rows in
-the job's own retro file; the maintainer sorts them with these questions at release.
+the job's friction log (`logs/friction.md`); the maintainer sorts them with these questions at release.
 
 1. Is it a fact about one product or one demo environment? It goes in the job's `research/` map and reaches
    `knowledge/<product>/` at release. No lesson number.
@@ -32,7 +32,7 @@ outside this file, CHANGELOG.md, and `knowledge/`, and a lesson that is not a st
 ## Story and truth
 
 L1. **One story the data supports end to end beats a feature tour.**
-    [role: builder | step: storyboard, capture | rule: BUILDER_PROMPT_TEMPLATE.md | tool: none]
+    [role: builder, claim checker | step: storyboard, capture | rule: BUILDER_PROMPT_TEMPLATE.md, claim-checker.md | tool: none]
     Pick one incident (one site, one user, one call) and prove it exists before storyboarding. Check it again right
     before recording: instant demos reset, and scheduled demo workflows can re-trigger or change the data between
     takes. The customer's situation must fit the footage too. Example (cloud-control-pitch, 2026-12-09): the story was
@@ -480,7 +480,7 @@ L96. **Look before asking the owner for a link or an identifier.**
     launch link again. Check open tabs, other jobs' `job.json` `app_url`, and research notes first; ask only for what
     you cannot find. Signing in stays with the owner.
 L97. **Write the resume prompt and a friction log in the first hour.**
-    [role: builder, orchestrator | step: all steps | rule: SKILL.md | tool: none]
+    [role: builder, orchestrator | step: all steps | rule: SKILL.md, BUILDER_PROMPT_TEMPLATE.md | tool: none]
     The owner had to ask for both: a prompt the next session can resume from, and an honest account of where the work
     was slow. Keep both in the job from the first checkpoint, so lessons come from notes, not recall.
 L98. **No mirrored pairs in copy.**

@@ -21,9 +21,7 @@ idea. A missing key or the wrong effort found after an hour of planning costs a 
 0. **Studio root.** The session must start in the studio root (the folder holding `.demo-studio`); the studio's
    agents (`demo-researcher`, `demo-explorer`, `claim-checker`) only register there. Check first with
    `ls .demo-studio`: if it is not found, or the Agent tool says an agent is not found, ask the person to type
-   `/exit`, `cd` to the studio root, and run `claude` again (L80). If they would rather not, run a
-   general-purpose agent instead, with the agent file's body from `.claude/agents/<name>.md` pasted in as its
-   instructions, and say you did.
+   `/exit`, `cd` to the studio root, and run `claude` again, and stop until they do (L80).
 1. **Model and effort.** This studio must run on Opus 5.5 at high effort. If the effort shown above is not
    `high`, or the session is not running `claude-opus-5-5`, stop and ask the person to run `/model
    claude-opus-5-5` and `/effort high`, then continue. The studio settings set both, but personal settings can
@@ -129,8 +127,7 @@ decision back; check the rough cut; give the final report.
   file sweeps) may use Sonnet or Haiku; renders and scans run as scripts, not model calls (L94).
 - Look in open tabs, other jobs' `job.json`, and research notes before asking the person for a link or an
   identifier (L96).
-- From the first hour, keep a resume prompt and a friction log in the job (L97). The resume prompt has the builder
-  read PROMPT.md, plus `PROMPT_STORYBOARD.md` once the owner answered the census checkpoint, plus
+- From the first hour, keep a resume prompt in the job (L97). It has the builder read PROMPT.md, plus `PROMPT_STORYBOARD.md` once the owner answered the census checkpoint, plus
   `PROMPT_AFTER_STORYBOARD.md` once `STORYBOARD APPROVED` is in `research/OWNER_DECISIONS.md`.
 
 

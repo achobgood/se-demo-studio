@@ -58,6 +58,9 @@ content to keep off screen, branding, budget, deadline, story constraints.}}
 {{OPTIONAL, delete when the owner supplied no material: 6. Any owner-supplied material, e.g. a field-direction
 note. It sets positioning; it does not authorize a technical claim the sources do not support.}}
 
+From the first hour, keep `logs/friction.md`: one dated row each time work was slow, a rule was unclear, or a tool
+failed, with what it cost and what would have helped. Write it as it happens, not from memory at the end (L97).
+
 **What to read, and when.** PIPELINE.md, MOTION.md, and STAGE_ENGINE.md are in
 `.claude/skills/record-demo/references/` (studio root). Read a row when you reach its step, not up front. Each pointer
 names a file and the start of one of its headings: read from it to the next heading of the same or a higher level. About is the word count,
@@ -551,7 +554,7 @@ Deliver in this folder:
 - `script/SCRIPT.md`, in the example SCRIPT.md's layout so a human SE could also run this demo live from it, with each
   claim's source and live-run notes (what can differ on the day). Plus `script/speech.txt`, the exact text sent to
   the voice model;
-- `research/DEMO_MAP.md`, `research/STORYBOARD.md`, `research/CLAIMS.md`;
+- `research/DEMO_MAP.md`, `research/STORYBOARD.md`, `research/CLAIMS.md`, and `logs/friction.md`;
 - `research/PLATFORM_MAP.md`, `research/areas/`, and `research/ASK_ROUTING.md`, in the layout of
   `knowledge/README.md` (studio root): start from the copies `scripts/find-notes.sh` names (or new files if there are
   none), merge in
