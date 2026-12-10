@@ -128,7 +128,11 @@ this step runs only the researcher and your own look.
 Copy the prompt from references/BUILDER_PROMPT_TEMPLATE.md into `jobs/<slug>/PROMPT.md` and fill every slot from
 the interview and the research (for Cisco products also apply references/CISCO_CLAIM_RULES.md). Replace each slot
 by its full `{{...}}` text, never by a key prefix: a script that matches `{{PRODUCT` also hits any longer slot that
-starts with the same word. Check that no `{{` remains (`grep -n '{{' jobs/<slug>/PROMPT.md`). Then run
+starts with the same word. Each `{{OPTIONAL` block's first line says when it applies: keep the single sign-on block
+when question 14, the product's notes, or your own look shows one sign-in opening several apps; the canvas and
+conversational-agent blocks when the story films a canvas or a product driven through a chat or terminal agent
+(question 14); the cross-product block when the ask is whether one product can act on another's decision; the owner
+live-action and AI caller blocks from question 15. Check that no `{{` remains (`grep -n '{{' jobs/<slug>/PROMPT.md`). Then run
 `scripts/split-prompt.sh <slug>` from the studio root: it splits PROMPT.md into what the builder needs up to the
 census checkpoint, `PROMPT_STORYBOARD.md`, and `PROMPT_AFTER_STORYBOARD.md`, and stops if any part still holds `{{`. Tell the person in three or four lines what the builder will
 do and that it will stop for their approval at the storyboard.

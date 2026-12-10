@@ -65,7 +65,7 @@ with the sections a named MOTION.md step lists.
 
 | Step | Read | About |
 |---|---|---|
-| Understand and explore | PIPELINE.md § 0. Configure; PIPELINE.md § Browser commands; PIPELINE.md § When DevTools hangs; PIPELINE.md § Canvas apps | 630 |
+| Understand and explore | PIPELINE.md § 0. Configure; PIPELINE.md § Browser commands; PIPELINE.md § When DevTools hangs; for a canvas, PIPELINE.md § Canvas apps | 630 |
 | Storyboard | PIPELINE.md § Review helpers; CISCO_CLAIM_RULES.md § Claim rules for Cisco; for patterns, never their words: `STORYBOARD.md` and `CLAIMS.md` in `examples/cloud-control-se-demo/` (studio root); for talk-track style, examples/cloud-control-se-demo/SCRIPT.md § 7. Verify in ThousandEyes | 6,330 |
 | Motion moments and storyboard, if any | MOTION.md § Order of work (steps 1 to 5) | 5,490 |
 | Capture takes | PIPELINE.md § Take scripts; PIPELINE.md § Sizing a take; PIPELINE.md § Links that open a new tab; PIPELINE.md § Single sign-on and parking; PIPELINE.md § Sign-in guard; only if the owner acts live, PIPELINE.md § Waiting for an owner action; PIPELINE.md § Responding to an owner action | 755 |
@@ -114,21 +114,24 @@ with the sections a named MOTION.md step lists.
    which questions the data answers well and how long answers take. Use subagents (the `demo-explorer` agent)
    for parallel exploration, each in its own tagged tab (with single sign-on, an adopted tab, see Signed-in capture),
    up to job.json `max_explorers` at once (`tab.js` refuses more), and
-   only one at a time doing anything that changes state. You own the final flow. Zoom with the app's own zoom and
-   pan controls when it has them, and with the edit's camera push-in and pan on dense pages that have none; click
-   elements to open their settings panels (L38). Avoid browser zoom (it reflows the layout); captures are at
-   device scale 2, so push-ins up to about 2x stay sharp; on a canvas, hold the whole canvas about two seconds
-   before zooming in. Close every item in INTERVIEW.md's "Still unverified" list, if it has one.
-   When the product is driven through a conversational agent (a CLI or chat agent), read that agent's own
-   instructions before writing any request, and list the questions it always asks whatever the request says (for
-   example, confirm the target, approve a plan). Put the details that matter in each request, and plan the
-   remaining answers in the storyboard (L68).
-   When the story is "product A acts on product B's decision", first write the chain (decide, send, receive,
-   approve, act, verify, report) and mark each link verified, docs, absent, or hypothesis before touring screens; send the
-   docs links to background research subagents at once (L83, L102). Before building on any workflow or
-   automation, open a few of its action steps and read their type and target, and check its run history; name
-   tells you nothing (L84). Search the product's marketplace for verified items before calling a capability
-   undemonstrable (L85). Use the product's AI assistant to pick what to open, then confirm in the UI (L86).
+   only one at a time doing anything that changes state. You own the final flow. On dense pages, push in and pan
+   with the edit's camera; avoid browser zoom (it reflows the layout); captures are at device scale 2, so push-ins
+   up to about 2x stay sharp (L38). Close every item in INTERVIEW.md's "Still unverified" list, if it has one.
+{{OPTIONAL, only when the story films a zoomable canvas (a whiteboard, diagram, or flow editor):
+   On the canvas, zoom with the app's own zoom and pan controls, hold the whole canvas about two seconds before
+   zooming in, and click elements to open their settings panels; the mechanics are in PIPELINE.md § Canvas apps
+   (L38, L54).}}
+{{OPTIONAL, only when the product is driven through a conversational agent (a CLI or chat agent):
+   Read that agent's own instructions before writing any request, and list the questions it always asks whatever
+   the request says (for example, confirm the target, approve a plan). Put the details that matter in each request,
+   and plan the remaining answers in the storyboard (L68).}}
+{{OPTIONAL, only when the ask is whether product A can act on product B's decision:
+   First write the chain (decide, send, receive, approve, act, verify, report) and mark each link verified, docs,
+   absent, or hypothesis before touring screens; send the docs links to background research subagents at once (L83,
+   L102). Search the product's marketplace for verified items before calling a capability undemonstrable (L85).}}
+   Before building on any workflow or automation, open a few of its action steps and read their type and target,
+   and check its run history; name tells you nothing (L84). Use the product's AI assistant to pick what to open,
+   then confirm in the UI (L86).
    While exploring, navigate by clicking the product's links, never a guessed or built address, and ask the owner
    up front to allow any linked domain in the browser extension (L88).
 
@@ -153,13 +156,16 @@ with the sections a named MOTION.md step lists.
   `shot()` refuse such pages, and `rec.js` deletes a take that reaches one. That guard is a pattern check, not a
   guarantee: look for sign-in frames in every take's contact sheet (`lib/recsheet.py`). If any raw frame or screenshot still
   shows one, delete the raw files (not just edit copies), log it in `logs/state_changes.md`, and print "LOGIN
-  NEEDED:". In apps with single sign-on, record in the long-lived signed-in tab, navigate by in-app clicks, and
-  park the tab in each take's starting state beforehand with `capture/park.js`; no page loads mid-take (L49).
-  Only that original signed-in tab may work there: a new tab, including the one a new tag opens, can land on the
-  sign-in page. Set `"sso": true` in job.json, so no tag opens a new tab, and have explorers and takes adopt the
-  existing tab instead (`ADOPT=<part of its address>`, which tags it in place with no page load); when only one tab
-  works, explorers take turns in it, one driving at a time, or each adopts a tab that an in-app click opened from it.
-  Probe once before planning exploration around separate tabs.
+  NEEDED:". If a new tab or a page load lands on a sign-in page while the session is still valid, the app uses
+  single sign-on: from then on follow PIPELINE.md § Single sign-on and parking (L49).
+{{OPTIONAL, only when the product uses single sign-on (one sign-in that opens several apps):
+- Single sign-on: record in the long-lived signed-in tab, navigate by in-app clicks, and park the tab in each
+  take's starting state beforehand with `capture/park.js`; no page loads mid-take (L49). Only that original
+  signed-in tab may work there: a new tab, including the one a new tag opens, can land on the sign-in page. Set
+  `"sso": true` in job.json, so no tag opens a new tab, and have explorers and takes adopt the existing tab instead
+  (`ADOPT=<part of its address>`, which tags it in place with no page load); when only one tab works, explorers
+  take turns in it, one driving at a time, or each adopts a tab that an in-app click opened from it. Probe once
+  before planning exploration around separate tabs.}}
 - Time windows: {{SCHEDULE: when takes that depend on a live system can run, with the time zone, e.g. "any time"
   or "Mon to Fri 9 AM to 5 PM America/Chicago"}}. Check the clock in that time zone before each such take (L40).
 - Allowed: {{ALLOWED ACTIONS FROM THE INTERVIEW. Default "look and ask": navigating, filtering, searching, reading
@@ -169,9 +175,7 @@ with the sections a named MOTION.md step lists.
   words; mark any limit they did not say themselves "inferred: confirm with the owner" (L110).}}
 - Log every state change (what, where, when, why) in `logs/state_changes.md` with `python3 lib/logchange.py "what"
   "where" "why"`, which writes the real clock time; never type a time by hand (L117). Log it only after the take's own marks
-  confirm it happened. A script that runs several live takes runs one instance at a time and does not reset state
-  on a failure that must be retried. Each runner writes its own output file, and a reset step logs a row only when
-  it actually changed something (L53).
+  confirm it happened.
 - Redaction: {{REDACTION DECISION. Default: blur every real person, account, email, org or tenant identifier,
   and session ID, including the signed-in demo account and other users' names in thread titles and share
   dialogs, and the owner's own identifiers (for example their phone number shown as a caller); fictional demo
@@ -179,13 +183,6 @@ with the sections a named MOTION.md step lists.
   filter lists before they are visible, park on a record by the address the product gave you (in a single sign-on
   app, by in-app clicks), avoid list pages (L43). If the owner said no
   blur is needed, still never narrate user names.}}
-  Before you measure the first REDACT box, ask once whether the blur list approved with the storyboard still stands
-  ("OWNER DECISION NEEDED:"), and write the answer, in the owner's words and dated, in the README's redaction log (L58).
-  Bake any blur into edit copies only with `lib/redact.py` (regions in `build/edit.py` REDACT), keep raw captures
-  untouched (sign-in frames are the exception: delete them), and log each region in the README.
-- Keep `.chrome-profile` (the owner's sign-in) until the owner says the job is finished: a change after the final
-  needs it (L67). At FINAL READY, stop this Chrome (`scripts/chrome.sh {{SLUG}} --stop`) and leave the profile;
-  the supervisor asks the owner about deleting it when the job closes.
 
 ## Budget
 
@@ -471,7 +468,10 @@ This file continues `PROMPT.md` and `PROMPT_STORYBOARD.md` in this folder, and e
   and prints "OWNER DECISION NEEDED:" (L52). If the demo must respond to the action (answer, open, accept), learn the event's exact UI in the
   rehearsal and arm ONE responder whose locator matched the real event; say "responder armed" in the marker line,
   and print the marker only once it is. It responds within a few seconds, checks the response took, and if it
-  cannot, prints "OWNER ACTION NEEDED:" again at once with what the owner should do now (L48).}}
+  cannot, prints "OWNER ACTION NEEDED:" again at once with what the owner should do now (L48).
+- A script that runs several live takes runs one instance at a time and does not reset state on a failure that
+  must be retried. Each runner writes its own output file, and a reset step logs a row only when it actually
+  changed something (L53).}}
 {{OPTIONAL, only when an AI caller places the calls (references/AI_CALLER.md):
 - AI caller: ChatGPT voice mode places each call through `node capture/caller.js` and Claude in Chrome, with
   persona file {{script/caller_persona_<name>.txt}} and number {{NUMBER TO DIAL}}. Follow the run order in
@@ -510,6 +510,13 @@ This file continues `PROMPT.md` and `PROMPT_STORYBOARD.md` in this folder, and e
 - Music: two or three beds, judged by a model (L26), under the title and close only. Master to -16 LUFS
   (`lib/mix.py`). Export captions with `lib/deliver.py`; do not burn them in.
 - Motion sounds: follow STAGE_ENGINE.md § Sound, when the job has motion segments.
+
+## Redaction in the edit
+
+Before you measure the first REDACT box, ask once whether the blur list approved with the storyboard still stands
+("OWNER DECISION NEEDED:"), and write the answer, in the owner's words and dated, in the README's redaction log (L58).
+Bake any blur into edit copies only with `lib/redact.py` (regions in `build/edit.py` REDACT), keep raw captures
+untouched (sign-in frames are the exception: delete them), and log each region in the README.
 
 ## Pacing
 
@@ -554,6 +561,9 @@ Deliver in this folder:
   claim table; public image sources; the redaction log; the state-change log; review dispositions; the evidence
   boundary (what was and was not checked); open owner decisions; what you would fix with more time; and disk
   usage of raw captures and intermediates, with what can be deleted.
+Keep `.chrome-profile` (the owner's sign-in) until the owner says the job is finished: a change after the final
+needs it (L67). Before you print FINAL READY, stop this Chrome (`scripts/chrome.sh {{SLUG}} --stop`) and leave the
+profile; the supervisor asks the owner about deleting it when the job closes.
 Print "FINAL READY:" with the video and player paths when done.
 
 After the storyboard is approved, work autonomously until done. Quality is paramount.

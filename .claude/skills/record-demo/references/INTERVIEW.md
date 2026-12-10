@@ -103,8 +103,9 @@ for a yes.
 Ask this round right after round 2 when the environment is their own or the story needs something to happen live.
 
 14. **Surfaces and identities.** Every app, console, or window the story uses; which identity signs in to each
-    (check whether one covers all); which apps allow only one session at a time (sign out elsewhere first); and
-    which open in a new tab.
+    (check whether one covers all); which apps allow only one session at a time (sign out elsewhere first); which
+    open in a new tab; and whether one sign-in opens several apps (single sign-on). Also note whether the story films
+    a zoomable canvas or a product driven through a chat or terminal agent: each keeps a block of the builder prompt.
 15. **Live actions by the owner.** Recommend none unless the live event is the point of the story; a record the
     system already holds (a past call, an existing ticket) usually tells it as well and runs unattended (L2). On a
     person's first job (`jobs/` holds only test runs), recommend none at all, and present live actions and the AI
