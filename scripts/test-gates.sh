@@ -51,5 +51,15 @@ gate rec-newtab-dry browser                  1 "TAKE ENDED EARLY"               
 gate rec-othertab  browser                   0 "other"  node -e 'const v = require("./capture/checks").newTabVerdict({ url: "https://app.example.com/", opener: "none", sinceInput: 12 }); console.log(v); process.exit(v === "other" ? 0 : 1)'
 gate rec-newtab-ok browser,browser_newtab_ok 0 "allowed by job.json new_tab_ok"                     env TAG=rec FAKE_PAGE='{"name":"rec"}' node capture/rec.js t1 capture/takes/newtab.js
 
+# L114, L115: an explorer's own clicks get the deny_click check, and what its script returns is printed with tokens removed.
+TABPAGE='{"name":"x1","names":[{"box":[90,90,130,130],"names":["Delete all"]}],"boxes":{"#purge":[100,100,20,20],"#list":[400,400,20,20],"role=button[name=\"Delete all\"]":[100,100,20,20]}}'
+gate tab-click       browser 0 "UNSAFE CLICK !! FAKE CLICK"          env FAKE_PAGE="$TABPAGE" node capture/tab.js x1 'await page.click("#purge")'
+gate tab-locator     browser 0 "UNSAFE CLICK !! FAKE CLICK"          env FAKE_PAGE="$TABPAGE" node capture/tab.js x1 'await page.getByRole("button", { name: "Delete all" }).click()'
+gate tab-mouse       browser 0 "UNSAFE CLICK !! FAKE CLICK"          env FAKE_PAGE="$TABPAGE" node capture/tab.js x1 'await page.mouse.click(105, 105)'
+gate tab-mouse-down  browser 0 "UNSAFE CLICK !! FAKE MOUSE DOWN"     env FAKE_PAGE="$TABPAGE" node capture/tab.js x1 'await page.mouse.move(105, 105); await page.mouse.down()'
+gate tab-allowed     browser 0 "allowDanger: page.click #purge"      env FAKE_PAGE="$TABPAGE" node capture/tab.js x1 'await page.click("#purge", { allowDanger: true })'
+gate tab-safe        browser 0 "FAKE CLICK #list !! UNSAFE"          env FAKE_PAGE="$TABPAGE" node capture/tab.js x1 'await page.click("#list")'
+gate tab-scrub       browser 0 "view#REMOVED !! abc123"               env FAKE_PAGE="$TABPAGE" node capture/tab.js x1 'return "opened https://te.example.com/view#cl_token=abc123"'
+
 [ "$VERBOSE" = 1 ] && echo "$N cases"
 exit "$FAILED"

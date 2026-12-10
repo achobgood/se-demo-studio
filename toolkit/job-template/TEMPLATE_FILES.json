@@ -76,7 +76,7 @@
     "capture/tabs.js":                { "kind": "template" },
     "capture/owntab.js":              { "kind": "template", "needs": { "capture/tabs.js": ["health"] } },
     "capture/rec.js":                 { "kind": "template", "needs": { "capture/cdp.js": ["dtext", "safeClick"], "capture/guard.js": ["guardWrites"], "capture/checks.js": ["newTabVerdict"] } },
-    "capture/tab.js":                 { "kind": "template", "needs": { "capture/cdp.js": ["dtext", "safeClick"], "capture/guard.js": ["guardWrites"], "capture/tabs.js": ["claim", "closeTagged", "maxExplorers"] } },
+    "capture/tab.js":                 { "kind": "template", "needs": { "capture/cdp.js": ["dtext", "safeClick"], "capture/guard.js": ["guardWrites"], "capture/tabs.js": ["claim", "closeTagged", "maxExplorers"], "capture/checks.js": ["guardClicks", "printable"] } },
     "capture/checks.js":              { "kind": "template" },
     "capture/guard.js":               { "kind": "template", "needs": { "capture/cdp.js": [] } },
     "capture/themecheck.js":          { "kind": "template", "needs": { "capture/cdp.js": [], "capture/guard.js": [] } },
