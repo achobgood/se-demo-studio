@@ -1,6 +1,9 @@
 # The interview
 
-Goal: learn enough to fill every slot in BUILDER_PROMPT_TEMPLATE.md without guessing. Ask in rounds with
+Goal: learn enough to fill every slot in BUILDER_PROMPT_TEMPLATE.md without guessing, and ask no more than that.
+**Ask questions 1, 2, 3, 5, 6, 7, and 10.** The other ten are not asked: use the default each one gives, and ask one
+only when the ask or the story needs it (for example 14 to 17 when the environment is their own or something happens
+live or off screen, or 11 when they mention their own voice). Ask with
 AskUserQuestion (up to four questions per round, a recommended option first, plain words, no jargon). Ask free-text
 questions in chat when options would be artificial. Skip a question when an earlier answer already settles it.
 Keep every answer in your notes as you go, quoting the person's own words where they gave them; they are written
@@ -72,7 +75,7 @@ for a yes.
    the prompt's Allowed line in their own words; do not add limits they did not state (such as "no investigations"
    when they chose look and ask). If you think a limit is implied, ask it as a question now (L110).
 8. **Customer questions.** Which two or three questions a customer would ask during this demo ("Does this
-   replace my controllers?", "Can the AI change my network on its own?", "What does this cost?"). Offer to pick
+   replace my controllers?", "Can the AI change my network on its own?", "What does this cost?"). Default: pick
    them from the research.
 
 ## Round 3: guardrails
@@ -86,17 +89,17 @@ for a yes.
    once they see it).
 10. **Branding and distribution.** Internal draft, or intended for customers: always ask, there is no default (L112).
     Write their answer in INTERVIEW.md and in the prompt's Owner decisions and Branding line.
-11. **Voice.** Default "a warm, personable SE talking to one customer, not a narrator or a marketing voice". Ask whether they want their
-    own HeyGen voice clone instead (SETUP.md, "HeyGen voice clone"). Any preference on gender, accent, or pace.
-    Product names that are often mispronounced.
-12. **Budget.** OpenRouter spend cap for the job (default $15; the 5-minute Cloud Control demo spent $2.66). When
-    they need it by.
+11. **Voice.** Default "a warm, personable SE talking to one customer, not a narrator or a marketing voice". If they want their
+    own HeyGen voice clone instead, see SETUP.md, "HeyGen voice clone". Note any preference they give on gender,
+    accent, or pace, and product names that are often mispronounced.
+12. **Budget.** OpenRouter spend cap for the job (default $15; the 5-minute Cloud Control demo spent $2.66). Note a
+    deadline if they give one.
 
 ## Round 4: sources (only if not obvious)
 
 13. **Claim authority.** Official pages the claims must come from. Default: the researcher agent finds official
-    Cisco docs, data sheets, and blog posts and quotes them verbatim. Ask if they have field guidance, a battle
-    card, or positioning notes to include (these set positioning; they cannot authorize a technical claim the
+    Cisco docs, data sheets, and blog posts and quotes them verbatim. If they have field guidance, a battle
+    card, or positioning notes, include them (these set positioning; they cannot authorize a technical claim the
     official sources do not support).
 
 ## Round 5: live environment (ask only what applies)
@@ -105,8 +108,8 @@ Ask this round right after round 2 when the environment is their own or the stor
 
 14. **Surfaces and identities.** Every app, console, or window the story uses; which identity signs in to each
     (check whether one covers all); which apps allow only one session at a time (sign out elsewhere first); and
-    which open in a new tab.
-15. **Live actions by the owner.** Recommend none unless the live event is the point of the story; a record the
+    which open in a new tab. Default: the builder works these out during exploration.
+15. **Live actions by the owner.** Default: none. Recommend none unless the live event is the point of the story; a record the
     system already holds (a past call, an existing ticket) usually tells it as well and runs unattended (L2). On a
     person's first job (`jobs/` holds only test runs), recommend none at all, and present live actions and the AI
     caller as advanced: they need the person for an hour or more during the build (L81). Say
@@ -124,7 +127,7 @@ Ask this round right after round 2 when the environment is their own or the stor
     "Setup" (Webex Calling that can dial outside numbers, a ChatGPT voice button, permission to install a driver,
     and the number to dial). If any answer is no, drop the AI caller now, not after the story is built.
 16. **Time windows.** Schedules that limit when live takes can run (business hours, maintenance windows, a demo
-    reservation ending), with the time zone. Everything else can run any time.
+    reservation ending), with the time zone. Everything else can run any time. Default: none known.
 17. **Off-screen events.** Anything the screen recording cannot capture (phone audio, another device, an email
     inbox). Default: show the product's own log, trace, or history of the event instead (L41).
 
@@ -135,7 +138,8 @@ For a redo, follow REDO.md: the order of questions, the check of what survives, 
 ## After the interview
 
 Read the answers back in five to eight plain bullets, including the job name you will use (a short
-lowercase slug such as `cloud-control-webex`), and ask for a yes before creating the job. The exception is the
+lowercase slug such as `cloud-control-webex`), then the defaults you used for the questions you did not ask, in a few
+lines so they can correct any, and ask for a yes before creating the job. The exception is the
 person's own environment, where round 1 already created the job so they sign in once; then ask for the yes before
 writing the builder prompt.
 

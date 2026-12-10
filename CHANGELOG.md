@@ -52,7 +52,11 @@ that `scripts/setup.sh` prints.
   out, off-screen events, and the Motion decisions list stay in `research/STORYBOARD.md`. The blur list is shown
   once, before the first redaction box is measured. The copy check and the claim check still run first. The parts
   for motion segments are unchanged.
-- Guidance words: 48,469 at 0.8.1, 47,120 now.
+- A shorter interview (owner decision): seven questions are asked (1 product and environment, 2 kind and length,
+  3 audience, 5 story, 6 must show or avoid, 7 how far the demo may act, 10 internal or for customers). The other
+  ten use their defaults, read back in a few lines for the person to correct, and are asked only when the story needs
+  them. Question numbers are unchanged.
+- Guidance words: 48,469 at 0.8.1, 47,110 now.
 
 ## 0.8.1 (2026-12-09)
 
