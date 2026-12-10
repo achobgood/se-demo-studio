@@ -95,7 +95,7 @@ and the address and text the start must show. `node capture/park.js <name>` gets
 runs several takes starts a take only after `PARKED`. The take checks the same entry:
 `const { atStart } = require('../park'); if (!(await atStart(page, '<name>'))) { mark('wrong_view'); return; }`.
 Parking helps in any app whose takes need a prepared view, not only with single sign-on. Park as close to the
-filmed state as you can, opening the item by its address or a direct button (L43).
+filmed state as you can, opening the item by its address or a direct button (L43, L45).
 
 ### Sign-in guard
 

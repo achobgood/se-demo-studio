@@ -234,7 +234,7 @@ before anything else.
 ## The storyboard
 
 - Never generate, redraw, or AI-imagine the product's UI.
-- Every spoken or on-screen claim traces to a verbatim quote in the claim authority, kept in the claim table.
+- Every spoken or on-screen claim traces to a verbatim quote in the claim authority, kept in the claim table (L6).
 - No invented metrics, percentages, time savings, customers, quotes, testimonials, or logos.
 - Never fake a result or reorder cause and effect.
 - Do not record final takes until `research/OWNER_DECISIONS.md` contains an entry that says "STORYBOARD APPROVED"

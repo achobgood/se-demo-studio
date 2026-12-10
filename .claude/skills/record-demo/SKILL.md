@@ -117,8 +117,8 @@ this step runs only the researcher and your own look.
    reward starting capture soon after sign-in. They sign in to every surface the story uses (references/INTERVIEW.md
    question 14), and sign out of single-session apps in any other browser first.
 3. In the person's own environment, or whenever the story depends on specific configuration, do your
-   reconnaissance in that same Chrome through `capture/tab.js` from the job folder, not in another browser. Look
-   only; record what you confirm in INTERVIEW.md's "Verified facts". Take no screenshot until the page is signed in.
+   reconnaissance in that same Chrome through `capture/tab.js` from the job folder, not in another browser (L37).
+   Look only; record what you confirm in INTERVIEW.md's "Verified facts". Take no screenshot until the page is signed in.
 
 ## Step 4: write the builder prompt
 

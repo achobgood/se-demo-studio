@@ -24,7 +24,7 @@ for a yes.
    text, the narration audio, and review frames and stills of the recorded product.
    If it is their own environment (a sandbox or lab they built), create the job right away and do your
    reconnaissance in the job's Chrome (SKILL.md Steps 2 and 3), so they sign in once and the facts you check land
-   in INTERVIEW.md.
+   in INTERVIEW.md (L37).
 2. **Kind and length.** A virtual SE walkthrough (default, about 5 minutes), a short customer ad (60 to 90
    seconds), or an internal explainer. The length they give is a floor: the builder fills it with recorded footage
    and never trims under it. Ask the hard ceiling. The template is built for the walkthrough; for an ad, also read
@@ -125,7 +125,7 @@ Ask this round right after round 2 when the environment is their own or the stor
 16. **Time windows.** Schedules that limit when live takes can run (business hours, maintenance windows, a demo
     reservation ending), with the time zone. Everything else can run any time.
 17. **Off-screen events.** Anything the screen recording cannot capture (phone audio, another device, an email
-    inbox). Default: show the product's own log, trace, or history of the event instead.
+    inbox). Default: show the product's own log, trace, or history of the event instead (L41).
 
 ## Redo of a finished job (ask only for a redo)
 
