@@ -12,20 +12,23 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd); G="$ROOT/scripts/gates"
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$TMP/studio/jobs" "$TMP/studio/toolkit"; : > "$TMP/studio/.demo-studio"
 cp -R "$G/fake_modules" "$TMP/studio/toolkit/node_modules"
+command -v node > /dev/null || echo "node is not installed, so the capture cases cannot pass"
 unset OPENROUTER_API_KEY HEYGEN_API_KEY HEYGEN_VOICE_ID   # nothing here may reach a paid service
 VERBOSE=0; [ "${1:-}" = "-v" ] && VERBOSE=1
 FAILED=0; N=0
 
-# gate <case name> <fixture folders, comma separated> <wanted exit code> <text the output must contain> <command ...>
+# gate <case name> <fixture folders, comma separated> <wanted exit code> <text> <command ...>
+#   text: what the output must contain; "A !! B" also means it must not contain B.
 gate() {
   local name=$1 dirs=$2 want=$3 text=$4; shift 4
-  local job="$TMP/studio/jobs/$name" out="$TMP/$name.out" d got
+  local job="$TMP/studio/jobs/$name" out="$TMP/$name.out" d got no=
+  case "$text" in *' !! '*) no=${text#* !! }; text=${text%% !! *} ;; esac
   N=$((N + 1)); cp -R "$ROOT/toolkit/job-template" "$job"
   for d in ${dirs//,/ }; do cp -R "$G/$d/." "$job/"; done
   (cd "$job" && "$@") > "$out" 2>&1; got=$?
   [ "$VERBOSE" = 1 ] && { echo "== $name (exit $got)"; cat "$out"; }
-  if [ "$got" != "$want" ] || ! grep -qF -- "$text" "$out"; then
-    echo "$name: exit $got (wanted $want), output $(grep -qF -- "$text" "$out" && echo has || echo lacks) \"$text\"; last line: $(tail -1 "$out")"
+  if [ "$got" != "$want" ] || ! grep -qF -- "$text" "$out" || { [ -n "$no" ] && grep -qF -- "$no" "$out"; }; then
+    echo "$name: exit $got (wanted $want), output $(grep -qF -- "$text" "$out" && echo has || echo lacks) \"$text\"$([ -n "$no" ] && grep -qF -- "$no" "$out" && echo ", and has \"$no\""); last line: $(tail -1 "$out")"
     FAILED=1
   fi
 }
@@ -41,6 +44,12 @@ VOICE="python3 mkwav.py && python3 lib/check_take.py T1 && python3 lib/build_voi
 gate voice-cut     voice,voice_cut    1 "EDGE MISMATCH intro"            bash -c "$VOICE"
 gate voice-edge-ok voice,voice_cut    0 "accepted with --edge-ok intro"  bash -c "$VOICE --edge-ok intro"
 gate voice-digits  voice,voice_digits 0 "EDGE NUMBER route"              bash -c "$VOICE"
+
+# L17: a tab the take's page opens ends the take with a mark (the screencast records only the take's own tab).
+gate rec-newtab    browser                   1 "NEW TAB OPENED during take t1 !! FAKE CLICK at 500"  env TAG=rec FAKE_PAGE='{"name":"rec"}' node capture/rec.js t1 capture/takes/newtab.js
+gate rec-newtab-dry browser                  1 "TAKE ENDED EARLY"                                    env DRY=1 TAG=rec FAKE_PAGE='{"name":"rec"}' node capture/rec.js t1 capture/takes/newtab.js
+gate rec-othertab  browser                   0 "other"  node -e 'const v = require("./capture/checks").newTabVerdict({ url: "https://app.example.com/", opener: "none", sinceInput: 12 }); console.log(v); process.exit(v === "other" ? 0 : 1)'
+gate rec-newtab-ok browser,browser_newtab_ok 0 "allowed by job.json new_tab_ok"                     env TAG=rec FAKE_PAGE='{"name":"rec"}' node capture/rec.js t1 capture/takes/newtab.js
 
 [ "$VERBOSE" = 1 ] && echo "$N cases"
 exit "$FAILED"
