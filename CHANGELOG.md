@@ -62,7 +62,12 @@ that `scripts/setup.sh` prints.
   lesson only before departing from its rule, and builders almost never opened the file. A long builder is
   summarized several times (the December builder three times), so one read at the start would not last. The
   studio's CLAUDE.md, SKILL.md, and the lessons file's own header say the same thing.
-- Guidance words: 48,469 at 0.8.1, 47,274 now.
+- A new `copy-reader` agent reads the draft talk track and on-screen text at the storyboard, knowing nothing else
+  about the job, and lists the lines that sound written, not said (mirrored pairs, "X, not Y" turns, tidy closing
+  lines, slogans), each with a plain rewrite, in `review/copy_read.md`. It reports and never blocks: the builder
+  decides. It has two tools (Read, Write) and skips CLAUDE.md, like the blind reader. The claim checker no longer
+  looks for mirrored pairs. Tested on the four replay storyboards: 22 of the 23 lines counted by hand (L98).
+- Guidance words: 48,469 at 0.8.1, 47,340 now.
 
 ## 0.8.1 (2026-12-09)
 

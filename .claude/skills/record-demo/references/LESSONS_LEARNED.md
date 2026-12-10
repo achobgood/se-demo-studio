@@ -408,6 +408,9 @@ L98. **No mirrored pairs in copy.**
     the same shape, although the copy rules already banned slogan stacks. The owner rejected the pattern as generic AI
     writing. Before showing narration or on-screen text, search it for two short parallel sentences with swapped
     subjects, "X, not Y" turns, and tidy closing lines, and rewrite each as one plain sentence that says what happens.
+    2026-12-10: four replay storyboards each had 2 to 8 such lines although the builder had this rule and the claim
+    checker ran. A writer does not see its own, so the `copy-reader` agent now reads the draft at the storyboard; on
+    those four storyboards it listed 22 of the 23 lines counted by hand.
 
 ## Building against a deadline (November 2026, the same cross-product job, builder phase)
 

@@ -190,7 +190,7 @@ Shell: macOS has no `timeout` command; run long takes in the background and wait
 takes, clips, and render chunks with `python3 lib/clean.py`; anything else with absolute paths and no globs (the
 command safety check blocks `rm` after a `cd` or with a glob), and write re-runs to a fresh folder (L60).
 
-Subagents: use the studio's agents (`demo-explorer`, `demo-researcher`, `research-consolidator`, `claim-checker`, and `blind-reader` for the
+Subagents: use the studio's agents (`demo-explorer`, `demo-researcher`, `research-consolidator`, `claim-checker`, `copy-reader`, and `blind-reader` for the
 words-off and Critique readings of motion segments; it opens images only, one reading per question set) or general
 subagents however helps.
 
@@ -242,8 +242,8 @@ chose, then steps 2 to 5.
   gap") instead of reading its labels aloud, and never read device IDs or serial numbers. The SE sets up what they
   will show, narrates what they click and why, points at what matters on screen ("you'll see the related alerts
   here"), and bridges a load with a natural line instead of dead air. Contractions, varied sentence length, the
-  occasional short aside. No slogans, and no mirrored pairs ("A decides. B acts."): search the draft narration and
-  on-screen text for them before the storyboard and rewrite each as one plain sentence (L98).
+  occasional short aside. No slogans, and no mirrored pairs ("A decides. B acts."): you will not see your own, so the
+  `copy-reader` agent reads the draft for them at the storyboard (step 5, L98).
 - **Picture.** Real product UI fills most of the frame for most of the runtime, in one continuous flow the way a
   screen share looks. Motion graphics are limited to a short title, at most one agenda card, a short card on where
   the value comes from (not a list of what the viewer just saw), and the close. When the owner decides some steps cannot be shown in the environment, bridge each with an
@@ -300,7 +300,9 @@ chose, then steps 2 to 5.
    off screen (L50), and the Motion decisions list from step 4 stay in `research/STORYBOARD.md`.
    Before you write it,
    run `python3 lib/lint_copy.py research/STORYBOARD.md` from the job folder and fix its hits in the talk track and
-   on-screen text, and look at its LOOK lines (when it exits 0, add "lib/lint_copy.py ran clean" to the brief), then
+   on-screen text, and look at its LOOK lines (when it exits 0, add "lib/lint_copy.py ran clean" to the brief). Then
+   run the `copy-reader` agent (brief: `research/STORYBOARD.md`, the heading the talk track and on-screen text sit
+   under, and `review/copy_read.md` for its answer) and rewrite the lines it lists, by your own judgement (L98). Then
    run the `claim-checker` agent (brief: the job folder and "storyboard pass") on the draft talk track and on-screen
    text, fix what it finds, and add one line with its result (L77); it writes `review/claim_table.md`, which the final
    pass starts from.

@@ -38,9 +38,8 @@ sentence rests on a `research/CLAIMS.md` entry, add `CLAIMS:` and that entry's f
 each failure, in the SE's voice. A real risk the owner must decide is a row marked OWNER with a one-line question,
 not a rewrite. CLAIMS.md is the builder's running list of claims and their sources, an input you check; this table
 is the verdict. Above the table, one line with the date and the files and source ids you read. Check
-screen rows against the exploration captures in `capture/explore/`. Two more checks at this pass, each a row with a
-fix when it fails: does the customer's situation the story sets up match what the screens show (L1), and does any
-line use a mirrored pair, two short parallel sentences with swapped subjects or an "X, not Y" turn (L98).
+screen rows against the exploration captures in `capture/explore/`. One more check at this pass, a row with a
+fix when it fails: does the customer's situation the story sets up match what the screens show (L1).
 
 **Final pass.** Start from `review/claim_table.md`; do not re-read every source. Match each current sentence and
 on-screen text to a row with the same words, ignoring case, punctuation, and the spoken forms in job.json `respell`.
