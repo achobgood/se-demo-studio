@@ -1,7 +1,7 @@
 #!/bin/bash
 # Test inputs for a few tool decisions. Each case reproduces a mistake a lesson recorded (a footage key out of time
-# order, a cue word "No" that matched an earlier "Now", "three" heard as "3") and states what the tool must do with it:
-# stop (a non-zero exit) or go on, and one line its output must contain.
+# order, a cue word "No" that matched an earlier "Now", a last word heard differently) and states what the tool must
+# do with it: stop (a non-zero exit) or go on, and one line its output must contain.
 # Each case copies toolkit/job-template into a scratch studio, lays the case's folders from scripts/gates/ over it in
 # order, and runs one command from the job folder. No key, no Chrome, no ffmpeg, no paid call.
 # usage: scripts/test-gates.sh [-v]   prints one line per case that did not behave, nothing when all do; exit 1 on any.
@@ -34,8 +34,9 @@ gate() {
 gate cue-prefix   cues,cue_prefix  0 "WARNING cue 'No' in intro matched 'Now'"  python3 lib/fit_report.py
 gate cue-dropped  cues,cue_dropped 1 "STOP take1: key"                      python3 lib/fit_report.py
 
-# L55: a number word the speech-to-text wrote as digits ("three" as "3") lines up, so the voice cut keeps it.
-gate voice-digits voice,voice_digits 0 'paragraphs with differences 0 !! heard "3"'  python3 lib/check_take.py T1
+# L55: a last word the speech-to-text heard differently ("three" as "3") still lines up, so the voice cut keeps it
+# (the paragraph ends at 3.6 s, not at "in", 3.2 s); the difference still prints.
+gate voice-misheard voice,voice_digits 0 'para 1 ends at 3.6'  bash -c 'python3 lib/check_take.py T1 && python3 -c "import json; print(\"para 1 ends at\", json.load(open(\"audio/takes/T1_paras.json\"))[\"spans\"][1][1])"'
 
 # L92: a rough cut or final marker that names an .mp4 posts with that video's length, and never refuses.
 gate rough-length length 0 "ROUGH CUT READY: out/rough.mp4 (5:00)"  bash -c 'python3 mkmp4.py 300 && python3 lib/status.py "ROUGH CUT READY: out/rough.mp4"'

@@ -2,14 +2,10 @@
 # Optionally take single paragraphs from other takes of the SAME voice and settings (loudness matched to the base);
 # each join between takes prints its level step in dB next to the base take's step at the same place.
 # usage: python3 lib/build_voice.py BASE_TAKE [segment_name=OTHER_TAKE ...]  -> audio/voice.wav, build/cues.json
-# It ends with an edge check: a segment whose first or last word differs from its script paragraph prints EDGE
-# MISMATCH and "edge check: FAIL" (L55); it may have lost that word in the cut, so listen to it. Two numbers at the edge
-# (a number word the speech-to-text wrote as digits, which check_take.py aligns) print EDGE NUMBER instead: check it
-# by ear.
 # Pauses come from script/segments.json ("gap" after each segment); intro_seconds of silence precede the voice.
 import array, json, math, os, sys, wave
 from common import run_ff, JOB
-from speech import segments, paragraphs, ntok, number
+from speech import segments, paragraphs, ntok
 SR = 48000
 cfg, SEGS = segments()
 INTRO = float(cfg.get('intro_seconds', 5.0)); TAIL = float(cfg.get('tail_seconds', 6.5))
@@ -59,14 +55,10 @@ print('voice end %.2f  total %.2f s (%d frames)' % (t, cues['total'], round(cues
 # edge check: each segment's first and last aligned words must match its script paragraph; a mismatch usually
 # means speech-to-text put a word into the gap and the cut dropped it (take that paragraph from another take)
 bad = 0
-num = lambda w: number([ntok(w)]) is not None
 for s, para in zip(cues['segments'], paragraphs()):
     ws = [w['w'] for w in cues['words'] if w['seg'] == s['name']]; tw = para.split()
-    ends = [(a, b) for a, b in ((tw[0], ws[0]), (tw[-1], ws[-1])) if ntok(a) != ntok(b)] if ws else [('', '')]
-    if not ends: continue
-    say = '%s: script %r..%r, voice %r..%r' % (s['name'], tw[0], tw[-1], ws[0] if ws else '', ws[-1] if ws else '')
-    if all(num(a) and num(b) for a, b in ends): print('EDGE NUMBER %s; check that number by ear' % say)
-    else: bad += 1; print('EDGE MISMATCH %s' % say)
+    if not ws or ntok(tw[0]) != ntok(ws[0]) or ntok(tw[-1]) != ntok(ws[-1]):
+        bad += 1; print('EDGE MISMATCH %s: script %r..%r, voice %r..%r' % (s['name'], tw[0], tw[-1], ws[0] if ws else '', ws[-1] if ws else ''))
 print('edge check:', 'FAIL, %d segment(s)' % bad if bad else 'ok')
 # join levels: wherever the take changes, the active-speech level in dB of the 3 s of voice before the join and
 # the 3 s after it, compared with the same paragraph boundary in the base take's continuous read. Decide a join

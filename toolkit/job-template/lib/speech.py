@@ -26,20 +26,3 @@ def ntok(s):
 
 def tokens(text):
     return [t for t in (ntok(p) for p in re.split(r'[\s\-]+', text)) if t]
-
-_ONES = {w: i for i, w in enumerate('zero one two three four five six seven eight nine ten eleven twelve thirteen '
-                                     'fourteen fifteen sixteen seventeen eighteen nineteen'.split())}
-_TENS = {w: 10 * i for i, w in enumerate('twenty thirty forty fifty sixty seventy eighty ninety'.split(), 2)}
-def number(toks):
-    # the value of a whole number given as tokens, in digits (['25']) or words (['twenty', 'five']); None if it is not
-    # one. Speech-to-text often writes a spoken number word as digits (L55).
-    if len(toks) == 1 and toks[0].isdigit(): return int(toks[0])
-    total = cur = 0
-    for t in toks:
-        if t in _ONES: cur += _ONES[t]
-        elif t in _TENS: cur += _TENS[t]
-        elif t == 'hundred' and cur: cur *= 100
-        elif t in ('thousand', 'million') and cur: total += cur * (1000 if t == 'thousand' else 1000000); cur = 0
-        elif t == 'and' and (cur or total): continue
-        else: return None
-    return total + cur if toks else None
