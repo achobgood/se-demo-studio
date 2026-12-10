@@ -19,7 +19,7 @@
   `cloud-control-se-demo` (2026-09-24), `cloud-control-platform-research` (2026-10-01, 2026-10-02, 2026-11-16),
   `splunk-ccc-remediation` (2026-11-16), and `cloud-control-pitch` (2026-12-06 to 2026-12-08: twenty-five census
   explorer reports, four AI sessions, two re-checks, rehearsals and ten recorded takes). The finished September demo
-  is in this repo at `examples/cloud-control-se-demo/` (its `DEMO_MAP.md` and `PRODUCT_NOTES.md` hold more September
+  is in this repo at `examples/cloud-control-se-demo/` (its `DEMO_MAP.md` holds more September
   detail).
 - **Started from:** the knowledge copy dated 2026-11-19 (its facts last verified 2026-11-16). Facts in the knowledge
   copy that the cloud-control-pitch job's map did not carry are kept here with their own dates.
@@ -626,6 +626,8 @@ earlier that day was gone by evening (L100).
 | Assistant reload to a clean page | about 10 s (17 s once) | 2026-12-06 |
 | Single-agent Assistant answer | 15 to 47 s on the completion line; 26 to 50 s wall clock | 2026-12-06 |
 | Two-agent Assistant answer | 50 s on the completion line; about 70 to 76 s to settled cards | 2026-12-06 |
+| Reasoning answer in an AI Canvas (September job) | 1 to 5 min | 2026-09 |
+| Default answer in an AI Canvas (September job) | 15 s to 2.5 min | 2026-09 |
 | Reasoning answer in the Assistant (narrow question) | 10 s on the completion line; under 37 s to the full answer | 2026-12-07 |
 | Two-agent answer, agents picked with "@" | 42 s on the completion line; 48 s wall; 63 s settled (rc2) | 2026-12-07 |
 | Reasoning answer when a clarifying question appears and expires | about 2 min 20 s of waiting; the completion line still says 11 s | 2026-12-08 |
@@ -773,7 +775,7 @@ Planning notes for storyboards and claim checks. Do not copy these "X is not Y" 
 - A catalog listing, "Validated", or "Added" badge is not a configured integration [verified 2026-11-16].
 - Contested, keep out of narration: whether one connected product is enough to start.
 - Leave out, or keep on screen with its label: the Workflows agent (beta), Agent Studio, Marketplace ("Demo only"),
-  Security Agent Workforce (BETA), Hyperfabric Multi-Site, non-US regions ("Generally Available in the United States
+  Cloud Control Studio third-party connections, autonomous agents (both September 2026), Security Agent Workforce (BETA), Hyperfabric Multi-Site, non-US regions ("Generally Available in the United States
   only", S1), anything tagged Controlled Availability (Catalyst Center 3.3.1, S1).
 - A generated root-cause label is not verified causality.
 - A Studio-reported build result (for example "61 passing tests") is the product's claim, not a check we ran.
@@ -789,6 +791,9 @@ Docs are the cloud-control-pitch job's sources (S-numbers, fetched 2026-12-06, p
   such as "Show assets with critical PSIRTS"; saved searches [S3, "Updated December 4, 2026"]. All absent on
   2026-12-06 (two explorers).
 - Reasoning "Plan review" [S5, "Updated November 19, 2026"]; not seen on 2026-09-24 or 2026-12-06.
+- AI Canvas workflows run in Default mode only: "AI Canvas workflows are available in Default mode. They are not
+  supported in Reasoning mode." [September 2026 job's sources]. In that September build the canvas plus menu had no
+  Workflows item and the action detail had no Assign, Resolve, or Dismiss [2026-09]; re-check before saying either.
 - Inventory sync every 5 minutes for Nexus Dashboard, Hyperfabric, ISE; every 60 minutes for Meraki, Catalyst
   Center, ThousandEyes and others; assets removed after 3 days of inactivity [S3].
 - Help > TAC Support > Open Support Case, optionally with visited pages [S2]: in the tenant it opens a sign-in
