@@ -55,9 +55,7 @@ content to keep off screen, branding, budget, deadline, story constraints.}}
    Read a lesson only before you depart from its rule.
 5. "What to read, and when", at the end of this section: which part of the toolkit and motion references to read at
    each step.
-6. For Cloud Control, read `examples/cloud-control-se-demo/PRODUCT_NOTES.md` (studio root) only for what
-   `research/prior/` lacks.
-{{OPTIONAL, delete when the owner supplied no material: 7. Any owner-supplied material, e.g. a field-direction
+{{OPTIONAL, delete when the owner supplied no material: 6. Any owner-supplied material, e.g. a field-direction
 note. It sets positioning; it does not authorize a technical claim the sources do not support.}}
 
 **What to read, and when.** PIPELINE.md, MOTION.md, and STAGE_ENGINE.md are in
