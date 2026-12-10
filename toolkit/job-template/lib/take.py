@@ -5,7 +5,7 @@
 # studio .env. Sends similarity max (closest to your recording) and job.json "pronunciation_ipa" ({"Meraki": "/məˈrɑːki/"})
 # when set; --extra adds other HeyGen fields. The take is denoised (no low cut; --no-denoise to skip).
 # A full take of script/speech.txt (into audio/takes) is refused until lib/word_budget.py has passed on the current
-# script and takes with the voice's measured rate (L133); auditions and other texts are not checked.
+# script and takes (L133); auditions and other texts are not checked.
 import argparse, json, os, sys, time, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import post, log_cost, generation_cost, check_budget, run_ff, heygen_call, heygen_balance, env_value, job_config

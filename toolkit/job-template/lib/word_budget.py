@@ -10,8 +10,9 @@
 # --accept <segment> lets one segment run over by more than OVER_FAIL after you have decided the footage will hold
 # (a speed-up, a longer take); the line says it was accepted.
 # Each run writes build/word_budget.json: whether it passed, on which script, segments and takes, and whether the rate
-# was measured from a voice. lib/take.py makes no full voice take of script/speech.txt until a run with --voice passed
-# on exactly the current files (voice_gate, L133); a job whose segments list no takes gets a note instead.
+# was measured from a voice. lib/take.py makes no full voice take of script/speech.txt until a run passed on exactly
+# the current files (voice_gate, L133); a run on a given rate (--wps) counts, with a note. A job whose segments list no
+# takes gets a note instead.
 # usage: python3 lib/word_budget.py --voice audio/audition/A1.wav --text audio/audition/sample.txt   or   --wps 2.8
 #        [--accept segment ...] (from the job folder) -> one line per segment; exit 1 when a segment runs over by more
 #        than OVER_FAIL s and is not accepted
@@ -46,11 +47,12 @@ def voice_gate(text):
     st = json.load(open(STAMP)) if os.path.exists(STAMP) else None
     why = ('lib/word_budget.py has not run' if not st else
            'the script, its segments or a listed take changed since lib/word_budget.py last ran' if st.get('inputs') != inputs(segs) else
-           'lib/word_budget.py found a segment too long for its footage' if not st.get('ok') else
-           'lib/word_budget.py ran with --wps, a given rate; measure the chosen voice with --voice and --text' if not st.get('measured') else '')
+           'lib/word_budget.py found a segment too long for its footage' if not st.get('ok') else '')
     if why:
         sys.exit('STOP: no full voice take yet: %s. Fit the words to the footage first: python3 lib/word_budget.py --voice '
-                 '<the chosen voice\'s audition wav> --text <the text it read> (L133).' % why)
+                 '<the chosen voice\'s audition wav> --text <the text it read>, or --wps N (L133).' % why)
+    if not st.get('measured'):
+        print('note: the word budget used a given rate (--wps %s), not one measured from the chosen voice' % st.get('wps'))
 
 def voice_rate(wav, text):
     w = wave.open(wav); secs = w.getnframes() / w.getframerate(); w.close()

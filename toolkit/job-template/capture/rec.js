@@ -23,7 +23,7 @@
 // nothing happen. It prints NEW TAB OPENED, adds a 'new tab' mark, keeps the frames so far, refuses the script's next
 // pointer or key action, and exits 1 (a dry run too). Set target=_self on the link and record again; an address part
 // listed in job.json "new_tab_ok" is a tab meant to open off camera and is let through with a line saying so. A tab
-// with no opener that comes more than 3 s after the take's last click or key is another agent's: noted, ignored.
+// with no opener (a rel=noopener link, or another agent's tab in the shared Chrome) is only noted: check the footage.
 const C = require('./cdp'); const fs = require('fs'); const path = require('path'); const { guardWrites } = require('./guard');
 const K = require('./checks');
 (async () => {
@@ -75,12 +75,12 @@ const K = require('./checks');
     try { await cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }); } catch (e) {}
   });
   const sleep = C.sleep;
-  let ended = '', lastInput = 0, endTake; const endP = new Promise(r => { endTake = r; });
+  let ended = '', endTake; const endP = new Promise(r => { endTake = r; });
   const halt = () => { if (ended) throw new Error('take ended: a new tab opened'); };
   page.context().on('page', async p => { const t = Date.now() / 1000;
     const op = await p.opener().catch(() => null); await p.waitForLoadState('domcontentloaded', { timeout: 3000 }).catch(() => {});
-    const url = C.safeUrl(p.url()), v = K.newTabVerdict({ url: p.url(), opener: op === page ? 'this' : op ? 'other' : 'none', sinceInput: t - lastInput, ok: C.CFG.new_tab_ok });
-    if (v === 'other') return console.log(`a new tab opened that this take did not open (another agent?), ignored: ${url}`);
+    const url = C.safeUrl(p.url()), v = K.newTabVerdict({ url: p.url(), opener: op === page ? 'this' : op ? 'other' : 'none', ok: C.CFG.new_tab_ok });
+    if (v === 'other') return console.log(`a new tab opened that this take's page did not open (another agent's, or a link with no opener), the take goes on: ${url}. If this take's click opened it, check the footage after that click.`);
     if (v === 'allowed') return console.log(`a new tab opened, allowed by job.json new_tab_ok: ${url}`);
     if (ended) return; log.marks.push({ t, k: 'new tab' });
     ended = `NEW TAB OPENED during take ${name}: ${url}. The screencast records only this tab, so the viewer would see nothing happen. Set target=_self on the link (PIPELINE.md, Links that open a new tab) and record the take again; a tab meant to open off camera goes in job.json new_tab_ok (L17).`;
@@ -97,12 +97,12 @@ const K = require('./checks');
   // opts.mark names this press: a mark with the click's own timestamp
   const click = async (x, y, ms, opts = {}) => { await mv(x, y, ms); await sleep(120);
     if (!opts.allowDanger) { const bad = await C.dangerAt(page, x, y); if (bad) throw new Error(`click at ${Math.round(x)},${Math.round(y)} refused: ${bad}; pass { allowDanger: true } if the take means it`); }
-    const t = Date.now() / 1000; lastInput = t; log.marks.push({ t, k: 'click', x, y });
+    const t = Date.now() / 1000; log.marks.push({ t, k: 'click', x, y });
     if (opts.mark) log.marks.push({ t, k: opts.mark }); await page.mouse.down(); await sleep(70); await page.mouse.up(); };
   const clickLoc = async (loc, ms, opts) => { const b = await loc.boundingBox(); if (!b) throw new Error('element not visible'); await click(b.x + b.width / 2, b.y + b.height / 2, ms, opts); };
   const safeClick = async (role, name, ms, opts) => clickLoc(await C.exactlyOne(page, role, name), ms, opts);
   // human typing: 80 to 150 ms per key with jitter (fast typing drops characters in rich text boxes); every key is logged
-  const type = async (str, d = 95) => { for (const ch of str) { halt(); await page.keyboard.type(ch); lastInput = Date.now() / 1000; log.marks.push({ t: lastInput, k: 'key' });
+  const type = async (str, d = 95) => { for (const ch of str) { halt(); await page.keyboard.type(ch); log.marks.push({ t: Date.now() / 1000, k: 'key' });
       let w = d * (.85 + Math.random() * .7); if (ch === ' ') w += Math.random() < .25 ? 140 : 30; if (/[.,?]/.test(ch)) w += 180; await sleep(w); } };
   // read back the focused text box; press Enter only when it matches exactly what you typed
   const typed = async (sel = '[contenteditable=true], textarea, input[type=text]') => (await page.locator(sel).first().evaluate(e => e.value ?? e.innerText)).trim();

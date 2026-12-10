@@ -7,8 +7,9 @@
 // dtext({ visibleOnly: true }) keeps only text the viewer can see. safeClick clicks one element by role and exact name.
 // With "guard" in job.json, writes are blocked for the run (capture/guard.js); GUARD=off skips it for one run.
 // Every address printed here has its tokens removed (C.safeUrl), and so does what the script returns (L115).
-// The script's page checks every click against job.json deny_click, as a take does: a click on a listed control is
-// refused with UNSAFE CLICK unless that call passes { allowDanger: true } (capture/checks.js says which calls, L114).
+// page.click and page.mouse.click in the script are checked against job.json deny_click, as a take's clicks are: a
+// click on a listed control is refused with UNSAFE CLICK unless that call passes { allowDanger: true } (L114). Use
+// safeClick for everything else; locator clicks are not checked (capture/checks.js).
 const C = require('./cdp'); const { guardWrites } = require('./guard'); const T = require('./tabs'); const K = require('./checks');
 (async () => {
   const tag = process.argv[2];

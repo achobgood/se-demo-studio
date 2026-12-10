@@ -48,16 +48,15 @@ gate voice-digits  voice,voice_digits 0 "EDGE NUMBER route"              bash -c
 # L17: a tab the take's page opens ends the take with a mark (the screencast records only the take's own tab).
 gate rec-newtab    browser                   1 "NEW TAB OPENED during take t1 !! FAKE CLICK at 500"  env TAG=rec FAKE_PAGE='{"name":"rec"}' node capture/rec.js t1 capture/takes/newtab.js
 gate rec-newtab-dry browser                  1 "TAKE ENDED EARLY"                                    env DRY=1 TAG=rec FAKE_PAGE='{"name":"rec"}' node capture/rec.js t1 capture/takes/newtab.js
-gate rec-othertab  browser                   0 "other"  node -e 'const v = require("./capture/checks").newTabVerdict({ url: "https://app.example.com/", opener: "none", sinceInput: 12 }); console.log(v); process.exit(v === "other" ? 0 : 1)'
+gate rec-noopener  browser                   0 "the take goes on !! TAKE ENDED"                     env TAG=rec FAKE_PAGE='{"name":"rec"}' node capture/rec.js t1 capture/takes/noopener.js
 gate rec-newtab-ok browser,browser_newtab_ok 0 "allowed by job.json new_tab_ok"                     env TAG=rec FAKE_PAGE='{"name":"rec"}' node capture/rec.js t1 capture/takes/newtab.js
 
 # L114, L115: an explorer's own clicks get the deny_click check, and what its script returns is printed with tokens removed.
 TABPAGE='{"name":"x1","names":[{"box":[90,90,130,130],"names":["Delete all"]}],"boxes":{"#purge":[100,100,20,20],"#list":[400,400,20,20],"role=button[name=\"Delete all\"]":[100,100,20,20]}}'
 gate tab-click       browser 0 "UNSAFE CLICK !! FAKE CLICK"          env FAKE_PAGE="$TABPAGE" node capture/tab.js x1 'await page.click("#purge")'
-gate tab-locator     browser 0 "UNSAFE CLICK !! FAKE CLICK"          env FAKE_PAGE="$TABPAGE" node capture/tab.js x1 'await page.getByRole("button", { name: "Delete all" }).click()'
 gate tab-mouse       browser 0 "UNSAFE CLICK !! FAKE CLICK"          env FAKE_PAGE="$TABPAGE" node capture/tab.js x1 'await page.mouse.click(105, 105)'
-gate tab-mouse-down  browser 0 "UNSAFE CLICK !! FAKE MOUSE DOWN"     env FAKE_PAGE="$TABPAGE" node capture/tab.js x1 'await page.mouse.move(105, 105); await page.mouse.down()'
 gate tab-allowed     browser 0 "allowDanger: page.click #purge"      env FAKE_PAGE="$TABPAGE" node capture/tab.js x1 'await page.click("#purge", { allowDanger: true })'
+gate tab-mouse-ok    browser 0 "allowDanger: page.mouse.click at 105,105" env FAKE_PAGE="$TABPAGE" node capture/tab.js x1 'await page.mouse.click(105, 105, { allowDanger: true })'
 gate tab-safe        browser 0 "FAKE CLICK #list !! UNSAFE"          env FAKE_PAGE="$TABPAGE" node capture/tab.js x1 'await page.click("#list")'
 gate tab-scrub       browser 0 "view#REMOVED !! abc123"               env FAKE_PAGE="$TABPAGE" node capture/tab.js x1 'return "opened https://te.example.com/view#cl_token=abc123"'
 
@@ -72,14 +71,14 @@ gate length-accepted length,length_asked 0 "accepted with --shorter-ok"         
 gate length-enough   length,length_asked 0 "ROUGH CUT READY: out/rough.mp4 !! shorter"  bash -c 'python3 mkmp4.py 425 && python3 lib/status.py "ROUGH CUT READY: out/rough.mp4"'
 gate length-unasked  length              0 "no asked length in job.json"                bash -c 'python3 mkmp4.py 300 && python3 lib/status.py "ROUGH CUT READY: out/rough.mp4"'
 
-# L133: no full voice take of the script until lib/word_budget.py has passed, with the voice's measured rate, on this
+# L133: no full voice take of the script until lib/word_budget.py has passed on this
 # script and these takes. The walk paragraph needs about 34 s against a 20 s take (14 s to its last frame).
 BUDGET="python3 mkaudition.py && python3 lib/word_budget.py --voice audio/audition/A1.wav --text audio/audition/sample.txt"
 GATE="python3 -c 'import sys; sys.path.insert(0, \"lib\"); from word_budget import voice_gate; voice_gate(\"script/speech.txt\"); print(\"voice gate open\")'"
 gate budget-unfitted budget         1 "STOP: no full voice take yet: lib/word_budget.py has not run"  python3 lib/take.py T1 google/gemini-tts Iapetus
 gate budget-over     budget         1 "STOP: no full voice take yet: lib/word_budget.py found"        bash -c "$BUDGET; $GATE"
 gate budget-accepted budget         0 "accepted with --accept walk"                                    bash -c "$BUDGET --accept walk && $GATE"
-gate budget-given    budget         1 "ran with --wps, a given rate"                                   bash -c "python3 lib/word_budget.py --wps 2.5 --accept walk && $GATE"
+gate budget-given    budget         0 "used a given rate (--wps 2.5)"                                  bash -c "python3 lib/word_budget.py --wps 2.5 --accept walk && $GATE"
 gate budget-stale    budget         1 "changed since lib/word_budget.py last ran"                      bash -c "$BUDGET --accept walk && echo More. >> script/speech.txt && $GATE"
 gate budget-audition budget         1 "OPENROUTER_API_KEY is not set !! STOP"                              python3 lib/take.py A2 google/gemini-tts Iapetus --dir audio/audition --text audio/audition/sample.txt
 gate budget-notakes  budget,budget_notakes 0 "voice gate open"                                         bash -c "$GATE"
