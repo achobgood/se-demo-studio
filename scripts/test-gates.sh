@@ -1,0 +1,39 @@
+#!/bin/bash
+# Test inputs for the checks that stop a build or a take. Each case reproduces a mistake a lesson recorded (a cue word
+# "No" that matched an earlier "Now", a paragraph that lost its last word, a new tab during a take, ...) and states
+# what the tool must do with it: stop (a non-zero exit) or pass, and one line its output must contain.
+# Each case copies toolkit/job-template into a scratch studio, lays the case's folders from scripts/gates/ over it in
+# order, and runs one command from the job folder. No key, no Chrome, no paid call: capture scripts run against a
+# stand-in browser (scripts/gates/fake_modules), so what they prove is the tool's own decision, not Chrome's events.
+# usage: scripts/test-gates.sh [-v]   prints one line per case that did not behave, nothing when all do; exit 1 on any.
+#        -v also prints every case's output.
+set -uo pipefail
+ROOT=$(cd "$(dirname "$0")/.." && pwd); G="$ROOT/scripts/gates"
+TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+mkdir -p "$TMP/studio/jobs" "$TMP/studio/toolkit"; : > "$TMP/studio/.demo-studio"
+cp -R "$G/fake_modules" "$TMP/studio/toolkit/node_modules"
+unset OPENROUTER_API_KEY HEYGEN_API_KEY HEYGEN_VOICE_ID   # nothing here may reach a paid service
+VERBOSE=0; [ "${1:-}" = "-v" ] && VERBOSE=1
+FAILED=0; N=0
+
+# gate <case name> <fixture folders, comma separated> <wanted exit code> <text the output must contain> <command ...>
+gate() {
+  local name=$1 dirs=$2 want=$3 text=$4; shift 4
+  local job="$TMP/studio/jobs/$name" out="$TMP/$name.out" d got
+  N=$((N + 1)); cp -R "$ROOT/toolkit/job-template" "$job"
+  for d in ${dirs//,/ }; do cp -R "$G/$d/." "$job/"; done
+  (cd "$job" && "$@") > "$out" 2>&1; got=$?
+  [ "$VERBOSE" = 1 ] && { echo "== $name (exit $got)"; cat "$out"; }
+  if [ "$got" != "$want" ] || ! grep -qF -- "$text" "$out"; then
+    echo "$name: exit $got (wanted $want), output $(grep -qF -- "$text" "$out" && echo has || echo lacks) \"$text\"; last line: $(tail -1 "$out")"
+    FAILED=1
+  fi
+}
+
+# L57 (with L28, L30): a camera or footage key a cue word put in the wrong place stops the build.
+gate cue-prefix   cues,cue_prefix  1 "STOP cue 'No' in intro matched 'Now'"  python3 lib/fit_report.py
+gate cue-dropped  cues,cue_dropped 1 "STOP take1: key"                      python3 lib/fit_report.py
+gate cue-exact    cues,cue_exact   0 "0 MOVED"                               python3 lib/fit_report.py
+
+[ "$VERBOSE" = 1 ] && echo "$N cases"
+exit "$FAILED"

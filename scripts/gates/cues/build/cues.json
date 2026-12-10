@@ -1,0 +1,66 @@
+{
+ "base_take": "T1",
+ "overrides": {},
+ "segments": [
+  {
+   "name": "intro",
+   "chapter": "Open",
+   "take": "T1",
+   "gain": 1.0,
+   "t0": 5.0,
+   "t1": 8.4
+  }
+ ],
+ "words": [
+  {
+   "w": "Now",
+   "t": 5.0,
+   "e": 5.25,
+   "seg": "intro"
+  },
+  {
+   "w": "open",
+   "t": 5.3,
+   "e": 5.55,
+   "seg": "intro"
+  },
+  {
+   "w": "the",
+   "t": 5.6,
+   "e": 5.85,
+   "seg": "intro"
+  },
+  {
+   "w": "list.",
+   "t": 5.8,
+   "e": 6.05,
+   "seg": "intro"
+  },
+  {
+   "w": "No",
+   "t": 7.0,
+   "e": 7.25,
+   "seg": "intro"
+  },
+  {
+   "w": "alerts",
+   "t": 7.3,
+   "e": 7.55,
+   "seg": "intro"
+  },
+  {
+   "w": "are",
+   "t": 7.7,
+   "e": 7.95,
+   "seg": "intro"
+  },
+  {
+   "w": "open.",
+   "t": 7.9,
+   "e": 8.15,
+   "seg": "intro"
+  }
+ ],
+ "voice_end": 9.2,
+ "total": 15.7
+}
