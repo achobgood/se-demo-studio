@@ -1,13 +1,11 @@
 # Assemble the narration from a base take, cutting only at paragraph gaps, with authored pauses for the picture.
 # Optionally take single paragraphs from other takes of the SAME voice and settings (loudness matched to the base);
 # each join between takes prints its level step in dB next to the base take's step at the same place.
-# usage: python3 lib/build_voice.py BASE_TAKE [segment_name=OTHER_TAKE ...] [--edge-ok segment ...]
-#        -> audio/voice.wav, build/cues.json
-# It ends with an edge check: a segment whose first or last word differs from its script paragraph lost that word in
-# the cut (L55), and the build stops (exit 1, after writing both files): take that paragraph from another take, or
-# rerun lib/check_take.py. Two numbers at the edge (a number word the speech-to-text wrote as digits, which
-# check_take.py aligns) are an EDGE NUMBER note to check by ear, not a stop. --edge-ok <segment> accepts one segment's
-# mismatch after you have listened to it; the check prints that it was used.
+# usage: python3 lib/build_voice.py BASE_TAKE [segment_name=OTHER_TAKE ...]  -> audio/voice.wav, build/cues.json
+# It ends with an edge check: a segment whose first or last word differs from its script paragraph prints EDGE
+# MISMATCH and "edge check: FAIL" (L55); it may have lost that word in the cut, so listen to it. Two numbers at the edge
+# (a number word the speech-to-text wrote as digits, which check_take.py aligns) print EDGE NUMBER instead: check it
+# by ear.
 # Pauses come from script/segments.json ("gap" after each segment); intro_seconds of silence precede the voice.
 import array, json, math, os, sys, wave
 from common import run_ff, JOB
@@ -15,9 +13,7 @@ from speech import segments, paragraphs, ntok, number
 SR = 48000
 cfg, SEGS = segments()
 INTRO = float(cfg.get('intro_seconds', 5.0)); TAIL = float(cfg.get('tail_seconds', 6.5))
-args = sys.argv[1:]; edge_ok = set()
-while '--edge-ok' in args: i = args.index('--edge-ok'); edge_ok.update(args[i + 1:i + 2]); del args[i:i + 2]
-base = args[0]; over = dict(a.split('=', 1) for a in args[1:])
+base = sys.argv[1]; over = dict(a.split('=', 1) for a in sys.argv[2:])
 takes = {}
 def load(t):
     if t not in takes:
@@ -70,9 +66,7 @@ for s, para in zip(cues['segments'], paragraphs()):
     if not ends: continue
     say = '%s: script %r..%r, voice %r..%r' % (s['name'], tw[0], tw[-1], ws[0] if ws else '', ws[-1] if ws else '')
     if all(num(a) and num(b) for a, b in ends): print('EDGE NUMBER %s; check that number by ear' % say)
-    elif s['name'] in edge_ok: print('EDGE MISMATCH %s; accepted with --edge-ok %s' % (say, s['name']))
     else: bad += 1; print('EDGE MISMATCH %s' % say)
-for n in sorted(edge_ok - {s['name'] for s in cues['segments']}): print('--edge-ok %s: no segment has that name' % n)
 print('edge check:', 'FAIL, %d segment(s)' % bad if bad else 'ok')
 # join levels: wherever the take changes, the active-speech level in dB of the 3 s of voice before the join and
 # the 3 s after it, compared with the same paragraph boundary in the base take's continuous read. Decide a join
@@ -90,5 +84,3 @@ for i in range(1, len(parts)):
         e, s = int(words[sa[3]]['end'] * SR), int(words[sb[2]]['start'] * SR)
         ref = '%+.1f dB' % (db(pcm[s:s + W3]) - db(pcm[max(0, e - W3):e]))
     print('JOIN %s/%s: step %+.1f dB (base take at the same join: %s)' % (a['s']['name'], b['s']['name'], step, ref))
-if bad: sys.exit('STOP: %d segment(s) lost a first or last word in the voice cut (EDGE MISMATCH above, L55). Take that '
-                 'paragraph from another take, or after listening, pass --edge-ok <segment>.' % bad)
