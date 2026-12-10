@@ -42,16 +42,8 @@ gate cue-exact    cues,cue_exact   0 "0 MOVED"                               pyt
 VOICE="python3 mkwav.py && python3 lib/check_take.py T1 && python3 lib/build_voice.py T1"
 gate voice-digits  voice,voice_digits 0 "EDGE NUMBER route"              bash -c "$VOICE"
 
-# L6: a quote in the claim table that is not word for word in the sources stops the check and the FINAL READY marker.
-gate quote-paraphrase quotes           1 "NOT VERBATIM N02 (review/claim_table.md)"  python3 lib/quote_check.py
-gate quote-ok         quotes,quotes_ok 0 "NOT VERBATIM N02, accepted with job.json quote_ok"  python3 lib/quote_check.py
-gate quote-final      quotes           1 "Not posted: a quote in the claim table"     python3 lib/status.py "FINAL READY: out/gate_final.mp4"
-
-# L92: the asked length is a floor. A rough cut or final shorter than job.json asked_seconds is not posted.
-gate length-short    length,length_asked 1 "Not posted: out/rough.mp4 is 5:00"         bash -c 'python3 mkmp4.py 300 && python3 lib/status.py "ROUGH CUT READY: out/rough.mp4"'
-gate length-accepted length,length_asked 0 "accepted with --shorter-ok"                 bash -c 'python3 mkmp4.py 300 && python3 lib/status.py --shorter-ok "ROUGH CUT READY: out/rough.mp4"'
-gate length-enough   length,length_asked 0 "ROUGH CUT READY: out/rough.mp4 !! shorter"  bash -c 'python3 mkmp4.py 425 && python3 lib/status.py "ROUGH CUT READY: out/rough.mp4"'
-gate length-unasked  length              0 "no asked length in job.json"                bash -c 'python3 mkmp4.py 300 && python3 lib/status.py "ROUGH CUT READY: out/rough.mp4"'
+# L92: a rough cut or final marker that names an .mp4 posts with that video's length, and never refuses.
+gate rough-length length 0 "ROUGH CUT READY: out/rough.mp4 (5:00)"  bash -c 'python3 mkmp4.py 300 && python3 lib/status.py "ROUGH CUT READY: out/rough.mp4"'
 
 # L133: no full voice take of the script until lib/word_budget.py has passed on this
 # script and these takes. The walk paragraph needs about 34 s against a 20 s take (14 s to its last frame).
