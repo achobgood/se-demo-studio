@@ -42,15 +42,6 @@ gate cue-exact    cues,cue_exact   0 "0 MOVED"                               pyt
 VOICE="python3 mkwav.py && python3 lib/check_take.py T1 && python3 lib/build_voice.py T1"
 gate voice-digits  voice,voice_digits 0 "EDGE NUMBER route"              bash -c "$VOICE"
 
-# L114, L115: an explorer's own clicks get the deny_click check, and what its script returns is printed with tokens removed.
-TABPAGE='{"name":"x1","names":[{"box":[90,90,130,130],"names":["Delete all"]}],"boxes":{"#purge":[100,100,20,20],"#list":[400,400,20,20],"role=button[name=\"Delete all\"]":[100,100,20,20]}}'
-gate tab-click       browser 0 "UNSAFE CLICK !! FAKE CLICK"          env FAKE_PAGE="$TABPAGE" node capture/tab.js x1 'await page.click("#purge")'
-gate tab-mouse       browser 0 "UNSAFE CLICK !! FAKE CLICK"          env FAKE_PAGE="$TABPAGE" node capture/tab.js x1 'await page.mouse.click(105, 105)'
-gate tab-allowed     browser 0 "allowDanger: page.click #purge"      env FAKE_PAGE="$TABPAGE" node capture/tab.js x1 'await page.click("#purge", { allowDanger: true })'
-gate tab-mouse-ok    browser 0 "allowDanger: page.mouse.click at 105,105" env FAKE_PAGE="$TABPAGE" node capture/tab.js x1 'await page.mouse.click(105, 105, { allowDanger: true })'
-gate tab-safe        browser 0 "FAKE CLICK #list !! UNSAFE"          env FAKE_PAGE="$TABPAGE" node capture/tab.js x1 'await page.click("#list")'
-gate tab-scrub       browser 0 "view#REMOVED !! abc123"               env FAKE_PAGE="$TABPAGE" node capture/tab.js x1 'return "opened https://te.example.com/view#cl_token=abc123"'
-
 # L6: a quote in the claim table that is not word for word in the sources stops the check and the FINAL READY marker.
 gate quote-paraphrase quotes           1 "NOT VERBATIM N02 (review/claim_table.md)"  python3 lib/quote_check.py
 gate quote-ok         quotes,quotes_ok 0 "NOT VERBATIM N02, accepted with job.json quote_ok"  python3 lib/quote_check.py

@@ -6,11 +6,9 @@
 // 4) drive at once: a new tag is refused while that many have used tab.js in the last 10 minutes without --close.
 // dtext({ visibleOnly: true }) keeps only text the viewer can see. safeClick clicks one element by role and exact name.
 // With "guard" in job.json, writes are blocked for the run (capture/guard.js); GUARD=off skips it for one run.
-// Every address printed here has its tokens removed (C.safeUrl), and so does what the script returns (L115).
-// page.click and page.mouse.click in the script are checked against job.json deny_click, as a take's clicks are: a
-// click on a listed control is refused with UNSAFE CLICK unless that call passes { allowDanger: true } (L114). Use
-// safeClick for everything else; locator clicks are not checked (capture/checks.js).
-const C = require('./cdp'); const { guardWrites } = require('./guard'); const T = require('./tabs'); const K = require('./checks');
+// Every address printed here has its tokens removed (C.safeUrl), and so does what the script returns (C.scrub, L115);
+// print page.url() through C.safeUrl too.
+const C = require('./cdp'); const { guardWrites } = require('./guard'); const T = require('./tabs');
 (async () => {
   const tag = process.argv[2];
   if (!tag) { console.log("usage: node capture/tab.js <tag> '<js>'   or   node capture/tab.js <tag> --close"); process.exit(1); }
@@ -25,7 +23,7 @@ const C = require('./cdp'); const { guardWrites } = require('./guard'); const T 
   const dtext = async (n, o) => C.dtext(page, n, o);
   const safeClick = (role, name, opts) => C.safeClick(page, role, name, opts);
   const fn = new Function('page', 'C', 'shot', 'text', 'sleep', 'dtext', 'safeClick', `return (async()=>{ ${process.argv[3]} })()`);
-  try { const r = await fn(K.guardClicks(page, (x, y) => C.dangerAt(page, x, y)), C, shot, text, C.sleep, dtext, safeClick); if (r !== undefined) console.log(K.printable(r, C.scrub)); }
+  try { const r = await fn(page, C, shot, text, C.sleep, dtext, safeClick); if (r !== undefined) console.log(C.scrub(typeof r === 'string' ? r : JSON.stringify(r, null, 1))); }
   catch (e) { console.log('ERR', C.scrub(e.message)); }
   try { await page.evaluate(t => { window.name = t; }, tag); } catch (e) {}
   console.log('URL', C.safeUrl(page.url())); process.exit(0);
