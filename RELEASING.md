@@ -15,7 +15,11 @@ Teammates only run `git pull` on `main`, so `main` must only ever hold tested, r
    If the release changes what a session does or reads at a step (a new or removed rule, a rule moved to another
    step, a new reading order, a split file), blind-test that change first (L107): give a fresh session only the
    studio files and the script of a job the guidance was not written from, and read where it struggled and whether it
-   found each next step from the entry file plus at most two more reads. A wording fix that settles a contradiction
+   found each next step from the entry file plus at most two more reads. Keep worked examples on topics no real job
+   uses: a blind tester once copied an example because it matched its topic (L107). When outside research (articles,
+   repositories) changes how the studio works, write the rule, its numbers, and a worked example into the file a
+   session reads at that step (MOTION.md, PIPELINE.md, the job template), never only a link or a job's research folder
+   (L106). A wording fix that settles a contradiction
    or corrects a label, and new facts in `knowledge/`, need no blind test.
    If the release adds or moves guidance, give the guidance word count before and after (`scripts/check-repo.sh`
    prints it). Where you can, merge a new rule into an old one or replace the old one, rather than add it beside it.
@@ -35,7 +39,7 @@ Teammates only run `git pull` on `main`, so `main` must only ever hold tested, r
    knowledge/<product>`, and add them. Never edit `knowledge/` in the jobs copy: its next `git pull` would abort.
 2. Run the repo checks: `scripts/check-repo.sh`. Fix anything it reports.
 3. Push `dev` (`git push origin dev`). If the release changes something the test run uses (setup, the test-run
-   files, SKILL.md's Step 0 or Test run, or the job template's capture, voice, mix, render, caption, or player
+   files, SKILL.md's Step 0, references/TEST_RUN.md, or the job template's capture, voice, mix, render, caption, or player
    code), test it in the jobs copy, which has your key and the installed tools: `git fetch && git checkout dev`,
    start `claude` there and say "do a test run", confirm it finishes and the video plays, then `git checkout main`.
    Do this between jobs, not while a builder is running. The test run never reads the builder prompt, MOTION.md, or `knowledge/`, and never calls

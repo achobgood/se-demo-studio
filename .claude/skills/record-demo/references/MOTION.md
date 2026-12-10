@@ -6,9 +6,9 @@ that an abstract scene would clearly make the demo clearer, or when the owner ga
 segments. Paths are relative to the job folder unless they start with the studio root.
 
 **Status: a method under test.** The Think half and the numbers in this file come from outside reading on motion
-design (articles and a skill repository, read in November 2026, L106) and were applied in one job only, whose first
+design (articles and a skill repository, read in November 2026) and were applied in one job only, whose first
 result still read as grey boxes (L104). A blind test on another job reached a good concept, but only after two
-box-and-arrow drafts (L107). Treat everything here except the firm rules as a hypothesis until a film built this way
+box-and-arrow drafts. Treat everything here except the firm rules as a hypothesis until a film built this way
 is approved, and write down where it helped or failed you in the job's notes.
 
 **Firm, and everything else a default.** Four things are firm and are marked (firm) where they appear: honesty
@@ -254,7 +254,7 @@ The engines (stages and the simple engine), their helpers and kinds, camera keys
 mechanics, motion curves, springs, swaps, transitions, camera scaling, sound, and render commands are in
 `STAGE_ENGINE.md` (same folder). Read it when you sketch the signature moment (Think 2) and again before you build
 (Order of work, step 6). The firm rules and the Critique here apply to everything built with it. A segment added
-after the edit has started gets its own builder session: SUPERVISING.md § A second builder.
+after the edit has started gets its own builder session: SECOND_BUILDER.md.
 
 ## Style guide
 

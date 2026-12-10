@@ -56,7 +56,7 @@
   Reports generation (a state change).
 - **2026-10-01:** Monitoring listed Analytics, Troubleshooting, and Reports; a click on Troubleshooting did not
   leave Overview [verified 2026-10-01]. The September job found every Webex meeting in the org rated good; the
-  usable poor-quality example was a Webex Calling call (see `examples/cloud-control-se-demo/PRODUCT_NOTES.md`).
+  usable poor-quality example was a Webex Calling call.
 
 ## Real, staged, or empty
 

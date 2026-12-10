@@ -27,7 +27,7 @@ For every sentence and every on-screen text, decide one of: describes the screen
 actually shows it at that moment, using the storyboard timings or `review/` frames), sourced claim (find the
 verbatim quote), or unsupported. If the brief says `lib/lint_copy.py` ran clean, do not re-check the mechanical rules it tests
 (em and en dashes, back-to-back questions, the banned phrases, stage directions in the spoken script). Always check
-attribution and disclaimers yourself: lint only lists them, and in a storyboard it reads only quoted lines. Wording, tone, and slogans are the script read-through's, not yours.
+attribution and disclaimers yourself: lint only lists them, and in a storyboard it reads only quoted lines. Wording, tone, and slogans are the script read-through's, not yours, except the two storyboard checks below.
 
 **Storyboard pass.** Check everything as above. Write `review/claim_table.md`: one row per sentence of the talk
 track and per on-screen text, with an id (`N01`, `N02`, ... for narration in script order; `O01`, ... for on-screen
@@ -38,7 +38,9 @@ sentence rests on a `research/CLAIMS.md` entry, add `CLAIMS:` and that entry's f
 each failure, in the SE's voice. A real risk the owner must decide is a row marked OWNER with a one-line question,
 not a rewrite. CLAIMS.md is the builder's running list of claims and their sources, an input you check; this table
 is the verdict. Above the table, one line with the date and the files and source ids you read. Check
-screen rows against the exploration captures in `capture/explore/`.
+screen rows against the exploration captures in `capture/explore/`. Two more checks at this pass, each a row with a
+fix when it fails: does the customer's situation the story sets up match what the screens show (L1), and does any
+line use a mirrored pair, two short parallel sentences with swapped subjects or an "X, not Y" turn (L98).
 
 **Final pass.** Start from `review/claim_table.md`; do not re-read every source. Match each current sentence and
 on-screen text to a row with the same words, ignoring case, punctuation, and the spoken forms in job.json `respell`.

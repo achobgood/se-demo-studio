@@ -95,7 +95,8 @@ and the address and text the start must show. `node capture/park.js <name>` gets
 runs several takes starts a take only after `PARKED`. The take checks the same entry:
 `const { atStart } = require('../park'); if (!(await atStart(page, '<name>'))) { mark('wrong_view'); return; }`.
 Parking helps in any app whose takes need a prepared view, not only with single sign-on. Park as close to the
-filmed state as you can, opening the item by its address or a direct button (L43).
+filmed state as you can, opening the item by an address the product gave you (copied from a record you opened,
+never guessed) or a direct button; in a single sign-on app, by in-app clicks only (L43, L45).
 
 ### Sign-in guard
 
@@ -171,7 +172,7 @@ Run `lib/lint_copy.py` before each claim check and fix its hits (LOOK lines are 
 | Word timestamps | `python3 lib/stt.py audio/takes/T1_iapetus.wav` |
 | Wording check vs script | `python3 lib/check_take.py T1_iapetus [T2_...]` |
 | Judge takes by ear | `PURPOSE="judge takes" python3 lib/chat.py openai/gpt-audio prompt.txt review/judge.json audio/takes/T1.wav audio/takes/T2.wav` |
-| Assemble narration | `python3 lib/build_voice.py T1_iapetus [segment=T2_iapetus ...]` -> `audio/voice.wav`, `build/cues.json`; it ends with an edge check, and any `EDGE MISMATCH` means a paragraph lost its first or last word (L55), except when a number word was transcribed as digits ("three" as "3"): check those by ear. Decide a join by its `JOIN` numbers, not by asking the listening model; use the listening model for missing or misread words and artifacts (L56) |
+| Assemble narration | `python3 lib/build_voice.py T1_iapetus [segment=T2_iapetus ...]` -> `audio/voice.wav`, `build/cues.json`; it ends with an edge check: `EDGE MISMATCH` prints a paragraph's first and last words as scripted and as heard. A different word there means the paragraph lost that word (L55); the same word written differently lost nothing. Decide a join by its `JOIN` numbers, not by asking the listening model; use the listening model for missing or misread words and artifacts (L56) |
 
 Use `--extra '{"instructions": "..."}'` only for a model whose style field you have tested. Gemini TTS returns
 raw PCM; take.py converts it.
@@ -219,7 +220,7 @@ the word it found is longer than the cue: pass `exact` or write the whole word. 
 into two or three words still matches the script's spelling. A camera key too near the edge for
 its zoom prints `camera key <i> ... is clamped ... Paste [t, x, y, zoom]` on any still: paste that key.
 
-Treat these printed warnings as errors (L57): `MOVED` in `fit_report.py`'s cue map (it prints once), `WARNING <clip>: key ... dropped` (a cue word matched too early),
+Treat these printed warnings as errors (L57): `MOVED` in `fit_report.py`'s cue map (it prints once),
 `WARNING shots: ... gap` and `WARNING shots: ... holds still` (from `build_clips.py`). A duration stated as fact comes
 from the system's timestamps (L51).
 

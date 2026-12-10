@@ -24,7 +24,7 @@ for a yes.
    text, the narration audio, and review frames and stills of the recorded product.
    If it is their own environment (a sandbox or lab they built), create the job right away and do your
    reconnaissance in the job's Chrome (SKILL.md Steps 2 and 3), so they sign in once and the facts you check land
-   in INTERVIEW.md.
+   in INTERVIEW.md (L37).
 2. **Kind and length.** A virtual SE walkthrough (default, about 5 minutes), a short customer ad (60 to 90
    seconds), or an internal explainer. The length they give is a floor: the builder fills it with recorded footage
    and never trims under it. Ask the hard ceiling. The template is built for the walkthrough; for an ad, also read
@@ -80,7 +80,7 @@ for a yes.
 9. **Redaction.** Blur names, emails, and tenant identifiers (default), or none because the data is fictional
    and the video is internal. Also ask what else lives in the same environment: content belonging to other
    customers or projects, and test objects, stays off screen entirely (filter lists before they are visible, open
-   records by direct link, avoid list pages). Their own identifiers count too, for example their phone number when
+   records by their own address, avoid list pages). Their own identifiers count too, for example their phone number when
    it shows as a caller. Treat this answer as a starting scope: the storyboard lists the exact identifiers that will
    be visible, and they confirm the blur list against that (scope often narrows once they see it).
 10. **Branding and distribution.** Internal draft, or intended for customers: always ask, there is no default (L112).
@@ -125,32 +125,11 @@ Ask this round right after round 2 when the environment is their own or the stor
 16. **Time windows.** Schedules that limit when live takes can run (business hours, maintenance windows, a demo
     reservation ending), with the time zone. Everything else can run any time.
 17. **Off-screen events.** Anything the screen recording cannot capture (phone audio, another device, an email
-    inbox). Default: show the product's own log, trace, or history of the event instead.
+    inbox). Default: show the product's own log, trace, or history of the event instead (L41).
 
 ## Redo of a finished job (ask only for a redo)
 
-Order: ask what should change and where the old video's environment is; create the new job early, as for the
-person's own environment, so every live look happens in its Chrome; check what survives; only then ask the reuse
-questions; write `WHAT_CHANGED.md` after the read-back.
-
-Before any question that offers reuse ("keep the old takes?", "reuse the call?"), check what survives and say it in
-the question: raw takes in `capture/rec/`, edit clips in `assets/clips/`, call audio in `audio/calls/` (if the old
-video played a call), and each record the old video ends on or points to, opened live in the environment (a history
-or debug row can expire, some after about 30 days). Raw footage is often deleted after sign-off; when only the
-finished video survives, reuse means re-cutting that video, not new edits of old takes. When the old job's notes are
-missing, list those records from its `script/speech.txt`, `job.json`, and newest video in `out/`. Kept narration
-still goes through the claim rules and the claim checker like new text.
-
-After the read-back, write `research/WHAT_CHANGED.md` in the new job, short, with these headings. The builder reads
-it first, instead of the old job's full README and script.
-- **Old job**: its slug, date, and length.
-- **What survives**: each kind of file above, present or gone.
-- **Records checked live**: each record the old video relies on, still there or gone, with the date checked.
-- **What the owner wants changed**: in their words.
-- **Old files that differ from the template only by known blocks** (only when old code will be carried over): for
-  example "`lib/mix.py`: the template plus the call block" (from `diff` against `toolkit/job-template/`), so the
-  builder does not diff them again.
-- **Facts to re-check**: anything the old video said that the new one may repeat.
+For a redo, follow REDO.md: the order of questions, the check of what survives, and `research/WHAT_CHANGED.md`.
 
 ## After the interview
 

@@ -55,10 +55,11 @@ content to keep off screen, branding, budget, deadline, story constraints.}}
    Read a lesson only before you depart from its rule.
 5. "What to read, and when", at the end of this section: which part of the toolkit and motion references to read at
    each step.
-6. For Cloud Control, read `examples/cloud-control-se-demo/PRODUCT_NOTES.md` (studio root) only for what
-   `research/prior/` lacks.
-{{OPTIONAL, delete when the owner supplied no material: 7. Any owner-supplied material, e.g. a field-direction
+{{OPTIONAL, delete when the owner supplied no material: 6. Any owner-supplied material, e.g. a field-direction
 note. It sets positioning; it does not authorize a technical claim the sources do not support.}}
+
+From the first hour, keep `logs/friction.md`: one dated row each time work was slow, a rule was unclear, or a tool
+failed, with what it cost and what would have helped. Write it as it happens, not from memory at the end (L97).
 
 **What to read, and when.** PIPELINE.md, MOTION.md, and STAGE_ENGINE.md are in
 `.claude/skills/record-demo/references/` (studio root). Read a row when you reach its step, not up front. Each pointer
@@ -67,7 +68,7 @@ with the sections a named MOTION.md step lists.
 
 | Step | Read | About |
 |---|---|---|
-| Understand and explore | PIPELINE.md § 0. Configure; PIPELINE.md § Browser commands; PIPELINE.md § When DevTools hangs; PIPELINE.md § Canvas apps | 630 |
+| Understand and explore | PIPELINE.md § 0. Configure; PIPELINE.md § Browser commands; PIPELINE.md § When DevTools hangs; for a canvas, PIPELINE.md § Canvas apps | 630 |
 | Storyboard | PIPELINE.md § Review helpers; CISCO_CLAIM_RULES.md § Claim rules for Cisco; for patterns, never their words: `STORYBOARD.md` and `CLAIMS.md` in `examples/cloud-control-se-demo/` (studio root); for talk-track style, examples/cloud-control-se-demo/SCRIPT.md § 7. Verify in ThousandEyes | 6,330 |
 | Motion moments and storyboard, if any | MOTION.md § Order of work (steps 1 to 5) | 5,490 |
 | Capture takes | PIPELINE.md § Take scripts; PIPELINE.md § Sizing a take; PIPELINE.md § Links that open a new tab; PIPELINE.md § Single sign-on and parking; PIPELINE.md § Sign-in guard; only if the owner acts live, PIPELINE.md § Waiting for an owner action; PIPELINE.md § Responding to an owner action | 755 |
@@ -83,9 +84,11 @@ with the sections a named MOTION.md step lists.
 
 ## Understand before you film
 
-0. Start from what earlier jobs learned (L101, L103): `research/prior/` holds the platform map (its main file and the
-   `areas/` files in scope) and ask routing that `scripts/find-notes.sh` named. Use them as a map of click paths, what is real, staged, or empty, state-changing
-   controls, traps, and earlier agent probes, and re-check each fact live before the storyboard depends on it (L90).
+0. Start from what earlier jobs learned (L101, L103): `research/prior/` holds the product's INDEX.md, the platform map
+   (its main file and the `areas/` files in scope), and ask routing that `scripts/find-notes.sh` named. Read INDEX.md
+   first, then the ASK_ROUTING.md rows that match the ask, the main map's Traps and Actions that change state
+   sections (always), and only the other sections and area files INDEX.md names for what the story needs. Use them
+   as a map of click paths, what is real, staged, or empty, state-changing controls, traps, and earlier agent probes, and re-check each fact live before the storyboard depends on it (L90).
    Build the explorers' shared brief from them (the fields demo-explorer.md names) and give each explorer one
    product (L102). In a shared tenant, first set `guard` and `deny_click` in job.json (PIPELINE.md § Browser
    commands), so a look cannot start an analysis or send a question (L113, L114). When you explore yourself, follow
@@ -125,12 +128,12 @@ with the sections a named MOTION.md step lists.
    remaining answers in the storyboard (L68).
    When the story is "product A acts on product B's decision", first write the chain (decide, send, receive,
    approve, act, verify, report) and mark each link verified, docs, absent, or hypothesis before touring screens; send the
-   docs links to background research subagents at once (L83, L87). Before building on any workflow or
+   docs links to background research subagents at once (L83, L102). Before building on any workflow or
    automation, open a few of its action steps and read their type and target, and check its run history; name
    tells you nothing (L84). Search the product's marketplace for verified items before calling a capability
    undemonstrable (L85). Use the product's AI assistant to pick what to open, then confirm in the UI (L86).
-   Navigate by clicking the product's links, not typed URLs, and ask the owner up front to allow any linked
-   domain in the browser extension (L88).
+   While exploring, navigate by clicking the product's links, never a guessed or built address, and ask the owner
+   up front to allow any linked domain in the browser extension (L88).
 
 ## Signed-in capture
 
@@ -148,18 +151,18 @@ with the sections a named MOTION.md step lists.
   working on everything else meanwhile. Sessions can expire mid-job:
   immediately before any take whose action cannot be repeated freely (an import, a create, a live call), re-park
   the tab (`capture/park.js`) and confirm it is signed in (L70).
-- Start a take or take a screenshot only after confirming the page is
-  signed in, and never pass through a sign-in, SSO, password, or one-time-code page during either. `rec.js` and
-  `shot()` refuse such pages, and `rec.js` deletes a take that reaches one. That guard is a pattern check, not a
-  guarantee: look for sign-in frames in every take's contact sheet (`lib/recsheet.py`). If any raw frame or screenshot still
-  shows one, delete the raw files (not just edit copies), log it in `logs/state_changes.md`, and print "LOGIN
-  NEEDED:". In apps with single sign-on, record in the long-lived signed-in tab, navigate by in-app clicks, and
-  park the tab in each take's starting state beforehand with `capture/park.js`; no page loads mid-take (L49).
-  Only that original signed-in tab may work there: a new tab, including the one a new tag opens, can land on the
-  sign-in page. Set `"sso": true` in job.json, so no tag opens a new tab, and have explorers and takes adopt the
-  existing tab instead (`ADOPT=<part of its address>`, which tags it in place with no page load); when only one tab
-  works, explorers take turns in it, one driving at a time, or each adopts a tab that an in-app click opened from it.
-  Probe once before planning exploration around separate tabs.
+- `rec.js` and `shot()` refuse sign-in, password, and one-time-code pages, and `rec.js` deletes a take that reaches
+  one, but the guard only matches patterns: look for sign-in frames in every take's contact sheet
+  (`lib/recsheet.py`). If a raw frame or screenshot shows one, delete the raw files (not just edit copies), log it in
+  `logs/state_changes.md`, and print "LOGIN NEEDED:". If a new tab or a page load lands on a sign-in page while the session is still valid, the app uses
+  single sign-on: from then on follow PIPELINE.md § Single sign-on and parking (L49).
+- In apps with single sign-on, record in the long-lived signed-in tab, navigate by in-app clicks, and park the tab in each
+  take's starting state beforehand with `capture/park.js`; no page loads mid-take (L49). Only that original
+  signed-in tab may work there: a new tab, including the one a new tag opens, can land on the sign-in page. Set
+  `"sso": true` in job.json, so no tag opens a new tab, and have explorers and takes adopt the existing tab instead
+  (`ADOPT=<part of its address>`, which tags it in place with no page load); when only one tab works, explorers
+  take turns in it, one driving at a time, or each adopts a tab that an in-app click opened from it. Probe once
+  before planning exploration around separate tabs.
 - Time windows: {{SCHEDULE: when takes that depend on a live system can run, with the time zone, e.g. "any time"
   or "Mon to Fri 9 AM to 5 PM America/Chicago"}}. Check the clock in that time zone before each such take (L40).
 - Allowed: {{ALLOWED ACTIONS FROM THE INTERVIEW. Default "look and ask": navigating, filtering, searching, reading
@@ -169,22 +172,14 @@ with the sections a named MOTION.md step lists.
   words; mark any limit they did not say themselves "inferred: confirm with the owner" (L110).}}
 - Log every state change (what, where, when, why) in `logs/state_changes.md` with `python3 lib/logchange.py "what"
   "where" "why"`, which writes the real clock time; never type a time by hand (L117). Log it only after the take's own marks
-  confirm it happened. A script that runs several live takes runs one instance at a time and does not reset state
-  on a failure that must be retried. Each runner writes its own output file, and a reset step logs a row only when
-  it actually changed something (L53).
+  confirm it happened.
 - Redaction: {{REDACTION DECISION. Default: blur every real person, account, email, org or tenant identifier,
   and session ID, including the signed-in demo account and other users' names in thread titles and share
   dialogs, and the owner's own identifiers (for example their phone number shown as a caller); fictional demo
   data may stay. Content belonging to other customers or projects, and test objects, stays off screen entirely:
-  filter lists before they are visible, open records by direct link, avoid list pages (L43). If the owner said no
+  filter lists before they are visible, park on a record by the address the product gave you (in a single sign-on
+  app, by in-app clicks), avoid list pages (L43). If the owner said no
   blur is needed, still never narrate user names.}}
-  Before you measure the first REDACT box, ask once whether the blur list approved with the storyboard still stands
-  ("OWNER DECISION NEEDED:"), and write the answer, in the owner's words and dated, in the README's redaction log (L58).
-  Bake any blur into edit copies only with `lib/redact.py` (regions in `build/edit.py` REDACT), keep raw captures
-  untouched (sign-in frames are the exception: delete them), and log each region in the README.
-- Keep `.chrome-profile` (the owner's sign-in) until the owner says the job is finished: a change after the final
-  needs it (L67). At FINAL READY, stop this Chrome (`scripts/chrome.sh {{SLUG}} --stop`) and leave the profile;
-  the supervisor asks the owner about deleting it when the job closes.
 
 ## Budget
 
@@ -234,11 +229,12 @@ before anything else.
 ## The storyboard
 
 - Never generate, redraw, or AI-imagine the product's UI.
-- Every spoken or on-screen claim traces to a verbatim quote in the claim authority, kept in the claim table.
+- Every spoken or on-screen claim traces to a verbatim quote in the claim authority, kept in the claim table (L6).
 - No invented metrics, percentages, time savings, customers, quotes, testimonials, or logos.
 - Never fake a result or reorder cause and effect.
 - Do not record final takes until `research/OWNER_DECISIONS.md` contains an entry that says "STORYBOARD APPROVED"
-  (possibly with changes you must apply), and never make a state change before approval (L99).
+  (possibly with changes you must apply). Provisional look-only takes are allowed before then; a state change
+  never is (L99).
 
 This file continues `PROMPT.md` in this folder, and every rule there still holds. Finish the deeper pass the owner
 chose, then steps 2 to 5.
@@ -309,7 +305,7 @@ chose, then steps 2 to 5.
 5. **Storyboard checkpoint (required).** Write `STORYBOARD_READY.md` with: the story in three sentences, the
    shot list with timings grouped by chapter, with one question per chapter ("keep, shorten, or cut?")
    (L124), the full draft talk track, what the demo deliberately leaves out, every state change
-   you plan to make, what the screen shows while each live event happens off screen (L61), the Motion decisions
+   you plan to make, what the screen shows while each live event happens off screen (L50), the Motion decisions
    list from step 4, the concrete list of
    identifiers that will be visible with a proposed blur for each (L58), the "Not used" table, and open questions.
    Before you write it, run `python3 lib/census_check.py` (it must exit 0; L109) and `python3 lib/storyboard_check.py`
@@ -330,7 +326,7 @@ chose, then steps 2 to 5.
    that starts with "STORYBOARD READY:" and **stop and wait**. Check the notes file every few minutes while
    you wait, and keep doing non-recording work (voice auditions, music beds, sources) in the meantime. When the
    sign-in or the demo reservation has a deadline, record the look-only live screens as provisional takes while
-   you wait, and keep each one as a final if the approved storyboard matches it (L99).
+   you wait (read the Takes section of `PROMPT_AFTER_STORYBOARD.md` first), and keep each one as a final if the approved storyboard matches it (L99).
 
 ## Suggested structure (adapt it if a better one emerges)
 
@@ -361,8 +357,8 @@ to a customer; these rules keep it true, not cautious.
   footage; any general statement about what the product does for every customer needs a source.
 - Numbers that measure or promise something (results, counts, durations, prices): say one that is on screen at that
   moment, or a figure the vendor publishes as a general claim (in the claim table). Story data such as a ZIP code or
-  a menu key is not a claim. Never an invented number, and never one customer's result told as what everyone gets (L8,
-  L137). Say only what the UI states; never infer a fact from a name or hostname (L7).
+  a menu key is not a claim. Never an invented number, and never one customer's result told as what everyone gets
+  (L137). Say only what the UI states; never infer a fact from a name or hostname (L7).
 - General experience lines are fine ("a question I get a lot", "this is usually where teams get stuck"); never a
   specific or named customer story or a made-up quote (L137).
 - AI helps investigate; people decide. Say "helps find the cause", never "finds the root cause", and never claim
@@ -390,25 +386,10 @@ Generated art is only for the title, agenda, value recap,
 close, transitions, and motion segments that show what the screen cannot (L92), and none of it may
 imitate a product screen. A proposed product filmed from a local prototype follows CISCO_CLAIM_RULES.md § Sources.
 
-- Capture with `capture/rec.js` (DevTools screencast, 1920x1080 CSS pixels at device scale 2, scrollbars hidden,
-  theme pinned). Frames arrive only when the page changes; `lib/build_clips.py` resamples to 30 fps. The pinned
-  theme is browser emulation only; if the app has its own account Theme setting, set it to match before the
-  first take (L14), and check every page the takes visit with `capture/themecheck.js` (L116).
-- The capture has no cursor. `rec.js` logs pointer moves, clicks, and keys; the render draws the cursor from that
-  log. Move along natural curves with short settles, and type with uneven, human timing (L16). Read the box back
-  with `typed()` and press Enter only on an exact match.
-- Record long continuous takes (L18). Check every take right away with `lib/recsheet.py`. Delete superseded and
-  failed raw takes as you go with `python3 lib/clean.py rec <take>` (it deletes only inside this job, L60), and
-  record long waits at `JPGQ=75` (L32).
 - Present footage in the slim browser frame (build/story.js) with chapter chips and gentle push-ins to make key text readable
   (render stills print any push-in the frame edge clamps, L29). A callout is for the rare point a push-in cannot make.
-- Before the first rough cut, scan every text-heavy frame (terminal replays, long text panes) for banned strings:
-  tool headers (version, plan, folder path), tokens and credentials, error and refusal wording, and anything the
-  owner excluded. Also look for clipped lines. Read the visible text at every shot in the take script (`dtext({ visibleOnly: true })`, L116)
-  and check the contact sheets; fix what you find while filming, by framing, a cut, or a new take (L73).
-- Contact sheets for routine checks (signed in, the right view, no dialog) use `lib/recsheet.py ... --small`; open
-  full-size frames only where text must be read. A small sheet's cells have a quarter of the pixels, and image
-  tokens grow with pixels.
+- Footage never shows tool headers (version, plan, folder path), tokens or credentials, error or refusal wording,
+  clipped lines, or anything the owner excluded (L73).
 
 ## Visual style
 
@@ -459,6 +440,22 @@ This file continues `PROMPT.md` and `PROMPT_STORYBOARD.md` in this folder, and e
   in another view, so a later take may not find the state an earlier one saw (L19). Just before final takes, probe
   every typed AI step the story films off camera with `capture/probe.js` (PIPELINE.md § 1. Browser) and record its
   take only on GO; an owner's call is checked by the rehearsal (L125).
+- Capture with `capture/rec.js` (DevTools screencast, 1920x1080 CSS pixels at device scale 2, scrollbars hidden,
+  theme pinned). Frames arrive only when the page changes; `lib/build_clips.py` resamples to 30 fps. The pinned
+  theme is browser emulation only; if the app has its own account Theme setting, set it to match before the
+  first take (L14), and check every page the takes visit with `capture/themecheck.js` (L116).
+- The capture has no cursor. `rec.js` logs pointer moves, clicks, and keys; the render draws the cursor from that
+  log. Move along natural curves with short settles, and type with uneven, human timing (L16). Read the box back
+  with `typed()` and press Enter only on an exact match.
+- Record long continuous takes (L18). Check every take right away with `lib/recsheet.py`. Delete superseded and
+  failed raw takes as you go with `python3 lib/clean.py rec <take>` (it deletes only inside this job, L60), and
+  record long waits at `JPGQ=75` (L32).
+- Before the first rough cut, scan every text-heavy frame (terminal replays, long text panes) for what Footage
+  (PROMPT_STORYBOARD.md) bans. Read the visible text at every shot in the take script (`dtext({ visibleOnly: true })`,
+  L116) and check the contact sheets; fix what you find while filming, by framing, a cut, or a new take (L73).
+- Contact sheets for routine checks (signed in, the right view, no dialog) use `lib/recsheet.py ... --small`; open
+  full-size frames only where text must be read. A small sheet's cells have a quarter of the pixels, and image
+  tokens grow with pixels.
 {{OPTIONAL, only when the owner performs live actions during takes:
 - Owner actions: {{LIVE ACTIONS BY THE OWNER during takes, each with exact steps}}. When a take reaches
   one, print "OWNER ACTION NEEDED:" with the exact steps and when to do each ("wait until it says X, then press
@@ -469,7 +466,10 @@ This file continues `PROMPT.md` and `PROMPT_STORYBOARD.md` in this folder, and e
   and prints "OWNER DECISION NEEDED:" (L52). If the demo must respond to the action (answer, open, accept), learn the event's exact UI in the
   rehearsal and arm ONE responder whose locator matched the real event; say "responder armed" in the marker line,
   and print the marker only once it is. It responds within a few seconds, checks the response took, and if it
-  cannot, prints "OWNER ACTION NEEDED:" again at once with what the owner should do now (L48).}}
+  cannot, prints "OWNER ACTION NEEDED:" again at once with what the owner should do now (L48).
+- A script that runs several live takes runs one instance at a time and does not reset state on a failure that
+  must be retried. Each runner writes its own output file, and a reset step logs a row only when it actually
+  changed something (L53).}}
 {{OPTIONAL, only when an AI caller places the calls (references/AI_CALLER.md):
 - AI caller: ChatGPT voice mode places each call through `node capture/caller.js` and Claude in Chrome, with
   persona file {{script/caller_persona_<name>.txt}} and number {{NUMBER TO DIAL}}. Follow the run order in
@@ -509,6 +509,13 @@ This file continues `PROMPT.md` and `PROMPT_STORYBOARD.md` in this folder, and e
   (`lib/mix.py`). Export captions with `lib/deliver.py`; do not burn them in.
 - Motion sounds: follow STAGE_ENGINE.md § Sound, when the job has motion segments.
 
+## Redaction in the edit
+
+Before you measure the first REDACT box, ask once whether the blur list approved with the storyboard still stands
+("OWNER DECISION NEEDED:"), and write the answer, in the owner's words and dated, in the README's redaction log (L58).
+Bake any blur into edit copies only with `lib/redact.py` (regions in `build/edit.py` REDACT), keep raw captures
+untouched (sign-in frames are the exception: delete them), and log each region in the README.
+
 ## Pacing
 
 Produce a rough end-to-end render with first-pass audio soon after the storyboard is approved, once the
@@ -541,7 +548,7 @@ Deliver in this folder:
 - `script/SCRIPT.md`, in the example SCRIPT.md's layout so a human SE could also run this demo live from it, with each
   claim's source and live-run notes (what can differ on the day). Plus `script/speech.txt`, the exact text sent to
   the voice model;
-- `research/DEMO_MAP.md`, `research/STORYBOARD.md`, `research/CLAIMS.md`;
+- `research/DEMO_MAP.md`, `research/STORYBOARD.md`, `research/CLAIMS.md`, and `logs/friction.md`;
 - `research/PLATFORM_MAP.md`, `research/areas/`, and `research/ASK_ROUTING.md`, in the layout of
   `knowledge/README.md` (studio root): start from the copies `scripts/find-notes.sh` names (or new files if there are
   none), merge in
@@ -552,6 +559,9 @@ Deliver in this folder:
   claim table; public image sources; the redaction log; the state-change log; review dispositions; the evidence
   boundary (what was and was not checked); open owner decisions; what you would fix with more time; and disk
   usage of raw captures and intermediates, with what can be deleted.
+Keep `.chrome-profile` (the owner's sign-in) until the owner says the job is finished: a change after the final
+needs it (L67). Before you print FINAL READY, stop this Chrome (`scripts/chrome.sh {{SLUG}} --stop`) and leave the
+profile; the supervisor asks the owner about deleting it when the job closes.
 Print "FINAL READY:" with the video and player paths when done.
 
 After the storyboard is approved, work autonomously until done. Quality is paramount.
