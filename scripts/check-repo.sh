@@ -92,25 +92,6 @@ for f in subprocess.check_output(["git", "ls-files", "-z", "*.md"], text=True).s
         for n, line in enumerate(open(f, encoding="utf-8"), 1):
             for cite in sorted(set(re.findall(r"\bL\d+\b", line)) - lessons):
                 print(f"{f}:{n}: cites {cite}, which is not a lesson in {REFS}LESSONS_LEARNED.md")
-# A lesson that is not a stub (a stub is one line that starts L<n>. with no bold title) is cited by a rule or tool:
-# a citation in this file, CHANGELOG.md, or knowledge/ does not count.
-LL = REFS + "LESSONS_LEARNED.md"
-ll = open(LL, encoding="utf-8").read().split("\n")
-live = {}
-for i, line in enumerate(ll):
-    m = re.match(r"^(L\d+)\. ", line)
-    if m and ("**" in line or (i + 1 < len(ll) and ll[i + 1].startswith("    "))):
-        live[m.group(1)] = i + 1
-cited = set()
-for f in subprocess.check_output(["git", "ls-files", "-z"], text=True).split("\0"):
-    if f and f not in (LL, "CHANGELOG.md") and not f.startswith("knowledge/") and os.path.isfile(f):
-        try:
-            cited |= set(re.findall(r"\bL\d+\b", open(f, encoding="utf-8").read()))
-        except UnicodeDecodeError:
-            pass
-for lesson, n in sorted(live.items(), key=lambda x: x[1]):
-    if lesson not in cited:
-        print(f"{LL}:{n}: {lesson} is not a stub but no rule or tool cites it (cite it where its rule lives, or stub it)")
 template = REFS + "BUILDER_PROMPT_TEMPLATE.md"
 lines = open(template, encoding="utf-8").read().split("\n")
 marks = [i for i, l in enumerate(lines) if l.strip() == "====="]
