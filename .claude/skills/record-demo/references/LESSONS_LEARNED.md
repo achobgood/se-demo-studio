@@ -4,8 +4,8 @@ Collected from real demo jobs since September 2026 (Cloud Control, Webex Contact
 CLI product, among others). L1 to L36 come from jobs in September and October 2026; later sections name their job
 and month.
 
-This file is history. The builder reads it once at the start of a job, as background for its judgement (owner
-decision 2026-12-10); nobody else has to. Each lesson's rule sits at the step where it applies (the builder
+This file is history. At the start of each part of its prompt the builder reads the lessons that part cites, as
+background for its judgement (`scripts/lessons-for.sh`, owner decision 2026-12-10); nobody else has to. Each lesson's rule sits at the step where it applies (the builder
 prompt template, PIPELINE.md, SUPERVISING.md, INTERVIEW.md, AI_CALLER.md, or the toolkit code), and that rule
 cites the lesson by number, as (L7). Read a lesson to see why its rule exists, or before departing from the rule.
 Every lesson applies to any product; products are named only as the example a lesson came from. What jobs learned
@@ -582,3 +582,4 @@ L137. **Sales voice, owner's answers.**
     that concept as a defect entirely. a 5-10 second pause is fine if there is relevant talking."; the runtime
     ceiling, "Ask me each job"; word count, "There should be no guidance for word count as an overall rule because
     every video could be a different length", so the speaking rate comes from the job's own voice.
+    2026-12-10: the ceiling question is gone; the owner chose "about that length" (L92).

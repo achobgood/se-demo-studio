@@ -24,7 +24,8 @@ This folder is a studio for recording narrated virtual SE product demos from a l
 - Research runs in parallel subagents from the start: `demo-researcher` for documentation, `demo-explorer` agents
   for the product, one product each (the builder launches them, up to the job's `max_explorers`).
 - Lessons from past jobs are in `.claude/skills/record-demo/references/LESSONS_LEARNED.md`. The builder reads the
-  file once at the start of a job; anyone else reads a lesson before departing from a rule that cites it.
+  lessons each part of its prompt cites (`scripts/lessons-for.sh`); anyone else reads a lesson before departing from
+  a rule that cites it.
 - Motion segments only where the environment cannot show a step or an abstract scene clearly helps, never as
   decoration. Rules: `.claude/skills/record-demo/references/MOTION.md`, read only for such a job or a style
   reference (L104).

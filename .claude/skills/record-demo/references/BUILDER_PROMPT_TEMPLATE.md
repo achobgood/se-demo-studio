@@ -51,10 +51,10 @@ content to keep off screen, branding, budget, deadline, story constraints.}}
 {{OPTIONAL, delete unless this job redoes a finished one: 3a. `research/WHAT_CHANGED.md`: what survives of the old
    job, what the owner wants changed, and what to re-check. Read it before the old job's files, and open its README
    and script only for what it points to.}}
-4. `.claude/skills/record-demo/references/LESSONS_LEARNED.md` (studio root): read it once now, before you launch
-   any explorer, leaving out the sections headed "read only if" that do not fit this job. It tells what went wrong
-   on earlier jobs and why each rule cited as (L1) exists. It is background for your judgement, not a checklist;
-   the rules themselves are in this prompt.
+4. The lessons this part cites: run `scripts/lessons-for.sh jobs/{{SLUG}}/PROMPT.md` from the studio root now,
+   before you launch any explorer, and read what it prints. It tells what went wrong on earlier jobs and why each
+   rule here that ends in a lesson number exists. It is background for your judgement, not a checklist; the rules
+   themselves are in this prompt.
 5. "What to read, and when", at the end of this section: which part of the toolkit and motion references to read at
    each step.
 {{OPTIONAL, delete when the owner supplied no material: 6. Any owner-supplied material, e.g. a field-direction
@@ -218,6 +218,9 @@ When you have looked at every area and are ready to choose the story (step 1), r
 before anything else.
 
 ===== AFTER EXPLORATION =====
+
+Before anything else in this part, run `scripts/lessons-for.sh jobs/{{SLUG}}/PROMPT_STORYBOARD.md` from the studio
+root and read what it prints: the stories behind this part's rules, background for your judgement.
 
 ## The storyboard
 
@@ -407,6 +410,9 @@ When `STORYBOARD APPROVED` appears in `research/OWNER_DECISIONS.md`, read `PROMP
 full before anything else.
 
 ===== AFTER STORYBOARD =====
+
+Before anything else in this part, run `scripts/lessons-for.sh jobs/{{SLUG}}/PROMPT_AFTER_STORYBOARD.md` from the
+studio root and read what it prints: the stories behind this part's rules, background for your judgement.
 
 ## After the storyboard is approved
 

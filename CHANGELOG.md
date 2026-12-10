@@ -56,11 +56,13 @@ that `scripts/setup.sh` prints.
   3 audience, 5 story, 6 must show or avoid, 7 how far the demo may act, 10 internal or for customers). The other
   ten use their defaults, read back in a few lines for the person to correct, and are asked only when the story needs
   them. Question numbers are unchanged.
-- The builder reads the lessons file once at the start, before it launches any explorer (owner decision): background
-  for its judgement, not a checklist. Before this, the builder prompt said to read a lesson only before departing
-  from its rule, and builders almost never opened the file. The studio's CLAUDE.md, SKILL.md, and the lessons
-  file's own header now say the same thing.
-- Guidance words: 48,469 at 0.8.1, 47,196 now.
+- The builder reads the lessons each part of its prompt cites, at the start of that part (owner decision): the new
+  `scripts/lessons-for.sh <file>` prints them (32, 24, and 33 lessons for the three parts; about 2,200, 1,700, and
+  2,100 words). Background for its judgement, not a checklist. Before this, the builder prompt said to read a
+  lesson only before departing from its rule, and builders almost never opened the file. A long builder is
+  summarized several times (the December builder three times), so one read at the start would not last. The
+  studio's CLAUDE.md, SKILL.md, and the lessons file's own header say the same thing.
+- Guidance words: 48,469 at 0.8.1, 47,274 now.
 
 ## 0.8.1 (2026-12-09)
 

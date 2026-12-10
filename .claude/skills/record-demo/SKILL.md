@@ -141,8 +141,8 @@ decision back; check the rough cut; give the final report.
   steps the environment cannot show, an abstract scene would clearly help, or the owner gave a style reference.
 - references/STAGE_ENGINE.md: the stage engine's helpers, palette, sound, and render commands for motion segments;
   MOTION.md says when to read it.
-- references/LESSONS_LEARNED.md: the history behind each rule's (L7) citation. The builder reads it once at the
-  start of a job; you read a lesson before departing from its rule.
+- references/LESSONS_LEARNED.md: the history behind each rule's (L7) citation. The builder reads the lessons each part
+  of its prompt cites (`scripts/lessons-for.sh`); you read a lesson before departing from its rule.
 - references/CISCO_CLAIM_RULES.md: sourcing and wording for Cisco products.
 - references/MODELS.md: which OpenRouter models worked.
 - references/AI_CALLER.md: a live phone call placed and held by ChatGPT voice mode, no human on the line.
