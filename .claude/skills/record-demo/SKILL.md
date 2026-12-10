@@ -32,8 +32,8 @@ idea. A missing key or the wrong effort found after an hour of planning costs a 
    running, read that job's `SUPERVISOR.md`, `ORCHESTRATOR_NOTES.md`, and newest files, tell them where it
    stands, and resume supervising (references/SUPERVISING.md). Skip the interview. Before that job's builder takes
    any newer template file, run `scripts/upgrade-job.sh <slug> --check` and tell the person what it would change.
-   **Redoing a finished job?** Make a new job (Step 2, a slug such as `<old-slug>-v2`) with the old one as input; the order is in
-   INTERVIEW.md § Redo of a finished job.
+   **Redoing a finished job?** Make a new job (Step 2, a slug such as `<old-slug>-v2`) with the old one as input, following
+   references/REDO.md.
 3. **Setup.** Run `scripts/setup.sh`. If it does not end with "SETUP OK", walk them through
    references/SETUP.md one failing line at a time, including OpenRouter. Never ask for the key in chat and never
    read `.env`.
@@ -137,6 +137,8 @@ decision back; check the rough cut; give the final report.
 ## References
 
 - references/INTERVIEW.md: the questions and how to ask them.
+- references/REDO.md: redoing a finished video as a new job.
+- references/TEST_RUN.md: the short first video that proves the setup.
 - references/SETUP.md: requirements, OpenRouter, model and effort, disk.
 - references/BUILDER_PROMPT_TEMPLATE.md: the builder's prompt.
 - references/SUPERVISING.md: launching, watching, the storyboard checkpoint, the final report.
