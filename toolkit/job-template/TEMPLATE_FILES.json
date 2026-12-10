@@ -70,7 +70,7 @@
     "lib/status.py":                  { "kind": "template", "needs": { "lib/storyboard_check.py": [] } },
     "lib/storyboard_check.py":        { "kind": "template" },
     "lib/stt.py":                     { "kind": "template", "needs": { "lib/common.py": ["post", "log_cost", "check_budget"] } },
-    "lib/take.py":                    { "kind": "template", "needs": { "lib/common.py": ["post", "log_cost", "generation_cost", "check_budget", "run_ff", "heygen_call", "heygen_balance", "env_value", "job_config"], "lib/word_budget.py": ["voice_gate"] } },
+    "lib/take.py":                    { "kind": "template", "needs": { "lib/common.py": ["post", "log_cost", "generation_cost", "check_budget", "run_ff", "heygen_call", "heygen_balance", "env_value", "job_config"] } },
     "lib/timeline.py":                { "kind": "template", "needs": { "lib/common.py": ["JOB"] } },
     "capture/cdp.js":                 { "kind": "template", "needs": { "capture/tabs.js": ["clearDead", "remember"], "capture/owntab.js": ["endpoint"] } },
     "capture/tabs.js":                { "kind": "template" },
