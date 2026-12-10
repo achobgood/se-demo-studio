@@ -26,7 +26,10 @@ Teammates only run `git pull` on `main`, so `main` must only ever hold tested, r
    When new lessons would add more than about 300 words of guidance, a fresh session that did not write them reads
    each one before it goes in and answers: does an existing rule already cover it, could code do it instead of a
    sentence, and what is cut in exchange. A smaller release skips this. Unlike the blind test, it asks whether the
-   guidance should exist.
+   guidance should exist. Whatever the release's size, ask those three questions of every new lesson, and sort it
+   through the five questions at the top of LESSONS_LEARNED.md before it gets a number.
+   CLAUDE.md, SKILL.md, and part 1 of the builder prompt (up to "===== AFTER EXPLORATION =====") are read by every
+   job: a release does not grow them without an equal cut there. Compare their word counts before and after.
    Maps point into a file as MOTION.md § Think 1 (a file name, then the start of one of its headings);
    `scripts/check-repo.sh` fails on a pointer that leads nowhere, so rename a heading only together with its pointers.
    If the release changes a file of kind `mixed` in `toolkit/job-template/TEMPLATE_FILES.json` (a template file jobs
