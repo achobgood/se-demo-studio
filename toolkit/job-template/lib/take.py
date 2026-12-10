@@ -4,13 +4,18 @@
 # Your own voice clone: MODEL heygen-voice-1 (no slash) calls HeyGen directly; VOICE `me` is HEYGEN_VOICE_ID from the
 # studio .env. Sends similarity max (closest to your recording) and job.json "pronunciation_ipa" ({"Meraki": "/məˈrɑːki/"})
 # when set; --extra adds other HeyGen fields. The take is denoised (no low cut; --no-denoise to skip).
-import argparse, json, os, time, urllib.request
+# A full take of script/speech.txt (into audio/takes) is refused until lib/word_budget.py has passed on the current
+# script and takes with the voice's measured rate (L133); auditions and other texts are not checked.
+import argparse, json, os, sys, time, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import post, log_cost, generation_cost, check_budget, run_ff, heygen_call, heygen_balance, env_value, job_config
 ap = argparse.ArgumentParser()
 ap.add_argument('name'); ap.add_argument('model'); ap.add_argument('voice')
 ap.add_argument('--text', default='script/speech.txt'); ap.add_argument('--dir', default='audio/takes')
 ap.add_argument('--extra', default='{}'); ap.add_argument('--no-denoise', action='store_true')
 a = ap.parse_args()
+if os.path.normpath(a.dir) == os.path.normpath('audio/takes'):
+    from word_budget import voice_gate; voice_gate(a.text)
 check_budget()
 os.makedirs(a.dir, exist_ok=True)
 text = open(a.text).read().strip()

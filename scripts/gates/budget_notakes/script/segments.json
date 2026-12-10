@@ -1,0 +1,16 @@
+{
+ "intro_seconds": 1.0,
+ "tail_seconds": 1.0,
+ "segments": [
+  {
+   "name": "intro",
+   "gap": 0.5,
+   "chapter": "Open"
+  },
+  {
+   "name": "walk",
+   "gap": 0.5,
+   "chapter": "Walkthrough"
+  }
+ ]
+}

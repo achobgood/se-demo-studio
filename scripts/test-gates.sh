@@ -72,5 +72,17 @@ gate length-accepted length,length_asked 0 "accepted with --shorter-ok"         
 gate length-enough   length,length_asked 0 "ROUGH CUT READY: out/rough.mp4 !! shorter"  bash -c 'python3 mkmp4.py 425 && python3 lib/status.py "ROUGH CUT READY: out/rough.mp4"'
 gate length-unasked  length              0 "no asked length in job.json"                bash -c 'python3 mkmp4.py 300 && python3 lib/status.py "ROUGH CUT READY: out/rough.mp4"'
 
+# L133: no full voice take of the script until lib/word_budget.py has passed, with the voice's measured rate, on this
+# script and these takes. The walk paragraph needs about 34 s against a 20 s take (14 s to its last frame).
+BUDGET="python3 mkaudition.py && python3 lib/word_budget.py --voice audio/audition/A1.wav --text audio/audition/sample.txt"
+GATE="python3 -c 'import sys; sys.path.insert(0, \"lib\"); from word_budget import voice_gate; voice_gate(\"script/speech.txt\"); print(\"voice gate open\")'"
+gate budget-unfitted budget         1 "STOP: no full voice take yet: lib/word_budget.py has not run"  python3 lib/take.py T1 google/gemini-tts Iapetus
+gate budget-over     budget         1 "STOP: no full voice take yet: lib/word_budget.py found"        bash -c "$BUDGET; $GATE"
+gate budget-accepted budget         0 "accepted with --accept walk"                                    bash -c "$BUDGET --accept walk && $GATE"
+gate budget-given    budget         1 "ran with --wps, a given rate"                                   bash -c "python3 lib/word_budget.py --wps 2.5 --accept walk && $GATE"
+gate budget-stale    budget         1 "changed since lib/word_budget.py last ran"                      bash -c "$BUDGET --accept walk && echo More. >> script/speech.txt && $GATE"
+gate budget-audition budget         1 "OPENROUTER_API_KEY is not set !! STOP"                              python3 lib/take.py A2 google/gemini-tts Iapetus --dir audio/audition --text audio/audition/sample.txt
+gate budget-notakes  budget,budget_notakes 0 "voice gate open"                                         bash -c "$GATE"
+
 [ "$VERBOSE" = 1 ] && echo "$N cases"
 exit "$FAILED"
