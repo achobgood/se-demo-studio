@@ -10,6 +10,7 @@ Read these for patterns. Do not reuse the narration.
 | File | What to look at |
 |---|---|
 | `PROMPT.md` | The prompt this video was made with; the studio's builder template was built from it. One reference to an unrelated internal project was removed and the demo account number masked. It predates this studio: paths like `.scratch/...` and the "port 9333" and "packet-path-explainer/tools" references point to the original workspace. The current template is `.claude/skills/record-demo/references/BUILDER_PROMPT_TEMPLATE.md`. |
+| `PRODUCT_NOTES.md` | Cloud Control claim rules and dCloud instant-demo facts from the September 2026 jobs. Read only for a Cloud Control job. |
 | `DEMO_MAP.md` | What exploration found: every surface, the demo data, timings, which AI agents answered, and why the first incident was replaced. |
 | `STORYBOARD.md` | Shot by shot: timing, what is clicked, the value point, the line spoken, and the source or flag. |
 | `SCRIPT.md` | The script a human SE could run live from: clicks, typed questions, talk track, on-screen text, sources, live-run notes. |
