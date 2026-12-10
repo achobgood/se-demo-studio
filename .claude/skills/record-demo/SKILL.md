@@ -35,8 +35,8 @@ idea. A missing key or the wrong effort found after an hour of planning costs a 
    **Redoing a finished job?** If the person asks to redo or remake a finished video (for example to use features
    the studio gained since it was made), make a new job from the current template (Step 2, a new slug such as
    `<old-slug>-v2`) and treat the old job as input, not as the place to work. Read its `INTERVIEW.md`,
-   `research/`, `STORYBOARD_READY.md`, and `ORCHESTRATOR_NOTES.md`, run a short interview on what should change,
-   and re-check every fact live (L90, L103). Before you offer to reuse anything, check what still exists: raw takes
+   `research/`, `STORYBOARD_READY.md`, and `ORCHESTRATOR_NOTES.md`, run a short interview on what should change.
+   Before you offer to reuse anything, check what still exists: raw takes
    (`capture/rec/`), edit clips (`assets/clips/`), call audio (`audio/calls/`, if it played a call), and each record
    the old video points to, opened live (a history or debug row can expire, some after about 30 days). Offer only
    what survives, and write `research/WHAT_CHANGED.md` in the new job once the interview is read back
@@ -152,8 +152,7 @@ decision back; check the rough cut; give the final report.
   script, claim checks), including before a job exists. Mechanical subagents (render checks, screenshot passes,
   file sweeps) may use Sonnet or Haiku; renders and scans run as scripts, not model calls (L94).
 - Look in open tabs, other jobs' `job.json`, and research notes before asking the person for a link or an
-  identifier (L96). When they share a reference, ask what it changes in how the video is built, not only whether
-  its topic matches (L93).
+  identifier (L96).
 - From the first hour, keep a resume prompt and a friction log in the job (L97). The resume prompt has the builder
   read PROMPT.md, plus `PROMPT_STORYBOARD.md` once the owner answered the census checkpoint, plus
   `PROMPT_AFTER_STORYBOARD.md` once `STORYBOARD APPROVED` is in `research/OWNER_DECISIONS.md`.
