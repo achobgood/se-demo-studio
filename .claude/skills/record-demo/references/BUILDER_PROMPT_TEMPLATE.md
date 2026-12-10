@@ -117,24 +117,21 @@ with the sections a named MOTION.md step lists.
    which questions the data answers well and how long answers take. Use subagents (the `demo-explorer` agent)
    for parallel exploration, each in its own tagged tab (with single sign-on, an adopted tab, see Signed-in capture),
    up to job.json `max_explorers` at once (`tab.js` refuses more), and
-   only one at a time doing anything that changes state. You own the final flow. On dense pages, push in and pan
-   with the edit's camera; avoid browser zoom (it reflows the layout); captures are at device scale 2, so push-ins
-   up to about 2x stay sharp (L38). Close every item in INTERVIEW.md's "Still unverified" list, if it has one.
-{{OPTIONAL, only when the story films a zoomable canvas (a whiteboard, diagram, or flow editor):
-   On the canvas, zoom with the app's own zoom and pan controls, hold the whole canvas about two seconds before
-   zooming in, and click elements to open their settings panels; the mechanics are in PIPELINE.md § Canvas apps
-   (L38, L54).}}
-{{OPTIONAL, only when the product is driven through a conversational agent (a CLI or chat agent):
-   Read that agent's own instructions before writing any request, and list the questions it always asks whatever
-   the request says (for example, confirm the target, approve a plan). Put the details that matter in each request,
-   and plan the remaining answers in the storyboard (L68).}}
-{{OPTIONAL, only when the ask is whether product A can act on product B's decision:
-   First write the chain (decide, send, receive, approve, act, verify, report) and mark each link verified, docs,
-   absent, or hypothesis before touring screens; send the docs links to background research subagents at once (L83,
-   L102). Search the product's marketplace for verified items before calling a capability undemonstrable (L85).}}
-   Before building on any workflow or automation, open a few of its action steps and read their type and target,
-   and check its run history; name tells you nothing (L84). Use the product's AI assistant to pick what to open,
-   then confirm in the UI (L86).
+   only one at a time doing anything that changes state. You own the final flow. Zoom with the app's own zoom and
+   pan controls when it has them, and with the edit's camera push-in and pan on dense pages that have none; click
+   elements to open their settings panels (L38). Avoid browser zoom (it reflows the layout); captures are at
+   device scale 2, so push-ins up to about 2x stay sharp; on a canvas, hold the whole canvas about two seconds
+   before zooming in. Close every item in INTERVIEW.md's "Still unverified" list, if it has one.
+   When the product is driven through a conversational agent (a CLI or chat agent), read that agent's own
+   instructions before writing any request, and list the questions it always asks whatever the request says (for
+   example, confirm the target, approve a plan). Put the details that matter in each request, and plan the
+   remaining answers in the storyboard (L68).
+   When the story is "product A acts on product B's decision", first write the chain (decide, send, receive,
+   approve, act, verify, report) and mark each link verified, docs, absent, or hypothesis before touring screens; send the
+   docs links to background research subagents at once (L83, L102). Before building on any workflow or
+   automation, open a few of its action steps and read their type and target, and check its run history; name
+   tells you nothing (L84). Search the product's marketplace for verified items before calling a capability
+   undemonstrable (L85). Use the product's AI assistant to pick what to open, then confirm in the UI (L86).
    While exploring, navigate by clicking the product's links, never a guessed or built address, and ask the owner
    up front to allow any linked domain in the browser extension (L88).
 
@@ -159,14 +156,13 @@ with the sections a named MOTION.md step lists.
   (`lib/recsheet.py`). If a raw frame or screenshot shows one, delete the raw files (not just edit copies), log it in
   `logs/state_changes.md`, and print "LOGIN NEEDED:". If a new tab or a page load lands on a sign-in page while the session is still valid, the app uses
   single sign-on: from then on follow PIPELINE.md § Single sign-on and parking (L49).
-{{OPTIONAL, only when the product uses single sign-on (one sign-in that opens several apps):
-- Single sign-on: record in the long-lived signed-in tab, navigate by in-app clicks, and park the tab in each
+- In apps with single sign-on, record in the long-lived signed-in tab, navigate by in-app clicks, and park the tab in each
   take's starting state beforehand with `capture/park.js`; no page loads mid-take (L49). Only that original
   signed-in tab may work there: a new tab, including the one a new tag opens, can land on the sign-in page. Set
   `"sso": true` in job.json, so no tag opens a new tab, and have explorers and takes adopt the existing tab instead
   (`ADOPT=<part of its address>`, which tags it in place with no page load); when only one tab works, explorers
   take turns in it, one driving at a time, or each adopts a tab that an in-app click opened from it. Probe once
-  before planning exploration around separate tabs.}}
+  before planning exploration around separate tabs.
 - Time windows: {{SCHEDULE: when takes that depend on a live system can run, with the time zone, e.g. "any time"
   or "Mon to Fri 9 AM to 5 PM America/Chicago"}}. Check the clock in that time zone before each such take (L40).
 - Allowed: {{ALLOWED ACTIONS FROM THE INTERVIEW. Default "look and ask": navigating, filtering, searching, reading
