@@ -182,8 +182,7 @@ L51. **A duration stated as fact comes from the system's own timestamps.**
     timestamps. The builder prompt's Pace bullet and PIPELINE.md carry the rule.
 L55. **A paragraph's last word can be cut off.**
     Speech-to-text put a paragraph's last word in the gap after it, and the voice cut dropped it. `lib/build_voice.py`
-    prints `EDGE MISMATCH <segment>`; take that paragraph from another take. A number word heard as digits prints
-    `EDGE NUMBER`.
+    prints `EDGE MISMATCH <segment>`; take that paragraph from another take.
 L56. **Measure joins; do not ask a listening model about them.**
     Asked "is there an audible jump?", the audio judge said "no" on both versions in one test and "yes, noticeable" on
     the same kind of join earlier. Asked in detail, it gave different answers for two byte-identical files. Use the
@@ -498,7 +497,7 @@ L114. **Click by role and exact name.**
     job.json `deny_click` carry it (PIPELINE.md § Browser commands).
 L115. **Never print an address as it is.**
     A cross-launch address carried a sign-in token after `#cl_token=`, and `tab.js` printed it on every call.
-    `C.safeUrl` in `capture/cdp.js` prints addresses, and what a script returns, without it.
+    `C.safeUrl` in `capture/cdp.js` prints addresses without it.
 L116. **Judge what the viewer sees from the whole picture.**
     Three "scrolled" screenshots were identical, and page text held a collapsed panel's thread titles. `shot()` warns
     about identical screenshots, and `dtext({ visibleOnly: true })` keeps only visible text.

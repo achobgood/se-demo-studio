@@ -34,7 +34,7 @@ live Chrome), `theme` (`light`, `dark`, or `null`), `guard` and `deny_click`
 | Step | Command |
 |---|---|
 | Start this job's Chrome (owner signs in) | `scripts/chrome.sh <slug>` (root); stop with `--stop` |
-| Explore in your own tab | `node capture/tab.js <tag> '<async JS using page, C, shot, text, dtext, sleep, safeClick>'`. `dtext({ visibleOnly: true })` keeps only text the viewer sees; `shot()` warns when a screenshot is identical to the tab's previous one (L116). What the script returns is printed with tokens removed (L115). `node capture/tab.js <tag> --close` closes your tab when you finish and frees your explorer slot |
+| Explore in your own tab | `node capture/tab.js <tag> '<async JS using page, C, shot, text, dtext, sleep, safeClick>'`. `dtext({ visibleOnly: true })` keeps only text the viewer sees; `shot()` warns when a screenshot is identical to the tab's previous one (L116). `node capture/tab.js <tag> --close` closes your tab when you finish and frees your explorer slot |
 | Click one control | `safeClick('button', 'Exact name')` (in a take, `safeClick(role, name, ms, opts)`): refuses none or several matches and prints the match. `click`, `clickLoc`, and `safeClick` refuse a name on job.json `deny_click` (anchored regexes such as `"^Try again$"`) unless passed `{ allowDanger: true }` (L114) |
 | Look without changing anything | job.json `"guard": { "scope": "<regex>", "allow": ["<regex>"] }` (scope defaults to `app_match`): `tab.js` and `rec.js` abort the product's non-GET requests not on `allow` and print each as `BLOCKED`; sign-in requests pass. It arms on a loaded, signed-in page and pauses while a page loads. `GUARD=off` for one allowed change (L113). Cloud Control: `"allow": ["alert-actions", "uai/query"]` |
 | Look at a large screenshot | `python3 lib/preview.py <image> [width] [out dir]` -> a 1280-wide JPEG in `review/preview/` |
@@ -172,7 +172,7 @@ Run `lib/lint_copy.py` before each claim check and fix its hits (LOOK lines are 
 | Word timestamps | `python3 lib/stt.py audio/takes/T1_iapetus.wav` |
 | Wording check vs script | `python3 lib/check_take.py T1_iapetus [T2_...]` |
 | Judge takes by ear | `PURPOSE="judge takes" python3 lib/chat.py openai/gpt-audio prompt.txt review/judge.json audio/takes/T1.wav audio/takes/T2.wav` |
-| Assemble narration | `python3 lib/build_voice.py T1_iapetus [segment=T2_iapetus ...]` -> `audio/voice.wav`, `build/cues.json`; it ends with an edge check, and any `EDGE MISMATCH` means a paragraph lost its first or last word (L55). A number word heard as digits ("three" as "3") lines up and prints `EDGE NUMBER`: check it by ear. Decide a join by its `JOIN` numbers, not by asking the listening model; use the listening model for missing or misread words and artifacts (L56) |
+| Assemble narration | `python3 lib/build_voice.py T1_iapetus [segment=T2_iapetus ...]` -> `audio/voice.wav`, `build/cues.json`; it ends with an edge check: `EDGE MISMATCH` prints a paragraph's first and last words as scripted and as heard. A different word there means the paragraph lost that word (L55); the same word written differently lost nothing. Decide a join by its `JOIN` numbers, not by asking the listening model; use the listening model for missing or misread words and artifacts (L56) |
 
 Use `--extra '{"instructions": "..."}'` only for a model whose style field you have tested. Gemini TTS returns
 raw PCM; take.py converts it.
@@ -221,8 +221,7 @@ into two or three words still matches the script's spelling. A camera key too ne
 its zoom prints `camera key <i> ... is clamped ... Paste [t, x, y, zoom]` on any still: paste that key.
 
 Treat these printed warnings as errors (L57): `MOVED` in `fit_report.py`'s cue map (it prints once),
-`WARNING shots: ... gap` and `WARNING shots: ... holds still` (from `build_clips.py`). A key not later than the one
-before it stops the build (`STOP <clip>: key ...`): fix or delete it in `build/edit.py` (L57). A duration stated as fact comes
+`WARNING shots: ... gap` and `WARNING shots: ... holds still` (from `build_clips.py`). A duration stated as fact comes
 from the system's timestamps (L51).
 
 ### Camera keys near a click
