@@ -10,24 +10,16 @@ cites the lesson by number, as (L7). Read a lesson to see why its rule exists, o
 Every lesson applies to any product; products are named only as the example a lesson came from. What jobs learned
 about one product lives in `knowledge/<product>/`, which `scripts/find-notes.sh` finds.
 
-Before a new lesson goes in, ask these in order; the first yes decides. During a job the builder only writes rows in
-the job's friction log (`logs/friction.md`); the maintainer sorts them with these questions at release.
-
-1. Is it a fact about one product or one demo environment? It goes in the job's `research/` map and reaches
-   `knowledge/<product>/` at release. No lesson number.
-2. Has this mistake happened before under an existing lesson? Add one dated example line to that lesson. No new
-   number. A second occurrence means the sentence did not work, so this time the fix is a tool or a named reader's
-   check, not a stronger sentence.
-3. Could a script do it or check it? Write the tool, or add the check to the script that step already runs. The
-   lesson gets a number and two lines: what happened, and the tool's name.
-4. Is it a rule for whoever edits the studio? It goes in RELEASING.md. No lesson number.
-5. Otherwise it gets a number, a story of four lines at most, a tag line (role, step, rule files, tool or none),
-   and a rule written once, at the one step that uses it, citing the number. If two roles need it, each gets one
-   line at its own step.
+A new lesson is sorted by the maintainer at release; during a job the builder only writes rows in the job's
+friction log (`logs/friction.md`).
+- A fact about one product or one demo environment goes in the job's `research/` map and reaches
+  `knowledge/<product>/` at release. No lesson number.
+- A mistake an existing lesson already covers gets one dated example line on that lesson. No new number.
+- Anything else gets a number, a short story, and its rule written once at the step that uses it, citing the
+  number.
 
 Numbers are never removed or reused: a retired lesson becomes a one-line stub that starts `L<n>.`.
-`scripts/check-repo.sh` fails a citation with no lesson here, and a lesson that is not a stub and is cited nowhere
-outside this file, CHANGELOG.md, and `knowledge/`.
+`scripts/check-repo.sh` fails a citation with no lesson here.
 
 ## Story and truth
 
