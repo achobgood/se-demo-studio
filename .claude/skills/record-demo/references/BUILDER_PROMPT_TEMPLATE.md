@@ -329,7 +329,7 @@ chose, then steps 2 to 5.
    that starts with "STORYBOARD READY:" and **stop and wait**. Check the notes file every few minutes while
    you wait, and keep doing non-recording work (voice auditions, music beds, sources) in the meantime. When the
    sign-in or the demo reservation has a deadline, record the look-only live screens as provisional takes while
-   you wait, and keep each one as a final if the approved storyboard matches it (L99).
+   you wait (read the Takes section of `PROMPT_AFTER_STORYBOARD.md` first), and keep each one as a final if the approved storyboard matches it (L99).
 
 ## Suggested structure (adapt it if a better one emerges)
 
@@ -389,25 +389,10 @@ Generated art is only for the title, agenda, value recap,
 close, transitions, and motion segments that show what the screen cannot (L92), and none of it may
 imitate a product screen. A proposed product filmed from a local prototype follows CISCO_CLAIM_RULES.md § Sources.
 
-- Capture with `capture/rec.js` (DevTools screencast, 1920x1080 CSS pixels at device scale 2, scrollbars hidden,
-  theme pinned). Frames arrive only when the page changes; `lib/build_clips.py` resamples to 30 fps. The pinned
-  theme is browser emulation only; if the app has its own account Theme setting, set it to match before the
-  first take (L14), and check every page the takes visit with `capture/themecheck.js` (L116).
-- The capture has no cursor. `rec.js` logs pointer moves, clicks, and keys; the render draws the cursor from that
-  log. Move along natural curves with short settles, and type with uneven, human timing (L16). Read the box back
-  with `typed()` and press Enter only on an exact match.
-- Record long continuous takes (L18). Check every take right away with `lib/recsheet.py`. Delete superseded and
-  failed raw takes as you go with `python3 lib/clean.py rec <take>` (it deletes only inside this job, L60), and
-  record long waits at `JPGQ=75` (L32).
 - Present footage in the slim browser frame (build/story.js) with chapter chips and gentle push-ins to make key text readable
   (render stills print any push-in the frame edge clamps, L29). A callout is for the rare point a push-in cannot make.
-- Before the first rough cut, scan every text-heavy frame (terminal replays, long text panes) for banned strings:
-  tool headers (version, plan, folder path), tokens and credentials, error and refusal wording, and anything the
-  owner excluded. Also look for clipped lines. Read the visible text at every shot in the take script (`dtext({ visibleOnly: true })`, L116)
-  and check the contact sheets; fix what you find while filming, by framing, a cut, or a new take (L73).
-- Contact sheets for routine checks (signed in, the right view, no dialog) use `lib/recsheet.py ... --small`; open
-  full-size frames only where text must be read. A small sheet's cells have a quarter of the pixels, and image
-  tokens grow with pixels.
+- Footage never shows tool headers (version, plan, folder path), tokens or credentials, error or refusal wording,
+  clipped lines, or anything the owner excluded (L73).
 
 ## Visual style
 
@@ -458,6 +443,22 @@ This file continues `PROMPT.md` and `PROMPT_STORYBOARD.md` in this folder, and e
   in another view, so a later take may not find the state an earlier one saw (L19). Just before final takes, probe
   every typed AI step the story films off camera with `capture/probe.js` (PIPELINE.md § 1. Browser) and record its
   take only on GO; an owner's call is checked by the rehearsal (L125).
+- Capture with `capture/rec.js` (DevTools screencast, 1920x1080 CSS pixels at device scale 2, scrollbars hidden,
+  theme pinned). Frames arrive only when the page changes; `lib/build_clips.py` resamples to 30 fps. The pinned
+  theme is browser emulation only; if the app has its own account Theme setting, set it to match before the
+  first take (L14), and check every page the takes visit with `capture/themecheck.js` (L116).
+- The capture has no cursor. `rec.js` logs pointer moves, clicks, and keys; the render draws the cursor from that
+  log. Move along natural curves with short settles, and type with uneven, human timing (L16). Read the box back
+  with `typed()` and press Enter only on an exact match.
+- Record long continuous takes (L18). Check every take right away with `lib/recsheet.py`. Delete superseded and
+  failed raw takes as you go with `python3 lib/clean.py rec <take>` (it deletes only inside this job, L60), and
+  record long waits at `JPGQ=75` (L32).
+- Before the first rough cut, scan every text-heavy frame (terminal replays, long text panes) for what Footage
+  (PROMPT_STORYBOARD.md) bans. Read the visible text at every shot in the take script (`dtext({ visibleOnly: true })`,
+  L116) and check the contact sheets; fix what you find while filming, by framing, a cut, or a new take (L73).
+- Contact sheets for routine checks (signed in, the right view, no dialog) use `lib/recsheet.py ... --small`; open
+  full-size frames only where text must be read. A small sheet's cells have a quarter of the pixels, and image
+  tokens grow with pixels.
 {{OPTIONAL, only when the owner performs live actions during takes:
 - Owner actions: {{LIVE ACTIONS BY THE OWNER during takes, each with exact steps}}. When a take reaches
   one, print "OWNER ACTION NEEDED:" with the exact steps and when to do each ("wait until it says X, then press
