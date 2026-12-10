@@ -322,9 +322,9 @@ the screens will show it, and the plan, one agenda card at most; follow it throu
 on it and hand off; value and close. The close card's call to action is the owner's next step
 from the interview, not a generic link.}}
 
-Leave room for typing, loading, and quiet reading beats. Runtime: at least {{LENGTH_MINUTES}} minutes, a floor and not
-a ceiling to trim under; {{RUNTIME CEILING FROM THE INTERVIEW, or no ceiling if the owner gave none}}. When a cut or a shorter story drops the
-shot list below the floor, fill it with recorded footage that serves the story (a beat from
+Leave room for typing, loading, and quiet reading beats. Runtime: about {{LENGTH_MINUTES}} minutes; a
+little over or under is your call. When a cut or a shorter story drops the
+shot list well below that, fill it with recorded footage that serves the story (a beat from
 STORY_CANDIDATES.md, a closer look at a screen already in it), then propose new recordings to the owner; never pad
 with a frozen screen or slower speech (L92).
 

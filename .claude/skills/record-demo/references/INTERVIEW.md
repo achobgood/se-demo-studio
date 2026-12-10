@@ -26,8 +26,8 @@ for a yes.
    reconnaissance in the job's Chrome (SKILL.md Steps 2 and 3), so they sign in once and the facts you check land
    in INTERVIEW.md (L37).
 2. **Kind and length.** A virtual SE walkthrough (default, about 5 minutes), a short customer ad (60 to 90
-   seconds), or an internal explainer. The length they give is a floor: the builder fills it with recorded footage
-   and never trims under it. Ask the hard ceiling. The template is built for the walkthrough; for an ad, also read
+   seconds), or an internal explainer. The length they give is a target: the builder aims close to it, a little over
+   or under by its own judgement, and never shrinks the video far below it (L92). The template is built for the walkthrough; for an ad, also read
    `examples/cloud-control-se-demo/README.md` notes on how the 90-second ad differed (hook, reveal, more motion
    graphics, announcer-style voice). Before proposing a format, know the studio's tools: narration and music come
    from OpenRouter, and steps the environment cannot show are bridged with motion graphics and on-screen

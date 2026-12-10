@@ -43,6 +43,9 @@ that `scripts/setup.sh` prints.
 - The "Not used" table is gone (owner decision, L123): no Candidate column, no three kinds of quoted reason, no
   `lib/storyboard_check.py`, and `lib/status.py` posts STORYBOARD READY without a check. What stays is one line:
   "Not seen today" is never a reason to drop a beat. The storyboard names a real runner-up story when there was one.
+- The asked length is a target, not a floor (owner decision, L92): the builder aims for about that length, a little
+  over or under by its own judgement, and never far below. The interview no longer asks for a hard ceiling, and the
+  builder prompt has no runtime-ceiling slot.
 - Guidance words: 48,469 at 0.8.1, 47,120 now.
 
 ## 0.8.1 (2026-12-09)

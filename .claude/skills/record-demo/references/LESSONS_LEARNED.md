@@ -377,8 +377,9 @@ L92. **Cover what cannot be shown; do not shrink the video to fit.**
     The session proposed 25 seconds, then 90; the owner wanted the full 5 minutes, with motion graphics and on-screen
     text standing in for the parts the environment could not demonstrate. Keep the asked length and bridge each
     missing step with an abstract motion-graphics scene (now built as a stage, MOTION.md): no mock product screens, no
-    logos, no timing claims, and a cut back to the real screen that backs it up. The asked length is a floor, not a
-    ceiling to trim under. Example (cloud-control-pitch, 2026-12-09): a story trim took a 7-minute ask to 5 minutes.
+    logos, no timing claims, and a cut back to the real screen that backs it up. Example (cloud-control-pitch, 2026-12-09): a story trim took a 7-minute ask to 5 minutes.
+    2026-12-10: the asked length is a target, not a floor. The owner chose "about that length": close to it, a little
+    over or under by the builder's judgement, never far below. Storyboards for a 7:00 ask had come out at 8:45 and 9:18.
 L93. **Read a shared reference for what it changes in the build.**
     A video about motion-graphics technique was judged unrelated because it was not about the product; the owner meant
     it as input on technique. Ask what a reference changes in technique, style, or process, not only whether its topic
