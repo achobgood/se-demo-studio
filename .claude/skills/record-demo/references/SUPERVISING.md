@@ -113,13 +113,13 @@ meanwhile.
 This is the cheapest moment to fix a claim or a story. Check that `STORYBOARD_READY.md` holds the claim checker's
 summary and a contact sheet (`review/storyboard_sheet.jpg`); if either is missing, ask the builder for it before
 presenting (L77, L78). Tell the person plainly that they are the approver and that they answer here; an answer typed in
-the builder window still counts, and the builder copies it into the notes (L76, L120). Present, in chat:
+the builder window still counts, and the builder copies it into the notes (L120). Present, in chat:
 - the story in three sentences and what it deliberately leaves out;
 - the chapter list with timings, asking one question per chapter ("keep, shorten, or cut?") (L124);
 - the full draft talk track (quote it, do not summarize);
 - every claim that is not simply describing the screen, with its source;
 - the state changes the builder plans to make in the demo environment;
-- what the screen shows while each live event happens off screen (never polling or an idle wait, L50 and L61);
+- what the screen shows while each live event happens off screen (never polling or an idle wait, L50);
 - the Motion decisions list: each step the real screens cannot show clearly, with the builder's yes or no on an
   illustrative segment and why; if it is missing, ask for it, and question a no that leaves a step unexplained;
 - the concrete list of identifiers that will be visible, with the proposed blur for each, so the person sets the

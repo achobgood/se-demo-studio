@@ -38,8 +38,7 @@ L5. **Every sentence about the screen must match what is visible at that moment*
 L6. **Paraphrase is not a quote.** Claim tables must carry verbatim source text. A paraphrased Cisco sentence
     presented as Cisco's words was caught and removed.
 L7. **Do not infer facts from names** ("data center router" from a hostname). Say only what the UI states.
-L8. **Counts in demo data are not claims.** Do not narrate them. Changed by L137: a number on screen at that
-    moment may be said.
+L8. Folded into L137.
 L9. **An AI product's agents can be unavailable on the day.** In one session only one of eight product agents
     answered in Default mode; others returned "tools are not available". The Webex job's call-quality agent
     errored on four different prompts. Probe every agent you plan to show, build only on what answers, and
@@ -51,8 +50,7 @@ L10. **Check what an integration actually shares before designing the story.** W
 
 ## Browser and capture
 
-L11. **One Chrome per job, on its own port and profile.** Two jobs in one Chrome break both. `scripts/new-job.sh`
-    assigns a free port; `scripts/chrome.sh` starts it.
+L11. Done by `scripts/new-job.sh` (a free Chrome port per job) and `scripts/chrome.sh` (the job's own profile).
 L12. **Keep DevTools clients few.** With four exploring agents attached at once the endpoint hung twice (a
     renderer spun at 100% CPU for 30 minutes; later `connectOverCDP` hung while attaching). Each agent drives its
     own tagged tab (`capture/tab.js`), at most job.json `max_explorers` at once (default 4 since December 2026, when
@@ -64,8 +62,7 @@ L14. **Theme flips mid-take.** Apps follow the OS appearance (dark at night) and
     state (a page load, or `capture/park.js` in single sign-on apps, L49), and check the app's own profile theme
     setting. One take flipped to dark halfway through and had
     to be re-recorded.
-L15. **Shadow DOM hides chat text.** Assistant and canvas conversations often live in shadow roots, so
-    `document.body.innerText` misses them. Use `dtext()`.
+L15. Done by `dtext()` in `capture/cdp.js`, which reads shadow DOM (demo-explorer.md says to use it).
 L16. **Rich text boxes drop fast keystrokes.** A 30 ms typing run produced "hat is going on?I am seeing ... W".
     Type at 80 to 150 ms per key with jitter (`type()` in rec.js), read the box back with `typed()`, and press
     Enter only on an exact match.
@@ -76,7 +73,7 @@ L18. **Record long continuous takes per segment**, not many short clips, so the 
 L19. **Opening things has side effects.** Opening an action auto-ran an AI analysis and posted notifications;
     searching auto-opened the first result; conversations started in one view appeared in another. Record the
     beats in story order, and log every state change in `logs/state_changes.md`.
-L20. **Screenshots can hang** on "waiting for fonts"; `shot()` falls back to a raw DevTools capture.
+L20. Done by `shot()` in `capture/cdp.js`, which falls back to a raw DevTools capture when fonts hang.
 L21. **A take's first seconds may still be loading.** At one cut the next take started while a "Loading canvas"
     spinner was still up. Check the raw frames and start each clip after the screencast stops sending frames
     (the page has settled).
@@ -95,7 +92,7 @@ L24. **Whisper mishears** ("loss chart" became "last chart"; "Generate summary" 
 L25. **Splice only at paragraph gaps**, loudness-matched to the base take (`lib/build_voice.py` does both). A
     listen check rated two borrowed paragraphs indistinguishable from one continuous read.
 L26. **Music beds:** one of three Lyria beds had garbled spoken vocals at 0:12. Always have a model judge them.
-L27. **Sound effects:** only the recorded clicks and keystrokes, quiet. No whooshes over product footage.
+L27. The sound-effects rule is in BUILDER_PROMPT_TEMPLATE.md § What makes this a demo (the Sound bullet).
 
 ## Edit and render
 
@@ -104,10 +101,8 @@ L28. **Key the camera to recorded click times** (`FOOT.<take>.clicks`), not to w
 L29. **The camera clamps to the frame.** A push-in target nearer the edge than `540/zoom` vertically (or
     `960/zoom` horizontally) is silently moved inward and can land on blank space. Check every push-in in a
     rendered still.
-L30. **Camera keys must be in time order**; an out-of-order pair snaps the picture for a frame. scenes.js logs it
-    as a console error during render; fix any it reports.
-L31. **Render speed:** 8,730 frames in about 5 minutes with 8 chunks. Render stills at chosen seconds
-    (`node build/render.js stills ...`) for every check instead of full renders.
+L30. Folded into L57.
+L31. Folded into L72.
 L32. **Disk:** a 5-minute job reached 9.7 GB (raw screencast 5.4 GB, 30 fps clips 2.6 GB). Delete superseded raw
     takes as you go and report what can be reclaimed at the end. Waits fill the disk fastest: a 10-minute wait
     that clicked refresh every 5 seconds made 4 GB of raw screencast. During long waits poll less often, record at
@@ -115,16 +110,12 @@ L32. **Disk:** a 5-minute job reached 9.7 GB (raw screencast 5.4 GB, 30 fps clip
 
 ## Process
 
-L33. **Real schedule:** exploration about 40 minutes, capture about 40, voice and first render about 30. A full
-    job took about 4 hours including two review rounds.
-L34. **Real cost:** the 5-minute demo spent $2.66 of OpenRouter for 58 calls; the 90-second ad $1.21. Claude usage
-    is separate.
+L33. Removed: its schedule figures were out of date.
+L34. INTERVIEW.md question 12 gives a cost figure; each job's real spend is in its `logs/costs.jsonl`.
 L35. **Review with models other than the writer**, at most two rounds, and verify each finding (reproduce,
     measure, or re-listen) before acting. Log every finding with its disposition. Fresh reviewers always find
     something new; stop at two rounds unless a finding is a real accuracy or legibility defect.
-L36. **Reaching a running builder:** a NodeTerm `send` waits until the builder is idle, which in an autonomous run
-    can mean the end of the job. What worked: append to the job's `ORCHESTRATOR_NOTES.md`, then `write` a
-    one-line nudge into the builder's terminal; it queues and arrives at the builder's next step.
+L36. Folded into L120.
 
 ## Own environments
 
@@ -179,6 +170,8 @@ L50. **Never show polling or idle waiting.** A first cut showed a list's refresh
     configuration), then cut to the result already present, starting at the first frame where it is listed. The
     same goes for an empty screen waiting for something to arrive: cut it to a short beat. Keep speed-ups for
     on-screen progress worth watching, such as an answer being generated.
+    Example (October 2026, was L61): a storyboard planned "wait for the call (sped up, labeled)" and the owner rejected
+    that footage, so the storyboard now says what the screen shows while each live event happens off screen.
 L51. **A duration stated as fact comes from the system's own timestamps.** A speed-up label read "the call took
     about 80 seconds", the length of the sped-up footage with waiting included; the system's own timestamps showed
     the call lasted about 45 seconds. Changed by L136: no speed-up labels.
@@ -198,6 +191,7 @@ L57. **Edit keys fail quietly** (with L28). `W(word, seg)` takes the first match
     transcribed form of numbers ("3", not "three"). Separately, a 0.2 second gap between two shots flashed a later
     take, because the renderer shows the last shot in the list wherever no shot covers the time. `lib/build_clips.py`
     now warns about gaps between shots and about shots that run past their clip's keys.
+    Example (by 2026-10-19, was L30): an out-of-order pair of camera keys snapped the picture for one frame.
 L58. **Keep redaction as data, and confirm its scope with a concrete list.** The owner narrowed the scope three times,
     ending at "Only blur caller numbers". Regions kept in `build/edit.py` REDACT and applied by `lib/redact.py` made
     each change a one-minute rerun. After exploration, show the owner the exact items that will be visible on screen
@@ -253,9 +247,7 @@ L53. **Runners for a live sequence.** A script that ran several live takes in or
     stop without the reset; write a state-change row only after the take's own marks confirm it (a `saved` or
     `connected` mark); and have a reset step log only when it actually changed something.
 L59. Removed.
-L61. **Plan the live-event picture at the storyboard.** The storyboard planned "wait for the call (sped up,
-    labeled)", and the owner rejected that footage. The storyboard says what the screen shows while each live event
-    happens off screen (L50).
+L61. Folded into L50.
 L62. **Owner availability gates live takes.** A cue sat unanswered for 10 minutes while the owner was away. What worked:
     the builder held live takes and did other work until the supervisor wrote "OWNER READY FOR <action>" in
     `ORCHESTRATOR_NOTES.md`; only then did it arm the responder and print the cue.
@@ -289,6 +281,7 @@ L71. **A compacted builder sits idle.** With auto-compact off in the owner's per
 L72. **Render only at checkpoints.** While waiting on a second builder, the first rendered four interim versions
     nobody had asked to see, and the owner asked why. Render the rough cut, one version after a round of fixes, and
     the final; edit the timeline in between.
+    Example (by 2026-10-19, was L31): stills at chosen seconds (`node build/render.js stills ...`) served every check.
 L73. **Scan every text-heavy frame before the first rough cut.** Terminal replays showed the tool's header (version,
     plan, and folder path), a paragraph about a rejected login token, and a clipped line. The supervisor caught them
     in the rough cut, which cost a render. A per-frame text scan for banned strings, error wording, and clipping,
@@ -300,9 +293,7 @@ L75. **A marker the supervisor never sees helps nobody.** In one job a take was 
     appeared, and `rec.js` printed LOGIN NEEDED in the builder window only; STATUS.md never got the line, so the
     owner was not told. `rec.js`, `park.js`, and `shot()` now append their own LOGIN NEEDED lines, and the builder
     writes every other marker with `python3 lib/status.py`, one pre-approved command that prints and logs it.
-L76. **Say who approves, and where.** At one storyboard the owner asked "who approves the storyboard? me?", and
-    the approval was typed into the builder's chat instead of the supervisor's, so the notes channel went quiet. The
-    supervisor now says plainly that the person approves, and answers in the supervisor's window.
+L76. Folded into L120.
 L77. **Run the claim check before the storyboard is shown, not after.** One storyboard was approved less than two
     minutes after STORYBOARD READY, while the status line still said the claim check was "landing now"; another
     job fixed eight unsupported claims between v1 and v2. The builder now runs the claim checker on the draft and
@@ -323,17 +314,9 @@ L81. **Live actions cost the owner hours.** One job sent 9 call cues for 3 usabl
 
 ## AI caller: read only if ChatGPT places the calls (references/AI_CALLER.md)
 
-L63. **Two cables, and check which track the call lands on.** One virtual cable cannot carry both directions; each
-    side hears itself. With two, the Webex speaker and microphone are easy to swap: on 2026-10-16 the call's
-    ringback and the phone user's voice landed on the 16ch track and ChatGPT heard nothing for three calls. The
-    call side belongs on the `agent` (2ch) track; check it before blaming anything else.
-L64. **ChatGPT runs in the regular Chrome, not the job's Chrome.** A DevTools microphone grant in the job's fresh
-    profile lasted only while the command was connected; voice mode then lost the microphone and showed "Enable
-    microphone access in Settings". The page log said "mic BlackHole 2ch" because it logged the request, not the
-    result. Log results only, and use the Chrome where chatgpt.com already has the microphone.
-L65. **Decide "is the call live" from audio, not the transcript.** Voice turns can reach the ChatGPT page late or
-    not at all, and nothing appears while the phone rings. A transcript silence timer hung up before the call was
-    answered. `caller.js watch` reads the live recordings instead.
+L63. AI_CALLER.md holds the two-cable table and the swapped-device check.
+L64. AI_CALLER.md Setup step 3: ChatGPT runs in the regular Chrome, not the job's Chrome.
+L65. Done by `caller.js watch`, which decides the call is live from the recorded audio (AI_CALLER.md).
 L74. **Claude in Chrome sees only its own tab group, and a reload drops the audio patch.** A builder could not see the
     owner's open ChatGPT tab, opened its own in a new tab group, and found it signed out. Later a page reload left
     the call silent: the call reached the product, but nothing reached the cable. Open chatgpt.com in the builder's
@@ -366,10 +349,7 @@ L86. **Treat the product's AI assistant as a lead, not a source.** It listed mat
     right documentation, but could not return the definitions it was asked about, and said so. Use its answer to
     pick what to open, then confirm in the editor or settings page. Its quoted documentation still needs the real
     page.
-L87. **Start the documentation research in parallel at the beginning.** Two background research agents with narrow
-    briefs returned in about three minutes with the deciding facts (the sending product's built-in action cannot set
-    an auth header; a verified exchange item already implements the pattern). Launch them as soon as the chain in
-    L83 shows which links need documentation, while the browser explores the rest.
+L87. Folded into L102.
 L88. **Click the product's own links; do not type or guess URLs while exploring.** Guessed paths returned "page not
     found" twice where the menu path worked, and the owner stopped a constructed search URL. Clicking is also the
     path a presenter uses on camera. The browser extension may also refuse a linked domain until the owner allows
@@ -377,16 +357,15 @@ L88. **Click the product's own links; do not type or guess URLs while exploring.
 
 ## Owner coaching (November 2026, the same cross-product job as L83 to L88)
 
-L89. **Answer from the live product first, local notes second.** Asked whether a demo existed for a customer's
-    question, the session started by searching local files, and the owner redirected it to the signed-in product
-    in the browser. When the ask is what a product can do, open the signed-in product and its official docs first,
-    and think as the SE would: what each customer role must believe by the end.
+L89. Folded into L90.
 L90. **Find the workspace's earlier research, then re-verify it live.** The owner had to point at an existing
     research folder for the same product, and then asked for live exploration on top of it rather than reliance on
     it. Spend two minutes searching `jobs/*/research` for the product before exploring, use what you find as a
     map, and re-check every fact you build on. A map is a dated snapshot: in December 2026 a map three weeks old was
     stale on cards, the top bar, and which agents answered, and a story beat had to be reworked. When you propose a
     story from notes, tell the owner the date its card and menu names were checked (INTERVIEW.md question 5).
+    Example (November 2026, was L89): asked whether a demo existed for a customer's question, the session searched
+    local files first; the owner sent it to the signed-in product and the official docs.
 L91. **Know the studio's own tools before proposing a format.** The session proposed a silent explainer, and the
     owner pointed out that the studio already makes AI narration and music through OpenRouter. Setup had just
     printed the OpenRouter key line, and the pipeline has voice, music, and click sounds. Read SKILL.md,
@@ -443,6 +422,8 @@ L102. **Send research out to subagents from the start.** Exploration and documen
     separate agents took separate areas in parallel with one shared brief, and slower when one session did
     everything in sequence. Split exploration by product area and documentation by question, give each agent the
     same brief and its own area (the explorer limit is in L12).
+    Example (November 2026, was L87): two research agents with narrow briefs, launched as soon as the chain in L83
+    showed which links needed documentation, returned the deciding facts in about three minutes.
 L103. **Notes help only if the next session can find them at launch.** Lessons, platform maps, and research written
     in one job sat in folders no new session would look in. Every place knowledge is kept needs a pointer in the
     studio CLAUDE.md, which every session reads at launch, and a helper that finds prior notes for a product, so
@@ -528,6 +509,10 @@ L120. **Only the owner's quoted words are instructions.** A supervisor note said
     order and cost about 75 minutes of explorer time. Storyboard answers typed in the builder's chat left it unclear
     whether recording could start. Owner decisions now live in `research/OWNER_DECISIONS.md`, quoted with the time;
     anything else is confirmed first (BUILDER_PROMPT_TEMPLATE.md § Orchestrator notes channel).
+    Example (by 2026-10-19, was L36): a NodeTerm `send` waits until the builder is idle, so the supervisor writes the
+    note and then `write`s a one-line nudge (SUPERVISING.md § Reaching the builder).
+    Example (October 2026, was L76): the owner asked "who approves the storyboard? me?"; the supervisor now says
+    plainly that the person approves and that the supervisor's window is the usual place to answer.
 L121. **Recheck what looks off; the environment changes.** Counts, health scores, and agent answers changed or
     contradicted a page within minutes, and explorers moved on. Recheck such readings live twice with times and close
     each in `research/ANOMALIES.md` before the storyboard builds on either side (demo-explorer.md).

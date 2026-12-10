@@ -125,7 +125,7 @@ with the sections a named MOTION.md step lists.
    remaining answers in the storyboard (L68).
    When the story is "product A acts on product B's decision", first write the chain (decide, send, receive,
    approve, act, verify, report) and mark each link verified, docs, absent, or hypothesis before touring screens; send the
-   docs links to background research subagents at once (L83, L87). Before building on any workflow or
+   docs links to background research subagents at once (L83, L102). Before building on any workflow or
    automation, open a few of its action steps and read their type and target, and check its run history; name
    tells you nothing (L84). Search the product's marketplace for verified items before calling a capability
    undemonstrable (L85). Use the product's AI assistant to pick what to open, then confirm in the UI (L86).
@@ -309,7 +309,7 @@ chose, then steps 2 to 5.
 5. **Storyboard checkpoint (required).** Write `STORYBOARD_READY.md` with: the story in three sentences, the
    shot list with timings grouped by chapter, with one question per chapter ("keep, shorten, or cut?")
    (L124), the full draft talk track, what the demo deliberately leaves out, every state change
-   you plan to make, what the screen shows while each live event happens off screen (L61), the Motion decisions
+   you plan to make, what the screen shows while each live event happens off screen (L50), the Motion decisions
    list from step 4, the concrete list of
    identifiers that will be visible with a proposed blur for each (L58), the "Not used" table, and open questions.
    Before you write it, run `python3 lib/census_check.py` (it must exit 0; L109) and `python3 lib/storyboard_check.py`
@@ -361,8 +361,8 @@ to a customer; these rules keep it true, not cautious.
   footage; any general statement about what the product does for every customer needs a source.
 - Numbers that measure or promise something (results, counts, durations, prices): say one that is on screen at that
   moment, or a figure the vendor publishes as a general claim (in the claim table). Story data such as a ZIP code or
-  a menu key is not a claim. Never an invented number, and never one customer's result told as what everyone gets (L8,
-  L137). Say only what the UI states; never infer a fact from a name or hostname (L7).
+  a menu key is not a claim. Never an invented number, and never one customer's result told as what everyone gets
+  (L137). Say only what the UI states; never infer a fact from a name or hostname (L7).
 - General experience lines are fine ("a question I get a lot", "this is usually where teams get stuck"); never a
   specific or named customer story or a made-up quote (L137).
 - AI helps investigate; people decide. Say "helps find the cause", never "finds the root cause", and never claim
