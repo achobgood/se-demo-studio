@@ -1,7 +1,8 @@
 # Lessons learned
 
 Collected from real demo jobs since September 2026 (Cloud Control, Webex Contact Center, Control Hub, Splunk, and a
-CLI product, among others). L1 to L36 come from the September 2026 jobs; later sections name their job and month.
+CLI product, among others). L1 to L36 come from jobs in September and October 2026; later sections name their job
+and month.
 
 This file is history, not required reading. Each lesson's rule now sits at the step where it applies (the builder
 prompt template, PIPELINE.md, SUPERVISING.md, INTERVIEW.md, AI_CALLER.md, or the toolkit code), and that rule
