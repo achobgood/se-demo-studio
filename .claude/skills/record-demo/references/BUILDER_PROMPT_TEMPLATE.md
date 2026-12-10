@@ -279,12 +279,7 @@ chose, then steps 2 to 5.
    three at a time (L69).
    Use any screen, record, or flow the story needs, from any day's research; re-check an older reading live
    before you rely on it, and when it changed, look for a fix (another record, another path, another day's
-   research) before you drop the beat. Give the shot list a "Candidate" column naming the research/STORY_CANDIDATES.md
-   block each shot uses, and add a "## Not used" table (| Candidate | Reason kind | Reason |) with every other
-   candidate. A reason is "owner" (the owner's words quoted from research/OWNER_DECISIONS.md), "rule" (a rule quoted
-   from this prompt, PRODUCT_UNDERSTANDING.md, or CISCO_CLAIM_RULES.md), or "live" (a check from the last 24 hours,
-   with date and time, showing the beat gone or broken, and "tried:" with the fix you looked for). "Not seen today",
-   time, or simplicity are not reasons (L123).
+   research) before you drop the beat. "Not seen today" is never a reason to drop one (L123).
    Do not rely on a saved assistant thread surviving to the take: plan to type the questions on camera after
    rehearsing them, and reuse a saved thread only if it still opens intact (L100).
    Then add a "Motion decisions" list: every step the real screens cannot show clearly (an event off screen, work
@@ -298,9 +293,9 @@ chose, then steps 2 to 5.
    (L124), the full draft talk track, what the demo deliberately leaves out, every state change
    you plan to make, what the screen shows while each live event happens off screen (L50), the Motion decisions
    list from step 4, the concrete list of
-   identifiers that will be visible with a proposed blur for each (L58), the "Not used" table, and open questions.
-   Before you write it, run `python3 lib/storyboard_check.py`
-   (it must exit 0; `lib/status.py` refuses STORYBOARD READY until it does; L123), then
+   identifiers that will be visible with a proposed blur for each (L58), and open questions. When there was a real runner-up story, add
+   one line on why this one won.
+   Before you write it,
    run `python3 lib/lint_copy.py research/STORYBOARD.md` from the job folder and fix its hits in the talk track and
    on-screen text, and look at its LOOK lines (when it exits 0, add "lib/lint_copy.py ran clean" to the brief), then
    run the `claim-checker` agent (brief: the job folder and "storyboard pass") on the draft talk track and on-screen

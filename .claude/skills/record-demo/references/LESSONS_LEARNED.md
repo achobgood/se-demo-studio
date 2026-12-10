@@ -528,7 +528,8 @@ L122. **One hung tab froze every agent.**
     session. `capture/cdp.js` checks each tab on its own, and `capture/tabs.js` wakes or closes a failing one.
 L123. **The storyboard shrank to what was seen today.**
     A note to re-check one screen became a rule to use only today's screens, a limit nobody gave.
-    `lib/storyboard_check.py` checks the "Not used" table; `lib/status.py` posts STORYBOARD READY only once it passes.
+    2026-12-10: the "Not used" table, its three kinds of reason, and `lib/storyboard_check.py` are gone; the rule that
+    stays is one line in BUILDER_PROMPT_TEMPLATE.md § From exploration to storyboard, step 4.
 
 ## The edit and late changes (December 2026, the same pitch demo, after the rough cut)
 

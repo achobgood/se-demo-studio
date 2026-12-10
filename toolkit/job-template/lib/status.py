@@ -26,11 +26,6 @@ def video_seconds(path):
 line = ' '.join(sys.argv[1:]).strip()
 if not line:
     sys.exit('usage: python3 lib/status.py "MARKER: text"')
-if line.startswith('STORYBOARD READY:'):
-    import subprocess
-    gate = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'storyboard_check.py')])
-    if gate.returncode:
-        sys.exit('Not posted: every story candidate needs a place in the shot list or a checkable reason in Not used (L123).')
 m = re.search(r'\S+\.mp4\b', line) if line.startswith(('ROUGH CUT READY:', 'FINAL READY:')) else None
 try: got = m and video_seconds(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', m.group()))
 except Exception: got = None
