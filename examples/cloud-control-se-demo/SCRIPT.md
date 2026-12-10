@@ -77,9 +77,6 @@ the title.
 - Kicker: "Virtual SE demo"
 - Title: "Cisco Cloud Control"
 - Subtitle: "Following one incident at the Mexico City campus through to the handoff"
-- Disclosure: "**About this video.** A virtual systems engineer demo with an AI-generated voice. The
-  SE is not a real person. Recorded in a Cisco dCloud demo environment with fictional data
-  (PseudoCo). Not official Cisco marketing."
 
 **Talk track (0:05.00 to 0:22.13).**
 > Hi, and thanks for making the time. I'm your Cisco systems engineer, and for the next few minutes
@@ -90,8 +87,7 @@ the title.
 **Sources.** No product claim. "Mexico City campus" matches demo device names such as
 MexicoCity-Campus-Edge1 and MexicoCity-Campus-Edge2 (ThousandEyes agents, shown in chapter 7).
 
-**Live.** Introduce yourself by name. Keep the disclosure that this is a shared dCloud demo with
-fictional data.
+**Live.** Introduce yourself by name.
 
 ## 2. Plan (0:22.43 to 0:42.39)
 

@@ -4,7 +4,6 @@ const STORY = {
     kicker: 'Demo studio',
     heading: 'Test run',
     sub: 'Recording, voice, captions, and the player, checked end to end',
-    disclosure: '<b>About this video.</b> A test of the demo studio with an AI-generated voice, recorded from a public cisco.com page.<br>Not a product demo and not official marketing.',
   },
   agenda: null,
   frame: {

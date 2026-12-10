@@ -2,9 +2,6 @@
   "model": "claude-opus-5-5",
   "effortLevel": "high",
   "autoCompactEnabled": true,
-  "env": {
-    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-opus-5-5"
-  },
   "permissions": {
     "deny": [
       "Read(./.env)",

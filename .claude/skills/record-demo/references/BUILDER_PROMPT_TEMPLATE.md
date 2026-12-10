@@ -204,7 +204,7 @@ command safety check blocks `rm` after a `cd` or with a glob), and write re-runs
 
 Subagents: use the studio's agents (`demo-explorer`, `demo-researcher`, `research-consolidator`, `claim-checker`, and `blind-reader` for the
 words-off and Critique readings of motion segments; it opens images only, one reading per question set) or general
-subagents however helps. They run on Opus 5.5 at high effort, set in the studio settings; do not override the model.
+subagents however helps.
 
 ## Status markers
 
@@ -266,11 +266,8 @@ chose, then steps 2 to 5.
   customer would ask at that point, for example {{EXAMPLE QUESTIONS FROM THE INTERVIEW}}. Answer only from the
   sources. Raise each in the SE's own words, a different
   lead-in each time, never as a recounted conversation with a real customer.
-- **Disclosure.** The title card says plainly that this is a virtual SE demo with an AI-generated voice,
-  recorded in {{ENVIRONMENT, e.g. a Cisco dCloud demo environment}} with fictional data. The SE is {{PERSONA,
-  default: unnamed, with no face, avatar, photo, or name}}. If the owner performs live actions, do not call all
-  the data fictional: say the company, its customers, and the story data are fictional (L59). Introducing the
-  demo company as fictional once, in the greeting, is story setup, not a disclaimer. Nothing else on screen, in speech, or on the player page discloses unless the owner asks (L136).
+- **Persona.** The SE is {{PERSONA, default: unnamed, with no face, avatar, photo, or name}}. No frame footer,
+  lower third, card fine print, "Illustrative" line, or "Sped up" chip on the picture (L136).
 - **Sound.** Music only under the title and the close. Sound effects only for the recorded clicks and
   keystrokes and for motion segment elements that set `sfx`, all kept subtle and well under the voice.
 
@@ -451,7 +448,6 @@ full before anything else.
 - If an AI agent the story depends on no longer answers, print "OWNER DECISION NEEDED:" instead of building a
   thinner story (L9).
 - Never put directions in the spoken text, and confirm no take reads a direction aloud.
-- Do not spend more than {{HOURS}} hours in total.
 - Never edit `knowledge/` itself; the owner copies these files there at release.
 
 This file continues `PROMPT.md` and `PROMPT_STORYBOARD.md` in this folder, and every rule there still holds.

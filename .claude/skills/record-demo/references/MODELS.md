@@ -1,7 +1,7 @@
 # Models
 
-Claude: every Claude Code session and subagent in this studio runs `claude-opus-5-5` at high effort (set in
-`.claude/settings.json`, the skill, and every agent file). Launch NodeTerm sessions with the exact id
+Claude: every Claude Code session in this studio runs `claude-opus-5-5` at high effort (set in
+`.claude/settings.json` and the skill). Launch NodeTerm sessions with the exact id
 `--model claude-opus-5-5`, never the `opus` alias, which resolved to an older Opus on 2026-09-23.
 
 OpenRouter models that worked in September 2026. The catalog changes often: list the current ones from inside a

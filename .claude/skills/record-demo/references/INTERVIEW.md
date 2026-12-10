@@ -37,8 +37,8 @@ for a yes.
    and what they should do next. Always ask, every job; never assume an audience or offer one as a default (L112).
    Tell them the SE always speaks to a customer as "you", even when the real audience is judges or peers, and ask
    which customer role that is; write both in INTERVIEW.md.
-4. **Persona.** Default: an unnamed Cisco SE speaking to a generic customer, with a disclosure that the voice is
-   AI-generated. Alternatives: a named clearly fictional SE, or a scenario built around one fictional customer.
+4. **Persona.** Default: an unnamed Cisco SE speaking to a generic customer. Alternatives: a named clearly
+   fictional SE, or a scenario built around one fictional customer.
 
 ## Round 2: story and scope
 
@@ -88,9 +88,8 @@ for a yes.
 11. **Voice.** Default "a warm, personable SE talking to one customer, not a narrator or a marketing voice". Ask whether they want their
     own HeyGen voice clone instead (SETUP.md, "HeyGen voice clone"). Any preference on gender, accent, or pace.
     Product names that are often mispronounced.
-12. **Budget and time.** OpenRouter spend cap for the job (default $15; the 5-minute Cloud Control demo spent
-    $2.66) and the time limit: ask, with no default (the 5-minute Cloud Control demo took about 4 hours; a longer video
-    takes longer). When they need it by.
+12. **Budget.** OpenRouter spend cap for the job (default $15; the 5-minute Cloud Control demo spent $2.66). When
+    they need it by.
 
 ## Round 4: sources (only if not obvious)
 

@@ -68,7 +68,7 @@ made in HeyGen. HeyGen bills its own wallet, separate from OpenRouter; about 3 c
 ## Claude Code
 
 The studio's `.claude/settings.json` sets model `claude-opus-5-5` and effort `high` for every session opened in
-this folder, including the builder session and subagents. If the session header shows another model, or
+this folder, including the builder session. If the session header shows another model, or
 `/effort` shows another level, ask them to run `/model claude-opus-5-5` and `/effort high`. Personal settings can
 override project settings, so check at the start of every job.
 

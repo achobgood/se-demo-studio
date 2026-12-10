@@ -2,7 +2,6 @@
   "slug": "JOB_SLUG",
   "title": "Product name, virtual SE demo",
   "budget_usd": 15,
-  "hours": 4,
   "chrome_port": 9333,
   "app_url": "https://example.com/",
   "app_match": "example.com",

@@ -191,7 +191,7 @@ raw PCM; take.py converts it.
 | Signature moment before any take | build it in `build/sketch.js` with literal times, then `node build/render.js stills review/sig_s3 2 4.5 7 --sketch` and, words off, `node build/render.js stills review/blind/s3_sig 2 4.5 7 --sketch --words-off` (for segment 3) (no voice take or footage needed; references/MOTION.md, Think 2) |
 | Illustrative motion segments (stages) | define each segment as a `new Stage({...})` in `build/stages.js` with narration times: a camera on a world, a traveller that changes shape, line drawings, connectors, the push to and from the screen share; `build/stage.js` draws them; `node build/render.js stills review/demo 2 5 7 10 --sketch` shows every helper in a story-free demo; how to think is in references/MOTION.md, the helpers in references/STAGE_ENGINE.md |
 | Palette from the product | `python3 lib/sample_colors.py <frame.jpg> x,y,r [x,y,r,max ...] [--against '#<ground>']` (prints the image size first, `image 2560x1440` for clips: read points off that size, whole pixels; box average; `max` or `min` adds the brightest or darkest and the most saturated pixel; a point outside the image stops with the size and the 1.333 scale from a 1920 px preview; `--against`, repeatable, adds each colour's WCAG contrast and flags under 3:1 or 4.5:1, a warning only) -> set `STORY.stagePalette` in `build/story.js` |
-| How static the picture is | `python3 lib/frozen_time.py out/<video>.mp4 --range 56.5-86.0 ...` (still stretches of 3 s or more inside the ranges, and still seconds per 30 s in each: a list to look at, never a score; references/MOTION.md, Critique) |
+| How static the picture is | `python3 lib/frozen_time.py out/<video>.mp4 --range 56.5-86.0 ...` (still stretches longer than 10 s inside the ranges, and still seconds per 30 s in each: a list to look at, never a score; references/MOTION.md, Critique) |
 | Frames from a rendered video | `python3 lib/grab.py out/<video>.mp4 review/grab 12.5 80.2` -> `review/grab/v_<t>.jpg` (checks the file, not the page) |
 | Simple diagram segments | add `STORY.motion` (and `STORY.motionLabel`, `STORY.tags`) in `build/story.js`; `build/motion.js` draws them and fades the screen share out under each one (example at the end of `story.js`); when to use them, element fields, and rules are in references/MOTION.md |
 | Check frames | `node build/render.js stills review/stills 3 42.5 118` then look at them (`python3 lib/grid.py`) |
@@ -254,8 +254,7 @@ Each of the three parts stays off until its file exists, so a job without a call
 | Place it and make caption lines | `python3 lib/call_lines.py <name> <after_segment> [lead] [gain_db] --agent '<label>' --caller '<label>'` -> `build/call_place.json`, `build/call_lines.json`, `build/call.js` |
 
 The call starts `lead` seconds (default 0.6) after `<after_segment>` ends; give that segment a `gap` in
-`script/segments.json` that covers the call, then rebuild the voice. Label the caller "simulated" when a model plays
-it. `lib/mix.py` adds the call when `build/call_place.json` exists, and `lib/deliver.py` adds its lines, with their
+`script/segments.json` that covers the call, then rebuild the voice. `lib/mix.py` adds the call when `build/call_place.json` exists, and `lib/deliver.py` adds its lines, with their
 speaker labels, to the captions when `build/call_lines.json` exists. On screen, set `STORY.call` in `build/story.js`
 (the card and rings are in `build/scenes.js`, styled by `.callcard` in `build/comp.html`):
 

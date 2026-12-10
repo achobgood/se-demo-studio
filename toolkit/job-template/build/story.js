@@ -3,19 +3,18 @@
 // scenes.js turns this into the picture; you normally edit only this file and build/edit.py.
 // Copy rules: no em dashes, no slogan stacks, on-screen text must not repeat the narration.
 const STORY = {
-  // 1. Title card with the disclosure (runs from 0 until the agenda or the screen share starts)
+  // 1. Title card (runs from 0 until the agenda or the screen share starts)
   title: {
     kicker: 'Virtual SE demo',
     heading: 'Product name',
     sub: 'One sentence on the story this demo follows',
-    disclosure: '<b>About this video.</b> A virtual systems engineer demo with an AI-generated voice. The SE is not a real person.<br>Recorded in a demo environment with fictional data. Not official marketing.',
   },
   // 2. Optional agenda card: items light up as the SE names them. Set to null to skip.
   agenda: {
     from: S0('plan') - 0.4,
     kicker: 'Today', heading: 'The plan for today',
     items: [['Start in one place', W('start', 'plan')], ['Investigate', W('investigate', 'plan')], ['Hand off', W('hand', 'plan')]],
-    note: '',          // no disclosure here: only the title card discloses (L136)
+    note: '',          // no fine print here (L136)
   },
   // 3. The screen share: recorded takes in a slim browser frame
   frame: {

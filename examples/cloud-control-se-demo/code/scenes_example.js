@@ -28,22 +28,19 @@ scene(t => {
   glowA.style.opacity = .22 - .12 * inFrame; glowB.style.opacity = .16 - .08 * inFrame;
 });
 
-// ---------- 1. Title card with disclosure ----------
+// ---------- 1. Title card ----------
 const TI = layer();
 const tiKick = el('div', 'abs t-kick', TI, 'Virtual SE demo'); tiKick.style.cssText += 'left:200px;top:300px;';
 const tiH = el('div', 'abs t-h', TI, 'Cisco Cloud Control'); tiH.style.cssText += 'left:196px;top:350px;font-size:118px;';
 const tiRule = el('div', 'abs rule', TI); tiRule.style.cssText += 'left:200px;top:505px;width:560px;';
 const tiSub = el('div', 'abs t-sub', TI, 'Following one incident at the Mexico City campus through to the handoff');
 tiSub.style.cssText += 'left:200px;top:536px;width:1300px;';
-const tiDisc = el('div', 'abs disc', TI, '<b>About this video.</b> A virtual systems engineer demo with an AI-generated voice. The SE is not a real person.<br>Recorded in a Cisco dCloud demo environment with fictional data (PseudoCo). Not official Cisco marketing.');
-tiDisc.style.cssText += 'left:200px;top:800px;width:1500px;padding:22px 0 0;border-top:1px solid rgba(160,190,255,.16);';
 scene(t => {
   const o = env(t, 0, T.planIn + .2, .6, .6); TI.style.opacity = o; if (o <= 0) return;
   const a = ramp(t, .2, 1.4, E.outx); set(tiKick, ramp(t, .1, .9), `translateY(${lerp(10, 0, a)}px)`);
   set(tiH, a, `translateY(${lerp(24, 0, a)}px)`); tiH.style.letterSpacing = lerp(-.01, -.035, a) + 'em';
   set(tiRule, ramp(t, .8, 1.6), `scaleX(${ramp(t, .8, 1.9, E.out)})`); tiRule.style.transformOrigin = '0 0';
   set(tiSub, ramp(t, 1.2, 2.0), `translateY(${lerp(12, 0, ramp(t, 1.2, 2.0, E.out))}px)`);
-  set(tiDisc, ramp(t, 1.8, 2.6));
 });
 
 // ---------- 2. Agenda card (one card, items light up as the SE names them) ----------

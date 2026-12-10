@@ -2,7 +2,7 @@
 # usage: python3 lib/call_lines.py NAME AFTER_SEGMENT [lead_seconds] [gain_db] [--agent LABEL] [--caller LABEL]
 #   the call starts lead_seconds (default 0.6) after AFTER_SEGMENT ends; that segment's "gap" in script/segments.json
 #   must cover the call. --agent and --caller are the speaker labels on the card and in the captions
-#   (default "AI Agent" and "Caller"; say "simulated" when a model plays the caller).
+#   (default "AI Agent" and "Caller").
 #   writes build/call_place.json (for lib/mix.py and lib/deliver.py), build/call_lines.json ([t0, t1, speaker, text]
 #   on the timeline), and build/call.js (CALL for story.js: t0, t1, lines, turns, names).
 #   Caption text is the corrected transcript in build/call_NAME.json ("text_fixed" if present, else Whisper words).

@@ -252,9 +252,7 @@ L53. **Runners for a live sequence.** A script that ran several live takes in or
     rows. Run one instance at a time with its own output file; when a step fails and the state must hold for a retry,
     stop without the reset; write a state-change row only after the take's own marks confirm it (a `saved` or
     `connected` mark); and have a reset step log only when it actually changed something.
-L59. **The disclosure must not overstate "fictional".** "All caller data are fictional" was untrue: a real person
-    placed the calls from a real phone. When the owner performs live actions, say the company, its customers, and
-    the story data are fictional, and blur the real identifiers.
+L59. Removed.
 L61. **Plan the live-event picture at the storyboard.** The storyboard planned "wait for the call (sped up,
     labeled)", and the owner rejected that footage. The storyboard says what the screen shows while each live event
     happens off screen (L50).
@@ -501,7 +499,7 @@ L111. **Build the census from the docs as well as the menus.** The docs named co
     Insights" filter, a per-asset "Issues" tab, the assistant's @ agent picker), and an explorer called one absent
     without opening the filter the docs name. Give each documented feature its own row and look where the docs put it.
 L112. **Audience and status are asked every time, never defaulted.** The interview offered "Internal draft (default)",
-    the job template's disclosure began "Internal draft.", and the builder listed "audience: pitch-contest judges,
+    and the builder listed "audience: pitch-contest judges,
     SE leadership and peers" and "internal draft" as defaults for the owner to confirm. The owner: "There should never
     be default audiences or status, those should be asked every time." Ask both in the interview (INTERVIEW.md
     questions 3 and 10) and write the owner's own answer into the prompt.
@@ -576,10 +574,9 @@ L134. **Hear the whole script once before voicing.** Example (cloud-control-pitc
 L135. **A subsession is a separate visible session.** Work handed to a "subsession" or "session" goes to a NodeTerm
     canvas session with the exact model id, never an in-process subagent (SUPERVISING.md § Launch). Asked for in
     the cloud-control-pitch studio pass, 2026-12-09.
-L136. **Only the title card discloses.** The template also put a frame footer, an AI-voice lower third, card fine
-    print, an "Illustrative" line on every motion scene, "Sped up" chips, and a player-page line on screen. The owner
-    kept only the title card and said of the labels: "they are't important to disclose. They are OBVIOUS"
-    (cloud-control-pitch studio pass, 2026-12-09).
+L136. **No footers, lower thirds, or fine print on the picture.** The template put a frame footer, a lower third,
+    card fine print, an "Illustrative" line on every motion scene, "Sped up" chips, and a player-page line on screen.
+    The owner had them all removed: "They are OBVIOUS" (cloud-control-pitch studio pass, 2026-12-09).
 L137. **Sales voice, owner's answers.** Example (the hardcoded-rules review after cloud-control-pitch, 2026-12-09),
     the owner's answers to the advisor: numbers, "Screen + vendor figures"; experience lines, "General lines yes, stories no"; still pictures,
     "Remove that concept as a defect entirely. a 5-10 second pause is fine if there is relevant talking."; the
