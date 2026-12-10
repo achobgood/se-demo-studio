@@ -21,10 +21,9 @@ L1. **One story the data supports end to end beats a feature tour.** Pick one in
     and scheduled demo workflows can re-trigger or change the data between takes. The customer's situation must fit
     the footage too. Example (cloud-control-pitch, 2026-12-09): the story was copied from an unrelated meeting
     example and did not match the screens.
-L2. **Demo tenants inject faults on a schedule.** The Cloud Control demo ran an "AP-Reboot" workflow every two
-    hours "to trigger device unrechability events", plus a switch power-cycle workflow. The incident you film may
-    be synthetic. Never narrate a root cause the data does not show, and prefer historical, fixed records over
-    "right now" views when you need the same picture on every take.
+L2. **Demo tenants inject faults on a schedule.**
+    A Cloud Control demo ran a fault workflow every two hours, so a filmed incident may be synthetic. The builder's
+    storyboard step 3 carries the rule: narrate no cause the data does not show.
 L3. **Keep causal claims honest when the data does not line up** (different sites, different days, different start
     times). Say what each product shows and let the audience connect it. A viewer later asked why the demo "didn't
     pick up the UTD fault as the root cause"; the honest answer was that the story deliberately scoped to one site
@@ -49,28 +48,24 @@ L10. Moved: the fact is in `knowledge/cloud-control/areas/collaboration-control-
 ## Browser and capture
 
 L11. Done by `scripts/new-job.sh` (a free Chrome port per job) and `scripts/chrome.sh` (the job's own profile).
-L12. **Keep DevTools clients few.** With four exploring agents attached at once the endpoint hung twice (a
-    renderer spun at 100% CPU for 30 minutes; later `connectOverCDP` hung while attaching). Each agent drives its
-    own tagged tab (`capture/tab.js`), at most job.json `max_explorers` at once (default 4 since December 2026, when
-    the owner set it after five explorers ran), and none while recording. A Chrome restart with the same profile
-    kept the sign-in every time (PIPELINE.md § When DevTools hangs).
+L12. **Keep DevTools clients few.**
+    With four exploring agents attached at once, the DevTools endpoint hung twice and a renderer spun at 100% CPU.
+    `capture/tab.js` caps explorers at job.json `max_explorers` (default 4); PIPELINE.md § When DevTools hangs.
 L13. **Chrome can auto-update while running** and the DevTools endpoint then stops answering. A restart fixes it.
-L14. **Theme flips mid-take.** Apps follow the OS appearance (dark at night) and some have an account-level Theme
-    preference that overrides the browser emulation. Pin `"theme"` in job.json, start every take from a known
-    state (a page load, or `capture/park.js` in single sign-on apps, L49), and check the app's own profile theme
-    setting. One take flipped to dark halfway through and had
-    to be re-recorded.
+L14. **Theme flips mid-take.**
+    One take flipped to dark halfway through, and later a one-pixel check misread the theme. job.json `theme` pins it,
+    and `capture/themecheck.js` judges each page by median brightness; set the app's own account theme to match.
 L15. Done by `dtext()` in `capture/cdp.js`, which reads shadow DOM (demo-explorer.md says to use it).
-L16. **Rich text boxes drop fast keystrokes.** A 30 ms typing run produced "hat is going on?I am seeing ... W".
-    Type at 80 to 150 ms per key with jitter (`type()` in rec.js), read the box back with `typed()`, and press
-    Enter only on an exact match.
+L16. **Rich text boxes drop fast keystrokes.**
+    A 30 ms typing run produced "hat is going on?I am seeing ... W". `type()` in rec.js types at human speed and
+    `typed()` reads the box back; press Enter only on an exact match.
 L17. **Links inside embedded product pages open new tabs.** Set `target=_self` on the anchor before clicking to
     keep one continuous screen share.
 L18. **Record long continuous takes per segment**, not many short clips, so the edit reads as one screen share.
     Cut only where a real SE would switch views.
-L19. **Opening things has side effects.** Opening an action auto-ran an AI analysis and posted notifications;
-    searching auto-opened the first result; conversations started in one view appeared in another. Record the
-    beats in story order, and log every state change in `logs/state_changes.md`.
+L19. **Opening things has side effects.**
+    Opening an action auto-ran an AI analysis, and searching auto-opened the first result. `capture/guard.js` and
+    job.json `deny_click` block it while looking; the builder records beats in story order and logs each change.
 L20. Done by `shot()` in `capture/cdp.js`, which falls back to a raw DevTools capture when fonts hang.
 L21. **A take's first seconds may still be loading.** At one cut the next take started while a "Loading canvas"
     spinner was still up. Check the raw frames and start each clip after the screencast stops sending frames
@@ -83,8 +78,8 @@ L23. **Pronunciation lives in the speech text**, never in style instructions: "S
     "inter-sight", ISE as the word "ice". When a voice keeps saying the wrong word, reword the line.
 L24. **Whisper mishears** ("loss chart" became "last chart"; "Generate summary" became one token). Confirm with a
     short listen by an audio model (`lib/chat.py openai/gpt-audio ...`) before rewording.
-L25. **Splice only at paragraph gaps**, loudness-matched to the base take (`lib/build_voice.py` does both). A
-    listen check rated two borrowed paragraphs indistinguishable from one continuous read.
+L25. **Splice only at paragraph gaps, loudness-matched to the base take.**
+    Two borrowed paragraphs spliced this way sounded like one continuous read. `lib/build_voice.py` does both.
 L26. **Music beds:** one of three Lyria beds had garbled spoken vocals at 0:12. Always have a model judge them.
 L27. The sound-effects rule is in BUILDER_PROMPT_TEMPLATE.md § What makes this a demo (the Sound bullet).
 
@@ -92,15 +87,14 @@ L27. The sound-effects rule is in BUILDER_PROMPT_TEMPLATE.md § What makes this 
 
 L28. **Key the camera to recorded click times** (`FOOT.<take>.clicks`), not to word offsets, whenever a take is
     re-recorded. Word-keyed moves drifted onto the wrong click after a re-record.
-L29. **The camera clamps to the frame.** A push-in target nearer the edge than `540/zoom` vertically (or
-    `960/zoom` horizontally) is silently moved inward and can land on blank space. Check every push-in in a
-    rendered still.
+L29. **The camera clamps to the frame.**
+    A push-in target near the frame edge was moved inward and landed on blank space. The renderer prints each clamped
+    camera key with the value to paste (`build/scenes.js`).
 L30. Folded into L57.
 L31. Folded into L72.
-L32. **Disk:** a 5-minute job reached 9.7 GB (raw screencast 5.4 GB, 30 fps clips 2.6 GB). Delete superseded raw
-    takes as you go and report what can be reclaimed at the end. Waits fill the disk fastest: a 10-minute wait
-    that clicked refresh every 5 seconds made 4 GB of raw screencast. During long waits poll less often, record at
-    a lower JPEG quality (`JPGQ=75 node capture/rec.js ...`), and delete failed wait takes at once.
+L32. **Disk fills fast.**
+    A 5-minute job reached 9.7 GB, and one 10-minute wait made 4 GB of raw screencast. `lib/clean.py` deletes
+    superseded takes, and the builder records long waits at `JPGQ=75`.
 
 ## Process
 
@@ -144,17 +138,12 @@ L45. **Test direct links before relying on them.** A direct URL to a list landed
     land on a sign-in page, which must never be recorded (L47).
 L46. **Show the version that is live.** An editor header said "Draft" while the list said "Published". Confirm the
     configuration on screen is the version live traffic uses before narrating it.
-L47. **Sign-in screens are never recorded.** The person running that job asked that no password entry at sign-in
-    be recorded, and that any recording that caught one be erased. Start takes and screenshots only on a signed-in page and never pass
-    through sign-in, SSO, password, or one-time-code pages. If the job's `capture/cdp.js` has `signInReason`,
-    `rec.js` refuses to start on such a page and deletes a take that reaches one, and `shot()` will not save one;
-    jobs copied before that guard existed lack it, so check by hand there. If a raw frame or screenshot still shows
-    one, delete the raw files (not just edit copies), log it, and print "LOGIN NEEDED:".
-L49. **In apps with single sign-on, a full page load can pass through the sign-in page** even when the session is
-    valid. `page.goto` to an in-app URL, and any brand-new tab, redirected through a sign-in URL for a moment, and the
-    guard (L47) rightly killed the take. Record in the long-lived signed-in tab, navigate by in-app clicks, and do no
-    page loads mid-take. Put the tab in the take's starting state with a separate park step (`capture/park.js`, not
-    recorded), and have the take check where it starts instead of navigating there (`atStart`, PIPELINE section 1).
+L47. **Sign-in screens are never recorded.**
+    The owner asked that no sign-in be recorded and that any recording that caught one be erased. `rec.js`, `park.js`,
+    and `shot()` refuse such pages and delete a take that reaches one; PIPELINE.md § Sign-in guard.
+L49. **In apps with single sign-on, a full page load can pass through the sign-in page.**
+    A `page.goto` and every brand-new tab passed through it for a moment, and the guard (L47) killed the take.
+    job.json `"sso": true`, `ADOPT`, and `capture/park.js` carry it; PIPELINE.md § Single sign-on and parking.
 
 ## Any job: waits, voice, edit, and shell
 
@@ -166,25 +155,21 @@ L50. **Never show polling or idle waiting.** A first cut showed a list's refresh
     on-screen progress worth watching, such as an answer being generated.
     Example (October 2026, was L61): a storyboard planned "wait for the call (sped up, labeled)" and the owner rejected
     that footage, so the storyboard now says what the screen shows while each live event happens off screen.
-L51. **A duration stated as fact comes from the system's own timestamps.** A speed-up label read "the call took
-    about 80 seconds", the length of the sped-up footage with waiting included; the system's own timestamps showed
-    the call lasted about 45 seconds. Changed by L136: no speed-up labels.
-L55. **A paragraph's last word can be cut off.** Speech-to-text put a paragraph's last word into the gap after it,
-    so the voice cut dropped "queue" while the caption kept it. `lib/build_voice.py` now ends with an edge check that
-    prints `EDGE MISMATCH <segment>` when a segment's first or last aligned word differs from its script paragraph;
-    take that paragraph from another take. A number word can show up as digits and trip it; check those by ear.
+L51. **A duration stated as fact comes from the system's own timestamps.**
+    A stated duration counted sped-up footage with the waiting included: 80 seconds against 45 in the system's own
+    timestamps. The builder prompt's Pace bullet and PIPELINE.md carry the rule.
+L55. **A paragraph's last word can be cut off.**
+    Speech-to-text put a paragraph's last word in the gap after it, and the voice cut dropped it. `lib/build_voice.py`
+    prints `EDGE MISMATCH <segment>`; take that paragraph from another take.
 L56. **Measure joins; do not ask a listening model about them.** Asked "is there an audible jump?", the audio judge
     said "no" on both versions in one test and "yes, noticeable" on the same kind of join earlier. Asked in detail,
     it gave different answers for two byte-identical files. Use the listening model for gross faults (missing or
     misread words, artifacts heard on a re-listen of a short clip). Decide level questions with a number: the
     active-speech level in dB in about 3 seconds either side of the join, compared with the same spot in the
     original continuous take.
-L57. **Edit keys fail quietly** (with L28). `W(word, seg)` takes the first match, so generic words ("Here", "open",
-    "after") hit an earlier occurrence; `mono()` then dropped the out-of-order key and the footage drifted. It now
-    prints `WARNING <clip>: key ... dropped`; treat that as an error. Prefer distinctive cue words, and use the
-    transcribed form of numbers ("3", not "three"). Separately, a 0.2 second gap between two shots flashed a later
-    take, because the renderer shows the last shot in the list wherever no shot covers the time. `lib/build_clips.py`
-    now warns about gaps between shots and about shots that run past their clip's keys.
+L57. **Edit keys fail quietly (with L28).**
+    `W(word, seg)` took the first match of a generic word, and the dropped key made the footage drift.
+    `lib/timeline.py` prints `WARNING <clip>: key ... dropped`; `lib/build_clips.py` warns about gaps between shots.
     Example (by 2026-10-19, was L30): an out-of-order pair of camera keys snapped the picture for one frame.
 L58. **Keep redaction as data, and confirm its scope with a concrete list.** The owner narrowed the scope three times,
     ending at "Only blur caller numbers". Regions kept in `build/edit.py` REDACT and applied by `lib/redact.py` made
@@ -192,21 +177,15 @@ L58. **Keep redaction as data, and confirm its scope with a concrete list.** The
     and ask which to blur, rather than asking in the abstract. The approved list can go stale by the edit: confirm it
     again before measuring the first box. Example (cloud-control-pitch, 2026-12-08): hours of scroll-tracked boxes,
     then "we don't need to blur".
-L60. **Shell small print.** `ffmpeg` inside a `while read` loop eats the loop's input unless it has `-nostdin` (the
-    toolkit's `run_ff` now passes it). The command safety check blocks `rm` after a `cd` or with a glob: use absolute
-    paths without globs, and write re-runs to a fresh folder instead of clearing one. macOS has no `timeout` command;
-    run long takes in the background and wait for the notification.
+L60. **Shell small print.**
+    `ffmpeg` in a `while read` loop ate its input, and the safety check blocked `rm` after a `cd`. `run_ff` passes
+    `-nostdin`, `lib/clean.py` deletes inside the job, and the builder prompt's Tools section has the rest.
 
 ## Canvas apps: read only if the job films a zoomable canvas (a whiteboard, diagram, or flow editor)
 
-L38. **Pick the zoom that fits the page.** When the app has its own zoom and pan controls (a whiteboard, a diagram
-    or flow canvas; most have them), use them on camera: hold the whole canvas for about two seconds as an
-    establishing shot, then zoom in until labels are readable and pan between areas, the way a person would. When a
-    page has no zoom of its own (a regular web page, a dense console or report), push in and pan with the edit's camera in
-    `build/story.js` instead, for readability or emphasis; captures are at device scale 2, so push-ins up to about
-    2x stay sharp (mind the edge clamp, L29). Avoid browser zoom: it reflows the layout. Say which zoom you used.
-    Click an element to open its settings panel so real configuration is on screen; if a click only selects it,
-    look for a panel toggle.
+L38. **Pick the zoom that fits the page.**
+    Browser zoom reflowed the layout. The app's own zoom and pan read best on a canvas, the edit's push-in on a dense
+    page (BUILDER_PROMPT_TEMPLATE.md § Understand before you film; PIPELINE.md § Canvas apps).
 L54. **Canvas mechanics** (with L38). Start a drag pan on empty canvas: drags that began on a node or link were
     swallowed, and checking `document.elementFromPoint(x, y)` for the canvas background before pressing made every
     pan exact. Check that a click selected the element you meant: automatic layout drew one box under another, and
@@ -242,17 +221,15 @@ L53. **Runners for a live sequence.** A script that ran several live takes in or
     `connected` mark); and have a reset step log only when it actually changed something.
 L59. Removed.
 L61. Folded into L50.
-L62. **Owner availability gates live takes.** A cue sat unanswered for 10 minutes while the owner was away. What worked:
-    the builder held live takes and did other work until the supervisor wrote "OWNER READY FOR <action>" in
-    `ORCHESTRATOR_NOTES.md`; only then did it arm the responder and print the cue.
+L62. **Owner availability gates live takes.**
+    A cue sat unanswered for 10 minutes while the owner was away. The builder holds live takes until the supervisor
+    writes "OWNER READY FOR <action>" in `research/OWNER_DECISIONS.md`.
 
 ## Speed and scope (October 2026, a CLI product ad with a Contact Center act)
 
-L66. **Prove the builder can type into a take node before the first take.** A product driven through a terminal
-    agent was filmed from separate NodeTerm nodes, and the builder answered each session's questions with NodeTerm
-    `write`. Claude Code's permission check refused that write on the first take; the take waited about 30 minutes
-    until the owner approved it. The studio settings now pre-approve that write, and the builder sends one test
-    write to an idle node before the first take, so any approval is asked for before filming starts.
+L66. **Prove the builder can type into a take node before the first take.**
+    A permission check refused the builder's NodeTerm `write` and a take waited 30 minutes. The studio settings
+    pre-approve that write, and the builder sends a test write before the first take (SUPERVISING.md § Launch).
 L67. **Settle the whole scope before the first final, and keep the sign-in until the job is closed.** One ad grew
     three times after its final (a Contact Center act, then a live call, then a knowledge base). Each round needed a
     new storyboard, a restarted Chrome, a new sign-in (the profile had been deleted at the first final), and new
@@ -268,10 +245,9 @@ L69. **Run independent sessions side by side.** Five builds ran one after anothe
 L70. **Check the sign-in right before a take that changes the product.** A product session expired three times in
     one job, once in the middle of a filmed import. Re-park the tab and confirm it is signed in immediately before
     any take whose action cannot be repeated freely.
-L71. **A compacted builder sits idle.** With auto-compact off in the owner's personal settings, the builder hit its
-    context limit, compacted on the owner's command, and then waited at an empty prompt with work pending. The
-    studio settings now turn auto-compact on, and the supervisor checks for "idle with work pending" after any
-    quiet stretch.
+L71. **A compacted builder sits idle.**
+    With auto-compact off, the builder compacted on the owner's command and then waited at an empty prompt. The studio
+    settings turn auto-compact on, and the supervisor checks for idle with work pending (SUPERVISING.md § Launch).
 L72. **Render only at checkpoints.** While waiting on a second builder, the first rendered four interim versions
     nobody had asked to see, and the owner asked why. Render the rough cut, one version after a round of fixes, and
     the final; edit the timeline in between.
@@ -283,10 +259,9 @@ L73. **Scan every text-heavy frame before the first rough cut.** Terminal replay
 
 ## Sharing with new users (October 2026, an independent review of the October jobs)
 
-L75. **A marker the supervisor never sees helps nobody.** In one job a take was deleted because a sign-in page
-    appeared, and `rec.js` printed LOGIN NEEDED in the builder window only; STATUS.md never got the line, so the
-    owner was not told. `rec.js`, `park.js`, and `shot()` now append their own LOGIN NEEDED lines, and the builder
-    writes every other marker with `python3 lib/status.py`, one pre-approved command that prints and logs it.
+L75. **A marker the supervisor never sees helps nobody.**
+    `rec.js` printed LOGIN NEEDED in the builder window only, so the owner was not told. `rec.js`, `park.js`, and
+    `shot()` now append their own lines, and the builder writes every other marker with `lib/status.py`.
 L76. Folded into L120.
 L77. **Run the claim check before the storyboard is shown, not after.** One storyboard was approved less than two
     minutes after STORYBOARD READY, while the status line still said the claim check was "landing now"; another
@@ -378,7 +353,7 @@ L94. **Opus where reasoning matters; a cheaper model or a script for mechanical 
     reasoning, Sonnet or Haiku acceptable for mechanical work, and no expensive model calls for renders. Research,
     evaluation, storyboard, script, and claim work run on Opus. Renders and scans run as scripts; render checks,
     screenshot passes, and file sweeps may use Sonnet or Haiku. Name the model when you launch the subagent.
-L95. **Ask the viewing surface once, then check only that.** A render check spent effort at phone widths that the
+L95. **Assume a desktop presentation unless the owner says otherwise.** A render check spent effort at phone widths that the
     owner did not need. Assume a desktop presentation unless told otherwise, and skip phone-width checks.
 L96. **Look before asking the owner for a link or an identifier.** The session asked for the product's address,
     then found it in the open tabs a minute later, and later asked for a launch link again. Check open tabs, other
@@ -473,20 +448,20 @@ L112. **Audience and status are asked every time, never defaulted.** The intervi
 
 ## Look without touching (December 2026, the same Cloud Control pitch)
 
-L113. **A write block is not a neutral observer.** Opening an Actions list started an unopened action's analysis; a
-    hand-built block armed before load broke sign-in twice, and blocking a context update may have failed two
-    analyses. `capture/guard.js` arms only on a loaded, signed-in page; still, never open an item whose first open
-    starts server work (demo-explorer.md).
-L114. **Click by role and exact name.** Loose selectors hit a product tag on an action card and a prompt chip that
-    sent a question to a shared thread. Use `safeClick`, and list state-changing controls in job.json `deny_click`
-    (PIPELINE.md § Browser commands).
-L115. **Never print an address as it is.** A cross-launch address carried a sign-in token after `#cl_token=`, and
-    `tab.js` printed it on every call. Print addresses through `C.safeUrl`.
-L116. **Judge what the viewer sees from the whole picture.** A one-pixel theme check gave a wrong diagnosis, three
-    "scrolled" screenshots were identical, and page text held a collapsed panel's thread titles. Use
-    `capture/themecheck.js`, heed `shot()`'s identical-screenshot warning, and read `dtext({ visibleOnly: true })`.
-L117. **Let the machine write the time.** Hand-typed state-log times were wrong (20:05 logged as "~20:55"). Use
-    `python3 lib/logchange.py "what" "where" "why"`.
+L113. **A write block is not a neutral observer.**
+    Opening an Actions list started an analysis, and a block armed before load broke sign-in twice. `capture/guard.js`
+    arms only on a loaded, signed-in page; demo-explorer.md lists what never to open.
+L114. **Click by role and exact name.**
+    Loose selectors hit a product tag and a prompt chip that sent a question to a shared thread. `safeClick` and
+    job.json `deny_click` carry it (PIPELINE.md § Browser commands).
+L115. **Never print an address as it is.**
+    A cross-launch address carried a sign-in token after `#cl_token=`, and `tab.js` printed it on every call.
+    `C.safeUrl` in `capture/cdp.js` prints addresses without it.
+L116. **Judge what the viewer sees from the whole picture.**
+    Three "scrolled" screenshots were identical, and page text held a collapsed panel's thread titles. `shot()` warns
+    about identical screenshots, and `dtext({ visibleOnly: true })` keeps only visible text.
+L117. **Let the machine write the time.**
+    Hand-typed state-log times were wrong (20:05 logged as "~20:55"). `lib/logchange.py` writes the real clock time.
 L118. Folded into L90.
 L119. **Ask which products and tools the demo may show or name.** The scope moved three times after launch (security
     content, IQ, ServiceNow, third-party tools). Ask it in the interview (INTERVIEW.md question 6).
@@ -502,16 +477,12 @@ L120. **Only the owner's quoted words are instructions.** A supervisor note said
 L121. **Recheck what looks off; the environment changes.** Counts, health scores, and agent answers changed or
     contradicted a page within minutes, and explorers moved on. Recheck such readings live twice with times and close
     each in `research/ANOMALIES.md` before the storyboard builds on either side (demo-explorer.md).
-L122. **One hung tab froze every agent.** Playwright's connect attaches to every tab, so one dead tab stalled every
-    agent's browser calls, four times in one session. Next morning six of seven tabs failed the same check while
-    healthy: Chrome had frozen them in the background (hypothesis), and bringing each to the front woke it. `cdp.js`
-    checks each tab on its own, wakes a failing one first, and closes only one that stays dead (`capture/tabs.js`).
-L123. **The storyboard shrank to what was seen today.** A supervisor note said to re-check a screen not seen today
-    before the storyboard depended on it; the builder told the owner the storyboard would use only today's screens,
-    a limit nobody gave, and beats were about to be dropped. The storyboard's shot list now names the story candidate
-    each shot uses, and a "Not used" table gives every other candidate a checkable reason: the owner's quoted words,
-    a quoted rule, or a live check from the last 24 hours with the fix that was tried. `lib/storyboard_check.py`
-    checks it and `lib/status.py` will not post STORYBOARD READY until it passes. A re-check is a step, not a limit.
+L122. **One hung tab froze every agent.**
+    Playwright's connect attaches to every tab, so one dead or frozen tab stalled every agent, four times in one
+    session. `capture/cdp.js` checks each tab on its own, and `capture/tabs.js` wakes or closes a failing one.
+L123. **The storyboard shrank to what was seen today.**
+    A note to re-check one screen became a rule to use only today's screens, a limit nobody gave.
+    `lib/storyboard_check.py` checks the "Not used" table; `lib/status.py` posts STORYBOARD READY only once it passes.
 
 ## The edit and late changes (December 2026, the same pitch demo, after the rough cut)
 
@@ -519,9 +490,9 @@ L124. **Ask about each chapter, and about the opening, before anything is record
     edited, and rendered, then cut at the rough cut, and the opening was built last because an answer about motion
     between screens was taken to cover it. Example (cloud-control-pitch, 2026-12-08): "no motion graphics" meant the
     gaps, not the intro.
-L125. **Probe an AI step that varies before filming it, and never overwrite a good take.** The same question gave a
-    result, then none, then a result, and each miss cost a full take; a retake under the same name deleted the only
-    good one. Example (cloud-control-pitch, 2026-12-08): an AI search gave 2 results, then 0 twice.
+L125. **Probe an AI step that varies before filming it, and never overwrite a good take.**
+    Example (cloud-control-pitch, 2026-12-08): an AI search gave 2 results, then 0 twice, and a retake deleted the
+    only good take. `capture/probe.js` prints GO or NO-GO, and `rec.js` keeps an earlier take as `<take>.1`.
 L126. Folded into L58.
 L127. **A motion segment added late gets its own builder.** Example (cloud-control-pitch, 2026-12-08): a second
     session built the opening in its own files while the main builder cut; its handoff file of exact lines took about
