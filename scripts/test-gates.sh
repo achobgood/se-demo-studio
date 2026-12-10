@@ -66,5 +66,11 @@ gate quote-paraphrase quotes           1 "NOT VERBATIM N02 (review/claim_table.m
 gate quote-ok         quotes,quotes_ok 0 "NOT VERBATIM N02, accepted with job.json quote_ok"  python3 lib/quote_check.py
 gate quote-final      quotes           1 "Not posted: a quote in the claim table"     python3 lib/status.py "FINAL READY: out/gate_final.mp4"
 
+# L92: the asked length is a floor. A rough cut or final shorter than job.json asked_seconds is not posted.
+gate length-short    length,length_asked 1 "Not posted: out/rough.mp4 is 5:00"         bash -c 'python3 mkmp4.py 300 && python3 lib/status.py "ROUGH CUT READY: out/rough.mp4"'
+gate length-accepted length,length_asked 0 "accepted with --shorter-ok"                 bash -c 'python3 mkmp4.py 300 && python3 lib/status.py --shorter-ok "ROUGH CUT READY: out/rough.mp4"'
+gate length-enough   length,length_asked 0 "ROUGH CUT READY: out/rough.mp4 !! shorter"  bash -c 'python3 mkmp4.py 425 && python3 lib/status.py "ROUGH CUT READY: out/rough.mp4"'
+gate length-unasked  length              0 "no asked length in job.json"                bash -c 'python3 mkmp4.py 300 && python3 lib/status.py "ROUGH CUT READY: out/rough.mp4"'
+
 [ "$VERBOSE" = 1 ] && echo "$N cases"
 exit "$FAILED"
