@@ -154,12 +154,10 @@ with the sections a named MOTION.md step lists.
   working on everything else meanwhile. Sessions can expire mid-job:
   immediately before any take whose action cannot be repeated freely (an import, a create, a live call), re-park
   the tab (`capture/park.js`) and confirm it is signed in (L70).
-- Start a take or take a screenshot only after confirming the page is
-  signed in, and never pass through a sign-in, SSO, password, or one-time-code page during either. `rec.js` and
-  `shot()` refuse such pages, and `rec.js` deletes a take that reaches one. That guard is a pattern check, not a
-  guarantee: look for sign-in frames in every take's contact sheet (`lib/recsheet.py`). If any raw frame or screenshot still
-  shows one, delete the raw files (not just edit copies), log it in `logs/state_changes.md`, and print "LOGIN
-  NEEDED:". If a new tab or a page load lands on a sign-in page while the session is still valid, the app uses
+- `rec.js` and `shot()` refuse sign-in, password, and one-time-code pages, and `rec.js` deletes a take that reaches
+  one, but the guard only matches patterns: look for sign-in frames in every take's contact sheet
+  (`lib/recsheet.py`). If a raw frame or screenshot shows one, delete the raw files (not just edit copies), log it in
+  `logs/state_changes.md`, and print "LOGIN NEEDED:". If a new tab or a page load lands on a sign-in page while the session is still valid, the app uses
   single sign-on: from then on follow PIPELINE.md § Single sign-on and parking (L49).
 {{OPTIONAL, only when the product uses single sign-on (one sign-in that opens several apps):
 - Single sign-on: record in the long-lived signed-in tab, navigate by in-app clicks, and park the tab in each
