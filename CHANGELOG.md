@@ -58,8 +58,9 @@ that `scripts/setup.sh` prints.
   them. Question numbers are unchanged.
 - The builder reads the lessons file once at the start, before it launches any explorer (owner decision): background
   for its judgement, not a checklist. Before this, the builder prompt said to read a lesson only before departing
-  from its rule, and builders almost never opened the file.
-- Guidance words: 48,469 at 0.8.1, 47,166 now.
+  from its rule, and builders almost never opened the file. The studio's CLAUDE.md, SKILL.md, and the lessons
+  file's own header now say the same thing.
+- Guidance words: 48,469 at 0.8.1, 47,196 now.
 
 ## 0.8.1 (2026-12-09)
 
