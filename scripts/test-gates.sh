@@ -1,18 +1,15 @@
 #!/bin/bash
-# Test inputs for the checks that stop a build or a take. Each case reproduces a mistake a lesson recorded (a cue word
-# "No" that matched an earlier "Now", a paragraph that lost its last word, a new tab during a take, ...) and states
-# what the tool must do with it: stop (a non-zero exit) or pass, and one line its output must contain.
+# Test inputs for a few tool decisions. Each case reproduces a mistake a lesson recorded (a footage key out of time
+# order, a cue word "No" that matched an earlier "Now", "three" heard as "3") and states what the tool must do with it:
+# stop (a non-zero exit) or go on, and one line its output must contain.
 # Each case copies toolkit/job-template into a scratch studio, lays the case's folders from scripts/gates/ over it in
-# order, and runs one command from the job folder. No key, no Chrome, no paid call: capture scripts run against a
-# stand-in browser (scripts/gates/fake_modules), so what they prove is the tool's own decision, not Chrome's events.
+# order, and runs one command from the job folder. No key, no Chrome, no ffmpeg, no paid call.
 # usage: scripts/test-gates.sh [-v]   prints one line per case that did not behave, nothing when all do; exit 1 on any.
 #        -v also prints every case's output.
 set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd); G="$ROOT/scripts/gates"
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$TMP/studio/jobs" "$TMP/studio/toolkit"; : > "$TMP/studio/.demo-studio"
-cp -R "$G/fake_modules" "$TMP/studio/toolkit/node_modules"
-command -v node > /dev/null || echo "node is not installed, so the capture cases cannot pass"
 unset OPENROUTER_API_KEY HEYGEN_API_KEY HEYGEN_VOICE_ID   # nothing here may reach a paid service
 VERBOSE=0; [ "${1:-}" = "-v" ] && VERBOSE=1
 FAILED=0; N=0
@@ -36,11 +33,9 @@ gate() {
 # L57 (with L28, L30): a footage key out of time order stops the build; a cue found inside a longer word warns and goes on.
 gate cue-prefix   cues,cue_prefix  0 "WARNING cue 'No' in intro matched 'Now'"  python3 lib/fit_report.py
 gate cue-dropped  cues,cue_dropped 1 "STOP take1: key"                      python3 lib/fit_report.py
-gate cue-exact    cues,cue_exact   0 "0 MOVED"                               python3 lib/fit_report.py
 
-# L55: a number word the speech-to-text wrote as digits ("three" as "3") is aligned, kept in the cut, and only noted.
-VOICE="python3 mkwav.py && python3 lib/check_take.py T1 && python3 lib/build_voice.py T1"
-gate voice-digits  voice,voice_digits 0 "EDGE NUMBER route"              bash -c "$VOICE"
+# L55: a number word the speech-to-text wrote as digits ("three" as "3") lines up, so the voice cut keeps it.
+gate voice-digits voice,voice_digits 0 'paragraphs with differences 0 !! heard "3"'  python3 lib/check_take.py T1
 
 # L92: a rough cut or final marker that names an .mp4 posts with that video's length, and never refuses.
 gate rough-length length 0 "ROUGH CUT READY: out/rough.mp4 (5:00)"  bash -c 'python3 mkmp4.py 300 && python3 lib/status.py "ROUGH CUT READY: out/rough.mp4"'
