@@ -61,5 +61,10 @@ gate tab-allowed     browser 0 "allowDanger: page.click #purge"      env FAKE_PA
 gate tab-safe        browser 0 "FAKE CLICK #list !! UNSAFE"          env FAKE_PAGE="$TABPAGE" node capture/tab.js x1 'await page.click("#list")'
 gate tab-scrub       browser 0 "view#REMOVED !! abc123"               env FAKE_PAGE="$TABPAGE" node capture/tab.js x1 'return "opened https://te.example.com/view#cl_token=abc123"'
 
+# L6: a quote in the claim table that is not word for word in the sources stops the check and the FINAL READY marker.
+gate quote-paraphrase quotes           1 "NOT VERBATIM N02 (review/claim_table.md)"  python3 lib/quote_check.py
+gate quote-ok         quotes,quotes_ok 0 "NOT VERBATIM N02, accepted with job.json quote_ok"  python3 lib/quote_check.py
+gate quote-final      quotes           1 "Not posted: a quote in the claim table"     python3 lib/status.py "FINAL READY: out/gate_final.mp4"
+
 [ "$VERBOSE" = 1 ] && echo "$N cases"
 exit "$FAILED"
