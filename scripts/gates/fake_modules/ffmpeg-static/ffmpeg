@@ -1,0 +1,4 @@
+#!/bin/sh
+# Stand-in for ffmpeg in scripts/test-gates.sh: copies the -i input to the output (the last argument), so a test
+# input must already be in the format the caller asks for (48 kHz mono 16-bit WAV for lib/build_voice.py).
+in=; while [ $# -gt 1 ]; do [ "$1" = -i ] && in=$2; shift; done; cp "$in" "$1"

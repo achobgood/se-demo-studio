@@ -35,5 +35,12 @@ gate cue-prefix   cues,cue_prefix  1 "STOP cue 'No' in intro matched 'Now'"  pyt
 gate cue-dropped  cues,cue_dropped 1 "STOP take1: key"                      python3 lib/fit_report.py
 gate cue-exact    cues,cue_exact   0 "0 MOVED"                               python3 lib/fit_report.py
 
+# L55: a paragraph whose first or last word the voice cut lost stops the voice build. A number word the speech-to-text
+# wrote as digits ("three" as "3") is aligned, kept in the cut, and only noted.
+VOICE="python3 mkwav.py && python3 lib/check_take.py T1 && python3 lib/build_voice.py T1"
+gate voice-cut     voice,voice_cut    1 "EDGE MISMATCH intro"            bash -c "$VOICE"
+gate voice-edge-ok voice,voice_cut    0 "accepted with --edge-ok intro"  bash -c "$VOICE --edge-ok intro"
+gate voice-digits  voice,voice_digits 0 "EDGE NUMBER route"              bash -c "$VOICE"
+
 [ "$VERBOSE" = 1 ] && echo "$N cases"
 exit "$FAILED"
