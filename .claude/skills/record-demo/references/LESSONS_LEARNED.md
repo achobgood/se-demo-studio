@@ -26,8 +26,8 @@ the job's friction log (`logs/friction.md`); the maintainer sorts them with thes
    line at its own step.
 
 Numbers are never removed or reused: a retired lesson becomes a one-line stub that starts `L<n>.`.
-`scripts/check-repo.sh` fails a citation with no lesson here, a lesson that is not a stub and is cited nowhere
-outside this file, CHANGELOG.md, and `knowledge/`, and a lesson that is not a stub without its tag line.
+`scripts/check-repo.sh` fails a citation with no lesson here, and a lesson that is not a stub and is cited nowhere
+outside this file, CHANGELOG.md, and `knowledge/`.
 
 ## Story and truth
 
