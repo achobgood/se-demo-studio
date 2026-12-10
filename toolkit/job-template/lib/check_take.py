@@ -20,9 +20,14 @@ for take in sys.argv[1:]:
             for k in range(a2 - a1): amap[a1 + k] = wi[b1 + k]
             continue
         ref = ' '.join(stoks[a1:a2]); hyp = ' '.join(wt[b1:b2])
-        if ref.replace(' ', '') == hyp.replace(' ', ''):
+        same = ref.replace(' ', '') == hyp.replace(' ', '')   # the same words split differently
+        if same or (op == 'replace' and pidx[a1] == pidx[a2 - 1] and max(a2 - a1, b2 - b1) <= 3):
+            # the script says what was spoken, Whisper only when: a few words heard differently ("three" as "3", "ISE"
+            # as "ice") still sit where the script's words were, so align them and the voice cut keeps them (an
+            # unaligned last word was cut off, L55). A longer mismatch is reworded or skipped speech and stays unaligned.
+            # Either way the difference still prints below.
             for k in range(a2 - a1): amap[a1 + k] = wi[min(b1 + k, b2 - 1)] if b2 > b1 else None
-            continue
+            if same: continue
         if not ref and set(hyp.split()) <= HALL: continue
         p = pidx[min(a1, len(pidx) - 1)]
         issues.setdefault(p, []).append({'script': ref, 'heard': hyp})

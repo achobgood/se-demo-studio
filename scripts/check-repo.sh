@@ -234,6 +234,7 @@ PY
   fi
 fi
 report smoke "$TMP/smoke"
+scripts/test-gates.sh > "$TMP/gates" 2>&1; report gates "$TMP/gates"   # test inputs for the checks that stop a build
 
 [ "$FAILED" = 0 ] || echo "Some checks failed. Fix the lines marked FAIL, commit, and run scripts/check-repo.sh again."
 exit "$FAILED"

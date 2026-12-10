@@ -4,8 +4,10 @@
 #       exact=True matches the whole word, so 'No' never lands on 'Now'. A prefix match on a longer word prints a
 #       WARNING once per distinct call. A cue the speech-to-text split in two or three words ('DataHub' heard as
 #       'Data Hub') matches those words joined, exactly, and counts once.
+#   mono(keys, clip)  the keys in time order; a key not later than the one before it stops the build (exit 1, L57),
+#       because dropping it moves the footage: fix or delete that key in build/edit.py.
 #   USED  every W() call so far -> (first, last) index of its words in C['words'], for lib/fit_report.py's cue map
-import json, os, re
+import json, os, re, sys
 from common import JOB
 C = json.load(open(os.path.join(JOB, 'build', 'cues.json')))
 SEG = {s['name']: s for s in C['segments']}
@@ -41,12 +43,15 @@ def W(word, seg=None, n=1, end=False, exact=False):
             return C['words'][j]['e'] if end else x['t']
     raise KeyError('cue word not found: %r in segment %r (#%d)' % (word, seg, n))
 def mono(keys, clip=''):
-    # drop keys that would run backwards in timeline time (an out-of-order pair snaps the picture for a frame),
-    # and say so: a dropped key usually means W() matched an earlier, more generic word and the footage will drift
-    out = []
+    # a key that would run backwards in timeline time (an out-of-order pair snaps the picture for a frame) stops the
+    # build: dropping it, as this did before, let the footage drift, since it usually means W() matched an earlier,
+    # more generic word (L57)
+    out, bad = [], []
     for k in keys:
         if not out or k[0] > out[-1][0] + 1e-3: out.append(k)
-        else: print('WARNING %s: key (t=%.2f, rec=%.1f) dropped, earlier than the previous key; check the cue word' % (clip, k[0], k[1]))
+        else: bad.append('STOP %s: key (t=%.2f, rec=%.1f) is not later than the key before it (t=%.2f); check its cue word, '
+                         'then fix or delete the key in build/edit.py (L57)' % (clip, k[0], k[1], out[-1][0]))
+    if bad: sys.exit('\n'.join(bad))
     return out
 def interp(keys, t):
     if t <= keys[0][0]: return keys[0][1]

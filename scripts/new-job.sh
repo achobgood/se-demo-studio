@@ -55,6 +55,7 @@ print(f"Template base: VERSION {d['template_version']}, " + (f'commit {commit[:7
 PY
 : > "$DIR/logs/costs.jsonl"; : > "$DIR/ORCHESTRATOR_NOTES.md"
 printf '# State changes made in the demo environment\n\n| When | What | Where | Why |\n|---|---|---|---|\n' > "$DIR/logs/state_changes.md"
+printf '# Friction log\n' > "$DIR/logs/friction.md"   # the builder keeps it from the first hour (L97)
 if [ $TEST = 1 ]; then
   T=.claude/skills/record-demo/test-run; cp -R "$T/job/." "$DIR/"
   python3 - "$DIR/job.json" "$T/job-settings.json" <<'PY'

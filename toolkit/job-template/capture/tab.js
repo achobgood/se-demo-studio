@@ -6,7 +6,8 @@
 // 4) drive at once: a new tag is refused while that many have used tab.js in the last 10 minutes without --close.
 // dtext({ visibleOnly: true }) keeps only text the viewer can see. safeClick clicks one element by role and exact name.
 // With "guard" in job.json, writes are blocked for the run (capture/guard.js); GUARD=off skips it for one run.
-// Every address printed here has its tokens removed (C.safeUrl); print page.url() through C.safeUrl too.
+// Every address printed here has its tokens removed (C.safeUrl), and so does what the script returns (C.scrub, L115);
+// print page.url() through C.safeUrl too.
 const C = require('./cdp'); const { guardWrites } = require('./guard'); const T = require('./tabs');
 (async () => {
   const tag = process.argv[2];
@@ -22,7 +23,7 @@ const C = require('./cdp'); const { guardWrites } = require('./guard'); const T 
   const dtext = async (n, o) => C.dtext(page, n, o);
   const safeClick = (role, name, opts) => C.safeClick(page, role, name, opts);
   const fn = new Function('page', 'C', 'shot', 'text', 'sleep', 'dtext', 'safeClick', `return (async()=>{ ${process.argv[3]} })()`);
-  try { const r = await fn(page, C, shot, text, C.sleep, dtext, safeClick); if (r !== undefined) console.log(typeof r === 'string' ? r : JSON.stringify(r, null, 1)); }
+  try { const r = await fn(page, C, shot, text, C.sleep, dtext, safeClick); if (r !== undefined) console.log(C.scrub(typeof r === 'string' ? r : JSON.stringify(r, null, 1))); }
   catch (e) { console.log('ERR', C.scrub(e.message)); }
   try { await page.evaluate(t => { window.name = t; }, tag); } catch (e) {}
   console.log('URL', C.safeUrl(page.url())); process.exit(0);
