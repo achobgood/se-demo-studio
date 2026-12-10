@@ -288,22 +288,18 @@ chose, then steps 2 to 5.
    good answer when a real screen, a cut, or one spoken line carries the step. A step the owner listed for motion
    in the interview gets motion: you may recommend "no" for it in the storyboard with your reason, but never drop
    it silently. Each yes goes through MOTION.md § Order of work, step by step.
-5. **Storyboard checkpoint (required).** Write `STORYBOARD_READY.md` with: the story in three sentences, the
-   shot list with timings grouped by chapter, with one question per chapter ("keep, shorten, or cut?")
-   (L124), the full draft talk track, what the demo deliberately leaves out, every state change
-   you plan to make, what the screen shows while each live event happens off screen (L50), the Motion decisions
-   list from step 4, the concrete list of
-   identifiers that will be visible with a proposed blur for each (L58), and open questions. When there was a real runner-up story, add
-   one line on why this one won.
+5. **Storyboard checkpoint (required).** Write `STORYBOARD_READY.md` for the owner and keep it short: the story in
+   three sentences, the shot list with timings grouped by chapter, the full draft talk track, every state change you
+   plan to make, and only the questions you cannot settle yourself (L124). When there was a real runner-up story,
+   add one line on why this one won. What the demo leaves out, what the screen shows while each live event happens
+   off screen (L50), and the Motion decisions list from step 4 stay in `research/STORYBOARD.md`.
    Before you write it,
    run `python3 lib/lint_copy.py research/STORYBOARD.md` from the job folder and fix its hits in the talk track and
    on-screen text, and look at its LOOK lines (when it exits 0, add "lib/lint_copy.py ran clean" to the brief), then
    run the `claim-checker` agent (brief: the job folder and "storyboard pass") on the draft talk track and on-screen
-   text, fix what it finds, and put its summary in the file (L77); it writes `review/claim_table.md`, which the final
+   text, fix what it finds, and add one line with its result (L77); it writes `review/claim_table.md`, which the final
    pass starts from.
-   Add a contact sheet of the key screens from exploration, one per shot where you have one (`python3 lib/grid.py
-   review/storyboard_sheet.jpg 3 capture/explore/<files>`), blurring identifiers first (`lib/blur_copy.py`), and
-   check those frames for anything the Footage rules ban, so the owner sees the picture before any take (L78).
+   Look at the key screens from exploration for anything the Footage rules ban before any take (L78).
    If the job has motion
    segments or a style guide, add them as described in MOTION.md § Storyboard; for
    each segment its concept card and picture check, its signature moment's stills rendered with `--sketch` (with and
@@ -497,8 +493,8 @@ This file continues `PROMPT.md` and `PROMPT_STORYBOARD.md` in this folder, and e
 
 ## Redaction in the edit
 
-Before you measure the first REDACT box, ask once whether the blur list approved with the storyboard still stands
-("OWNER DECISION NEEDED:"), and write the answer, in the owner's words and dated, in the README's redaction log (L58).
+Before you measure the first REDACT box, show the owner the identifiers that will be visible, with your proposed
+blur for each, and ask once which to blur ("OWNER DECISION NEEDED:"); write the answer, in the owner's words and dated, in the README's redaction log (L58).
 Bake any blur into edit copies only with `lib/redact.py` (regions in `build/edit.py` REDACT), keep raw captures
 untouched (sign-in frames are the exception: delete them), and log each region in the README.
 

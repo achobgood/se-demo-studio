@@ -46,6 +46,12 @@ that `scripts/setup.sh` prints.
 - The asked length is a target, not a floor (owner decision, L92): the builder aims for about that length, a little
   over or under by its own judgement, and never far below. The interview no longer asks for a hard ceiling, and the
   builder prompt has no runtime-ceiling slot.
+- A short storyboard hand-off (owner decision; L124, L78, L58): `STORYBOARD_READY.md` holds the story in three
+  sentences, the shot list with timings, the full draft talk track, the planned state changes, and only the
+  questions the builder cannot settle itself. No question per chapter and no contact sheet. What the demo leaves
+  out, off-screen events, and the Motion decisions list stay in `research/STORYBOARD.md`. The blur list is shown
+  once, before the first redaction box is measured. The copy check and the claim check still run first. The parts
+  for motion segments are unchanged.
 - Guidance words: 48,469 at 0.8.1, 47,120 now.
 
 ## 0.8.1 (2026-12-09)

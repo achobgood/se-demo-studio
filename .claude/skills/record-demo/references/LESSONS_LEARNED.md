@@ -200,6 +200,7 @@ L58. **Keep redaction as data, and confirm its scope with a concrete list.**
     exact items that will be visible on screen and ask which to blur, rather than asking in the abstract. The approved
     list can go stale by the edit: confirm it again before measuring the first box. Example (cloud-control-pitch,
     2026-12-08): hours of scroll-tracked boxes, then "we don't need to blur".
+    2026-12-10: the list is shown once, before the first box is measured, and no longer at the storyboard.
 L60. **Shell small print.**
     `ffmpeg` in a `while read` loop ate its input, and the safety check blocked `rm` after a `cd`. `run_ff` passes
     `-nostdin`, `lib/clean.py` deletes inside the job, and the builder prompt's Tools section has the rest.
@@ -295,11 +296,12 @@ L76. Folded into L120.
 L77. **Run the claim check before the storyboard is shown, not after.**
     One storyboard was approved less than two minutes after STORYBOARD READY, while the status line still said the
     claim check was "landing now"; another job fixed eight unsupported claims between v1 and v2. The builder now runs
-    the claim checker on the draft and puts its summary in STORYBOARD_READY.md.
+    the claim checker on the draft and puts its result in STORYBOARD_READY.md.
 L78. **Show the picture at the storyboard.**
     The first time anyone saw a frame was the rough cut, where the owner found a tool header with a folder path, a
     token paragraph, a clipped line, and refresh clicks under narration. Each cost a render and a review round.
-    STORYBOARD_READY.md now carries a contact sheet of the key screens.
+    2026-12-10: the owner chose a short storyboard hand-off without the contact sheet; the builder still looks at
+    the key screens for banned content before any take.
 L79. **Relay in plain words.**
     Status lines that reached the owner said "added a setSinkId pin" and "WATCHER ARMED". Markers and relays now say
     what happened, what the person must do, and how long it takes, without tool names.
@@ -538,6 +540,8 @@ L124. **Ask about each chapter, and about the opening, before anything is record
     A chapter was recorded, edited, and rendered, then cut at the rough cut, and the opening was built last because an
     answer about motion between screens was taken to cover it. Example (cloud-control-pitch, 2026-12-08): "no motion
     graphics" meant the gaps, not the intro.
+    2026-12-10: the question per chapter is gone. The owner chose a short storyboard hand-off; the builder asks only
+    what it cannot settle itself. The interview still asks about the opening.
 L125. **Probe an AI step that varies before filming it, and never overwrite a good take.**
     Example (cloud-control-pitch, 2026-12-08): an AI search gave 2 results, then 0 twice, and a retake deleted the
     only good take. `capture/probe.js` prints GO or NO-GO, and `rec.js` keeps an earlier take as `<take>.1`.

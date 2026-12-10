@@ -81,8 +81,9 @@ for a yes.
    and the video is internal. Also ask what else lives in the same environment: content belonging to other
    customers or projects, and test objects, stays off screen entirely (filter lists before they are visible, open
    records by their own address, avoid list pages). Their own identifiers count too, for example their phone number when
-   it shows as a caller. Treat this answer as a starting scope: the storyboard lists the exact identifiers that will
-   be visible, and they confirm the blur list against that (scope often narrows once they see it).
+   it shows as a caller. Treat this answer as a starting scope: before the first blur is measured, the builder
+   shows the exact identifiers that will be visible, and they confirm the blur list against that (scope often narrows
+   once they see it).
 10. **Branding and distribution.** Internal draft, or intended for customers: always ask, there is no default (L112).
     Write their answer in INTERVIEW.md and in the prompt's Owner decisions and Branding line.
 11. **Voice.** Default "a warm, personable SE talking to one customer, not a narrator or a marketing voice". Ask whether they want their

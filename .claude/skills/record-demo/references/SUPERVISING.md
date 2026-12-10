@@ -98,21 +98,14 @@ meanwhile.
 ## The storyboard checkpoint
 
 This is the cheapest moment to fix a claim or a story. Check that `STORYBOARD_READY.md` holds the claim checker's
-summary and a contact sheet (`review/storyboard_sheet.jpg`); if either is missing, ask the builder for it before
-presenting (L77, L78). Tell the person plainly that they are the approver and that they answer here; an answer typed in
-the builder window still counts, and the builder copies it into the notes (L120). Present, in chat:
-- the story in three sentences and what it deliberately leaves out;
-- the chapter list with timings, asking one question per chapter ("keep, shorten, or cut?") (L124);
+result; if it is missing, ask the builder for it before presenting (L77). Tell the person plainly that they are the
+approver and that they answer here; an answer typed in the builder window still counts, and the builder copies it into
+the notes (L120). Present, in chat, and keep it short:
+- the story in three sentences;
+- the chapter list with timings;
 - the full draft talk track (quote it, do not summarize);
-- every claim that is not simply describing the screen, with its source;
 - the state changes the builder plans to make in the demo environment;
-- what the screen shows while each live event happens off screen (never polling or an idle wait, L50);
-- the Motion decisions list: each step the real screens cannot show clearly, with the builder's yes or no on an
-  illustrative segment and why; if it is missing, ask for it, and question a no that leaves a step unexplained;
-- the concrete list of identifiers that will be visible, with the proposed blur for each, so the person sets the
-  redaction scope against real items (L58);
-- the contact sheet (open it for them, for example with `open review/storyboard_sheet.jpg` in the job folder) and
-  the claim checker's summary;
+- the builder's open questions, and the runner-up story if it named one;
 - when the job has them, the style guide (`research/STYLE_GUIDE.md`) and each motion segment's concept card and
   picture check, its signature stills with and without words (open them), the blind reader's sentence, and the
   one-line outline of the remaining shots; if any is missing, ask the builder for it; the motionsheet comes later,
@@ -122,6 +115,8 @@ the builder window still counts, and the builder copies it into the notes (L120)
   forbade all subagents, STORYBOARD_READY.md says so and you run the reader;
 - your own concerns: anything that reads as an unsupported cause (L3), a number, a beta feature, or marketing
   voice.
+What the demo leaves out, the off-screen events, and the Motion decisions list are in `research/STORYBOARD.md` if the
+person asks.
 Ask for approval or changes. Then record `STORYBOARD APPROVED` with their words and any changes, and nudge the
 builder ("Storyboard approved: read research/OWNER_DECISIONS.md, then PROMPT_AFTER_STORYBOARD.md in full, now."); a job made before the split has no such file, and its builder already
 read everything in PROMPT.md.
