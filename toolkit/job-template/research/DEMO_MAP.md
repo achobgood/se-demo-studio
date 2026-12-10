@@ -35,7 +35,7 @@ Which surfaces open a new tab, which direct links work, and the menu path to use
 
 ## Events the screen cannot show
 
-Where the product records them, and what stands in for them on screen (L41, L61). When that record masks an input,
+Where the product records them, and what stands in for them on screen (L41, L50). When that record masks an input,
 point at the result it produced, not the input (L41).
 
 ## For the platform map
