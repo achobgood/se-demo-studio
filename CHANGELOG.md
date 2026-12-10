@@ -30,9 +30,12 @@ that `scripts/setup.sh` prints.
 - `capture/tab.js` removes tokens from what an explorer script returns (L115). `lib/status.py` adds the video's
   length to the end of a `ROUGH CUT READY:` or `FINAL READY:` line that names an `.mp4`. It never refuses the line.
 - New `scripts/test-gates.sh` with four small cases for the tool changes above; `scripts/check-repo.sh` runs it.
-  Template files changed (kind `template`): capture/tab.js, lib/call_lines.py, check_take.py, frozen_time.py,
-  status.py, timeline.py.
-- Guidance words: 48,469 at 0.8.1, 47,350 now.
+  Template files changed (kind `template`): capture/tab.js, lib/call_lines.py, census_check.py, check_take.py,
+  frozen_time.py, status.py, timeline.py.
+- `lib/census_check.py` no longer fails on an email address in research notes: that held the storyboard for a
+  reason unrelated to the census. `lib/email_check.py` still lists addresses for the session that tidies the notes,
+  and `scripts/check-repo.sh` still refuses a push with an address in it.
+- Guidance words: 48,469 at 0.8.1, 47,351 now.
 
 ## 0.8.1 (2026-12-09)
 

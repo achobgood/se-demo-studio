@@ -63,7 +63,7 @@ Write `research/explore_<your-tag>.md` in this order:
    **likely** / **hypothesis** (inferred).
 3. **AI agents.** Your probe table: which answered, which errored, with times and the exact error wording.
 4. **Redaction list.** Every place the signed-in demo account, other users' names, email addresses, or IDs
-   appear on screen: where each appears, never the value (`lib/email_check.py` fails the census on an address).
+   appear on screen: where each appears, never the value (`lib/email_check.py` lists any address left in the notes).
 5. **Anomalies.** One row per reading that looks off: what, both readings with their times, and whether it changed,
    is both true (and why), or is a real conflict. Never write to the shared `research/ANOMALIES.md`.
 6. **Surprises and risks.** Anything unexpected, any control that changed state, anything that hung.

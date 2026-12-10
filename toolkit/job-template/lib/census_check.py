@@ -2,8 +2,8 @@
 # research/CENSUS.md lists every surface (each product-menu group and entry, top-bar item, app, and AI feature) as a
 # Markdown table whose third column is the status. A row is closed only when its status starts with "covered" or
 # with "skipped: owner" (a reason the owner gave, quoted). "down: ..." (the surface failed during an outage) stays
-# open: retry it when the service answers, or ask the owner. Anything else, or no rows at all, keeps the gate shut, and
-# so does an email address in research notes (lib/email_check.py). When it passes, it names the owner checkpoint.
+# open: retry it when the service answers, or ask the owner. Anything else, or no rows at all, keeps the gate shut.
+# When it passes, it names the owner checkpoint.
 # usage: python3 lib/census_check.py   (run from the job folder; exit 0 = complete, 1 = open, 2 = no census)
 import sys
 from pathlib import Path
@@ -31,14 +31,6 @@ if open_rows:
         print(f'{len(down)} of them are down during an outage. Retry each once the service answers (one look, then mark it'
               ' covered), or ask the owner whether to skip it (OWNER DECISION NEEDED:); their answer, quoted, closes the'
               ' row as "skipped: owner said ...". Work on other rows meanwhile.')
-    sys.exit(1)
-sys.path.insert(0, str(Path(__file__).parent))
-from email_check import find  # explorer reports name where an address appears, never the address (lib/email_check.py)
-emails = find()
-if emails:
-    print(f'CENSUS OPEN: {len(emails)} email addresses in research notes; replace each with where it appears:')
-    for f, n in emails:
-        print(f'  {f}:{n}')
     sys.exit(1)
 print(f'CENSUS COMPLETE: {len(rows)} surfaces')
 print('Next: print OWNER DECISION NEEDED: with the census and the top story candidates (research/STORY_CANDIDATES.md),'
