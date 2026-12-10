@@ -32,47 +32,16 @@ idea. A missing key or the wrong effort found after an hour of planning costs a 
    running, read that job's `SUPERVISOR.md`, `ORCHESTRATOR_NOTES.md`, and newest files, tell them where it
    stands, and resume supervising (references/SUPERVISING.md). Skip the interview. Before that job's builder takes
    any newer template file, run `scripts/upgrade-job.sh <slug> --check` and tell the person what it would change.
-   **Redoing a finished job?** If the person asks to redo or remake a finished video (for example to use features
-   the studio gained since it was made), make a new job from the current template (Step 2, a new slug such as
-   `<old-slug>-v2`) and treat the old job as input, not as the place to work. Read its `INTERVIEW.md`,
-   `research/`, `STORYBOARD_READY.md`, and `ORCHESTRATOR_NOTES.md`, run a short interview on what should change.
-   Before you offer to reuse anything, check what still exists: raw takes
-   (`capture/rec/`), edit clips (`assets/clips/`), call audio (`audio/calls/`, if it played a call), and each record
-   the old video points to, opened live (a history or debug row can expire, some after about 30 days). Offer only
-   what survives, and write `research/WHAT_CHANGED.md` in the new job once the interview is read back
-   (references/INTERVIEW.md, Redo of a finished job, which gives the order). Plan it with what the studio can do
-   now, including illustrative motion for steps the product cannot show (Step 1 asks which). Copy narration or footage across only when the person
-   wants them kept; to keep working in the old folder instead, run `scripts/upgrade-job.sh <slug> --check` first.
+   **Redoing a finished job?** Make a new job (Step 2, a slug such as `<old-slug>-v2`) with the old one as input; the order is in
+   INTERVIEW.md § Redo of a finished job.
 3. **Setup.** Run `scripts/setup.sh`. If it does not end with "SETUP OK", walk them through
    references/SETUP.md one failing line at a time, including OpenRouter. Never ask for the key in chat and never
    read `.env`.
 
 ## Test run
 
-Use this when the person says "do a test run", or when `jobs/` does not exist yet (their first time) and they
-agree to one before the interview. It records a short narrated video of a public cisco.com page with the files in
-`test-run/` (next to this skill), proving the install, OpenRouter key, capture, voice, render, captions, and player.
-No interview, research, claim check, music, or storyboard stop. Run Step 0 first (items 0, 1, and 3).
-
-Tell them first: it takes about 5 to 10 minutes and about 2 cents of OpenRouter credit (the job's cap is $1); a separate
-Chrome window opens on a public Cisco page, with nothing to sign in to; leave it alone while it records (about a minute).
-
-1. From the studio root: `scripts/new-job.sh test-run --test-run` (if `jobs/test-run` exists, use `test-run-2`, and
-   so on; `<slug>` below). It copies the ready-made test files and settings into the job.
-2. `scripts/chrome.sh <slug>`. In `jobs/<slug>/`: `node capture/rec.js take1 capture/takes/test_run.js`, then
-   `python3 lib/recsheet.py take1 4 12 26 44` and look at `review/sheet_take1.jpg`: the Cisco page, no cookie banner.
-3. Voice: `python3 lib/take.py T1 google/gemini-3.8-flash-tts Iapetus`, `python3 lib/stt.py audio/takes/T1.wav`,
-   `python3 lib/check_take.py T1`, `python3 lib/build_voice.py T1` (it must end with `edge check: ok`).
-4. Picture and sound: `python3 lib/build_clips.py`, `python3 lib/cursor_tracks.py`, `python3 lib/sfx.py`,
-   `python3 lib/sfx_events.py`, `python3 lib/mix.py out/mix.wav`.
-5. Render: `build/render_par.sh out/<slug>_v1.mp4 8 out/mix.wav`, `python3 lib/deliver.py <slug>_v1.mp4`,
-   `python3 lib/spend.py`. Then from the studio root `scripts/chrome.sh <slug> --stop`.
-
-If a step fails, stop and tell them which part of the setup it points to (key, Chrome, voice, render), using
-references/SETUP.md. Tell them after: the video is `jobs/<slug>/out/<slug>_v1.mp4` and the player with captions
-is `jobs/<slug>/player.html` (offer `open jobs/<slug>/player.html`); what it cost; and that a real demo starts with
-the interview, needs a demo environment they sign in to, and takes 3 to 5 hours (8 in a job whose scope grew after
-its final). Offer to start it.
+When the person says "do a test run", or when `jobs/` does not exist yet (their first time) and they agree to one
+before the interview, follow references/TEST_RUN.md: a short narrated video of a public page that proves the setup.
 
 ## Step 1: interview
 

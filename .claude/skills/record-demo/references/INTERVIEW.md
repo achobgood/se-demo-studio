@@ -130,9 +130,13 @@ Ask this round right after round 2 when the environment is their own or the stor
 
 ## Redo of a finished job (ask only for a redo)
 
-Order: ask what should change and where the old video's environment is; create the new job early, as for the
-person's own environment, so every live look happens in its Chrome; check what survives; only then ask the reuse
-questions; write `WHAT_CHANGED.md` after the read-back.
+The old job is input, not the place to work. Read its `INTERVIEW.md`, `research/`, `STORYBOARD_READY.md`, and
+`ORCHESTRATOR_NOTES.md`, then ask what should change. Order: ask what should change and where the old video's
+environment is; create the new job early, as for the person's own environment, so every live look happens in its
+Chrome; check what survives; only then ask the reuse questions; write `WHAT_CHANGED.md` after the read-back. Plan it
+with what the studio can do now, including illustrative motion for steps the product cannot show (question 6 asks
+which). Copy narration or footage across only when the person wants them kept; to keep working
+in the old folder instead, run `scripts/upgrade-job.sh <slug> --check` first.
 
 Before any question that offers reuse ("keep the old takes?", "reuse the call?"), check what survives and say it in
 the question: raw takes in `capture/rec/`, edit clips in `assets/clips/`, call audio in `audio/calls/` (if the old

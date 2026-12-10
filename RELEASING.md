@@ -42,7 +42,7 @@ Teammates only run `git pull` on `main`, so `main` must only ever hold tested, r
    knowledge/<product>`, and add them. Never edit `knowledge/` in the jobs copy: its next `git pull` would abort.
 2. Run the repo checks: `scripts/check-repo.sh`. Fix anything it reports.
 3. Push `dev` (`git push origin dev`). If the release changes something the test run uses (setup, the test-run
-   files, SKILL.md's Step 0 or Test run, or the job template's capture, voice, mix, render, caption, or player
+   files, SKILL.md's Step 0, references/TEST_RUN.md, or the job template's capture, voice, mix, render, caption, or player
    code), test it in the jobs copy, which has your key and the installed tools: `git fetch && git checkout dev`,
    start `claude` there and say "do a test run", confirm it finishes and the video plays, then `git checkout main`.
    Do this between jobs, not while a builder is running. The test run never reads the builder prompt, MOTION.md, or `knowledge/`, and never calls
