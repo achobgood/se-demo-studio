@@ -254,7 +254,7 @@ The engines (stages and the simple engine), their helpers and kinds, camera keys
 mechanics, motion curves, springs, swaps, transitions, camera scaling, sound, and render commands are in
 `STAGE_ENGINE.md` (same folder). Read it when you sketch the signature moment (Think 2) and again before you build
 (Order of work, step 6). The firm rules and the Critique here apply to everything built with it. A segment added
-after the edit has started gets its own builder session: SUPERVISING.md § A second builder.
+after the edit has started gets its own builder session: SECOND_BUILDER.md.
 
 ## Style guide
 

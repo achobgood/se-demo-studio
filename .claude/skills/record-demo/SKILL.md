@@ -139,6 +139,7 @@ decision back; check the rough cut; give the final report.
 - references/INTERVIEW.md: the questions and how to ask them.
 - references/REDO.md: redoing a finished video as a new job.
 - references/TEST_RUN.md: the short first video that proves the setup.
+- references/SECOND_BUILDER.md: a second builder for a motion segment asked for after the edit started.
 - references/SETUP.md: requirements, OpenRouter, model and effort, disk.
 - references/BUILDER_PROMPT_TEMPLATE.md: the builder's prompt.
 - references/SUPERVISING.md: launching, watching, the storyboard checkpoint, the final report.

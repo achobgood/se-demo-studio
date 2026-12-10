@@ -651,7 +651,7 @@ L127. **A motion segment added late gets its own builder.**
     [role: orchestrator | step: motion | rule: SUPERVISING.md | tool: none]
     Example (cloud-control-pitch, 2026-12-08): a second session built the opening in its own files while the main
     builder cut; its handoff file of exact lines took about 20 minutes to paste in and needed no fixes
-    (SUPERVISING.md § A second builder).
+    (SECOND_BUILDER.md).
 L128. Folded into L43.
 
 ## Narration that sounds like a sales SE (December 2026, the same pitch demo, three rewrites)
