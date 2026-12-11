@@ -92,11 +92,10 @@ with the sections a named MOTION.md step lists.
    sections (always), and only the other sections and area files INDEX.md names for what the story needs. Use them
    as a map of click paths, what is real, staged, or empty, state-changing controls, traps, and earlier agent probes, and re-check each fact live before the storyboard depends on it (L90).
    Build the explorers' shared brief from them (the fields demo-explorer.md names) and give each explorer one
-   product (L102). In a shared tenant, first set `guard` and `deny_click` in job.json (PIPELINE.md § Browser
-   commands), so a look cannot start an analysis or send a question (L113, L114). When you explore yourself, follow
-   `.claude/agents/demo-explorer.md` (loading zeros, first opens, readings that look off, hidden page text). Probe
-   every AI agent the story might use and log it in `research/AGENT_PROBE.md` (L9). After each explorer wave, run
-   the `research-consolidator` agent (brief: the job folder and the new reports): it folds them into
+   product (L102). When you explore yourself, follow `.claude/agents/demo-explorer.md` (loading zeros, readings that
+   look off, hidden page text).
+   Probe every AI agent the story might use and log it in `research/AGENT_PROBE.md` (L9). After each explorer wave,
+   run the `research-consolidator` agent (brief: the job folder and the new reports): it folds them into
    DEMO_MAP.md, AGENT_PROBE.md, ANOMALIES.md, and STORY_CANDIDATES.md, and rewrites `research/INDEX.md`. Close each
    ANOMALIES.md row as changed, both true, or a real conflict; never put two numbers or an answer and a page side by
    side in the demo while their row is open (L121). Distinctions such as "connected is not

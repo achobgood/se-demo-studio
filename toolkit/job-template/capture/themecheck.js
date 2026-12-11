@@ -6,7 +6,7 @@
 //   node capture/themecheck.js --file <image> [...]   reports images already taken (no browser).
 // Prints "<page>: dark|light (median brightness 0.00 to 1.00)" and "WRONG THEME" when it differs from job.json theme.
 // Set the app's own account Theme before takes when a page comes up in the wrong one (L14). Screenshots go to
-// capture/explore/<tag>_theme_<n>.png. With "guard" in job.json, writes are blocked as in tab.js.
+// capture/explore/<tag>_theme_<n>.png.
 const C = require('./cdp'); const { spawnSync } = require('child_process'); const path = require('path');
 const ROLES = ['link', 'button', 'tab', 'menuitem', 'treeitem'];
 function themeOf(file) {
@@ -27,7 +27,6 @@ if (require.main === module) (async () => {
     for (const f of args.slice(1)) report(path.basename(f), f); process.exit(0); }
   const tag = args[0]; if (!tag) { console.log("usage: node capture/themecheck.js <tag> ['<control name>' ...] | --file <image> [...]"); process.exit(1); }
   const { ctx } = await C.connect({ tag }); const page = await C.tagged(ctx, tag); await C.setup(page);
-  if (C.CFG.guard && process.env.GUARD !== 'off') { try { await require('./guard').guardWrites(page); } catch (e) { console.log('ERR', e.message); process.exit(2); } }
   const look = async (label, n) => { const f = await C.shot(page, `${tag}_theme_${n}`); if (!f) process.exit(2); report(label, f); };
   try {
     await look('current page ' + C.safeUrl(page.url()).split('?')[0], 0);

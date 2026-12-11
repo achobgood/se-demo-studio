@@ -77,7 +77,23 @@ that `scripts/setup.sh` prints.
   used in every past run (Bash, Read, Write, Edit; the explorer also Monitor and TaskStop; the researcher also
   WebSearch and WebFetch). Each used to start at about 52,000 to 54,000 tokens and now starts at 10,600 to 15,400.
   They still read CLAUDE.md, which carries the rules on secrets, sign-in pages, and demo environments.
-- Guidance words: 48,469 at 0.8.1, 47,830 now (23 files; the new copy-reader agent file is one of them).
+- Reuse the open tab first (owner decision 2026-12-11): a tag with no tab of its own adopts the first untagged tab on
+  job.json `app_match` that is not a sign-in page, in place with no page load, as `ADOPT=` does. It opens a new tab
+  only when every such tab carries another tag, so parallel explorers still each get one. The tag is set only if the
+  tab is still untagged at that moment, so two tags starting together never share it. `--close` untags an adopted
+  tab (the owner's signed-in tab, or one `ADOPT=` named) instead of closing it, with or without `sso`. The same tab
+  picking serves `rec.js`, `park.js`, `probe.js`, and `themecheck.js`. Template files changed (kind `template`):
+  capture/cdp.js, tabs.js, tab.js (header).
+- No write guard, no blocked clicks, no never-open list (owner decision 2026-12-11, L113, L114): "There's nothing to
+  guard against." `capture/guard.js` is gone, and `tab.js`, `rec.js`, and `themecheck.js` no longer block the
+  product's non-GET requests (the block stopped Cloud Control's cross-launch to Splunk, whose sign-in hand-off sends
+  POSTs). The job.json `guard` and `deny_click` keys and `GUARD=off` are gone; `click`, `clickLoc`, and `safeClick`
+  no longer refuse a name on a list, and `allowDanger` and `C.dangerAt` are gone. `safeClick` still clicks one
+  element by role and exact name and refuses none or several. The explorer's never-open rules, the builder prompt's
+  "set `guard` and `deny_click`" step, and the Cloud Control deny list are gone. A job's old keys are ignored, and an
+  upgraded job keeps its unused `capture/guard.js`. Template files changed (kind `template`): capture/cdp.js, rec.js,
+  tab.js, themecheck.js; capture/guard.js removed.
+- Guidance words: 48,469 at 0.8.1, 47,714 now (23 files; the new copy-reader agent file is one of them).
 
 ## 0.8.1 (2026-12-09)
 

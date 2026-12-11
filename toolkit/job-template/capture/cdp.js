@@ -1,8 +1,7 @@
 // Attach to this job's dedicated, signed-in Chrome over the DevTools protocol (never launch a second browser
 // on the same profile). Settings come from job.json: chrome_port, app_url (landing page), app_match (a URL
 // fragment that identifies the product tab), theme ("light" | "dark" | null), sso (true: never open a new tab;
-// adopt the signed-in one with ADOPT=<part of its address>), guard (write blocking, capture/guard.js), deny_click
-// (regexes for control names a click refuses unless the call passes { allowDanger: true }), own_tab (see connect).
+// adopt the signed-in one with ADOPT=<part of its address>), own_tab (see connect).
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
@@ -112,11 +111,15 @@ const DTEXT = a => { const n = typeof a === 'number' ? a : (a && a.n) || 20000, 
 const dtext = (page, n = 20000, opts = {}) => page.evaluate(DTEXT, typeof n === 'object' ? { n: 20000, ...n } : { n, ...opts });
 // Find (or create) the tab tagged with window.name === tag, so parallel agents never share a tab.
 // With no such tab: ADOPT=<address fragment> (or opts.adoptUrl) tags the open untagged tab whose address contains
-// it, in place with no page load. With sso: true in job.json a new tab is refused (it would land on the sign-in page).
+// it, in place with no page load. Without ADOPT, the first untagged tab on job.json app_match that is not a sign-in
+// page is adopted the same way (the owner's signed-in tab, or one another tag let go); a new tab opens only when every
+// such tab carries another tag. With sso: true in job.json a new tab is refused (it would land on the sign-in page).
+const adoptedPages = new WeakSet();
 async function tagged(ctx, tag, opts = {}) {
   const page = await findOrMakeTagged(ctx, tag, opts);
-  // Record which tab this tag owns, so capture/tabs.js can name the owner if the tab later stops answering (L122).
-  try { const s = await ctx.newCDPSession(page); const { targetInfo } = await s.send('Target.getTargetInfo'); require('./tabs').remember(targetInfo.targetId, tag); await s.detach(); } catch (e) {}
+  // Record which tab this tag owns, so capture/tabs.js can name the owner if the tab later stops answering (L122),
+  // and whether it was adopted, so --close leaves it open.
+  try { const s = await ctx.newCDPSession(page); const { targetInfo } = await s.send('Target.getTargetInfo'); require('./tabs').remember(targetInfo.targetId, tag, adoptedPages.has(page)); await s.detach(); } catch (e) {}
   return page;
 }
 async function findOrMakeTagged(ctx, tag, opts) {
@@ -127,8 +130,14 @@ async function findOrMakeTagged(ctx, tag, opts) {
   if (frag) {
     const t = tabs.find(t => t.n === '' && t.p.url().includes(frag));
     if (!t) throw new Error(`no untagged tab whose address contains "${frag}" to adopt as "${tag}". Open tabs:\n${open()}`);
-    await t.p.evaluate(x => { window.name = x; }, tag);
+    await t.p.evaluate(x => { window.name = x; }, tag); adoptedPages.add(t.p);
     console.log(`adopted ${safeUrl(t.p.url()).slice(0, 100)} as "${tag}"`); return t.p;
+  }
+  // The tag is set only if the tab is still untagged at that moment, so two tags starting together never share it.
+  for (const t of tabs.filter(t => t.n === '' && CFG.app_match && t.p.url().includes(CFG.app_match))) {
+    if (await signInReason(t.p)) continue;
+    if (!(await t.p.evaluate(x => { if (window.name !== '') return false; window.name = x; return true; }, tag).catch(() => false))) continue;
+    adoptedPages.add(t.p); console.log(`adopted ${safeUrl(t.p.url()).slice(0, 100)} as "${tag}"`); return t.p;
   }
   if (CFG.sso) throw new Error(`no tab tagged "${tag}" and job.json has sso: true, so no new tab is opened: a new tab would land on the sign-in page. Adopt the signed-in tab instead: ADOPT=<part of the signed-in tab's address> node capture/tab.js ${tag} '...'\nOpen tabs:\n${open()}`);
   const page = await ctx.newPage();
@@ -138,27 +147,7 @@ async function findOrMakeTagged(ctx, tag, opts) {
 }
 // Clicks that cannot hit the wrong control (L114). exactlyOne finds the element by role and exact accessible name, prints
 // it with its ancestors, and refuses when none or more than one matches (a loose selector once matched a product tag
-// and a chip that sent a question). safeClick clicks it, refusing a name on job.json deny_click unless opts.allowDanger.
-// dangerAt(page, x, y) is the deny check for a click by position: the names of the element under the point, up to its
-// nearest clickable ancestor. Write deny_click entries as anchored regexes, e.g. "^Try again$".
-const denyList = () => (CFG.deny_click || []).map(s => new RegExp(s, 'i'));
-const NAMES_AT = ([x, y]) => {
-  let e = document.elementFromPoint(x, y);
-  while (e && e.shadowRoot) { const i = e.shadowRoot.elementFromPoint(x, y); if (!i || i === e) break; e = i; }
-  const CLICKABLE = 'a,button,input,select,textarea,summary,[role=button],[role=link],[role=menuitem],[role=tab],[role=option],[role=checkbox],[role=radio],[role=switch],[onclick]';
-  const levels = [];
-  for (let n = e, d = 0; n && d < 8; d++, n = n.parentElement || (n.getRootNode().host || null)) {
-    levels.push([n.getAttribute('aria-label'), n.getAttribute('title'), n.value, n.innerText].filter(v => typeof v === 'string' && v.trim()).map(v => v.trim().slice(0, 200)));
-    if (n.matches(CLICKABLE)) return levels.flat();
-  }
-  return levels.length ? levels[0] : [];
-};
-async function dangerAt(page, x, y) {
-  const pats = denyList(); if (!pats.length) return '';
-  const names = await page.evaluate(NAMES_AT, [x, y]).catch(() => []);
-  for (const nm of names) for (const p of pats) if (p.test(nm)) return `"${nm.split('\n')[0].slice(0, 60)}" is on the deny list (job.json deny_click ${p})`;
-  return '';
-}
+// and a chip that sent a question). safeClick clicks it.
 const DESCRIBE = e => { const out = [];
   for (let n = e, d = 0; n && d < 4; d++, n = n.parentElement || (n.getRootNode().host || null))
     out.push(n.tagName.toLowerCase() + (n.getAttribute('role') ? `[role=${n.getAttribute('role')}]` : '') + ` "${(n.getAttribute('aria-label') || n.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 50)}"`);
@@ -170,10 +159,8 @@ async function exactlyOne(page, role, name) {
     throw new Error(`safeClick refused: ${n} elements with role ${role} and exact name "${name}"${seen.length ? ':\n' + seen.join('\n') : ''}`); }
   console.log(`safeClick ${role} "${name}": ${await desc(0)}`); return loc;
 }
-async function safeClick(page, role, name, opts = {}) {
+async function safeClick(page, role, name) {
   const loc = await exactlyOne(page, role, name);
-  const bad = opts.allowDanger ? null : denyList().find(p => p.test(name));
-  if (bad) throw new Error(`safeClick refused: "${name}" is on the deny list (job.json deny_click ${bad}); pass { allowDanger: true } only for a change the brief allows`);
   await loc.click(); return loc;
 }
-module.exports = { connect, setup, shot, status, tagged, signInReason, SIGNIN_URL, DTEXT, dtext, safeUrl, scrub, dangerAt, exactlyOne, safeClick, ffmpeg, HIDE_CSS, CFG, JOB, PORT, sleep };
+module.exports = { connect, setup, shot, status, tagged, signInReason, SIGNIN_URL, DTEXT, dtext, safeUrl, scrub, exactlyOne, safeClick, ffmpeg, HIDE_CSS, CFG, JOB, PORT, sleep };

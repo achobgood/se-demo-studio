@@ -10,8 +10,6 @@ tools: Bash, Read, Write, Edit, Monitor, TaskStop
   or tokens. An address can carry a sign-in token: print one only through `C.safeUrl(page.url())` (L115).
 - Do only what the brief allows. Never do tenant administration or edit other users' content.
 - Click with `safeClick(role, 'Exact name')`, never a substring or `.nth()` selector (L114).
-- In a shared tenant, never open an item whose first open starts server work (an unopened action's analysis, a first
-  run), or a page that selects its first item when it opens (an Actions list), even with writes blocked (L113).
 - Log every state change you make with `python3 lib/logchange.py "what" "where" "why"`, which writes the real clock
   time into `logs/state_changes.md`; never type a time by hand (L117).
 
@@ -35,10 +33,6 @@ and the `areas/` file for your product and for any large page you will drive (Ho
   include hidden dialogs and collapsed panels: `dtext({ visibleOnly: true })` keeps only visible text, and a screenshot
   still decides what the viewer sees. A WARNING that a screenshot is identical to the previous one means the page did
   not change; it is no evidence of a scroll or a click (L116). Open large screenshots through `lib/preview.py`.
-- Before clicking, name any control whose click changes state (starts an analysis, creates a thread, runs or
-  installs something). When job.json has `guard`, the product's writes are blocked and printed as `BLOCKED`; use
-  `GUARD=off` only for a change the brief allows (L113). A block is not a neutral observer: read an item's title from
-  the list text, and pick one with the product's assistant or search.
 - Time the slow steps (AI answers, page loads). An initial zero, empty table, or placeholder can mean loading;
   wait and look again before you call something empty.
 - Demo environments change under you (fault schedules, auto-resolving items, expiring hand-offs). When something

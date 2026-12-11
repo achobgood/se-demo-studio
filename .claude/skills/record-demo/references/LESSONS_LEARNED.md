@@ -75,8 +75,8 @@ L17. **Links inside embedded product pages open new tabs.**
 L18. **Record long continuous takes per segment, not many short clips, so the edit reads as one screen share.**
     Cut only where a real SE would switch views.
 L19. **Opening things has side effects.**
-    Opening an action auto-ran an AI analysis, and searching auto-opened the first result. `capture/guard.js` and
-    job.json `deny_click` block it while looking; the builder records beats in story order and logs each change.
+    Opening an action auto-ran an AI analysis, and searching auto-opened the first result. The builder records beats
+    in story order and logs each change.
 L20. Done by `shot()` in `capture/cdp.js`, which falls back to a raw DevTools capture when fonts hang.
 L21. **A take's first seconds may still be loading.**
     At one cut the next take started while a "Loading canvas" spinner was still up. Check the raw frames and start
@@ -499,11 +499,15 @@ L112. **Audience and status are asked every time, never defaulted.**
 ## Look without touching (December 2026, the same Cloud Control pitch)
 
 L113. **A write block is not a neutral observer.**
-    Opening an Actions list started an analysis, and a block armed before load broke sign-in twice. `capture/guard.js`
-    arms only on a loaded, signed-in page; demo-explorer.md lists what never to open.
+    Opening an Actions list started an analysis, and a block armed before load broke sign-in twice. The studio's write
+    block and the explorer's list of what never to open were removed on 2026-12-11 (owner decision): the block stopped
+    Cloud Control's cross-launch to Splunk (its sign-in hand-off sends POSTs), a block by request type cannot tell
+    opening a product from a change, and it was on in practice because the builder prompt and PIPELINE.md told every
+    builder to set it. The owner: "There's nothing to guard against." Nothing in these demos needs guarding.
 L114. **Click by role and exact name.**
-    Loose selectors hit a product tag and a prompt chip that sent a question to a shared thread. `safeClick` and
-    job.json `deny_click` carry it (PIPELINE.md § Browser commands).
+    Loose selectors hit a product tag and a prompt chip that sent a question to a shared thread. `safeClick` carries
+    it (PIPELINE.md § Browser commands). The job.json list of blocked clicks was removed on 2026-12-11 (owner
+    decision): "Do not block clicks either, nothing is risky in these demos."
 L115. **Never print an address as it is.**
     A cross-launch address carried a sign-in token after `#cl_token=`, and `tab.js` printed it on every call.
     `C.safeUrl` in `capture/cdp.js` prints addresses without it.

@@ -19,10 +19,14 @@ const REG = path.join(JOB, 'capture', '.tabs.json');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const host = u => { try { return new URL(u).host || u.split(':')[0]; } catch (e) { return String(u).split(/[?#]/)[0].slice(0, 40); } };
 const registry = () => { try { return JSON.parse(fs.readFileSync(REG, 'utf8')); } catch (e) { return {}; } };
-// Remember which tag owns which tab, so a dead tab (whose window.name can no longer be read) can still be named.
-function remember(targetId, tag) {
+const ADOPTED = path.join(JOB, 'capture', '.adopted.json');
+const adoptedIds = () => { try { return JSON.parse(fs.readFileSync(ADOPTED, 'utf8')); } catch (e) { return []; } };
+// Remember which tag owns which tab, so a dead tab (whose window.name can no longer be read) can still be named, and
+// which tabs were adopted (open before a tag took them, such as the owner's signed-in tab), which closeTagged keeps.
+function remember(targetId, tag, adopted) {
   if (!targetId || !tag) return; const r = registry(); r[targetId] = tag;
   try { fs.writeFileSync(REG, JSON.stringify(r)); } catch (e) {}
+  const a = adoptedIds(); if (adopted && !a.includes(targetId)) try { fs.writeFileSync(ADOPTED, JSON.stringify([...a, targetId])); } catch (e) {}
 }
 // One tab: evaluate an expression (window.name unless given) over its own socket. 'ok' with the value, or 'DEAD' on
 // timeout or socket error.
@@ -92,13 +96,14 @@ const maxExplorers = () => (Number.isInteger(CFG.max_explorers) && CFG.max_explo
 const claim = tag => withDrivers(d => { const others = Object.keys(d).filter(k => k !== tag);
   if (!(tag in d) && others.length >= maxExplorers()) return others; d[tag] = Date.now(); return null; });
 const release = tag => withDrivers(d => { delete d[tag]; });
-// Close the tab a tag owns and free its slot. With sso: true, a tab on the product's address may be the only signed-in
-// one, so it is untagged (left open for the next explorer to adopt) instead of closed.
+// Close the tab a tag owns and free its slot. An adopted tab (the owner's, or one another tag let go) is untagged
+// instead, left open for the next tag to adopt; so is, with sso: true, a tab on the product's address, which may be
+// the only signed-in one.
 async function closeTagged(tag) {
-  const tabs = await health(); let said = 'no open tab is tagged ' + JSON.stringify(tag);
+  const tabs = await health(); let said = 'no open tab is tagged ' + JSON.stringify(tag); const adopted = adoptedIds();
   for (const t of (tabs || []).filter(t => t.tag === tag)) {
-    if (CFG.sso && CFG.app_match && t.url.includes(CFG.app_match)) {
-      await probe({ webSocketDebuggerUrl: t.ws }, 5000, "window.name = ''"); said = `untagged ${t.host} (sso: it may be the signed-in tab, so it stays open)`;
+    if (adopted.includes(t.id) || (CFG.sso && CFG.app_match && t.url.includes(CFG.app_match))) {
+      await probe({ webSocketDebuggerUrl: t.ws }, 5000, "window.name = ''"); said = `untagged ${t.host} (${adopted.includes(t.id) ? 'adopted: it was open before your tag took it' : 'sso: it may be the signed-in tab'}, so it stays open)`;
     } else { await closeTab(t.id); said = `closed ${t.host}`; }
   }
   await release(tag); return said + '; explorer slot freed';

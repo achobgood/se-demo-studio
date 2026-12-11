@@ -11,15 +11,13 @@
 // mid-take) ends with WINDOW RESIZED and exit 1.
 // click(x, y, ms, { mark: 'name' }) and clickLoc(loc, ms, { mark: 'name' }) add a named mark at the moment of the press.
 // safeClick(role, name, ms, opts) clicks the one element with that role and exact name, and refuses when none or several
-// match. A click whose target is on job.json deny_click throws unless opts has allowDanger: true (L114).
-// With "guard" in job.json, writes are blocked during the take (capture/guard.js); a take that makes an allowed change
-// runs with GUARD=off.
+// match (L114).
 // At the end every named mark is printed as a MARK line, in recording seconds (mark t minus the first frame t, the clock
 // lib/frameat.py uses) for a real take, or in seconds from the run start for a dry run.
 // Screencast frames arrive only when the page changes; lib/build_clips.py resamples to a steady 30 fps.
 // There is no real cursor in the capture: the pointer path is logged here and drawn in the render.
 // Sign-in pages are never recorded: it refuses to start on one (exit 2) and deletes a take that reaches one (exit 3).
-const C = require('./cdp'); const fs = require('fs'); const path = require('path'); const { guardWrites } = require('./guard');
+const C = require('./cdp'); const fs = require('fs'); const path = require('path');
 (async () => {
   const name = process.argv[2]; const body = require(path.resolve(process.argv[3]));
   const dir = path.join(C.JOB, 'capture', 'rec', name); const DRY = process.env.DRY === '1';
@@ -40,7 +38,6 @@ const C = require('./cdp'); const fs = require('fs'); const path = require('path
   // never start a take on a sign-in page (checked before an earlier take of the same name is moved aside)
   const notSignedIn = await C.signInReason(page);
   if (notSignedIn) { C.status(`LOGIN NEEDED: take ${name} not started, the page looks like a sign-in page (${notSignedIn}). Sign in off camera, then rerun.`); process.exit(2); }
-  if (C.CFG.guard && process.env.GUARD !== 'off') await guardWrites(page, { settle: 0 });
   if (!DRY) {
     if (fs.existsSync(dir) && fs.readdirSync(dir).length) {
       let n = 1; while (fs.existsSync(`${dir}.${n}`)) n++; fs.renameSync(dir, `${dir}.${n}`);
@@ -80,7 +77,6 @@ const C = require('./cdp'); const fs = require('fs'); const path = require('path
     await sleep(60 + Math.random() * 90); };
   // opts.mark names this press: a mark with the click's own timestamp
   const click = async (x, y, ms, opts = {}) => { await mv(x, y, ms); await sleep(120);
-    if (!opts.allowDanger) { const bad = await C.dangerAt(page, x, y); if (bad) throw new Error(`click at ${Math.round(x)},${Math.round(y)} refused: ${bad}; pass { allowDanger: true } if the take means it`); }
     const t = Date.now() / 1000; log.marks.push({ t, k: 'click', x, y });
     if (opts.mark) log.marks.push({ t, k: opts.mark }); await page.mouse.down(); await sleep(70); await page.mouse.up(); };
   const clickLoc = async (loc, ms, opts) => { const b = await loc.boundingBox(); if (!b) throw new Error('element not visible'); await click(b.x + b.width / 2, b.y + b.height / 2, ms, opts); };

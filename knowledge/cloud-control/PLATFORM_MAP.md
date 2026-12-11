@@ -452,21 +452,18 @@ and log each in `logs/state_changes.md` with the real clock time.
 
 - **Selecting an action starts its first-open analysis** if it has none (POST `.../message_sse`) and saves it into
   the shared action [verified 2026-12-06; docs S4]. The Actions tab, each of Open, Resolved, Dismissed, a product
-  filter, and a search all auto-select their first row [verified 2026-12-06]. Do not select an unopened action at
-  all, even with writes blocked: blocking its context update (`PATCH .../conversations/<id>/context`) may be what
-  left two analyses failed (A13, hypothesis). Read titles from the list text and reach the one wanted as the first
-  row of a narrow search. **"Reset all" in Actions auto-selects too** (2026-12-07 22:48:52: it selected a new
+  filter, and a search all auto-select their first row [verified 2026-12-06]. Blocking an action's context update
+  (`PATCH .../conversations/<id>/context`) may be what left two analyses failed (A13, hypothesis). **"Reset all" in
+  Actions auto-selects too** (2026-12-07 22:48:52: it selected a new
   "Unreachable device" action, whose first-open analysis then failed with the DTA error and is saved in the shared
   action; no request was blocked, so A13's blocking hypothesis is weaker) [verified 2026-12-07, rc2]. To change a
-  search, type the new one over the old; never click Reset all in Actions.
-- A request-blocking guard switched on before the page loads breaks sign-in (lands on `/login/request-access`);
-  arm it only after the app has loaded, and again after returning from a cross-launch [verified 2026-12-06].
+  search, type the new one over the old.
+- A request-blocking guard switched on before the page loads broke sign-in (landed on `/login/request-access`)
+  [verified 2026-12-06]. The studio no longer has a write guard (removed 2026-12-11).
 - **Selectors with side effects:** a "Default" substring matched the action card "Default HTTP Alert Rule 2.0"
   [verified 2026-09-24]; `getByText("ThousandEyes")` last match hit an action card's product tag, and
   `button[aria-label*=ser]` matched a suggested-prompt chip and sent it [verified 2026-12-06]. Match by role and
-  exact name. Deny list for takes: suggested-prompt chips, Review actions, Try again, Create Canvas, Generate report,
-  Add Cluster, Run Instant Test, Snapshot, Set Target Version, Sync policies, Delete thread, Clear history,
-  De-register, Reject, View Optimization, Launch terminal, Opt-in early API access, Create Token.
+  exact name.
 - **Every Assistant prompt** creates or extends a shared thread; threads can be deleted only from Thread options
   [verified 2026-12-06]. A follow-up inside an action extends that action's shared conversation.
 - **Canvas:** "+ New" creates a permanent board (no Delete); Collaborate in Canvas opened a board titled after an

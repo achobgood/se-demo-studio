@@ -8,7 +8,7 @@ to `logs/costs.jsonl`. This order was tested end to end on 2026-09-28.
 
 - Configure the job: PIPELINE.md § 0. Configure (about 60 words).
 - Explore the product: PIPELINE.md § Browser commands (about 420 words); PIPELINE.md § When DevTools hangs (about 50 words); PIPELINE.md § Canvas apps (about 70 words).
-- Capture takes: PIPELINE.md § Take scripts (about 90 words); PIPELINE.md § Sizing a take (about 100 words); PIPELINE.md § Links that open a new tab (about 40 words); PIPELINE.md § Single sign-on and parking (about 170 words); PIPELINE.md § Sign-in guard (about 130 words); PIPELINE.md § Waiting for an owner action (about 110 words); PIPELINE.md § Responding to an owner action (about 120 words).
+- Capture takes: PIPELINE.md § Take scripts (about 80 words); PIPELINE.md § Sizing a take (about 100 words); PIPELINE.md § Links that open a new tab (about 40 words); PIPELINE.md § Single sign-on and parking (about 170 words); PIPELINE.md § Sign-in guard (about 130 words); PIPELINE.md § Waiting for an owner action (about 110 words); PIPELINE.md § Responding to an owner action (about 120 words).
 - Write the talk track and check its copy: PIPELINE.md § 2. Talk track (about 160 words).
 - Make the voice: PIPELINE.md § 3. Voice (about 180 words).
 - Picture and edit: PIPELINE.md § Picture commands (about 570 words); PIPELINE.md § Loading at a cut (about 40 words); PIPELINE.md § Reruns and warnings (about 140 words); PIPELINE.md § Camera keys near a click (about 40 words).
@@ -24,8 +24,7 @@ to `logs/costs.jsonl`. This order was tested end to end on 2026-09-28.
 `app_url` (landing page for new tabs), `app_match` (URL fragment of the product tab), `sso` (`true` for a single
 sign-on app: no new tabs, adopt the signed-in one), `max_explorers` (how many tags may drive the browser at once,
 default 4; `tab.js` refuses more), `own_tab` (`true`: each call attaches to its caller's tab only; not yet tested on a
-live Chrome), `theme` (`light`, `dark`, or `null`), `guard` and `deny_click`
-(see Browser commands), `respell` (spoken form to written form, e.g. `{"S D WAN": "SD-WAN"}`), and `music` (see step 5).
+live Chrome), `theme` (`light`, `dark`, or `null`), `respell` (spoken form to written form, e.g. `{"S D WAN": "SD-WAN"}`), and `music` (see step 5).
 
 ## 1. Browser, exploration, capture
 
@@ -34,13 +33,12 @@ live Chrome), `theme` (`light`, `dark`, or `null`), `guard` and `deny_click`
 | Step | Command |
 |---|---|
 | Start this job's Chrome (owner signs in) | `scripts/chrome.sh <slug>` (root); stop with `--stop` |
-| Explore in your own tab | `node capture/tab.js <tag> '<async JS using page, C, shot, text, dtext, sleep, safeClick>'`. `dtext({ visibleOnly: true })` keeps only text the viewer sees; `shot()` warns when a screenshot is identical to the tab's previous one (L116). `node capture/tab.js <tag> --close` closes your tab when you finish and frees your explorer slot |
-| Click one control | `safeClick('button', 'Exact name')` (in a take, `safeClick(role, name, ms, opts)`): refuses none or several matches and prints the match. `click`, `clickLoc`, and `safeClick` refuse a name on job.json `deny_click` (anchored regexes such as `"^Try again$"`) unless passed `{ allowDanger: true }` (L114) |
-| Look without changing anything | job.json `"guard": { "scope": "<regex>", "allow": ["<regex>"] }` (scope defaults to `app_match`): `tab.js` and `rec.js` abort the product's non-GET requests not on `allow` and print each as `BLOCKED`; sign-in requests pass. It arms on a loaded, signed-in page and pauses while a page loads. `GUARD=off` for one allowed change (L113). Cloud Control: `"allow": ["alert-actions", "uai/query"]` |
+| Explore in your own tab | `node capture/tab.js <tag> '<async JS using page, C, shot, text, dtext, sleep, safeClick>'`. `dtext({ visibleOnly: true })` keeps only text the viewer sees; `shot()` warns when a screenshot is identical to the tab's previous one (L116). A tag's first call adopts an untagged tab on `app_match` (the signed-in one, not a sign-in page) with no page load, and opens a new tab only when every such tab carries another tag. `node capture/tab.js <tag> --close` frees your explorer slot and closes your tab, or untags it if it was adopted |
+| Click one control | `safeClick('button', 'Exact name')` (in a take, `safeClick(role, name, ms, opts)`): refuses none or several matches and prints the match (L114) |
 | Look at a large screenshot | `python3 lib/preview.py <image> [width] [out dir]` -> a 1280-wide JPEG in `review/preview/` |
 | Check each page's theme | `node capture/themecheck.js <tag> ['<control name>' ...]` or `--file <image> ...`: dark or light by median brightness, `WRONG THEME` against job.json (L116) |
 | Log a state change | `python3 lib/logchange.py "what" "where" "why"` (the real clock time; never type one, L117) |
-| Adopt the signed-in tab (no page load) | `ADOPT=<part of its address> node capture/tab.js <tag> '...'` (also for `rec.js`, `park.js`); with `sso: true` and no `ADOPT`, no new tab is opened |
+| Adopt the signed-in tab (no page load) | Automatic for an untagged tab on `app_match`; to pick a tab, `ADOPT=<part of its address> node capture/tab.js <tag> '...'` (also for `rec.js`, `park.js`); with `sso: true` and no tab to adopt, no new tab is opened |
 | Close stray tabs a click opened | `node capture/closeuntagged.js [--list] [--all] [--match <part of an address>]` (untagged tabs only; keeps the untagged product tab unless `--all`; `--match` closes only tabs whose address contains it) |
 | Check which tabs answer | `node capture/tabs.js [--close-dead]`: each tab checked on its own (id, ok or DEAD, tag, host); `--close-dead` first brings a failing tab to the front (a frozen background tab wakes) and closes only one that still fails then and 20 s later. `cdp.js` runs this before every attach; `DEAD_TAB=keep` refuses instead of closing (L122) |
 | Rehearse a take (nothing recorded) | `TAG=rec node capture/dry.js <take> capture/takes/<script>.js` -> `MARK` lines and `capture/dry/<take>.json` |
@@ -59,7 +57,7 @@ Chrome with `scripts/chrome.sh <slug> --stop`, then `scripts/chrome.sh <slug>`. 
 ### Take scripts
 
 A take script (`capture/takes/example_take.js`) receives `page, C, mv, click, clickLoc, safeClick, type, typed, wheel,
-mark, sleep, dtext`. A click on a `deny_click` control throws unless its options say `allowDanger: true`. `mark('name')` drops a labeled timestamp into `log.json` that you can find later, and `click(x, y, ms,
+mark, sleep, dtext`. `mark('name')` drops a labeled timestamp into `log.json` that you can find later, and `click(x, y, ms,
 { mark: 'name' })` (or `clickLoc(loc, ms, { mark })`) drops one at the moment of the press. Every take ends by
 printing its marks in recording seconds, the clock `build/edit.py` and `lib/frameat.py` use. Output:
 `capture/rec/<take>/NNNNN.jpg` plus `log.json` (frame times, pointer track, clicks, keys).
