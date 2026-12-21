@@ -10,21 +10,21 @@ person, and makes the cheap checks. It does not build the video itself.
    To launch a new builder session later, add `Also read jobs/<slug>/PROMPT_STORYBOARD.md in full.` once the builder
    has looked at every area, and `Also read jobs/<slug>/PROMPT_AFTER_STORYBOARD.md in full.` once
    `STORYBOARD APPROVED` is in `research/OWNER_DECISIONS.md`, for each file the job has.
-2. Dry-run, then launch from the studio root so the studio settings (Opus 5.5, high effort) apply:
+2. Dry-run, then launch from the studio root so the studio settings (Opus 5.6, high effort) apply:
    ```sh
    NT="$HOME/Library/Application Support/node-terminal/canvas-control/nodeterm.sh"
    STUDIO="<absolute path of the studio root, the folder holding .demo-studio>"
-   sh "$NT" open-claude --cwd "$STUDIO" --model claude-opus-5-5 --prompt-file "$STUDIO/jobs/<slug>/LAUNCH.txt" --dry-run
-   sh "$NT" open-claude --cwd "$STUDIO" --model claude-opus-5-5 --prompt-file "$STUDIO/jobs/<slug>/LAUNCH.txt"
+   sh "$NT" open-claude --cwd "$STUDIO" --model claude-opus-5-6 --prompt-file "$STUDIO/jobs/<slug>/LAUNCH.txt" --dry-run
+   sh "$NT" open-claude --cwd "$STUDIO" --model claude-opus-5-6 --prompt-file "$STUDIO/jobs/<slug>/LAUNCH.txt"
    ```
-   Always the exact id `claude-opus-5-5`, never the `opus` alias. Rename the new node to `Demo builder: <slug>`.
+   Always the exact id `claude-opus-5-6`, never the `opus` alias. Rename the new node to `Demo builder: <slug>`.
    Load the `manage-nodeterm-canvas` skill for the verbs (`open-claude`, `rename`, `write`, `send`, `link`).
 3. Record the builder's node id in `jobs/<slug>/SUPERVISOR.md` with the launch time. Link the node to yours so you
    can read its recent output with the `get-linked-context` skill when something looks stuck.
 
 Before launch, the person signs in to every surface the story uses in the job's Chrome, and signs out of
 single-session apps in any other browser. Whenever the person or this skill hands work to a "subsession", a
-"session", or a second builder, that is a separate NodeTerm canvas session opened as in step 2 with the exact id `claude-opus-5-5`, never an
+"session", or a second builder, that is a separate NodeTerm canvas session opened as in step 2 with the exact id `claude-opus-5-6`, never an
 in-process subagent (L135); without NodeTerm, a second Terminal window as below.
 
 **Approvals.** The studio settings accept file edits and pre-approve the toolkit commands, so most of the build
@@ -43,8 +43,8 @@ to `ORCHESTRATOR_NOTES.md` and nudge it to continue from its pending tasks (L71)
 prompt files it has reached (see Launch), which a compacted session may only have in summary.
 
 **Without NodeTerm:** ask the person to open a second Terminal window, `cd` to the studio root, run
-`claude --model claude-opus-5-5`, and paste the line from LAUNCH.txt (write it as in step 1). If the job uses the AI caller and
-Claude in Chrome is not enabled by default, run `claude --chrome --model claude-opus-5-5` instead. Record "Terminal
+`claude --model claude-opus-5-6`, and paste the line from LAUNCH.txt (write it as in step 1). If the job uses the AI caller and
+Claude in Chrome is not enabled by default, run `claude --chrome --model claude-opus-5-6` instead. Record "Terminal
 window" and the launch time in `jobs/<slug>/SUPERVISOR.md`. Watch `STATUS.md` the same way. To reach
 the builder, append to `ORCHESTRATOR_NOTES.md` and ask the person to type "New entry in ORCHESTRATOR_NOTES.md,
 read it now." into that window. Do not run the builder as a subagent: it could not launch its own explorers or

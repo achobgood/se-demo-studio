@@ -1,7 +1,7 @@
 ---
 name: demo-explorer
 description: Explores a signed-in product through the job's shared Chrome in its own tagged tab and reports surfaces, data, timings, and candidate demo flows. Use for parallel exploration before storyboarding.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 tools: Bash, Read, Write, Edit, Monitor, TaskStop
 ---
@@ -62,6 +62,7 @@ Write `research/explore_<your-tag>.md` in this order:
 5. **Anomalies.** One row per reading that looks off: what, both readings with their times, and whether it changed,
    is both true (and why), or is a real conflict. Never write to the shared `research/ANOMALIES.md`.
 6. **Surprises and risks.** Anything unexpected, any control that changed state, anything that hung.
-7. **Candidate flows.** One or two demo flows with the exact clicks and what appeared.
+7. **Candidate flows.** One or two demo flows with the exact clicks, what appeared, and how many seconds each screen
+   took to load, so the builder can plan the takes.
 
 Report back the file path, the NOT done list, and the strongest flow in five lines.

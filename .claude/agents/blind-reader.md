@@ -1,7 +1,7 @@
 ---
 name: blind-reader
 description: Reads a motion segment's frames blind (words-off stills, contact sheets, strips) and answers one fixed question, "In one sentence, what happened between the first and the last frame?", with a confidence line, into an answer file it is given; for single-object stills it answers "What is this object?" instead, and for cropped middle frames "Is this a screenshot of a product?". Opens images only, at most 20 per reading. Use at the signature-moment check (MOTION.md Think 2) and in Critique.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 omitClaudeMd: true
 tools: Read, Glob, Write, Edit

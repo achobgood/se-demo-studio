@@ -13,7 +13,7 @@ Node.js, Python, or Chrome installers may need IT.
 | macOS | This studio is built and tested on macOS only. |
 | Node.js | `brew install node`, or the installer from https://nodejs.org (version 20 or newer). |
 | Python 3 | `xcode-select --install` (includes Python 3), or `brew install python`. No extra Python packages are needed for the toolkit. |
-| Claude Code | Update with `claude update`. The studio was tested on Claude Code 2.1.300. |
+| Claude Code | Version 2.1.354 or newer, which Opus 5.6 needs; update with `claude update`. An Enterprise organization may have to allow Opus 5.6 before `/model claude-opus-5-6` works. |
 | Google Chrome | Install from https://www.google.com/chrome into Applications (the system one or the one in their home folder). Capture drives a separate Chrome window with its own profile, so their normal browsing is untouched. |
 | toolkit install | `(cd toolkit && npm install)` and read any error. Behind a corporate proxy, ask IT for the proxy address and run `npm config set proxy <that address>`. |
 | pdftotext (optional) | `brew install poppler`. Needed only when an official source is a PDF (a data sheet, for example); without it that source fails to fetch and the researcher uses another page. |
@@ -67,9 +67,9 @@ made in HeyGen. HeyGen bills its own wallet, separate from OpenRouter; about 3 c
 
 ## Claude Code
 
-The studio's `.claude/settings.json` sets model `claude-opus-5-5` and effort `high` for every session opened in
+The studio's `.claude/settings.json` sets model `claude-opus-5-6` and effort `high` for every session opened in
 this folder, including the builder session. If the session header shows another model, or
-`/effort` shows another level, ask them to run `/model claude-opus-5-5` and `/effort high`. Personal settings can
+`/effort` shows another level, ask them to run `/model claude-opus-5-6` and `/effort high`. Personal settings can
 override project settings, so check at the start of every job.
 
 ## Disk

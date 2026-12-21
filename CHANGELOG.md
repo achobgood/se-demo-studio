@@ -5,6 +5,10 @@ that `scripts/setup.sh` prints.
 
 ## 0.9.0 (2026-12-10)
 
+- The studio runs on Opus 5.6 (`claude-opus-5-6`), high effort, in every session and agent (owner decision 2026-12-21,
+  after storyboard replays, a motion scene, the test run, and a live exploration on it). It needs Claude Code 2.1.354
+  or newer: `scripts/setup.sh` now stops on an older version. An Enterprise organization may have to allow Opus 5.6.
+- demo-explorer.md: each suggested demo flow gives the load time of every screen in it.
 - Motion look (owner decision 2026-12-21): the builder prompt's motion paragraph now says "Make visuals look better.",
   and MOTION.md § Look asks for shaded solids with soft shadows instead of flat line drawings. The solid ground and the
   four firm rules are unchanged. STAGE_ENGINE.md § Drawings on the world says how to build solids with the studio's own

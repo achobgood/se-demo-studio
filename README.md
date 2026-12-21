@@ -16,7 +16,8 @@ Built from real jobs since September 2026, including a 5-minute Cisco Cloud Cont
    progress while it downloads. Then open a new Terminal window and run `claude --version`: it prints a version
    number.
 3. **Sign in.** Run `claude` and follow the browser prompts. Claude Code needs a Claude Pro, Max, Team, or
-   Enterprise account (the free plan does not include it), with access to Opus 5.5. A build keeps Opus busy for
+   Enterprise account (the free plan does not include it), with access to Opus 5.6 (on an
+   Enterprise account, your organization may have to allow it first). A build keeps Opus busy for
    hours, so a plan with low usage limits can pause partway; after the limit resets, type `continue` in the window
    that stopped. Type `/exit` to leave.
 4. **Node.js and Chrome.** If you do not have them, install Node.js (the LTS installer from https://nodejs.org)
@@ -47,8 +48,8 @@ First time? Say **do a test run**. About 5 to 10 minutes, under 5 cents.
 
 - A Mac with Google Chrome, Node.js 20 or newer, and Python 3. `scripts/setup.sh` checks all of it and installs
   the capture and render tools into `toolkit/` (about 400 MB).
-- Claude Code (tested on version 2.1.300; `claude update` to upgrade) with access to Opus 5.5. The studio runs
-  every session at `claude-opus-5-5`, high effort. A build runs for 3 to 5 hours, mostly unattended, and uses
+- Claude Code (version 2.1.354 or newer; `claude update` to upgrade) with access to Opus 5.6. The studio runs
+  every session at `claude-opus-5-6`, high effort. A build runs for 3 to 5 hours, mostly unattended, and uses
   your Claude plan; adding to a demo after its final can double that.
 - NodeTerm (recommended): a terminal app that shows each Claude session as a window on a canvas, so you can watch
   the builder next to the session you talk to. Download it from https://nodeterm.dev.

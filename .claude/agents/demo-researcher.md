@@ -1,7 +1,7 @@
 ---
 name: demo-researcher
 description: Researches a product for a demo job from official sources and writes research/SOURCES.md and research/PRODUCT_UNDERSTANDING.md with verbatim quotes. Use at the start of every demo job.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 tools: Bash, Read, Write, Edit, WebSearch, WebFetch
 ---

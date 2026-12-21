@@ -1,7 +1,7 @@
 ---
 name: copy-reader
 description: Reads a demo's draft talk track and on-screen text with fresh eyes, knowing nothing else about the job, and lists the lines that sound written, not said (mirrored pairs, "X, not Y" turns, tidy closing lines, slogans), each with a plain rewrite, into an answer file it is given. Use on the storyboard draft, before the claim check.
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 omitClaudeMd: true
 tools: Read, Write

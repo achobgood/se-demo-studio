@@ -475,7 +475,7 @@ This file continues `PROMPT.md` and `PROMPT_STORYBOARD.md` in this folder, and e
   `script/segments.json` the takes it plays over ("takes"), audition the voice (below), run `lib/word_budget.py`
   (PIPELINE.md § 2. Talk track) with the audition you expect to win, and fit every segment it fails (L133); rerun it
   for the winning voice and after the read-through's fix. Run `python3 lib/lint_copy.py` and look at what it lists.
-  Then one read-through by a fresh subagent (model `claude-opus-5-5`) given only `script/speech.txt`, one line per
+  Then one read-through by a fresh subagent (model `claude-opus-5-6`) given only `script/speech.txt`, one line per
   paragraph on what the screen shows, the Audience line, the "What makes this a demo, not an ad" section
   (PROMPT_STORYBOARD.md), and `examples/cloud-control-se-demo/speech.txt` (studio root) as the bar for its qualities,
   never its wording. Quoting lines, it names each break of that section, each repeat, and each line a real SE would

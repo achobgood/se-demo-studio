@@ -1,7 +1,7 @@
 ---
 name: record-demo
 description: Plan, record, and produce a narrated virtual SE product demo video (or a short product ad) from a live, signed-in product in Chrome, with AI voice, captions, and a player page. Use when the person says "help me record a demo", "make a demo video", "build a virtual SE demo", asks you to come up with a demo idea or scenario for a video in their product or environment, asks to continue, redo, or remake a demo job in jobs/, or says "do a test run" (a short first video that proves the setup, with no demo environment or sign-in).
-model: claude-opus-5-5
+model: claude-opus-5-6
 effort: high
 ---
 
@@ -22,9 +22,9 @@ idea. A missing key or the wrong effort found after an hour of planning costs a 
    agents (`demo-researcher`, `demo-explorer`, `claim-checker`) only register there. Check first with
    `ls .demo-studio`: if it is not found, or the Agent tool says an agent is not found, ask the person to type
    `/exit`, `cd` to the studio root, and run `claude` again, and stop until they do (L80).
-1. **Model and effort.** This studio must run on Opus 5.5 at high effort. If the effort shown above is not
-   `high`, or the session is not running `claude-opus-5-5`, stop and ask the person to run `/model
-   claude-opus-5-5` and `/effort high`, then continue. The studio settings set both, but personal settings can
+1. **Model and effort.** This studio must run on Opus 5.6 at high effort. If the effort shown above is not
+   `high`, or the session is not running `claude-opus-5-6`, stop and ask the person to run `/model
+   claude-opus-5-6` and `/effort high`, then continue. The studio settings set both, but personal settings can
    override them.
 2. **Continuing a job?** If the person names an existing job, or `jobs/*/SUPERVISOR.md` shows a builder still
    running, read that job's `SUPERVISOR.md`, `ORCHESTRATOR_NOTES.md`, and newest files, tell them where it
@@ -103,7 +103,7 @@ do and that it will stop for their approval at the storyboard.
 ## Step 5: launch and supervise
 
 If the job uses the AI caller, first walk the person through references/AI_CALLER.md "Setup" and launch only
-after its test call (step 6) and ChatGPT voice test (step 7) pass. Launch the builder from the studio root with `--model claude-opus-5-5`: as a NodeTerm session, or in a second
+after its test call (step 6) and ChatGPT voice test (step 7) pass. Launch the builder from the studio root with `--model claude-opus-5-6`: as a NodeTerm session, or in a second
 Terminal window when NodeTerm is not installed (both in references/SUPERVISING.md). Then supervise. Relay LOGIN NEEDED, OWNER DECISION NEEDED, and TOOL REQUEST messages, and relay OWNER
 ACTION NEEDED at once (a take is waiting on it; when the demo must respond, only after the builder says its tested
 responder is armed); present the storyboard in full at STORYBOARD READY and pass their
@@ -118,7 +118,7 @@ decision back; check the rough cut; give the final report.
   the interview, each with its reset rule and logged; never touch another job's Chrome port.
 - Never record, screenshot, or keep a sign-in, SSO, password, or one-time-code page. If a raw frame or screenshot
   shows one, delete the raw files (not just edit copies), log it, and ask the person to sign in again off camera.
-- Opus 5.5 for every session and for any subagent whose work needs reasoning (research, evaluation, storyboard,
+- Opus 5.6 for every session and for any subagent whose work needs reasoning (research, evaluation, storyboard,
   script, claim checks), including before a job exists. Mechanical subagents (render checks, screenshot passes,
   file sweeps) may use Sonnet or Haiku; renders and scans run as scripts, not model calls (L94).
 - Look in open tabs, other jobs' `job.json`, and research notes before asking the person for a link or an
