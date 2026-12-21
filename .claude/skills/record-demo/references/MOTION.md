@@ -295,8 +295,8 @@ Defaults (change any in the style guide, with a reason), except where marked fir
   Green and red only for outcome states. Colour alone does not say "done", and a product's status name may not
   either. For each status name on a stage, ask: read cold by a stranger, does this word say the state the picture
   shows? Words like `needs_*`, `pending`, `*_required`, `queued` read as unfinished. If the picture shows a finished
-  state, how will the viewer know: the plain meaning beside the name (`needs_bind · binding applied`), the narration
-  saying it on the same beat, or something else the concept suggests?
+  state, put the plain meaning first and larger, with the status name small under it ("Binding applied", then
+  `status needs_bind`). Name first and meaning beside it read as unfinished to blind readers in two tests (2026-12-21).
 - Drawings take the `draw` colour (or `line`), and stage.js warns when it is under 3:1 on the ground. Answering the
   warning is a choice about which object carries the shot and which may stay quiet (STAGE_ENGINE.md, Palette).
 - Type: legibility (firm) means every line meant to be read can be read; 28 px on screen at the zoom it is read at is

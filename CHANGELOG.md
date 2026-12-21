@@ -9,6 +9,8 @@ that `scripts/setup.sh` prints.
   and MOTION.md § Look asks for shaded solids with soft shadows instead of flat line drawings. The solid ground and the
   four firm rules are unchanged. STAGE_ENGINE.md § Drawings on the world says how to build solids with the studio's own
   engine. In a side-by-side test of one 9-second segment, the line raised Claude use by about a fifth.
+- MOTION.md § Look: a status name on a finished picture (such as `needs_bind`) goes small under its plain meaning, not
+  before it.
 - Owner decisions: the title card draws its kicker, heading, and sub line only. `build/scenes.js` (kind `mixed`:
   merge by hand) no longer draws the "About this video" block, and `build/story.js` (kind `job`, so existing jobs
   keep theirs) no longer has the line for it. No "simulated" label on a caller a model plays (`lib/call_lines.py`
