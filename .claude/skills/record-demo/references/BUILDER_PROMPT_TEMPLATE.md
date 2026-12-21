@@ -400,8 +400,8 @@ Motion segments (L92). When INTERVIEW.md lists steps the environment cannot show
 has a yes, or you judge that an abstract scene would clearly make the demo clearer, read MOTION.md § Order of work (it names what to read at each step)
 before the storyboard and follow it in order: first think (the concept card, the signature moment built and
 approved first, shots not a wallboard), then build (the stage engine, style guide, look, motion by role, springs,
-swaps, transitions, camera scaling, motion sounds, and the motion critique). Meeting every rule is the floor, not
-the finish (L105). Otherwise skip it; a demo that can show everything on real screens uses no
+swaps, transitions, camera scaling, motion sounds, and the motion critique). Make visuals look better. Meeting every
+rule is the floor, not the finish (L105). Otherwise skip it; a demo that can show everything on real screens uses no
 motion segments. A segment a viewer could mistake for a product screen fails honesty.
 {{OPTIONAL, delete when the owner gave no style reference:
 The owner's style reference: {{REFERENCE: its path in this job or the link they gave, and what to take from it,

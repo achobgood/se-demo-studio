@@ -123,6 +123,10 @@ Things on the world (positions in world pixels):
   is at `t` (parts posed at `t`, every stroke drawn), in the line colour, behind it, at `'here'` (default, its own x,
   y) or `[x, y]`; it fades in over 0.5 s to `level` (0.5), and stays after the drawing's `out` until its own `out`
   (a 0.3 s fade). `front`, `frontZ`, `z` and `follow`: Depth and Moving with something else, below.
+- Shaded solids (MOTION.md § Look): `art()` draws outlines, so write these as your own SVG inside `st.on(t => ...)`. One
+  function turns a world point (x, y, z) into stage pixels at a fixed angle; build each solid from its front, side, and
+  top faces in lighter and darker steps of one colour, put text on a face with an SVG `matrix`, and use a blurred dark
+  shape for the shadow. This gives up `follow`, `ghosts`, and the automatic event list: add each move with `st.ev`.
 
 #### The traveller (`request`)
 

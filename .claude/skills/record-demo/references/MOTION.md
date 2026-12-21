@@ -83,13 +83,14 @@ Motion segments use the studio's own deterministic engine (`build/engine.js`, `b
 Do not add Remotion: its license requires a paid Company License for any company of four or more people. Do not add
 HyperFrames or GSAP without the owner's decision: GSAP's free license excludes tools that build visual animations
 without code in competition with Webflow, which needs a legal reading for this studio. Revisit only if a scene truly
-needs something the engine cannot draw (for example Lottie or 3D), and say so at the storyboard.
+needs something the engine cannot draw (for example Lottie, or a 3D world the camera moves around in; shaded solids at
+one fixed angle are within it, see Look), and say so at the storyboard.
 
 ## What a segment may show
 
 When the owner decides some steps cannot be shown in the environment, bridge each with an illustrative scene, then cut to the real screen that backs it up (L92).
 
-Show the story with flat line drawings of real-world things (devices, doors, queues, clocks, maps, documents),
+Show the story with drawings of real-world things (devices, doors, queues, clocks, maps, documents; how to draw them: Look),
 simple places named in plain text, real documented field names, and example values.
 
 Honesty (firm):
@@ -100,7 +101,7 @@ Honesty (firm):
   and navigation never do. Test: ask a fresh reader whether a middle frame is a screenshot of a
   product. If yes, it fails.
 - Every picture of what the product does, or would have done, has a source, not just the text under it (Think 3).
-- People may appear as props: faceless line figures and hands (a caller holding a phone, a hand placing a parcel),
+- People may appear as props: faceless figures and hands (a caller holding a phone, a hand placing a parcel),
   with no face or features and never a likeness of a real person (owner decision, 2026-11-17). Anything they hold
   that has a screen shows no product UI.
 
@@ -283,7 +284,12 @@ because renders run offline; otherwise use the closest bundled face and say so i
 ## Look
 
 Defaults (change any in the style guide, with a reason), except where marked firm:
-- A solid ground sampled from the product. No drifting grid, blurred colour glows, vignette, gradient, glass, or neon;
+- Make visuals look better: finished objects, not a diagram (owner decision, 2026-12-21). Draw the segment's objects as
+  shaded solids: every object seen from the same fixed angle, lit from the same side, small gradients on their faces,
+  and a soft shadow where each one rests, which also shows when it is lifted. Text on a slanted face still has to pass
+  legibility. Plain line drawings stay fine where they tell the story better; say why in the style guide. How to build
+  solids: STAGE_ENGINE.md § Drawings on the world.
+- A solid ground sampled from the product. On the ground, no drifting grid, blurred colour glows, vignette, or gradient; no glass or neon anywhere;
   never a dark navy void with small things floating in it.
 - One accent colour per segment, and it belongs to the traveller (its border, fill, and the pulse on a connector).
   Green and red only for outcome states. Colour alone does not say "done", and a product's status name may not
@@ -304,7 +310,7 @@ Defaults (change any in the style guide, with a reason), except where marked fir
   timing choice: shorten either line; move the evidence onto the object it backs for that shot; start the evidence
   after a long label line changes; split the claim across two evidence lines in sequence; or, for a title,
   shorten or break it, or time the chip after it.
-- Boxes: 2 px border, radius 18 px, no shadow. Margins 96 px left and right; keep world content out of the bottom
+- Flat boxes and cards (`box()`): 2 px border, radius 18 px, no shadow. Margins 96 px left and right; keep world content out of the bottom
   110 px, where the two lines sit on a ground-coloured backing, and out of the top 170 px while a title is up.
 - Not every element enters the same way; no centered title on a gradient, no frame borders, no particle bursts.
 
