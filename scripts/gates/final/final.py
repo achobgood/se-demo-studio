@@ -1,4 +1,4 @@
-# Runs lib/final_check.py's decisions on made-up data (no video, no key). usage: python3 final.py words|captions|codes|jumps
+# Runs lib/final_check.py's decisions on made-up data (no video, no key). usage: python3 final.py words|captions|overlap|codes|jumps
 import json, os, subprocess, sys
 sys.path.insert(0, 'lib')
 import final_check as f
@@ -8,7 +8,8 @@ if what == 'words':
     heard = [('twelve' if w == '12' else w, a + .1) for w, a, b in s]           # a number written another way: only LOOK
     show(f.words_verdict(s, heard))
     show(f.words_verdict(s, [h for h in heard if h[1] < 3.8 or h[1] > 6]))       # part of a sentence is silent: FAIL
-elif what == 'captions':
+elif what in ('captions', 'overlap'):
+    if what == 'overlap': next(w for w in C['words'] if w['w'] == 'Fine.')['t'] = 3.38; json.dump(C, open('build/cues.json', 'w'))   # before '12.' ends, 3.4
     os.makedirs('out', exist_ok=True); subprocess.run([sys.executable, 'lib/deliver.py', 'x.mp4'], check=True, stdout=subprocess.DEVNULL); srt = open('out/x.srt').read()
     show(f.captions_verdict(srt, f.paragraphs(), length=10)); show(f.captions_verdict(srt.replace('printer', 'scanner'), f.paragraphs()))
 elif what == 'codes':

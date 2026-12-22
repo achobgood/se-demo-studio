@@ -34,8 +34,10 @@ if os.path.exists('build/call_lines.json'):
     for t0, t1, spk, text in json.load(open('build/call_lines.json')): CUE.append((t0, max(t1, t0 + .8), '%s: %s' % (lab.get(spk, spk), text))); CALL.add(CUE[-1])
     CUE.sort()
 # A narration caption stays up 0.7 s past its last word (at least 0.8 s in all), but clears before the next caption;
-# it never leaves before its own last word. Call lines keep their times: two people can talk at once.
+# it leaves before its own last word ends only where the speech-to-text timed the next sentence as starting by then.
+# Call lines keep their times: two people can talk at once.
 CUE = [c if c in CALL else (c[0], max(c[1], min(max(c[1] + .7, c[0] + .8), CUE[i + 1][0] - .04 if i + 1 < len(CUE) else C['total'])), c[2]) for i, c in enumerate(CUE)]
+CUE = [(c[0], min(c[1], n[0]), c[2]) if n and not {c, n} & CALL else c for c, n in zip(CUE, CUE[1:] + [None])]
 srt, vtt = [], ['WEBVTT', '']
 for k, (t0, t1, words) in enumerate(CUE, 1):
     if len(words) > 42:

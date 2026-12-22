@@ -21,7 +21,7 @@ that `scripts/setup.sh` prints.
 - `lib/deliver.py`: a caption stays up to 0.7 s past its last word and never runs into the next one. `lib/mix.py`: a music
   window marked `"under"` starts at -18 dB. Existing jobs mix as before.
 - Builder prompt: watch a rough version of the whole film before the final render. REDO.md: keep the approved order.
-  Both owner decisions of 2026-12-21. Eight new cases in `scripts/test-gates.sh`. Template files changed: build/render.js,
+  Both owner decisions of 2026-12-21. Nine new cases in `scripts/test-gates.sh`. Template files changed: build/render.js,
   build/stage.js, lib/deliver.py, lib/mix.py, job.json.
 - Small changes to a finished video: new `references/SMALL_CHANGE.md` (a reworded line, a word said wrong, on-screen text,
   or a zoom, with footage the job already has: no storyboard, no sign-in, the next numbered version) and new

@@ -51,6 +51,8 @@ gate final-words    final 0 'FAIL 14 of 22 script words heard'  python3 final.py
 gate final-spelling final 0 'LOOK 21 of 22 script words heard'  python3 final.py words
 # deliver.py: a one-word caption followed at once by the next sentence clears first; a caption word that differs fails.
 gate final-captions final 0 'PASS 3 captions, 22 words against 22 in the script !! runs into the next'  python3 final.py captions
+# the speech-to-text can time a word as starting just before the last one ends: the earlier caption gives way.
+gate final-caption-overlap final 0 'PASS 3 captions, 22 words against 22 in the script !! runs into the next'  python3 final.py overlap
 gate final-caption-word final 0 'script "printer", caption "scanner"'  python3 final.py captions
 gate final-codes    final 0 'not found on screen: https://a.example'  python3 final.py codes
 gate final-jumps    final 0 'jumps at [1, 20, 30, 59]'  python3 final.py jumps
