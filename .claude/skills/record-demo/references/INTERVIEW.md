@@ -54,7 +54,7 @@ for a yes.
    builder rechecks them live before it promises a beat (L90).
 6. **Must show / must avoid.** Features that must appear, listed per product area, and anything to keep out
    (unreleased features, a competitor, a product that is not connected in the demo). Ask whether anything may be added after the final. Settle the whole list now: each addition after
-   the final costs a new storyboard, a new sign-in, and new renders (L67). Ask which products and tools the demo may
+   the final costs a new storyboard, a new sign-in, and new renders (L67); rewording a line later does not (SMALL_CHANGE.md). Ask which products and tools the demo may
    show or name: only what the product itself shows and cross-launches, or also connected third-party tools (L119).
    Then ask which steps of the story the environment cannot show live (a product that is not in the demo, a
    connection that is not configured, an action the demo may not take). Recommend keeping the full length and

@@ -64,6 +64,7 @@
     "lib/recsheet.py":                { "kind": "template", "needs": { "lib/common.py": ["run_ff"], "lib/frameat.py": ["frame_at"] } },
     "lib/redact.py":                  { "kind": "template", "needs": { "lib/common.py": ["run_ff"], "lib/timeline.py": ["interp"], "build/edit.py": [] } },
     "lib/sample_colors.py":           { "kind": "template", "needs": { "lib/common.py": ["FF"] } },
+    "lib/scene_diff.py":             { "kind": "template", "needs": { "lib/common.py": ["FF", "run_ff"] } },
     "lib/sfx.py":                     { "kind": "template" },
     "lib/scan_code.swift":            { "kind": "template", "needs": {} },
     "lib/sfx_events.py":              { "kind": "template", "needs": { "build/edit.py": [] } },

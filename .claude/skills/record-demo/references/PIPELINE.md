@@ -276,6 +276,7 @@ label sits just right of its ring. After `ended` the card shrinks to its header.
 | Full render with audio | `build/render_par.sh out/<slug>_v1.mp4 8 out/mix.wav` (prints any page errors) |
 | Captions and player | `python3 lib/deliver.py <slug>_v1.mp4` -> `out/*.srt`, `out/*.vtt`, `player.html` |
 | Check the finished file | `python3 lib/final_check.py out/<name>.mp4` (what it checks is at the top of the script; list any scan code's address in job.json `scan_code`) |
+| Did a small change touch any other scene? | `python3 lib/scene_diff.py out/<old>.mp4 <old cues.json> out/<new>.mp4 --changed <segment>` (SMALL_CHANGE.md) |
 | Spend so far | `python3 lib/spend.py` |
 | Status marker for the supervisor | `python3 lib/status.py "MARKER: text"` (prints it and appends it to `STATUS.md`, L75) |
 | Delete a take, a clip, or render chunks | `python3 lib/clean.py rec <take>`, `clips <clip>`, or `chunks` (only inside this job, L60) |

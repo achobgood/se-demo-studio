@@ -26,7 +26,9 @@ idea. A missing key or the wrong effort found after an hour of planning costs a 
    `high`, or the session is not running `claude-opus-5-6`, stop and ask the person to run `/model
    claude-opus-5-6` and `/effort high`, then continue. The studio settings set both, but personal settings can
    override them.
-2. **Continuing a job?** If the person names an existing job, or `jobs/*/SUPERVISOR.md` shows a builder still
+2. **Changing one or two scenes of a finished video** (a line, a word said wrong, on-screen text, a zoom) with footage
+   it already has? Do item 3, then follow references/SMALL_CHANGE.md: no interview, storyboard, or sign-in.
+   **Continuing a job?** If the person names an existing job, or `jobs/*/SUPERVISOR.md` shows a builder still
    running, read that job's `SUPERVISOR.md`, `ORCHESTRATOR_NOTES.md`, and newest files, tell them where it
    stands, and resume supervising (references/SUPERVISING.md). Skip the interview. Before that job's builder takes
    any newer template file, run `scripts/upgrade-job.sh <slug> --check` and tell the person what it would change.
@@ -130,6 +132,7 @@ decision back; check the rough cut; give the final report.
 ## References
 
 - references/INTERVIEW.md: the questions and how to ask them.
+- references/SMALL_CHANGE.md: changing one or two scenes of a finished video.
 - references/REDO.md: redoing a finished video as a new job.
 - references/TEST_RUN.md: the short first video that proves the setup.
 - references/SECOND_BUILDER.md: a second builder for a motion segment asked for after the edit started.

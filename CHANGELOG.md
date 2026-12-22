@@ -23,6 +23,10 @@ that `scripts/setup.sh` prints.
 - Builder prompt: watch a rough version of the whole film before the final render. REDO.md: keep the approved order.
   Both owner decisions of 2026-12-21. Eight new cases in `scripts/test-gates.sh`. Template files changed: build/render.js,
   build/stage.js, lib/deliver.py, lib/mix.py, job.json.
+- Small changes to a finished video: new `references/SMALL_CHANGE.md` (a reworded line, a word said wrong, on-screen text,
+  or a zoom, with footage the job already has: no storyboard, no sign-in, the next numbered version) and new
+  `lib/scene_diff.py`, which fails when a scene nobody asked to change looks different. SKILL.md Step 0, SUPERVISING.md,
+  and INTERVIEW.md point to it. Four new cases in `scripts/test-gates.sh`.
 - MOTION.md § Look: a status name on a finished picture (such as `needs_bind`) goes small under its plain meaning, not
   before it.
 - Owner decisions: the title card draws its kicker, heading, and sub line only. `build/scenes.js` (kind `mixed`:

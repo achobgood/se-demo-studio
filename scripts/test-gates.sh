@@ -55,5 +55,13 @@ gate final-caption-word final 0 'script "printer", caption "scanner"'  python3 f
 gate final-codes    final 0 'not found on screen: https://a.example'  python3 final.py codes
 gate final-jumps    final 0 'jumps at [1, 20, 30, 59]'  python3 final.py jumps
 
+# A small change to a finished video (lib/scene_diff.py): later scenes that only start later are the same; a scene nobody
+# asked to change that looks different fails, also when the change is two digits wide. A line's new length is evened out
+# to whole frames, or every later zoom would be reported.
+gate scenes-asked scenes 0 "0 scenes changed that were not asked for"  python3 scenes.py asked
+gate scenes-other scenes 1 "NOT ASKED  three"  python3 scenes.py other
+gate scenes-small scenes 1 "NOT ASKED  three"  python3 scenes.py small
+gate scenes-gap   scenes 0 "gap 0.8233"  python3 scenes.py gap
+
 [ "$VERBOSE" = 1 ] && echo "$N cases"
 exit "$FAILED"

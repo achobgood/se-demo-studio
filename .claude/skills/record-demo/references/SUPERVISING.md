@@ -141,10 +141,11 @@ read everything in PROMPT.md.
 Where the video and player are; the story and what it leaves out; each claim with its source; total spend; how
 long it took; the evidence boundary (what was and was not checked); open owner decisions
 (branding and external use, contested claims, anything left changed in a shared demo environment); and disk to
-reclaim (raw takes and clips). 
+reclaim (raw takes and clips; say that deleting the raw takes ends small changes to this video, SMALL_CHANGE.md).
 Name exactly one final file.
 
-If the person asks to add something after the final, say what it costs before you pass it on: a new storyboard
+A change to a line, on-screen text, or a zoom that the recorded footage can carry follows SMALL_CHANGE.md. If the
+person asks to add something after the final, say what it costs before you pass it on: a new storyboard
 round, likely a new sign-in, and about one to two more hours, often more (L67).
 
 Before the report, and also when a job stops early, make sure the job's Chrome is stopped
