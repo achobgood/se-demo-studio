@@ -22,5 +22,5 @@ Chrome window opens on a public Cisco page, with nothing to sign in to; leave it
 If a step fails, stop and tell them which part of the setup it points to (key, Chrome, voice, render), using
 SETUP.md in this folder. Tell them after: the video is `jobs/<slug>/out/<slug>_v1.mp4` and the player with captions
 is `jobs/<slug>/player.html` (offer `open jobs/<slug>/player.html`); what it cost; and that a real demo starts with
-the interview, needs a demo environment they sign in to, and takes 3 to 5 hours (8 in a job whose scope grew after
-its final). Offer to start it.
+the interview, needs a demo environment they sign in to, and takes about 1 to 1.5 hours, depending on video length and demo
+complexity (longer if things are added after the final). Offer to start it.

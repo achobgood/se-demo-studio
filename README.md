@@ -49,7 +49,8 @@ First time? Say **do a test run**. About 5 to 10 minutes, under 5 cents.
 - A Mac with Google Chrome, Node.js 20 or newer, and Python 3. `scripts/setup.sh` checks all of it and installs
   the capture and render tools into `toolkit/` (about 400 MB).
 - Claude Code (version 2.1.354 or newer; `claude update` to upgrade) with access to Opus 5.6. The studio runs
-  every session at `claude-opus-5-6`, high effort. A build runs for 3 to 5 hours, mostly unattended, and uses
+  every session at `claude-opus-5-6`, high effort. A build runs for about 1 to 1.5 hours, depending on video length and
+  demo complexity, mostly unattended, and uses
   your Claude plan; adding to a demo after its final can double that.
 - NodeTerm (recommended): a terminal app that shows each Claude session as a window on a canvas, so you can watch
   the builder next to the session you talk to. Download it from https://nodeterm.dev.
@@ -61,7 +62,7 @@ First time? Say **do a test run**. About 5 to 10 minutes, under 5 cents.
 - Spending limits: the credit limit on your OpenRouter key is your real ceiling, and setup will not pass without
   one, so set it to what you are willing to spend (for example $20). Each job also has its own cap (default $15),
   but it is a softer guard: it is checked before each paid call, so the last call can go a little over, and a
-  call that reports no cost counts as $0. Claude usage is separate and comes from your Claude plan.
+  call whose price is not ready yet counts as $0 until a later check finds it. Claude usage is separate and comes from your Claude plan.
 - A demo environment: a Cisco dCloud instant demo, a partner or Cisco lab, or your own sandbox with fictional
   data. Never a customer's tenant or production system. You sign in yourself, once, in a separate Chrome window
   Claude opens for the job; Claude looks around your environment in that same window. Claude never records
@@ -92,7 +93,7 @@ builder there anyway, it counts, but the first window is the usual place.
 2. **Research and sign-in**: an agent quotes official sources; you sign in to the demo in the job's Chrome.
 3. **Exploration and storyboard**: the builder explores the product, picks one story the data supports, and
    stops with a storyboard and full talk track for your approval.
-4. **Build** (about 3 to 5 hours; unattended when nothing happens live, while live actions such as placing calls
+4. **Build** (about 1 to 1.5 hours; unattended when nothing happens live, while live actions such as placing calls
    need you for an hour or more): recording, voice auditions and takes, edit, render, two model review rounds,
    captions, and the player page. Glance at the builder window now and then: if it shows a yes or no question
    about a command, answer yes when the command starts with `python3 lib/`, `node capture/`, `node build/`,

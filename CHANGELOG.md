@@ -3,6 +3,14 @@
 What changed in each studio version, newest first. Your version is in the `VERSION` file and on the first line
 that `scripts/setup.sh` prints.
 
+## 0.9.1 (2026-12-22)
+
+- Test run: Cisco's chat greeting no longer shows in the first seconds of the video. `capture/rec.js` now adds a take
+  script's `module.exports.css` before the screencast starts.
+- Spending cap: a voice call whose price was not ready counted as $0 for good. The price is now looked up again before
+  the next paid call and in `lib/spend.py`, and kept in the job's `logs/prices.json`.
+- Build time in the docs is now about 1 to 1.5 hours, depending on video length and demo complexity.
+
 ## 0.9.0 (2026-12-21)
 
 - The studio runs on Opus 5.6 (`claude-opus-5-6`), high effort, in every session and agent (owner decision 2026-12-21,

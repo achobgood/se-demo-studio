@@ -16,6 +16,8 @@
 // lib/frameat.py uses) for a real take, or in seconds from the run start for a dry run.
 // Screencast frames arrive only when the page changes; lib/build_clips.py resamples to a steady 30 fps.
 // There is no real cursor in the capture: the pointer path is logged here and drawn in the render.
+// A take script hides page clutter (a chat greeting, a banner) with module.exports.css = '<rules>'. It is added before the
+// screencast starts: a style added by the script itself can leave the unhidden page in the video's first seconds.
 // Sign-in pages are never recorded: it refuses to start on one (exit 2) and deletes a take that reaches one (exit 3).
 const C = require('./cdp'); const fs = require('fs'); const path = require('path');
 (async () => {
@@ -88,7 +90,7 @@ const C = require('./cdp'); const fs = require('fs'); const path = require('path
   const typed = async (sel = '[contenteditable=true], textarea, input[type=text]') => (await page.locator(sel).first().evaluate(e => e.value ?? e.innerText)).trim();
   const wheel = async (dy, steps = 30, ms = 1500) => { for (let i = 0; i < steps; i++) { await page.mouse.wheel(0, dy / steps); await sleep(ms / steps); } };
   const mark = k => log.marks.push({ t: Date.now() / 1000, k });
-  await page.addStyleTag({ content: C.HIDE_CSS + ' #onetrust-banner-sdk,.cookie-banner{display:none!important}' }).catch(() => {});
+  await page.addStyleTag({ content: C.HIDE_CSS + ' #onetrust-banner-sdk,.cookie-banner{display:none!important}' + (body.css || '') }).catch(() => {});
   await page.mouse.move(cur.x, cur.y);
   page.on('framenavigated', f => { if (f === page.mainFrame()) guard(); });
   const guardTimer = setInterval(guard, 1500);

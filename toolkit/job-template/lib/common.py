@@ -81,16 +81,35 @@ def heygen_balance():
     except (Exception, SystemExit):
         return None
 
-def spent():
-    if not os.path.exists(COSTS):
-        return 0.0
-    total = 0.0
-    for line in open(COSTS):
+def cost_rows():
+    # The logged paid calls. A price that was not ready when a call was logged is looked up again here and kept in
+    # logs/prices.json (costs.jsonl stays append-only, so parallel scripts cannot overwrite each other's lines).
+    rows = []
+    for line in open(COSTS) if os.path.exists(COSTS) else []:
         try:
-            total += float(json.loads(line).get('cost') or 0)
+            rows.append(json.loads(line))
         except Exception:
             pass
-    return total
+    kept = os.path.join(os.path.dirname(COSTS), 'prices.json')
+    try:
+        prices = json.load(open(kept))
+    except Exception:
+        prices = {}
+    known = len(prices)
+    for r in rows:
+        gid = str(r.get('id') or '')
+        if r.get('cost') is None and gid.startswith('gen-'):   # OpenRouter ids only
+            if gid not in prices:
+                c = generation_cost(gid, tries=1)
+                if c is not None:
+                    prices[gid] = c
+            r['cost'] = prices.get(gid)
+    if len(prices) > known:
+        json.dump(prices, open(kept, 'w'))
+    return rows
+
+def spent():
+    return sum(float(r.get('cost') or 0) for r in cost_rows())
 
 def check_budget(estimate=0.0):
     cap = float(job_config().get('budget_usd', 15))
@@ -123,12 +142,13 @@ def post(path, body, timeout=600, raw=False):
 
 def generation_cost(gen_id, tries=8):
     # Some endpoints (speech) return no usage; the generation record has the billed cost a few seconds later.
-    for _ in range(tries):
+    for attempt in range(tries):
         try:
             req = urllib.request.Request(API + '/generation?id=' + gen_id, headers={'Authorization': 'Bearer ' + api_key()})
             return json.load(urllib.request.urlopen(req, timeout=30))['data'].get('total_cost')
         except Exception:
-            time.sleep(3)
+            if attempt + 1 < tries:
+                time.sleep(3)
     return None
 
 def run_ff(args, check=True):
