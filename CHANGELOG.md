@@ -3,7 +3,7 @@
 What changed in each studio version, newest first. Your version is in the `VERSION` file and on the first line
 that `scripts/setup.sh` prints.
 
-## 0.9.0 (2026-12-10)
+## 0.9.0 (2026-12-21)
 
 - The studio runs on Opus 5.6 (`claude-opus-5-6`), high effort, in every session and agent (owner decision 2026-12-21,
   after storyboard replays, a motion scene, the test run, and a live exploration on it). It needs Claude Code 2.1.354
