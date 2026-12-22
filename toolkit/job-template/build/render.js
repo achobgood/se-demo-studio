@@ -9,6 +9,8 @@
 //        node build/render.js state review/state 12.5 80.2   (the page state at each time, t_<time>_state.json, to compare by hand)
 //        node build/render.js events review/events [--stage name] [--every 0.5] [--burst -0.2,0,0.2]   (frames just before,
 //            at and just after every stage event plus one every 0.5 s, as contact sheets per shot of at most 20 cells)
+//        node build/render.js framing review/framing [--stage name] [--every 0.25]   (labels, people and objects that are
+//            covered, cut off, off their card or under 28 px, with a marked still of each; build/framing.js)
 //        node build/render.js motioncues   (writes build/motion_cues.json from STORY.motion sfx fields)
 // Flags, anywhere on the line: --sketch renders build/sketch.html (stages without footage: the signature moment for the
 // storyboard; literal times before the voice take, and W(), S0(), S1() once build/cues.json exists); --words-off hides
@@ -22,11 +24,12 @@ const NM = path.join(studio(), 'toolkit', 'node_modules');
 const { chromium } = require(path.join(NM, 'playwright-core'));
 const FF = require(path.join(NM, 'ffmpeg-static'));
 const { spawn } = require('child_process');
+const framing = require('./framing.js');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const flag = f => { const i = process.argv.indexOf(f); if (i < 0) return false; process.argv.splice(i, 1); return true; };
 const opt = (f, d) => { const i = process.argv.indexOf(f); if (i < 0) return d; const v = process.argv[i + 1]; process.argv.splice(i, 2); return v; };
 const SKETCH = flag('--sketch'), WORDS_OFF = flag('--words-off'), BLIND = flag('--blind') || WORDS_OFF;
-const ONLY = opt('--stage', null), EVERY = +opt('--every', .5), BURST = opt('--burst', '-0.2,0,0.2').split(',').map(Number);
+const ONLY = opt('--stage', null), EVERY = +opt('--every', process.argv[2] === 'framing' ? .25 : .5), BURST = opt('--burst', '-0.2,0,0.2').split(',').map(Number);
 // times for stills, same and state: one argument may hold several ("12 14.5" or "12,14.5": zsh passes "$T" as one
 // argument); anything that is not a number stops the run before Chrome starts
 const times = args => {
@@ -85,6 +88,12 @@ const stateDump = () => {
   }
   return out;
 };
+// each drawn scene (stages, and STORY.motion segments): from, to, and the stretches where it slides in or out or joins another
+const drawnScenes = () => [
+  ...(typeof STAGES === 'undefined' ? [] : STAGES).map(s => { const o = s.o, J = s.J, B = s.joinedBy;
+    return { name: o.name, from: o.from, to: s.end(), ok: o.framingOk || [], edges: [o.pushIn && [o.from, o.from + .9], o.pushOut && [o.to - .6, o.to], J && [o.from, o.from + J.dur], B && [B.o.from, o.to]].filter(Boolean) }; }),
+  ...(typeof mgSegs === 'undefined' || !window.motionStates ? [] : window.motionStates().slice(0, mgSegs.length)).map((s, i) => ({ name: s.title.replace(/<[^>]+>/g, ''), from: s.from, to: s.to, ok: (STORY.motion[i] || {}).framingOk || [], edges: [] })),
+];
 (async () => {
   const mode = process.argv[2];
   const TIMES = ['stills', 'same', 'state'].includes(mode) ? times(process.argv.slice(4)) : null;
@@ -297,6 +306,29 @@ segment's signature moment with --sketch (build/sketch.js; see references/MOTION
     }
     fs.writeFileSync(path.join(dir, 'events.json'), JSON.stringify(json, null, 1));
     console.log(`events: ${list.join('; ')}; ${nFrames} frames on ${nSheets} sheets (full-size frames in ${path.join(dir, 'frames')}, list in ${path.join(dir, 'events.json')})`);
+  } else if (mode === 'scenes') {
+    console.log('SCENES ' + JSON.stringify(await p.evaluate(drawnScenes)));   // read by lib/final_check.py
+  } else if (mode === 'framing') {
+    const dir = process.argv[3] || 'review/framing'; fs.mkdirSync(dir, { recursive: true });
+    for (const f of fs.readdirSync(dir)) if (/^\d\d_(fix|look|accepted)_.*\.jpg$/.test(f)) fs.unlinkSync(path.join(dir, f));   // the last run's stills
+    const scenes = (await p.evaluate(drawnScenes)).filter(s => !ONLY || s.name.toLowerCase() === ONLY.toLowerCase());
+    if (!scenes.length) { console.error(ONLY ? `framing: no drawn scene named "${ONLY}"` : 'framing: no drawn scenes on this page, nothing to check'); process.exitCode = ONLY ? 1 : 0; await b.close(); return; }
+    const samples = [], ok = Object.fromEntries(scenes.map(s => [s.name, s.ok]));
+    for (const s of scenes) for (let t = s.from + .05; t < s.to; t += EVERY) {
+      await p.evaluate(t => window.renderAt(t), t);
+      samples.push({ stage: s.name, t: +t.toFixed(3), edge: s.edges.some(([a, z]) => t >= a && t < z), items: await p.evaluate(framing.measure) });
+    }
+    fs.writeFileSync(path.join(dir, 'measures.json'), JSON.stringify({ step: EVERY, ok, samples }));
+    const found = framing.judge(samples, EVERY, ok);
+    for (const [i, f] of found.entries()) {
+      await p.evaluate(t => window.renderAt(t), f.at);
+      await p.evaluate(([x, y, w, h]) => { const d = document.createElement('div'); d.id = 'framing-mark'; const L = Math.max(4, x - 8), T = Math.max(4, y - 8);
+        d.style.cssText = `position:absolute;z-index:99999;left:${L}px;top:${T}px;width:${Math.min(1912, x + w + 8) - L}px;height:${Math.min(1072, y + h + 8) - T}px;border:4px solid #ff2d55;box-sizing:border-box`; document.getElementById('stage').appendChild(d); }, f.box);
+      const out = path.join(dir, `${String(i + 1).padStart(2, '0')}_${f.list.toLowerCase()}_${f.what.replace(/ /g, '_')}_${f.at.toFixed(2)}.jpg`);
+      await stage.screenshot({ path: out, type: 'jpeg', quality: 85 }); await p.evaluate(() => document.getElementById('framing-mark').remove());
+      console.log(framing.line(f), '->', out);
+    }
+    console.log(framing.summary(found, samples.length)); process.exitCode = found.some(f => f.list === 'FIX') ? 1 : 0;
   } else if (mode === 'motioncues') {
     const cues = await p.evaluate(() => window.motionCues ? window.motionCues() : []);
     fs.writeFileSync(path.resolve(__dirname, 'motion_cues.json'), JSON.stringify(cues));

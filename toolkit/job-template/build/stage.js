@@ -206,7 +206,8 @@ const NS = 'http://www.w3.org/2000/svg';
 function svgEl(tag, parent, attrs = {}) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
 class Stage {
   // o: { name, from, to, pushIn, pushOut, cam: [[t, x, y, z], ...], titles: [[a, b, text]], label: [[t, text]], evid: [[t, text]], shots: [[t, name]],
-  //      join: { stage, how, dur, ease } (above), sections: [[t, name], ...] }
+  //      join: { stage, how, dur, ease } (above), sections: [[t, name], ...], framingOk: [[start of a label, problem, reason], ...] }
+  // framingOk: labels that are covered, cut off or small on purpose, for render.js framing (build/framing.js).
   // sections: one stage that holds several segments on purpose (they share places); the shot sheet (render.js
   // motionsheet) gives each section its own sheet, named "stage · section", and render.js events lists each start.
   constructor(o) {
@@ -627,7 +628,7 @@ function art(st, o) {
   const main = make(false), copies = [main];
   if (Object.keys(o.parts || {}).length !== main.parts.length) console.error('art: a part id in parts was not found in the svg');
   const lost = front.filter(id => !main.g.querySelector('#' + id)); if (lost.length) console.error(`art: front id ${lost.join(', ')} was not found in the svg`);
-  if (front.length) copies.push(make(true));
+  if (front.length) { copies.push(make(true)); copies[1].g._who = o.name || 'a drawing'; }
   // arrival-keyed value: holds the first key's value, then eases to each later key over dur, landing at its time
   const keyed = (t, keys, dur, n) => { let v = keys[0].slice(1, 1 + n);
     for (let i = 1; i < keys.length; i++) { const k = mv(t, keys[i][0] - dur, keys[i][0]); v = v.map((x, j) => lerp(x, keys[i][1 + j], k)); }

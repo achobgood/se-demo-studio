@@ -17,22 +17,25 @@ for op, a1, a2, b1, b2 in sm.get_opcodes():
         t0, t1 = C['words'][b1]['t'], C['words'][b2 - 1]['e']
         for k in range(a2 - a1): timed[a1 + k] = (t0 + (t1 - t0) * k / max(1, a2 - a1), t0 + (t1 - t0) * (k + 1) / max(1, a2 - a1))
 for i in range(len(timed)):
-    if timed[i] is None: timed[i] = timed[i - 1] if i else (0, .3)
+    if timed[i] is None: timed[i] = (timed[i - 1][1],) * 2 if i else (0, .3)   # a word the take's transcript lacks: just after the one before
 def fmt(t, sep=','):
-    return '%02d:%02d:%02d%s%03d' % (int(t // 3600), int(t % 3600 // 60), int(t % 60), sep, int(round((t % 1) * 1000)) % 1000)
+    ms = int(round(t * 1000)); return '%02d:%02d:%02d%s%03d' % (ms // 3600000, ms // 60000 % 60, ms // 1000 % 60, sep, ms % 1000)
 groups, cur = [], []
 for i, w in enumerate(stoks):
     cur.append(i); line = ' '.join(stoks[j] for j in cur)
     if re.search(r'[.?!]$', w) or len(line) > 74 or (len(line) > 40 and re.search(r'[,;:]$', w)): groups.append(cur); cur = []
 if cur: groups.append(cur)
-CUE = [(timed[g[0]][0], max(timed[g[-1]][1], timed[g[0]][0] + .8), ' '.join(stoks[j] for j in g)) for g in groups]
+CUE = [(timed[g[0]][0], timed[g[-1]][1], ' '.join(stoks[j] for j in g)) for g in groups]; CALL = set()
 # A recorded call (optional): its caption lines with speaker labels, from lib/call_lines.py (build/call_lines.json,
 # labels in build/call_place.json), merged in time order with the narration's.
 if os.path.exists('build/call_lines.json'):
     lab = {'agent': 'AI Agent', 'caller': 'Caller'}
     if os.path.exists('build/call_place.json'): lab.update(json.load(open('build/call_place.json')).get('labels') or {})
-    for t0, t1, spk, text in json.load(open('build/call_lines.json')): CUE.append((t0, max(t1, t0 + .8), '%s: %s' % (lab.get(spk, spk), text)))
+    for t0, t1, spk, text in json.load(open('build/call_lines.json')): CUE.append((t0, max(t1, t0 + .8), '%s: %s' % (lab.get(spk, spk), text))); CALL.add(CUE[-1])
     CUE.sort()
+# A narration caption stays up 0.7 s past its last word (at least 0.8 s in all), but clears before the next caption;
+# it never leaves before its own last word. Call lines keep their times: two people can talk at once.
+CUE = [c if c in CALL else (c[0], max(c[1], min(max(c[1] + .7, c[0] + .8), CUE[i + 1][0] - .04 if i + 1 < len(CUE) else C['total'])), c[2]) for i, c in enumerate(CUE)]
 srt, vtt = [], ['WEBVTT', '']
 for k, (t0, t1, words) in enumerate(CUE, 1):
     if len(words) > 42:

@@ -13,6 +13,16 @@ that `scripts/setup.sh` prints.
   and MOTION.md § Look asks for shaded solids with soft shadows instead of flat line drawings. The solid ground and the
   four firm rules are unchanged. STAGE_ENGINE.md § Drawings on the world says how to build solids with the studio's own
   engine. In a side-by-side test of one 9-second segment, the line raised Claude use by about a fifth.
+- Drawn scenes: `node build/render.js framing` lists labels, people and objects that are covered, cut off, off their card
+  or under 28 px, with a marked still of each (new `build/framing.js`; a stage's `framingOk` accepts one on purpose).
+- Finished video: new `lib/final_check.py` (with `lib/scan_code.swift`) checks that the file plays, its size, length and
+  loudness, that every scripted word is heard, single-frame jumps in drawn scenes, scan codes against job.json
+  `scan_code`, and captions against the script. Listening costs well under 2 cents for a five-minute film, inside the cap.
+- `lib/deliver.py`: a caption stays up to 0.7 s past its last word and never runs into the next one. `lib/mix.py`: a music
+  window marked `"under"` starts at -18 dB. Existing jobs mix as before.
+- Builder prompt: watch a rough version of the whole film before the final render. REDO.md: keep the approved order.
+  Both owner decisions of 2026-12-21. Eight new cases in `scripts/test-gates.sh`. Template files changed: build/render.js,
+  build/stage.js, lib/deliver.py, lib/mix.py, job.json.
 - MOTION.md § Look: a status name on a finished picture (such as `needs_bind`) goes small under its plain meaning, not
   before it.
 - Owner decisions: the title card draws its kicker, heading, and sub line only. `build/scenes.js` (kind `mixed`:

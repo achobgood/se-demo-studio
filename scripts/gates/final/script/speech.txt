@@ -1,0 +1,5 @@
+The scanner finds a printer on Vlan 12.
+
+Fine.
+
+The analyst approves the change and the port goes quiet for the night.

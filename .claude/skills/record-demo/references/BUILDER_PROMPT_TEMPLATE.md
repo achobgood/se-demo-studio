@@ -496,7 +496,7 @@ This file continues `PROMPT.md` and `PROMPT_STORYBOARD.md` in this folder, and e
 - Test whether a model's style field actually changes the read before relying on it.
 - Assemble with `lib/build_voice.py`; cut only at paragraph gaps (L25). Drive every cut, push-in, and chapter
   change from the resulting word timestamps, and make sure what the SE says matches what is on screen then (L5).
-- Music: two or three beds, judged by a model (L26), under the title and close only. Master to -16 LUFS
+- Music: two or three beds, judged by a model (L26), under the title and close only unless the owner asks. Master to -16 LUFS
   (`lib/mix.py`). Export captions with `lib/deliver.py`; do not burn them in.
 - Motion sounds: follow STAGE_ENGINE.md § Sound, when the job has motion segments.
 
@@ -514,6 +514,8 @@ determinism checks under Visual style pass, and print
 "ROUGH CUT READY:" with its path. Then improve it in numbered versions (`out/{{SLUG}}_v1.mp4`, `_v2`...). Render
 only at checkpoints: the rough cut, one version after each round of fixes, and the final. In between, edit the
 timeline and check it with stills (`node build/render.js stills`), not full renders (L72).
+Before the slow final render, watch a rough version of the whole film from start to end, and check that each product
+screen shows what its label and the words over it say.
 
 ## Review
 
@@ -553,6 +555,7 @@ Deliver in this folder:
 Keep `.chrome-profile` (the owner's sign-in) until the owner says the job is finished: a change after the final
 needs it (L67). Before you print FINAL READY, stop this Chrome (`scripts/chrome.sh {{SLUG}} --stop`) and leave the
 profile; the supervisor asks the owner about deleting it when the job closes.
+Run `python3 lib/final_check.py out/{{SLUG}}_final.mp4`: fix every FAIL, look at every LOOK, and report any NOT CHECKED.
 Print "FINAL READY:" with the video and player paths when done.
 
 After the storyboard is approved, work autonomously until done. Quality is paramount.

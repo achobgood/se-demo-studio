@@ -41,5 +41,19 @@ gate voice-misheard voice,voice_digits 0 'para 1 ends at 3.6'  bash -c 'python3 
 # L92: a rough cut or final marker that names an .mp4 posts with that video's length, and never refuses.
 gate rough-length length 0 "ROUGH CUT READY: out/rough.mp4 (5:00)"  bash -c 'python3 mkmp4.py 300 && python3 lib/status.py "ROUGH CUT READY: out/rough.mp4"'
 
+# Drawn scenes (build/framing.js): saved measurements of a scene with one planted mistake of each kind; a label cut off
+# only while its scene slides away is not a finding, and one the scene lists in framingOk prints with its reason.
+gate framing      framing 1 '"Hidden by a person": 39% covered by the analyst !! Sliding away'  node build/framing.js measures.json
+gate framing-ok   framing 1 "6 FIX, 1 LOOK, 1 ACCEPTED"  node build/framing.js measures.json
+
+# The finished video (lib/final_check.py): silence where words should be fails, a number written another way does not.
+gate final-words    final 0 'FAIL 14 of 22 script words heard'  python3 final.py words
+gate final-spelling final 0 'LOOK 21 of 22 script words heard'  python3 final.py words
+# deliver.py: a one-word caption followed at once by the next sentence clears first; a caption word that differs fails.
+gate final-captions final 0 'PASS 3 captions, 22 words against 22 in the script !! runs into the next'  python3 final.py captions
+gate final-caption-word final 0 'script "printer", caption "scanner"'  python3 final.py captions
+gate final-codes    final 0 'not found on screen: https://a.example'  python3 final.py codes
+gate final-jumps    final 0 'jumps at [1, 20, 30, 59]'  python3 final.py jumps
+
 [ "$VERBOSE" = 1 ] && echo "$N cases"
 exit "$FAILED"

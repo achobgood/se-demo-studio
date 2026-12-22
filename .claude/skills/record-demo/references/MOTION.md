@@ -362,6 +362,7 @@ The firm checks first; any failure blocks the final:
   per line whether it can be read aloud in that time (Think 3's starting point: 0.5 s plus 0.3 s a word). Ask
   for three misses by name: text overlapping during a swap, a state label that contradicts the value beside it, and a
   status name a stranger reads as the opposite state.
+- **Framing**: before the reader, `node build/render.js framing review/framing` has no FIX line left.
 - **Determinism**: `lib/lint_timeline.py` and `render.js same` are clean inside every stage.
 - **Read and relate**: every drawn object has a prop line and passed its Object reading (Think 2, step 3) as drawn
   now, and no reader note in any pass says an object could be something else. A misread object is a failed drawing,

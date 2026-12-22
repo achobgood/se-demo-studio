@@ -194,6 +194,7 @@ raw PCM; take.py converts it.
 | Frames from a rendered video | `python3 lib/grab.py out/<video>.mp4 review/grab 12.5 80.2` -> `review/grab/v_<t>.jpg` (checks the file, not the page) |
 | Simple diagram segments | add `STORY.motion` (and `STORY.motionLabel`, `STORY.tags`) in `build/story.js`; `build/motion.js` draws them and fades the screen share out under each one (example at the end of `story.js`); when to use them, element fields, and rules are in references/MOTION.md |
 | Check frames | `node build/render.js stills review/stills 3 42.5 118` then look at them (`python3 lib/grid.py`) |
+| Covered, cut-off or small labels in drawn scenes | `node build/render.js framing review/framing [--stage name]`: fix or accept each FIX line, look at each LOOK picture (rules at the top of `build/framing.js`) |
 | One still per motion state | `node build/render.js motionsheet review/motion` -> `review/motion/<segment index>.jpg` (`STORY.motion`: each element's entry plus 0.6 s, each swap, each `moves` key; stages: each shot in `shots` just after it starts and at its middle) |
 | Frames around a fast moment | `node build/render.js strip review/strip 84.3 [n=12] [fps=30]` -> `review/strip/strip_<t>.jpg` (n consecutive frames centered on t; catches overlaps during swaps) |
 | Determinism checks (before the rough cut) | `python3 lib/lint_timeline.py` (flags `Math.random`, `Date.now`, `performance.now`, timers, `requestAnimationFrame`, CSS transitions or animations, `will-change` in `build/`, and a camera key in `story.js` at a plain number of seconds instead of `S0`, `S1`, `W`; exit 1 on any) and `node build/render.js same review/same 12.5 80.2` (renders each time twice, prints SAME or DIFFERENT; exit 1 on any DIFFERENT) |
@@ -238,7 +239,8 @@ in timeline seconds), not to word times: word-keyed moves drift onto the wrong c
 | Mix and master | `python3 lib/mix.py out/mix.wav` (-16 LUFS; music windows from job.json, ducked under voice) |
 
 job.json `music`: `{"file": "audio/music/bed1.wav", "level_db": -9, "windows": [["intro", "plan"], ["close", null]]}`.
-Each window runs from the first segment's start to the second segment's end (`null` = to the end).
+Each window runs from the first segment's start to the second segment's end (`null` = to the end). Music the owner
+asks for under narration: add `"under"` to that window, and it starts at -18 dB.
 
 ### Recorded call (only when the video plays a call)
 
@@ -273,6 +275,7 @@ label sits just right of its ring. After `ended` the card shrinks to its header.
 |---|---|
 | Full render with audio | `build/render_par.sh out/<slug>_v1.mp4 8 out/mix.wav` (prints any page errors) |
 | Captions and player | `python3 lib/deliver.py <slug>_v1.mp4` -> `out/*.srt`, `out/*.vtt`, `player.html` |
+| Check the finished file | `python3 lib/final_check.py out/<name>.mp4` (what it checks is at the top of the script; list any scan code's address in job.json `scan_code`) |
 | Spend so far | `python3 lib/spend.py` |
 | Status marker for the supervisor | `python3 lib/status.py "MARKER: text"` (prints it and appends it to `STATUS.md`, L75) |
 | Delete a take, a clip, or render chunks | `python3 lib/clean.py rec <take>`, `clips <clip>`, or `chunks` (only inside this job, L60) |

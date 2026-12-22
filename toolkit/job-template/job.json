@@ -10,5 +10,6 @@
   "own_tab": false,
   "theme": "light",
   "respell": {},
-  "music": {"file": "", "level_db": -9, "windows": [["intro", "plan"], ["close", null]]}
+  "music": {"file": "", "level_db": -9, "windows": [["intro", "plan"], ["close", null]]},
+  "scan_code": ""
 }

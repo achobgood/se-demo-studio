@@ -4,7 +4,8 @@ Read this only when the person asks to redo or remake a finished video (for exam
 gained since it was made).
 
 The old job is input, not the place to work. Read its `INTERVIEW.md`, `research/`, `STORYBOARD_READY.md`, and
-`ORCHESTRATOR_NOTES.md`, then ask what should change. Order: ask what should change and where the old video's
+`ORCHESTRATOR_NOTES.md`, then ask what should change. Keep the approved order of the old
+video unless the person asks to change it. Order: ask what should change and where the old video's
 environment is; create the new job early, as for the person's own environment, so every live look happens in its
 Chrome; check what survives; only then ask the reuse questions; write `WHAT_CHANGED.md` after the read-back. Plan it
 with what the studio can do now, including illustrative motion for steps the product cannot show (INTERVIEW.md
