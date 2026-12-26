@@ -3,8 +3,11 @@
 This folder is a studio for recording narrated virtual SE product demos from a live, signed-in product.
 
 - When someone asks to record, make, or build a demo (for example "help me record a demo"), to come up with a
-  demo idea or scenario for a video, or to continue or redo a job in `jobs/`, use the `record-demo` skill. It interviews
+  demo idea or scenario for a video, or to continue or redo a video job in `jobs/`, use the `record-demo` skill. It interviews
   them, sets up the job, launches the builder, and stops for their approval at the storyboard.
+- When someone asks about a product's live interface and does not want a video (where to click, what changed since the
+  last look, a path to follow on a call, a named action such as making a canvas board), or returns to a
+  `jobs/explore-*` workspace, use the `explore-product` skill.
 - Start sessions from this folder: the studio's agents in `.claude/agents` only register here.
 - Run on Opus 5.6 at high effort (`claude-opus-5-6`, set in `.claude/settings.json`). If the session is on
   another model or effort, ask the person to run `/model claude-opus-5-6` and `/effort high` before continuing.
