@@ -3,16 +3,18 @@
 What changed in each studio version, newest first. Your version is in the `VERSION` file and on the first line
 that `scripts/setup.sh` prints.
 
-## Not yet released
+## 0.10.0 (2026-12-26)
 
 - Product notes are organised to grow. `knowledge/CATALOG.md` lists every product with its other names, family, and level
   (Spotted, Mapped, Filmed). `scripts/find-notes.sh` shows it and the session chooses what fits the request.
-- Cloud Control's large pages are split into 30 area pages with no fact changed; its main map is now one short page.
+- Cloud Control's large pages are split into 30 area pages, word for word apart from two outdated lines; its main map is now one short page.
 - New notes: Webex (Control Hub, Contact Center, AI Agent Studio, Calling).
 - How much to explore is the builder's judgement, from what the notes hold and what the story needs; it says why.
 - Review: one round over the whole video, a second over only the scenes that changed, then one last full pass.
 - `scripts/job-cost.py <slug>` prints a job's Claude use by stage at list price; the builder asks before it goes well over
-  `claude_target_usd` in job.json.
+  `claude_target_usd` in job.json. The studio settings pre-approve the command.
+- New skill `explore-product`: answers questions about a product's live interface, or checks what changed, without making a
+  video, and saves what it learns to the notes.
 
 ## 0.9.2 (2026-12-26)
 

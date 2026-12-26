@@ -19,6 +19,7 @@
       "Bash(scripts/setup.sh)",
       "Bash(scripts/check-openrouter.sh)",
       "Bash(scripts/new-job.sh *)",
+      "Bash(scripts/job-cost.py *)",
       "Bash(scripts/chrome.sh *)",
       "Bash(scripts/fetch-cisco-source.sh *)",
       "Bash(python3 lib/*)",
