@@ -482,6 +482,7 @@ L109. **Look once at every area before choosing the story, then go deeper by you
     demo doesn't have to show every surface but if it's not learned how can it be decided if it's needed to be shown?"
     and "I want the model to act like a human SE here and use discretion and judgement ultimately"
     (BUILDER_PROMPT_TEMPLATE.md § Understand before you film, step 1).
+    2026-12-26: dated notes count as having looked, so a known product is not toured again; its level sets how much.
 L110. **A limit is the owner's only if the owner said it.**
     A prompt's Allowed line listed limits the owner never set, and AI Canvas was left out of the story; the owner:
     "Everything is on the table that the demo environment allows." Write permissions in the owner's words and ask
@@ -590,3 +591,8 @@ L137. **Sales voice, owner's answers.**
     ceiling, "Ask me each job"; word count, "There should be no guidance for word count as an overall rule because
     every video could be a different length", so the speaking rate comes from the job's own voice.
     2026-12-10: the ceiling question is gone; the owner chose "about that length" (L92).
+L138. **Spend Claude use where it shows in the video.**
+    Measured on 2026-12-26 at list price: four product demos cost about $36 to $400 each. In two recent ones review
+    was over a third of that and learning the product about a fifth; in the largest, learning was over half. The owner: "come up with a
+    framework to make amazing but token efficient videos. There is obviously a balance." So levels set how much to explore,
+    round 2 reviews only what changed, and each job has a target. What makes the video right is never what gets cut.

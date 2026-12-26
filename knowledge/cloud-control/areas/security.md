@@ -1,9 +1,13 @@
 # Cisco Cloud Control: Security area
 
 - **Last verified:** 2026-12-06. Opened from the product menu (Products > Security) at `security.cisco.com`, same
-  tab, inside the Cloud Control top bar. Navigation and cross-launch timing are in `../PLATFORM_MAP.md`, the
-  Assistant in `home.md`; the main file's header explains the labels, the name tags (rc1, rc2, rehearsal, take), and the
-  A-numbers and S-numbers. The rules for every fact are in `knowledge/README.md`.
+  tab, inside the Cloud Control top bar. Sign-in is in `../PLATFORM_MAP.md`, cross-launch
+  timing in `cross-launch.md`, the Assistant in `home-assistant.md`; `history.md` explains the name tags (rc1, rc2,
+  rehearsal, take), A-numbers and S-numbers. The rules for every fact are in `knowledge/README.md`.
+- **Product:** Security Cloud
+- **Also called:** Security Cloud Control, SCC
+- **Family:** security
+- **Level:** Mapped
 
 ## Navigation
 
@@ -64,7 +68,7 @@ use, and log each in `logs/state_changes.md` with the real clock time.
 ## Agent probe results
 
 Probe each agent the story needs, in a new thread, before building on it (L9). Shell-level probes and the
-probe template are in `../PLATFORM_MAP.md`.
+probe template are in `agents.md`.
 
 **2026-12-06, Assistant, Default mode** (one question per new thread):
 

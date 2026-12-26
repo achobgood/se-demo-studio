@@ -23,7 +23,7 @@ to `logs/costs.jsonl`. This order was tested end to end on 2026-09-28.
 `job.json`: `title`, `budget_usd`, `hours`, `chrome_port` (assigned by new-job.sh),
 `app_url` (landing page for new tabs), `app_match` (URL fragment of the product tab), `sso` (`true` for a single
 sign-on app: no new tabs, adopt the signed-in one), `max_explorers` (how many tags may drive the browser at once,
-default 4; `tab.js` refuses more), `own_tab` (`true`: each call attaches to its caller's tab only; not yet tested on a
+default 4; `tab.js` refuses more), `claude_target_usd` (what `scripts/job-cost.py <slug>` compares the job's Claude use with), `own_tab` (`true`: each call attaches to its caller's tab only; not yet tested on a
 live Chrome), `theme` (`light`, `dark`, or `null`), `respell` (spoken form to written form, e.g. `{"S D WAN": "SD-WAN"}`), and `music` (see step 5).
 
 ## 1. Browser, exploration, capture

@@ -9,7 +9,7 @@ readings to about 23:35, every census report included). Started from the
 copy dated 2026-11-19. Assistant and agent rows were not rechecked after 21:37: an AI access-check outage ran to at
 least 22:20 (A21). Rows marked **New** were added from the 2026-12-06 census; rows marked **Updated** keep their
 earlier path with tonight's evidence added; other rows keep their earlier dates and were not rechecked. A-numbers
-are entries in the cloud-control-pitch job's anomaly log, and S-numbers its source list (see `PLATFORM_MAP.md`'s
+are entries in the cloud-control-pitch job's anomaly log, and S-numbers its source list (see `areas/history.md`'s
 header for these and the name tags rc1, rc2, rehearsal, and take).
 
 **2026-12-07 update** (four AI sessions, 10:18 to 13:44): the AI works
@@ -99,7 +99,7 @@ Frame the in-house controller as staying in place, and the connected Cisco produ
 ## Before recording
 
 Capture the audience and their question, the takeaway, the represented scenario, the products shown, the exact
-click path, permitted state changes, redaction needs (see the redaction list in `PLATFORM_MAP.md`), expected waits,
+click path, permitted state changes, redaction needs (see the redaction list in `areas/traps-and-evidence.md`), expected waits,
 one fallback, and where the story ends. Then follow the normal interview and storyboard approval. Just before the
 takes (2026-12-08 lessons): check every portal is signed in and in the expected language, re-ask every AI question
 the story uses, and give each AI retake its own name so a good first answer is never overwritten.

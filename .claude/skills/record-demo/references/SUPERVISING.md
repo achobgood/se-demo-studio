@@ -8,7 +8,7 @@ person, and makes the cheap checks. It does not build the video itself.
 1. Write `jobs/<slug>/LAUNCH.txt`, one line:
    `Read jobs/<slug>/PROMPT.md in full and execute it. You are the builder for this job; the supervisor is the session that launched you.`
    To launch a new builder session later, add `Also read jobs/<slug>/PROMPT_STORYBOARD.md in full.` once the builder
-   has looked at every area, and `Also read jobs/<slug>/PROMPT_AFTER_STORYBOARD.md in full.` once
+   knows every area, and `Also read jobs/<slug>/PROMPT_AFTER_STORYBOARD.md in full.` once
    `STORYBOARD APPROVED` is in `research/OWNER_DECISIONS.md`, for each file the job has.
 2. Dry-run, then launch from the studio root so the studio settings (Opus 5.6, high effort) apply:
    ```sh
@@ -134,12 +134,12 @@ read everything in PROMPT.md.
 - Before a builder adopts a newer engine in an existing job, have it run `scripts/upgrade-job.sh <slug> --check` and
   a dry run, and settle any conflict it prints instead of copying template files.
 - Pull full-size frames of any shot with account names, emails, or third-party data if redaction applies.
-- Sum the cost log (`python3 lib/spend.py`).
+- Sum the cost log (`python3 lib/spend.py`), and get the Claude use by stage (`scripts/job-cost.py <slug>`, studio root).
 
 ## Final report to the person
 
-Where the video and player are; the story and what it leaves out; each claim with its source; total spend; how
-long it took; the evidence boundary (what was and was not checked); open owner decisions
+Where the video and player are; the story and what it leaves out; each claim with its source; total spend, with
+the Claude use line and its target; how long it took; the evidence boundary (what was and was not checked); open owner decisions
 (branding and external use, contested claims, anything left changed in a shared demo environment); and disk to
 reclaim (raw takes and clips; say that deleting the raw takes ends small changes to this video, SMALL_CHANGE.md).
 Name exactly one final file.

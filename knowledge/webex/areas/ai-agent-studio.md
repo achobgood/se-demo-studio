@@ -1,6 +1,7 @@
 # Webex: AI Agent Studio area
 
 - **Last verified:** 2026-11-18. Older facts carry their own date. Sign-in is in `../PLATFORM_MAP.md`.
+- **Level:** Filmed 2026-11-18: Profile, Instructions, Actions beside the recorded call
 - **Also called:** Webex AI Agent, Webex AI Agent Studio
 
 ## Navigation

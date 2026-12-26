@@ -5,28 +5,57 @@ from zero (L101, L103). The person asking for a demo often sells the product rat
 studio learns the product itself and writes it down here.
 
 Find what exists for a product with `scripts/find-notes.sh <product words>` (for example `scripts/find-notes.sh
-cloud control`). It names the product's own notes to start from, or says there are none, then lists passing
-mentions, job research, interviews, and examples as leads.
+cloud control`). It understands other names, short names, and spellings ("sd-wan", "sdwan"), names the product's own
+notes to start from or says there are none, and says how much to explore. A family word ("security") lists its products.
+
+## Four layers, each opened only when needed
+
+1. `CATALOG.md`: one line per product, written by `scripts/notes.py` from the page headers. Search it with find-notes.
+2. `<product>/PLATFORM_MAP.md`: what every job on the product needs.
+3. `<product>/areas/<area>.md`: one part of the product.
+4. A job's `research/` and screenshots: opened only to settle a doubt.
+
+One folder per product, side by side. The family is a line on the page, so a renamed or regrouped product moves no
+folder. A product seen inside another one (Meraki opened from Cloud Control) is an area page there, with its own Family line,
+because its sign-in and data are that demo's; the product on its own gets its own folder.
+
+## Levels
+
+| Level | What the notes hold | What the next video job does |
+|---|---|---|
+| Spotted | Its name, seen in another product's menu | Explores widely, up to `max_explorers` |
+| Mapped | Sign-in, menus, traps, main areas | Explores only what the story needs and the notes lack: one explorer |
+| Filmed | A path that worked in a finished video | Rechecks that path live, then films it: no explorer |
+
+Each area page has its own level. Nobody maps a whole product in advance: each job adds what it touched and lists what
+it saw and did not open.
+
+## Size limits
+
+`PLATFORM_MAP.md` 1,500 words, an area page 2,000. `scripts/notes.py check` (part of `scripts/check-repo.sh`) fails on a page over
+its limit. Move a section to a new area page word for word, or cut readings that a newer one replaced; never drop a trap
+or a dated fact to fit.
 
 ## Layout
 
-One folder per product, named with a short slug (`knowledge/cloud-control/`). Each folder holds:
+Each product folder (`knowledge/cloud-control/`, a short slug) holds:
 
-- `INDEX.md`: every file in the folder with its word count, date, and sections. `scripts/index-notes.sh
-  knowledge/<product>` writes it; never edit it by hand. `scripts/check-repo.sh` fails when it is out of date.
-- `PLATFORM_MAP.md`: how to drive the product's demo environment: its navigation, its shell, and its own pages. The
-  header gives the last verified date (`scripts/find-notes.sh` compares copies by it), an
-  "Also called:" line with the other names people type for the product (the script matches them), the
-  environment, the identity and role used, and the source jobs. Then: Navigation; What lives where; Real, staged,
-  or empty; Actions that change state; Agent probe results (dated); Slow steps; Traps; Evidence that is easy to
-  overstate; Not yet explored. A page that shows licensing, entitlement, or tenant-admin state (a license-overage
-  panel on an overview page, for example) gets a line under Navigation, where the next build plans its click path,
-  as well as under Traps: filmed by accident, it becomes a licensing claim on screen.
-- `areas/<area>.md`: one file per product or large area reached from the shell (for Cloud Control: Meraki,
-  ThousandEyes, Splunk, and so on, plus the shell's two largest pages, Home and Inventory), with the same section
-  names, used only where it has content; each file's title names what it holds, so `INDEX.md` shows it. An explorer
-  reads the shell file, its own product's file, and the file for any large page it drives, not the whole map. A product with no areas keeps everything in
-  `PLATFORM_MAP.md`.
+- `INDEX.md`: every file in the folder with its word count, date, level, and sections. `scripts/index-notes.sh
+  knowledge/<product>` writes it and the catalog; never edit either by hand.
+- `PLATFORM_MAP.md`: how to drive the product's demo environment. These lines go above its first section:
+  `- **Last verified:**` a date (copies are compared by it); `- **Product:**`; `- **Also called:**` other names, comma
+  separated; `- **Family:**` platform, networking, security, collaboration, data center, or observability;
+  `- **Level:**` Mapped, or `Filmed <date>: <the path that was filmed>`; `- **Spotted:**` products seen from here and not
+  opened, as `Name / other name (family); ...`; then the environment, the identity and role used, and the source jobs. Then:
+  Navigation; What lives where; Real, staged, or empty; Actions that change state; Agent probe results (dated); Slow steps;
+  Traps; Evidence that is easy to overstate; Not yet explored. When it nears its limit, the full sections move to area pages and
+  it keeps a table of which page to read when, and the traps and state changes every job needs. A page that shows
+  licensing, entitlement, or tenant-admin state gets a line under Navigation as well as under Traps: filmed by accident,
+  it becomes a licensing claim on screen.
+- `areas/<area>.md`: one file per product or large area reached from the shell, with the same section names, used only
+  where it has content. It needs Last verified and Level; add Product, Also called, and Family when it is a product of its own. Each
+  title names what the file holds, so `INDEX.md` shows it. More pages on one product start with its name (`meraki.md`,
+  `meraki-networks.md`), so a search brings them together.
 - `ASK_ROUTING.md`: customer asks mapped to candidate demo paths, in a table with the columns Customer ask,
   Candidate path, Evidence we have, and Recheck and stopping point. Read it at interview Step 1.
 
@@ -59,4 +88,4 @@ One folder per product, named with a short slug (`knowledge/cloud-control/`). Ea
   knowledge/<product>`, and commits them (RELEASING.md). Copy only these, never job folders, and check them against
   the rules above first. A job made before this layout wrote one `research/PLATFORM_MAP.md`: split it into the
   shell and `areas/` files first.
-- A new product gets a new folder started from the job's copies.
+- A new product gets a new folder started from the job's copies, and its Spotted entry leaves the catalog by itself.

@@ -21,11 +21,12 @@ This folder is a studio for recording narrated virtual SE product demos from a l
   during a job; improvements to the studio itself are a separate task the person asks for.
 - The person asking for a demo may sell the product rather than operate it. Learn the product yourself in the
   signed-in environment until you can drive it unaided, and write down what you learn (L101).
-- Before planning any demo, run `scripts/find-notes.sh <product words>` and read what it names under "Start from" (L103).
+- Before planning any demo, run `scripts/find-notes.sh <product words>` and read what it names under
+  "Start from" (L103). It also says how much to explore: widely for a new product, only the gaps for a mapped one.
 - What earlier jobs learned about a product is in `knowledge/<product>/` (start at its `INDEX.md`), or in a newer
   job's `research/`: `scripts/find-notes.sh` names which copy to start from.
 - Research runs in parallel subagents from the start: `demo-researcher` for documentation, `demo-explorer` agents
-  for the product, one product each (the builder launches them, up to the job's `max_explorers`).
+  for the product, one product each (the builder launches them, as many as the product's level calls for).
 - Lessons from past jobs are in `.claude/skills/record-demo/references/LESSONS_LEARNED.md`. The builder reads the
   lessons each part of its prompt cites (`scripts/lessons-for.sh`); anyone else reads a lesson before departing from
   a rule that cites it.

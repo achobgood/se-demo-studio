@@ -1,10 +1,13 @@
 # Cisco Cloud Control: Collaboration Control Hub area
 
 - **Last verified:** 2026-12-07. Opened from the Cloud Control top bar or the product menu
-  (Products > Collaboration Control Hub) at `admin.webex.com`, same tab. Navigation and cross-launch timing are in `../PLATFORM_MAP.md`, the
-  Assistant in `home.md`; the main file's header explains the labels, the name tags (rc1, rc2, rehearsal, take), and the
-  A-numbers and S-numbers. The rules for every fact are in `knowledge/README.md`.
-- **Also called:** Webex in Cloud Control
+  (Products > Collaboration Control Hub) at `admin.webex.com`, same tab. Sign-in is in `../PLATFORM_MAP.md`, cross-launch
+  timing in `cross-launch.md`, the Assistant in `home-assistant.md`; `history.md` explains the name tags (rc1, rc2,
+  rehearsal, take), A-numbers and S-numbers. The rules for every fact are in `knowledge/README.md`.
+- **Product:** Control Hub
+- **Also called:** Webex in Cloud Control, Collaboration Control Hub, Webex Control Hub
+- **Family:** collaboration
+- **Level:** Mapped
 
 ## Navigation
 

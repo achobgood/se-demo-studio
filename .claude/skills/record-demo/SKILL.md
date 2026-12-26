@@ -65,7 +65,9 @@ Create the job as soon as the product and environment are known, even before the
 at the product happens in the job's own Chrome and the person signs in once.
 
 1. `scripts/new-job.sh <slug>` (assigns a free Chrome port).
-2. Fill `jobs/<slug>/job.json`: title, budget, `app_url`, `app_match`, theme, respellings.
+2. Fill `jobs/<slug>/job.json`: title, budget, `app_url`, `app_match`, theme, respellings, and `claude_target_usd`: 75 when
+   any product in the story is new or Spotted (`scripts/find-notes.sh` says), else 40. Tell the person the figure: Claude use at
+   list price, not a bill, and the builder asks before going well over it (L138).
 3. Write `INTERVIEW.md` in the job folder. Add a "Verified facts" section (exact names, values hidden behind
    variables or settings panels, which records exist, schedules, identities, each with where you saw it) and a
    "Still unverified" list that the builder's exploration must close before the storyboard.
@@ -73,7 +75,8 @@ at the product happens in the job's own Chrome and the person signs in once.
 ## Step 3: research (in parallel with sign-in)
 
 Before launching anything, run `scripts/find-notes.sh <product words>` from the studio root. It names
-the copy to start from, or says there is none. Copy the files this job will use, of those it names (`INDEX.md`, the
+the copy to start from, or says there is none, and says how much to explore. For a family ("security") it lists the
+products to choose from. Copy the files this job will use, of those it names (`INDEX.md`, the
 platform map's main file, the `areas/` files that INDEX.md shows for the products and large pages in scope, and ask routing) into
 `jobs/<slug>/research/prior/` (when the copy it names has no INDEX.md, run `scripts/index-notes.sh
 jobs/<slug>/research/prior` after copying) and name them in the researcher brief as a map; every fact in them is re-checked live (L90, L103). Answer the ask from the live product and official docs, not from local notes alone (L90). Send
@@ -126,7 +129,7 @@ decision back; check the rough cut; give the final report.
   file sweeps) may use Sonnet or Haiku; renders and scans run as scripts, not model calls (L94).
 - Look in open tabs, other jobs' `job.json`, and research notes before asking the person for a link or an
   identifier (L96).
-- From the first hour, keep a resume prompt in the job (L97). It has the builder read PROMPT.md, plus `PROMPT_STORYBOARD.md` once the builder has looked at every area, plus
+- From the first hour, keep a resume prompt in the job (L97). It has the builder read PROMPT.md, plus `PROMPT_STORYBOARD.md` once the builder knows every area, plus
   `PROMPT_AFTER_STORYBOARD.md` once `STORYBOARD APPROVED` is in `research/OWNER_DECISIONS.md`.
 
 

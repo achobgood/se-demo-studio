@@ -1,7 +1,7 @@
 #!/bin/bash
 # Split a job's filled PROMPT.md in three at the lines "===== AFTER EXPLORATION =====" and
 # "===== AFTER STORYBOARD =====": PROMPT.md (launch until the builder chooses the story), PROMPT_STORYBOARD.md (read once
-# it has looked at every area), and PROMPT_AFTER_STORYBOARD.md (read when STORYBOARD APPROVED arrives).
+# it knows every area), and PROMPT_AFTER_STORYBOARD.md (read when STORYBOARD APPROVED arrives).
 # Run it once, after filling the template.
 # usage: scripts/split-prompt.sh <job-slug>
 # Each marker line and the blank lines just above it are dropped. Nothing is written if any part still holds "{{".

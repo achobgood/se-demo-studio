@@ -1,6 +1,9 @@
 # Webex: platform map (Control Hub shell and sign-in)
 
 - **Last verified:** 2026-11-18. Older facts carry their own date.
+- **Product:** Webex
+- **Family:** collaboration
+- **Level:** Filmed 2026-10-20: Overview > smart search > one user's licenses > Calling > Contact Center
 - **Also called:** Control Hub, Webex Control Hub, Webex Contact Center, WxCC, Webex Calling, Webex AI Agent, Flow Designer, AI Agent Studio, Agent Desktop
 - **Environment:** one Webex sandbox tenant with fictional companies, signed in as a full admin (roles "Full admin" and
   "Webex site admin"). Counts and object names are that tenant's: in any other tenant trust the paths, not the data.

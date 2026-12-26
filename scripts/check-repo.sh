@@ -172,6 +172,8 @@ PY
 for d in knowledge/*/; do
   [ -d "$d" ] && { scripts/index-notes.sh "${d%/}" --check >> "$TMP/studio" 2>&1 || true; }
 done
+# The product catalog, the page size limits, and the top lines of each notes page.
+python3 scripts/notes.py check >> "$TMP/studio" 2>&1 || true
 report studio "$TMP/studio"
 # For information only, never a failure: the size of the guidance files the pointer check read.
 [ -f "$TMP/guidance" ] && echo "info  guidance words: $(xargs -0 cat < "$TMP/guidance" | wc -w | tr -d ' ')" \

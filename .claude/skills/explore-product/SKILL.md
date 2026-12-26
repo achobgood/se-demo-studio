@@ -17,7 +17,8 @@ The notes are a dated map. The live screen is the fact.
 1. Name the product and the goal from the conversation. Ask only for what is missing.
 2. Run `scripts/find-notes.sh <product words>`. Read the title and environment of each file it names under "Start from"
    before you use it, and tell the person which demo and login it came from. Files under "Passing mentions" are leads
-   only. Skip the script's closing advice, which is for video jobs.
+   only. Skip what it says on how much to explore and its closing advice, which are for video jobs. For a family
+   ("security") it lists products: ask which one.
 3. Read `INDEX.md` if there is one, then search the map's folder and the workspace (step 3) for the words of the question
    (`grep -rniE 'firmware|complian' knowledge/cloud-control`) and open the files that match.
 4. Quote each fact's own date, often older than the file's header. A page that is only related is a lead: say what it
@@ -59,8 +60,8 @@ from the studio root.
 
 ## 4. Look
 
-Before the first click, read what the notes say about navigation, state changes, and traps for the pages you will open. In
-Cloud Control's `areas/home.md` and `areas/inventory.md` these sit under "What lives where", so read those two in full.
+Before the first click, read what the notes say about navigation, state changes, and traps for the pages you will open. For
+Cloud Control, the main map's table names the pages to read.
 
 Work from the workspace folder. Put double quotes inside the single-quoted script, and `await` every click:
 
@@ -123,7 +124,10 @@ Do this after every live look, however short. Never edit `knowledge/`.
   add the line `- **Last updated:** <YYYY-MM-DD> (partial: <pages looked at>)`. Replace an earlier line of this form; leave
   the "Last verified" text below it as it is. `find-notes.sh` picks by the map's date alone, so without this the next
   session is sent to an older copy.
-- From the studio root, run `scripts/index-notes.sh jobs/explore-<product>/research`.
+- Add only what you touched. Something seen and not opened goes under Not yet explored, or on the main map's Spotted line
+  when it is a product of its own. A page new to the notes starts at `- **Level:** Mapped`; only a finished video makes one Filmed.
+- From the studio root, run `scripts/index-notes.sh jobs/explore-<product>/research`, then `scripts/notes.py check
+  jobs/explore-<product>/research`, and fix what it prints.
 - From the workspace, release each tag with `node capture/tab.js <tag> --close`. The signed-in tab stays open.
 
 ## The reply

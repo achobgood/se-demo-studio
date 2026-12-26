@@ -36,7 +36,7 @@ Teammates only run `git pull` on `main`, so `main` must only ever hold tested, r
    If a job in the jobs copy has newer product notes, copy that newest job's `research/PLATFORM_MAP.md`,
    `research/areas/`, and `research/ASK_ROUTING.md` into `knowledge/<product>/` here, check them against
    knowledge/README.md § Upkeep (it covers a job that wrote one map file), run `scripts/index-notes.sh
-   knowledge/<product>`, and add them. Never edit `knowledge/` in the jobs copy: its next `git pull` would abort.
+   knowledge/<product>` (it also rewrites `knowledge/CATALOG.md`), and add them. Never edit `knowledge/` in the jobs copy: its next `git pull` would abort.
 2. Run the repo checks: `scripts/check-repo.sh`. Fix anything it reports.
 3. Push `dev` (`git push origin dev`). If the release changes something the test run uses (setup, the test-run
    files, SKILL.md's Step 0, references/TEST_RUN.md, or the job template's capture, voice, mix, render, caption, or player

@@ -3,6 +3,18 @@
 What changed in each studio version, newest first. Your version is in the `VERSION` file and on the first line
 that `scripts/setup.sh` prints.
 
+## Not yet released
+
+- Product notes are organised to grow. `knowledge/CATALOG.md` lists every product with its family and level (Spotted, Mapped,
+  Filmed), and `scripts/find-notes.sh` understands other names, short names, and families, and says how much to explore.
+- Cloud Control's large pages are split into 30 area pages with no fact changed; its main map is now one short page.
+- New notes: Webex (Control Hub, Contact Center, AI Agent Studio, Calling).
+- Exploring follows the product's level: widely for a new product, only the gaps for a mapped one, a live recheck of the
+  known path for a filmed one.
+- Review: one round over the whole video, a second over only the scenes that changed, then one last full pass.
+- `scripts/job-cost.py <slug>` prints a job's Claude use by stage at list price; the builder asks before it goes well over
+  `claude_target_usd` in job.json.
+
 ## 0.9.2 (2026-12-26)
 
 - Cloud Control notes: ThousandEyes readings from 2026-12-21 in `knowledge/cloud-control/areas/thousandeyes.md`, with two

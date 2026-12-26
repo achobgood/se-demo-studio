@@ -100,9 +100,16 @@ with the sections a named MOTION.md step lists.
    ANOMALIES.md row as changed, both true, or a real conflict; never put two numbers or an answer and a page side by
    side in the demo while their row is open (L121). Distinctions such as "connected is not
    recently collected" belong in the demo map and claim notes, never in narration (L98).
-1. Before choosing a story, look once at every area of the product, using the docs and recent notes as your
-   map, then go deeper only where it could change your choice or prove the chosen workflow works end to end with
-   the demo data (L109, L111). The screen decides what the demo shows.
+1. Before choosing a story, know every area of the product: from the notes where they cover it, live where they do
+   not (L109, L111). How much to look at live follows each product's level in `research/prior/` (the Level line at the top
+   of its page; none there means new):
+   - **New or Spotted**: look once at every area, with up to `max_explorers` explorers.
+   - **Mapped**: one explorer, for what the story may use that the notes do not cover, or list as failing or unopened.
+   - **Filmed**: recheck the path its Level line names yourself, with no explorer; an area page marked Mapped that the
+     story adds gets one.
+   At every level, recheck live each fact the storyboard uses, and look wider when the screen contradicts the notes in more
+   than a place or two. Then go deeper only where it could change your choice or prove the chosen workflow works end to
+   end with the demo data. The screen decides what the demo shows.
    Work through this job's Chrome (see Signed-in capture). When you go deeper, try things: ask
    the AI assistant questions if there is one, open workflows, follow an incident from alert to resolution, and
    read existing threads, dashboards, and saved investigations: other demo users and the demo's authors show
@@ -179,6 +186,12 @@ Hard cap of ${{BUDGET}} of OpenRouter spend for this job, set as `budget_usd` in
 logs the billed cost of each call to `logs/costs.jsonl` and refuses to run once the cap is reached; check with
 `python3 lib/spend.py` before each batch of paid calls. If you need more, print "OWNER DECISION NEEDED:" and ask.
 
+Your own Claude use has a target, `claude_target_usd` in job.json. Right after STORYBOARD READY, ROUGH CUT READY, and
+FINAL READY, run `scripts/job-cost.py {{SLUG}} --log` from the studio root. If it says OVER TARGET, print "OWNER
+DECISION NEEDED:" with what is spent, what the rest needs, and what you would leave out, and ask before the next stage.
+Save by reading only what a step names and by re-reviewing only what changed. Never save on live rechecks, the claim check,
+the storyboard approval, the last full pass (see Review), or the model (L138).
+
 ## Tools
 
 Use the toolkit and the models on OpenRouter. If you need to install anything else, stop and print a message that
@@ -213,7 +226,7 @@ the same way, remind them that the supervising window is the usual place, and tr
 ahead and record" as STORYBOARD APPROVED. Add a general remark from the owner there too, and ask whether it applies
 to this job before you spend time on it (L120).
 
-When you have looked at every area and are ready to choose the story (step 1), read `PROMPT_STORYBOARD.md` in this folder in full
+When you know every area and are ready to choose the story (step 1), read `PROMPT_STORYBOARD.md` in this folder in full
 before anything else.
 
 ===== AFTER EXPLORATION =====
@@ -528,9 +541,16 @@ run `python3 lib/lint_copy.py` from the job folder and fix its hits (LOOK lines 
 clean" to the brief), then run the `claim-checker` agent (brief: the job folder and "final pass") over the final talk track and on-screen text;
 it starts from `review/claim_table.md` and re-checks only new or changed text, screen descriptions against the
 rendered video's frames in the review package, and rows whose source changed. Verify each finding before acting
-(L35). Log every finding with its disposition in the README. At most two rounds.
+(L35). Log every finding with its disposition in the README.
 
-When the job has motion segments, also critique each one in every round as described in MOTION.md § Critique;
+At most two rounds, and only the first covers the whole video. Before you fix round 1's findings, copy the reviewed video and
+`build/cues.json` to `review/round1.mp4` and `review/round1_cues.json`. After the fixes, `python3 lib/scene_diff.py
+review/round1.mp4 review/round1_cues.json <new video> --changed <segment> ...` lists the scenes that differ: send round 2 those
+scenes, with one still on each side, and nothing else. Then make one last full pass over the final, start to end, whatever
+round 2 said: a contact sheet of every scene, the whole sound track through the listening judge (MODELS.md), and the
+captions against both.
+
+When the job has motion segments, also critique each one in round 1, and each changed one in round 2, as described in MOTION.md § Critique;
 a segment a viewer could mistake for a product screen fails honesty, and an honesty or legibility
 failure blocks the final, whatever the scores.
 
@@ -546,7 +566,9 @@ Deliver in this folder:
   `knowledge/README.md` (studio root): start from the copies `scripts/find-notes.sh` names (or new files if there are
   none), merge in
   `research/DEMO_MAP.md` and `research/AGENT_PROBE.md`, and add this job's ask to ASK_ROUTING. Date and label
-  every fact, and say which facts change often (card titles, home-page cards, top-bar items) (L90). They will be public: no real people's names, email
+  every fact, and say which facts change often (card titles, home-page cards, top-bar items) (L90). Add only what this job
+  touched: set each page's Level line, list what you saw and did not open under Not yet explored (a whole product: on the
+  Spotted line), then run `scripts/notes.py check jobs/{{SLUG}}/research` from the studio root and fix what it prints. They will be public: no real people's names, email
   addresses (`python3 lib/email_check.py` finds them), or IDs (L101, L103);
 - a README with: how it was made; every model call with cost and a running total (from `logs/costs.jsonl`); the
   claim table; public image sources; the redaction log; the state-change log; review dispositions; the evidence

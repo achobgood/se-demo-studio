@@ -2,7 +2,8 @@
 # Write INDEX.md for a folder of notes: one row per Markdown file under it (subfolders too), with its word count, the
 # date its header states (a "Last verified" or "Last updated" line), its title, and its "##" sections. A job's
 # research/ and each knowledge/<product>/ folder get one, so a reader opens only the files it needs.
-# The index is written by this script and never edited by hand.
+# The index is written by this script and never edited by hand. For a folder in knowledge/ it also rewrites the product
+# catalog, knowledge/CATALOG.md (scripts/notes.py).
 # usage: scripts/index-notes.sh <folder>           write <folder>/INDEX.md
 #        scripts/index-notes.sh <folder> --check   exit 1 if <folder>/INDEX.md is missing or out of date
 set -euo pipefail
@@ -27,6 +28,7 @@ for p in sorted(root.rglob("*.md")):
             if m:
                 dated = m.group(0)
                 break
+    level = next((m.group(1) for l in lines[:25] if (m := re.match(r"- \*\*Level:\*\* (\w+)", l))), "")
     fenced, sections = False, []
     for l in lines:
         if l.lstrip().startswith("```"):
@@ -35,9 +37,9 @@ for p in sorted(root.rglob("*.md")):
             sections.append(l[3:].strip())
     holds = title + (". Sections: " + "; ".join(sections) if sections else "")
     holds = holds.replace("|", "/")
-    rows.append(f"| `{rel}` | {len(text.split()):,} | {dated} | {holds[:300]} |")
+    rows.append(f"| `{rel}` | {len(text.split()):,} | {dated} | {level} | {holds[:300]} |")
 out = (f"# Index of {root.name}/\n\nWritten by `scripts/index-notes.sh`; do not edit it by hand. Open only the files you "
-       "need. Dated is the date the file's header states.\n\n| File | Words | Dated | What it holds |\n|---|---|---|---|\n"
+       "need. Dated is the date the file's header states.\n\n| File | Words | Dated | Level | What it holds |\n|---|---|---|---|---|\n"
        + "\n".join(rows) + "\n")
 dst = root / "INDEX.md"
 if check:
@@ -47,3 +49,4 @@ else:
     dst.write_text(out, encoding="utf-8")
     print(f"Wrote {dst}: {len(rows)} files")
 PY
+case $DIR in knowledge/*) [ -n "${2:-}" ] || python3 scripts/notes.py catalog ;; esac

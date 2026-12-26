@@ -344,8 +344,8 @@ rejects the concept, go back to Think 1, not to the shot list.
 
 ## Critique
 
-In each round of the builder prompt's Review, between the rough cut and the final, also critique every motion
-segment, as a harsh motion director rather than its author. Render `node build/render.js motionsheet review/motion`,
+In round 1 of the builder prompt's Review, between the rough cut and the final, also critique every motion
+segment (in round 2, each changed one), as a harsh motion director rather than its author. Render `node build/render.js motionsheet review/motion`,
 a strip at each swap and fast move (`node build/render.js strip review/strip <t>`), the `events` frames below, and
 one full-size still per shot (`node build/render.js stills review/stills <t>`), with and without words
 (`--words-off`), and add them to the review package.

@@ -1,6 +1,7 @@
 # Webex: Calling area
 
 - **Last verified:** 2026-10-26. Sign-in is in `../PLATFORM_MAP.md`.
+- **Level:** Filmed 2026-10-26: a new site's location, users, hunt group, call queue, auto attendant, phone
 - **Also called:** Webex Calling
 
 ## What lives where

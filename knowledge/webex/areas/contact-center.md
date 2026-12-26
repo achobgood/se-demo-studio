@@ -1,6 +1,7 @@
 # Webex: Contact Center area (Control Hub pages, Flow Designer, Debug, Interaction History, Agent Desktop)
 
 - **Last verified:** 2026-11-18. Older facts carry their own date. Sign-in and menus are in `../PLATFORM_MAP.md`.
+- **Level:** Filmed 2026-11-18: Flow Designer, the AI agent step > one recorded call > Interaction History for it
 - **Also called:** Webex Contact Center, WxCC, Flow Designer, Agent Desktop
 
 ## Navigation
