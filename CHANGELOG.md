@@ -3,6 +3,13 @@
 What changed in each studio version, newest first. Your version is in the `VERSION` file and on the first line
 that `scripts/setup.sh` prints.
 
+## 0.9.2 (2026-12-26)
+
+- Cloud Control notes: ThousandEyes readings from 2026-12-21 in `knowledge/cloud-control/areas/thousandeyes.md`, with two
+  candidate demo flows (one Mexico City uplink down while its twin is clean, and a Jira outage that asks "network or
+  app?"), more places to redact, and a warning that opening an event sends a summarization request by itself. Inventory
+  counts from the same day are in `areas/inventory.md`. Notes only: nothing in how the studio works has changed.
+
 ## 0.9.1 (2026-12-22)
 
 - Test run: Cisco's chat greeting no longer shows in the first seconds of the video. `capture/rec.js` now adds a take

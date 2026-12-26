@@ -1,6 +1,6 @@
 # Cisco Cloud Control: Inventory area (insight cards, table view, AI search, asset drawer)
 
-- **Last verified:** 2026-12-08. Opened from the top bar Inventory (`/inventory`). Moved out of `../PLATFORM_MAP.md`
+- **Last verified:** 2026-12-08 (one later reading, 2026-12-21, below). Opened from the top bar Inventory (`/inventory`). Moved out of `../PLATFORM_MAP.md`
   on 2026-12-09 with no fact changed. The main file keeps navigation, the other shell pages, and every cross-page
   section (state changes, slow steps, traps); its header explains the labels, the name tags (rc1, rc2, rehearsal,
   take), and the A-numbers and S-numbers. The rules for every fact are in `knowledge/README.md`.
@@ -31,6 +31,11 @@
   management source" (rc1, 22:3x); from 23:42 on 2026-12-07 six Security Cloud Control firewalls (collected 10:48 PM)
   sort above it and it is row 7, so a take scrolls the table to it [verified 2026-12-07, rehearsal].
 - "Show devices" switches the page to table view with the cards still above it [verified 2026-12-07, rehearsal].
+- **2026-12-21 (about 17:50 EST):** 1,604 assets, ThousandEyes the largest source at 951 (1,515 and 948 on 2026-12-06);
+  advisories 115 assets (46 critical, 94 high, 18 medium), offline 833 (812 ThousandEyes), anomalies 154 (61 Nexus
+  Dashboard, 51 ThousandEyes, 17 SDWAN). Table > Filters > Source > ThousandEyes also returns devices owned by other
+  sources (MexicoCity-Campus-Edge1 and Edge2, Miami-Edge, Buenos-Aires-Edge: Warning, Reachable), then many unreachable
+  agents. The sort order stays after "Clear All" [verified 2026-12-21].
 - **Changed:** the 2026-10-02 cards (non-compliant assets 40, stale telemetry 66, missing version tracking 40) are
   gone, and there is no compliance card, column, or filter field [absent 2026-12-06].
 - "Show devices" filters the table in about 5.5 s and adds an "Insights: <card>" chip and an insight summary panel
