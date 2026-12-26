@@ -2,7 +2,7 @@
 
 - **Last verified:** 2026-12-08. Each fact keeps its own date.
 - **Level:** Mapped
-- Sign-in and the shell are in `../PLATFORM_MAP.md`. Name tags (rc1, rc2, rehearsal, take), A-numbers, and
+- What every job needs is in `../PLATFORM_MAP.md`; signing in again, the top bar, and menus are in `navigation.md`. Name tags (rc1, rc2, rehearsal, take), A-numbers, and
   S-numbers are explained in `history.md`.
 
 ## Topology (top bar Topology, or product menu > Platform Services > Topology; `/topology`)
@@ -10,7 +10,7 @@
 - About 11 s. Sites (52), status Poor 6, Warning 5, Healthy 41; Troubleshoot in Canvas is disabled until a site is
   chosen. The Mexico City site showed only "Misconfigured DNS" warnings, not its AP outage; Open Device Topology
   draws the site's FTD, switches, and APs [verified 2026-09-24]. The cloud-control-pitch job did not open Topology
-  (kept off camera); see Traps for the topology views inside products.
+  (kept off camera); see `traps-and-evidence.md` for the topology views inside products.
 
 ## Admin Console (product menu > Admin Console; 17 s), view only
 

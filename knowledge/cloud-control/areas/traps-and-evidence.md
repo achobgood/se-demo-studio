@@ -1,8 +1,8 @@
 # Cisco Cloud Control: traps, redaction list, and evidence that is easy to overstate, across pages
 
 - **Last verified:** 2026-12-08. Each fact keeps its own date.
-- **Level:** Mapped
-- Sign-in and the shell are in `../PLATFORM_MAP.md`. Name tags (rc1, rc2, rehearsal, take), A-numbers, and
+- **Level:** Reference
+- What every job needs is in `../PLATFORM_MAP.md`; signing in again, the top bar, and menus are in `navigation.md`. Name tags (rc1, rc2, rehearsal, take), A-numbers, and
   S-numbers are explained in `history.md`.
 
 ## Traps
@@ -37,7 +37,7 @@
 - **Licensing on screen:** the Licensing page and its record detail read as licensing or entitlement claims if
   filmed by accident [verified 2026-12-06]. Meraki, Security, and Catalyst Center have their own licensing frames
   (see their `areas/` files).
-- **Auto-selecting Actions** (Actions that change state), **including "Reset all"** in Actions: it cleared a search
+- **Auto-selecting Actions** (`state-and-timing.md`), **including "Reset all"** in Actions: it cleared a search
   and started a failed first-open analysis on a new action at 22:48 on 2026-12-07 [verified 2026-12-07, rc2].
 - **Topology preview re-expands** on every Inventory drawer open; collapse it each time [verified 2026-12-07].
 - **Sign-ins expire:** Cloud Control overnight, ThousandEyes twice on 2026-12-08 while Cloud Control stayed signed in

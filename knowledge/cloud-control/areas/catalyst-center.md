@@ -1,9 +1,10 @@
 # Cisco Cloud Control: Catalyst Center area
 
 - **Last verified:** 2026-12-08. Reached only by cross-launch: Meraki > PseudoCo + Bangalore >
-  Organization Summary > Sites "India" opens it in a new browser tab, light theme, outside the Cloud Control shell. Sign-in is in `../PLATFORM_MAP.md`, cross-launch
+  Organization Summary > Sites "India" opens it in a new browser tab, light theme, outside the Cloud Control shell. Signing in again is in `navigation.md`, cross-launch
   timing in `cross-launch.md`, the Assistant in `home-assistant.md`; `history.md` explains the name tags (rc1, rc2,
   rehearsal, take), A-numbers and S-numbers. The rules for every fact are in `knowledge/README.md`.
+- **More on this product:** `catalyst-center-pages.md`
 - **Product:** Catalyst Center
 - **Also called:** DNA Center, DNAC
 - **Family:** networking
@@ -11,7 +12,7 @@
 
 ## Navigation
 
-- No product-menu entry [verified 2026-12-06]. Timings are in the shell's cross-launch table. Open devices from
+- No product-menu entry [verified 2026-12-06]. Timings are in `cross-launch.md`. Open devices from
   Assurance > Health > Network tab, never Provision > Inventory (Traps).
 - **Licensing copy on the landing page:** Assurance > Dashboards > Health opens under a ThousandEyes upsell banner
   with license wording ("11 DNA Advantage Licenses = 11 ThousandEyes Tests"): start a clip on a device page
@@ -68,7 +69,7 @@ generative AI) [verified 2026-12-06].
 
 - **Provision > Inventory hangs the shared Chrome:** a device click at 21:16, then at 23:02 with no click, and a
   tab left there blocked an explorer at 23:03. Avoid the page entirely; reach devices through Assurance. The
-  Chrome-wide detail is in the shell's Traps [verified 2026-12-06].
+  Chrome-wide detail is in `traps-and-evidence.md` [verified 2026-12-06].
 - **First-visit modals:** Catalyst Center SD-Access pages (Fabric Sites, Virtual Networks) open "what's new" modals
   that cover the menu; Configuration Compliance shows coach marks [verified 2026-12-06].
 - **Licensing on screen:** the ThousandEyes upsell card on Health ("11 DNA Advantage Licenses") reads as a

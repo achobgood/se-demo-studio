@@ -1,12 +1,11 @@
 # Cisco Cloud Control: sources, name tags, what changed, documented but not seen, not yet explored
 
 - **Last verified:** 2026-12-08. Each fact keeps its own date.
-- **Level:** Mapped
-- Sign-in and the shell are in `../PLATFORM_MAP.md`.
+- **Level:** Reference
+- What every job needs is in `../PLATFORM_MAP.md`; signing in again, the top bar, and menus are in `navigation.md`.
 
 ## How these notes were made
 
-# Cisco Cloud Control: platform map
 - **Last verified:** 2026-12-08 (recorded takes, 14:28 to 15:21 EST). Before that: 2026-12-07 evening re-checks
   (22:26 to 22:57) and look-only rehearsals (23:38 to 00:22 into Dec 8); AI surfaces 2026-12-07 (10:18 to 13:44);
   census 2026-12-06 (about 19:27 to 23:35 EST). Each fact carries its own date; older dates are older observations
@@ -97,7 +96,7 @@ Docs are the cloud-control-pitch job's sources (S-numbers, fetched 2026-12-06, p
 As of 2026-12-06, about 23:40, after the sixth explorer wave of the cloud-control-pitch job's census. That job closed
 the product rows as covered at 23:09 and Identity after its last wave; only the AI rows stayed open. These are the
 sub-pages not reached (each product's own list is in its `areas/` file):
-- **AI steps:** covered on 2026-12-07 by four AI sessions and rc2 (see Agent probe results); the two-agent
+- **AI steps:** covered on 2026-12-07 by four AI sessions and rc2 (see `agents.md`); the two-agent
   question and Inventory AI search were run that evening and recorded on 2026-12-08. Still not reached: the
   Reasoning-mode plus menu (Skills), the Nexus Dashboard Agent, Reasoning on a canvas, Canvas Share, a
   Meraki-scoped action follow-up, a retry of a failed first-open action analysis, Data Fabric chips other than the

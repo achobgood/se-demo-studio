@@ -1,7 +1,7 @@
 # Cisco Cloud Control: Splunk area
 
 - **Last verified:** 2026-12-07. Opened from the Cloud Control top bar (Splunk dropdown) or the product menu
-  (Products > Splunk), one of three stacks. Sign-in is in `../PLATFORM_MAP.md`, cross-launch
+  (Products > Splunk), one of three stacks. Signing in again is in `navigation.md`, cross-launch
   timing in `cross-launch.md`, the Assistant in `home-assistant.md`; `history.md` explains the name tags (rc1, rc2,
   rehearsal, take), A-numbers and S-numbers. The rules for every fact are in `knowledge/README.md`.
 - **Product:** Splunk
@@ -11,7 +11,7 @@
 
 ## Navigation
 
-- Three stacks: base, Enterprise Security, ITSI (the dropdown lists them; addresses in the shell's Navigation).
+- Three stacks: base, Enterprise Security, ITSI (the dropdown lists them; addresses in `navigation.md`).
   On builds without the Splunk top-bar button use grid > Products > Splunk [verified 2026-12-07].
 
 ## What lives where

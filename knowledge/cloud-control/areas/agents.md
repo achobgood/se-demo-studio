@@ -1,9 +1,9 @@
 # Cisco Cloud Control: AI agent probe results for the Assistant and Canvas
 
 - **Last verified:** 2026-12-08. Each fact keeps its own date.
-- **Level:** Mapped
+- **Level:** Reference
 - **Also called:** AI Assistant, AI Agents
-- Sign-in and the shell are in `../PLATFORM_MAP.md`. Name tags (rc1, rc2, rehearsal, take), A-numbers, and
+- What every job needs is in `../PLATFORM_MAP.md`; signing in again, the top bar, and menus are in `navigation.md`. Name tags (rc1, rc2, rehearsal, take), A-numbers, and
   S-numbers are explained in `history.md`.
 
 ## Agent probe results
@@ -97,7 +97,7 @@ agent probe notes):
 | Firewall Agent | error, "availability error for this query category" | <1 s |
 | Secure Access Agent (Beta), Hyperfabric Agent | error inside a multi-agent question | <1 s |
 
-- The 2026-09-24 tell for a failed agent was a `<1s` or `1s` time chip (changed by 2026-12-06, below). Some error
+- The 2026-09-24 tell for a failed agent was a `<1s` or `1s` time chip (changed by 2026-12-06, above). Some error
   replies say they are "relaying this feedback to our development team"; keep those off camera.
 - Reasoning mode reached ThousandEyes data once in rehearsal (1 min 52 s), then failed during recording (17 s)
   [verified 2026-09-24].

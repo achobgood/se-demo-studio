@@ -6,7 +6,7 @@ usage: scripts/notes.py start <product words>   what to start from (scripts/find
        scripts/notes.py check [jobs/<slug>/research]   exit 1 if the catalog is out of date, a page is over its limit, or a
                                                 header line is missing (scripts/check-repo.sh runs it); with a folder, that job's notes
 Everything comes from the lines at the top of each page, above its first "## " heading:
-  Also called: other names, comma separated     Family: one of FAMILIES     Level: Mapped, or Filmed <date>: <path>
+  Also called: other names, comma separated     Family: one of FAMILIES     Level: Mapped, or Filmed <date>: <path>, or Reference (an area page that is not a screen)
   Spotted: Name / other name (family); ...      products seen from this one and never opened
 A folder in knowledge/ is a product. A page in areas/ is one too when it has a Family line (Meraki as opened from Cloud
 Control); without one it is a part of its folder's product.
@@ -17,10 +17,12 @@ LIMITS = {'PLATFORM_MAP.md': 1500, 'areas': 2000}      # words
 LEVELS = {'Spotted': 'Seen in a menu, never opened. Explore it widely, up to the job\'s max_explorers.',
           'Mapped': 'Explore only what the story needs and the notes do not answer: one explorer.',
           'Filmed': 'A path here worked in a finished video. Recheck it live and film it without an explorer; one explorer '
-                    'covers any page the story adds that INDEX.md marks Mapped.'}
+                    'covers any page the story adds that INDEX.md marks Mapped.',
+          'Reference': 'Background for the other pages: nothing to explore.'}
 FAMILIES = {'platform': [], 'networking': ['network', 'networks'], 'security': [], 'collaboration': ['collab'],
             'data center': ['datacenter'], 'observability': ['monitoring']}
 COMMON = {'home', 'inventory', 'security', 'identity', 'licensing', 'agents', 'navigation', 'history', 'workflows'}
+FILLER = {'a', 'an', 'the', 'our', 'my', 'your', 'one', 'on', 'of', 'for', 'product', 'products', 'portfolio', 'tool', 'tools', 'demo'}
 CATALOG = 'knowledge/CATALOG.md'
 
 def header(path):
@@ -34,6 +36,7 @@ def header(path):
         m = re.match(r'\s*-?\s*\*{0,2}([A-Z][A-Za-z ]{2,24}):\*{0,2}\s*(.*)', l)
         if m and (l.lstrip().startswith('-') or '**' in l or m[1].startswith('Last ')):
             field = m[1].strip().lower(); out.setdefault(field, m[2])
+        elif l.startswith('- '): field = None
         elif l.startswith('  ') and field: out[field] += ' ' + l.strip()
         elif not l.strip(): field = None
     return out
@@ -54,13 +57,15 @@ def hit(asked, name, strict=False):
     return not strict and (set(n) <= set(q) or ''.join(n) in runs(q))
 def names(h): return [a.strip().rstrip('.') for a in h.get('also called', '').split(',') if a.strip()]
 def family_of(asked):
-    q = ' '.join(toks(asked))
+    q = ' '.join(w for w in toks(asked) if w not in FILLER)
     return next((f for f, other in FAMILIES.items() if q == f or q in other), None)
 def words(p): return len(open(p, encoding='utf-8', errors='replace').read().split())
 def level(h): return (h.get('level', '').split() or [''])[0]
 
-def load():
-    """[product]: each knowledge folder, each area page with a Family line, and each Spotted name without notes."""
+def same(a, b): return hit(a, b, True) and hit(b, a, True)
+def load(jobs=False):
+    """[product]: each knowledge folder, each area page with a Family line, and each Spotted name without notes. With
+    jobs, also what this copy's own jobs wrote and nobody published yet: a newer level, more names, new products."""
     P = []
     for d in sorted(glob.glob('knowledge/*/')):
         d = d.rstrip('/'); h = header(d + '/PLATFORM_MAP.md'); slug = os.path.basename(d)
@@ -73,11 +78,23 @@ def load():
                 s = os.path.basename(p)[:-3]
                 P.append(dict(name=(a.get('product') or s.replace('-', ' ')), slug=s, aka=names(a), family=a['family'],
                               level=level(a), date=date(a), where=p, folder=d, page=p, areas=[], h=a, inside=name))
+    maps = [(p, header(p)) for p in sorted(glob.glob('jobs/*/research/PLATFORM_MAP.md') + glob.glob('jobs/*/research/areas/*.md'))] if jobs else []
+    for p, h in sorted(maps, key=lambda m: date(m[1])):
+        if not h.get('product') or (not h.get('family') and '/areas/' in p): continue
+        area = '/areas/' in p
+        old = next((q for q in P if same(q['name'], h['product']) and bool(q['page']) == area), None)
+        if old:
+            old['aka'] = list(dict.fromkeys(old['aka'] + names(h)))
+            if date(h) > old['date']: old.update(level=level(h), date=date(h), h=h)
+        else:
+            s = os.path.basename(p)[:-3] if area else re.sub(r'[^a-z0-9]+', '-', h['product'].lower())
+            P.append(dict(name=h['product'], slug=s, aka=names(h), family=h.get('family', ''), level=level(h), date=date(h), where=p,
+                          folder=None, page=p if area else None, areas=[], h=h))
     for q in list(P):
         for item in filter(None, (s.strip().rstrip('.') for s in q['h'].get('spotted', '').split(';'))):
             m = re.match(r'(.+?)\s*\(([a-z ]+)\)$', item)
             nm = [x.strip() for x in (m[1] if m else item).split(' / ')]
-            if any(hit(n, x, True) and hit(x, n, True) for n in nm for r in P for x in [r['name'], r['slug']] + r['aka']): continue
+            if any(same(n, x) for n in nm for r in P for x in [r['name'], r['slug']] + r['aka']): continue
             P.append(dict(name=nm[0], slug=nm[0], aka=nm[1:], family=m[2] if m else '', level='Spotted', date=q['date'],
                           where='seen in ' + q['name'], folder=None, page=None, areas=[], h={}))
     return P
@@ -103,9 +120,11 @@ def check(root=None):
     for p in sorted(glob.glob((root or 'knowledge/*') + '/PLATFORM_MAP.md') + glob.glob((root or 'knowledge/*') + '/areas/*.md')):
         h, main = header(p), p.endswith('PLATFORM_MAP.md'); n, cap = words(p), LIMITS['PLATFORM_MAP.md' if main else 'areas']
         if n > cap: bad.append(f'{p}: {n} words, over the limit of {cap}: move or split a section (knowledge/README.md § Size limits)')
-        if level(h) not in ('Mapped', 'Filmed'): bad.append(f'{p}: no "Level:" line with Mapped or Filmed')
+        if level(h) not in ('Mapped', 'Filmed') + (() if main else ('Reference',)): bad.append(f'{p}: no "Level:" line with Mapped or Filmed')
         if level(h) == 'Filmed' and not re.match(r'Filmed 20\d\d-\d\d-\d\d: \S', h['level']): bad.append(f'{p}: "Level: Filmed" needs a date and the path that was filmed')
         if (main or 'family' in h) and h.get('family') not in FAMILIES: bad.append(f'{p}: "Family:" is not one of ' + ', '.join(FAMILIES))
+        need = ('product', 'environment') if main else ('product',) if 'family' in h else ()
+        bad += [f'{p}: no "{n.capitalize()}:" line' for n in need if not h.get(n)]
         if date(h) == '0000-00-00': bad.append(f'{p}: no date on a "Last verified:" line')
     if bad: print('\n'.join(bad))
     return 1 if bad else 0
@@ -114,11 +133,11 @@ def job_about(j, asked, slug):
     """A job is about the product when its folder name, title or map title says so; passing mentions do not count."""
     try: title = json.load(open(j + '/job.json')).get('title', '')
     except (OSError, ValueError, AttributeError): title = ''
-    s = ' '.join([os.path.basename(j), str(title), header(j + '/research/PLATFORM_MAP.md')['title']])
-    return hit(asked, s, True) or bool(slug and set(toks(slug)) <= set(toks(s)))
+    h = header(j + '/research/PLATFORM_MAP.md'); s = [os.path.basename(j), str(title), h['title'], h.get('product', '')]
+    return any(hit(asked, n, True) for n in s + names(h)) or bool(slug and any(set(toks(slug)) <= set(toks(n)) for n in s))
 
 def start(asked):
-    P = load(); jobs = [j.rstrip('/') for j in sorted(glob.glob('jobs/*/'))]; used, levels, lines = set(), {}, []
+    P = load(jobs=True); jobs = [j.rstrip('/') for j in sorted(glob.glob('jobs/*/'))]; used, levels, lines = set(), {}, []
     def row(p, note):
         used.add(p); lines.append(f"  {p:<62} {date(header(p))}, {words(p)} words: {note}")
     def newest(paths):
@@ -158,10 +177,10 @@ def start(asked):
     inside = set()
     for path, h, p in pages:
         if path in used: continue
-        k = path.split('/')[1]; b = newest([path] + glob.glob('jobs/*/research/areas/' + os.path.basename(path)))
+        k = path.split('/')[1] if path.startswith('knowledge/') else None; b = newest([path] + glob.glob('jobs/*/research/areas/' + os.path.basename(path)))
         row(b, h['title'].split(': ', 1)[-1][:70]); used.add(path)
         if p or not any(q and path.startswith(q['page'][:-3] + '-') for _, _, q in pages): levels[p['name'] if p else os.path.basename(path)[:-3].replace('-', ' ')] = h.get('level', '')
-        if k not in [f['slug'] for f in found if not f['page']]: inside.add(k)
+        if k and k not in [f['slug'] for f in found if not f['page']]: inside.add(k)
     if not found and not pages: set_of(None, None)                           # a job on a product with no shared notes yet
     if lines:
         print('Start from:'); print('\n'.join(lines))
@@ -171,7 +190,8 @@ def start(asked):
     elif not spotted:
         print('Start from:\n  nothing: no earlier job left notes on this product. Do not start from another product\'s map.')
         print('  If it goes by another name, try that too, or look in ' + CATALOG + '.')
-    for p in spotted: print(f"Spotted: {p['name']} ({p['family']}), {p['where']}, never opened on its own. There are no notes on it.")
+    if spotted and not lines: print('Start from:\n  nothing yet: leave research/prior/ empty.')
+    for p in spotted: print(f"  Spotted: {p['name']} ({p['family']}), {p['where']}, never opened on its own. There are no notes on it.")
     print('\nHow much to explore:')
     if lines:
         for n, l in levels.items():

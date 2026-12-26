@@ -86,13 +86,13 @@ with the sections a named MOTION.md step lists.
 
 ## Understand before you film
 
-0. Start from what earlier jobs learned (L101, L103): `research/prior/` holds the product's INDEX.md, the platform map
+0. Start from what earlier jobs learned (L101, L103): `research/prior/` holds (empty for a new product) the product's INDEX.md, the platform map
    (its main file and the `areas/` files in scope), and ask routing that `scripts/find-notes.sh` named. Read INDEX.md
-   first, then the ASK_ROUTING.md rows that match the ask, the main map's Traps and Actions that change state
-   sections (always), and only the other sections and area files INDEX.md names for what the story needs. Use them
+   first, then the ASK_ROUTING.md rows that match the ask, the main map whole (one over 1,500 words, from an older job: its Traps
+   and Actions that change state, and the sections the story needs), and only the area files the story needs. Use them
    as a map of click paths, what is real, staged, or empty, state-changing controls, traps, and earlier agent probes, and re-check each fact live before the storyboard depends on it (L90).
-   Build the explorers' shared brief from them (the fields demo-explorer.md names) and give each explorer one
-   product (L102). When you explore yourself, follow `.claude/agents/demo-explorer.md` (loading zeros, readings that
+   Write the explorers' shared brief from them and the ask in `research/explore_brief.md` (the fields demo-explorer.md names) and
+   give each explorer its own part: one product, or some areas of one product (L102). When you explore yourself, follow `.claude/agents/demo-explorer.md` (loading zeros, readings that
    look off, hidden page text).
    Probe every AI agent the story might use and log it in `research/AGENT_PROBE.md` (L9). After each explorer wave,
    run the `research-consolidator` agent (brief: the job folder and the new reports): it folds them into
@@ -103,9 +103,10 @@ with the sections a named MOTION.md step lists.
 1. Before choosing a story, know every area of the product: from the notes where they cover it, live where they do
    not (L109, L111). How much to look at live follows each product's level in `research/prior/` (the Level line at the top
    of its page; none there means new):
-   - **New or Spotted**: look once at every area, with up to `max_explorers` explorers.
+   - **New or Spotted**: open its menu once yourself, split the areas by it, then look once at every area with up to
+     `max_explorers` explorers (they take turns when only one tab works, see Signed-in capture).
    - **Mapped**: one explorer, for what the story may use that the notes do not cover, or list as failing or unopened.
-   - **Filmed**: recheck the path its Level line names yourself, with no explorer; an area page marked Mapped that the
+   - **Filmed**: recheck yourself the path named on the Level line of each page you use, with no explorer; an area page marked Mapped that the
      story adds gets one.
    At every level, recheck live each fact the storyboard uses, and look wider when the screen contradicts the notes in more
    than a place or two. Then go deeper only where it could change your choice or prove the chosen workflow works end to
@@ -209,7 +210,7 @@ subagents however helps.
 ## Status markers
 
 Every time you print a line that starts with LOGIN NEEDED:, STORYBOARD READY:, OWNER DECISION NEEDED:, OWNER ACTION
-NEEDED:, TOOL REQUEST:, ROUGH CUT READY:, or FINAL READY:, print it with `python3 lib/status.py "MARKER: text"`,
+NEEDED:, TOOL REQUEST:, RECORDING DONE: (every take checked), ROUGH CUT READY:, or FINAL READY:, print it with `python3 lib/status.py "MARKER: text"`,
 which also appends it with a timestamp to `STATUS.md` in this folder. The supervisor watches that file, not your
 terminal. `rec.js`, `park.js`, and `shot()` append their own LOGIN NEEDED lines; do not repeat those (L75). Write
 the text after the marker for the owner, in plain words: what happened, what they must do, and how long it takes.
@@ -545,8 +546,8 @@ rendered video's frames in the review package, and rows whose source changed. Ve
 
 At most two rounds, and only the first covers the whole video. Before you fix round 1's findings, copy the reviewed video and
 `build/cues.json` to `review/round1.mp4` and `review/round1_cues.json`. After the fixes, `python3 lib/scene_diff.py
-review/round1.mp4 review/round1_cues.json <new video> --changed <segment> ...` lists the scenes that differ: send round 2 those
-scenes, with one still on each side, and nothing else. Then make one last full pass over the final, start to end, whatever
+review/round1.mp4 review/round1_cues.json <new video> --changed <segment>` (once per changed segment: `--changed a --changed b`) lists the scenes that differ: send round 2
+those scenes, with one still from the scene before and one from the scene after, and nothing else. Then make one last full pass over the final, start to end, whatever
 round 2 said: a contact sheet of every scene, the whole sound track through the listening judge (MODELS.md), and the
 captions against both.
 

@@ -2,7 +2,7 @@
 
 - **Last verified:** 2026-12-08. Each fact keeps its own date.
 - **Level:** Filmed 2026-12-08: a fabric's anomaly list > one switch's panel
-- Sign-in and the shell are in `../PLATFORM_MAP.md`. Name tags (rc1, rc2, rehearsal, take), A-numbers, and
+- What every job needs is in `../PLATFORM_MAP.md`; signing in again, the top bar, and menus are in `navigation.md`. Name tags (rc1, rc2, rehearsal, take), A-numbers, and
   S-numbers are explained in `history.md`.
 
 ## What lives where

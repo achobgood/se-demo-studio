@@ -2,18 +2,19 @@
 
 - **Last verified:** 2026-12-21 (a look-only pass, 16:51 to 17:59 EST; facts dated 2026-12-21 below; the rest keep
   their own dates, the latest 2026-12-08). Opened from the Cloud Control top bar (ThousandEyes) in the same tab, with
-  the Cloud Control top bar kept. Sign-in is in `../PLATFORM_MAP.md`, cross-launch
+  the Cloud Control top bar kept. Signing in again is in `navigation.md`, cross-launch
   timing in `cross-launch.md`, the Assistant in `home-assistant.md`; `history.md` explains the name tags (rc1, rc2,
   rehearsal, take), A-numbers and S-numbers. The rules for every fact are in `knowledge/README.md`.
+- **More on this product:** `thousandeyes-pages.md`
 - **Product:** ThousandEyes
 - **Also called:** Thousand Eyes
 - **Family:** observability
-- **Level:** Filmed 2026-12-08: top bar > the Mexico City test > loss chart > path view to the failing node
+- **Level:** Filmed 2026-12-08: the Mexico City uplink test > loss chart > path view to the last hop that answers
 
 ## Navigation
 
 - Open MEXICO-UPLINK-PUBLIC-Inet from the dashboard's Tests widget in the same tab, not from the Views Test
-  picker (What lives where) [verified 2026-12-07].
+  picker (`thousandeyes-pages.md`) [verified 2026-12-07].
 - **Account pages:** Manage > Integrations (role ARNs show an account number), Cloud Insights > Inventory (account
   number) and Settings ("Update Limit" is a setting change): view only [verified 2026-12-06].
 
@@ -87,7 +88,7 @@ probe template are in `agents.md`.
 
 **Product-side AI (2026-12-06):** **Summarize Event** failed once ("I couldn't retrieve the event summary"), then
 answered 10 minutes later in 14 s (San Jose AS 109 event: "Agent To Agent Connection Failed errors, accounting
-for 72% of the problems"). Explain selection is denied for this account (What lives where, A10) [verified
+for 72% of the problems"). Explain selection is denied for this account (`thousandeyes-pages.md`, A10) [verified
 2026-12-06].
 
 ## Slow steps
@@ -113,7 +114,7 @@ for 72% of the problems"). Explain selection is denied for this account (What li
   The expired hand-off showed the Log In page from a new tab and from the original one; check the launch right
   before ThousandEyes takes and have the person sign in again if it fails [verified 2026-12-06].
 - **The hand-off can ask for a sign-in:** on 2026-12-08 a ThousandEyes sign-in page appeared twice while Cloud
-  Control stayed signed in; it was signed in again off camera (shell cross-launch table) [verified 2026-12-08].
+  Control stayed signed in; it was signed in again off camera (`cross-launch.md`) [verified 2026-12-08].
 - **A round in progress:** the path view can first show "Partial data" and "No traces to display": wait, read
   twice, then film [verified 2026-12-07]. On 2026-12-21 web tests did the same (4 of 5 Jira agents blank): click
   "Previous interval" for the last complete round [verified 2026-12-21].

@@ -1,18 +1,19 @@
 # Cisco Cloud Control: Nexus Dashboard area
 
 - **Last verified:** 2026-12-08. Opened inside the Cloud Control shell from the top bar (Nexus Dashboard,
-  or the "+2" overflow) or the product menu (Products > Nexus Dashboard). Sign-in is in `../PLATFORM_MAP.md`, cross-launch
+  or the "+2" overflow) or the product menu (Products > Nexus Dashboard). Signing in again is in `navigation.md`, cross-launch
   timing in `cross-launch.md`, the Assistant in `home-assistant.md`; `history.md` explains the name tags (rc1, rc2,
   rehearsal, take), A-numbers and S-numbers. The rules for every fact are in `knowledge/README.md`.
+- **More on this product:** `nexus-dashboard-panels.md`
 - **Product:** Nexus Dashboard
 - **Also called:** ND
 - **Family:** data center
-- **Level:** Filmed 2026-12-08: Clusters > a fabric > its anomaly list > one switch
+- **Level:** Filmed 2026-12-08: side nav Clusters > one cluster's panel; then Fabrics > one fabric > close its panel > Expand all > one switch
 
 ## Navigation
 
 - The side nav has Clusters and Fabrics only. **Launch in Nexus Dashboard** leaves for a raw lab address: never
-  click it (shell cross-launch table). **Add Cluster** is tenant administration [verified 2026-12-06].
+  click it (`cross-launch.md`). **Add Cluster** is tenant administration [verified 2026-12-06].
 
 ## What lives where
 
@@ -43,7 +44,7 @@
   Intersight "Target LON-ND2 is disconnected" alarm is from Oct 1 claim time (A9, closed both true).
 - **Launch in Nexus Dashboard** has three depths, all raw lab addresses (not the token cross-launch other products
   use): cluster root, fabric (`/manage?fabricName=`), switch (`/inventory?fabricAndSwitch=`). Never loaded; never
-  click on camera (Cross-launch behavior) [verified 2026-12-06, address shapes, `window.open` stubbed]. The Nexus
+  click on camera (`cross-launch.md`) [verified 2026-12-06, address shapes, `window.open` stubbed]. The Nexus
   Dashboard Agent could not be asked tonight (21:55 and 22:03 both hit the A21 access-check error before any agent
   ran).
 - **2026-10-01:** Clusters showed 5 clusters and 13 nodes (RTP, SJC, SNG, LON); Fabrics loaded 13 fabrics and 58

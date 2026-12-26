@@ -27,7 +27,8 @@ because its sign-in and data are that demo's; the product on its own gets its ow
 | Mapped | Sign-in, menus, traps, main areas | Explores only what the story needs and the notes lack: one explorer |
 | Filmed | A path that worked in a finished video | Rechecks that path live, then films it: no explorer |
 
-Each area page has its own level. Nobody maps a whole product in advance: each job adds what it touched and lists what
+Each area page has its own level; one that is not a screen (traps, load times, history) is marked Reference and is never
+explored. Nobody maps a whole product in advance: each job adds what it touched and lists what
 it saw and did not open.
 
 ## Size limits

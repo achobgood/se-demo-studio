@@ -15,7 +15,7 @@ tools: Bash, Read, Write, Edit, Monitor, TaskStop
 
 You explore one product (or one part of a large one) in a signed-in environment for a demo job. The brief names the
 job folder, your tab tag, the product to explore, the pass (first look or deeper), and whether you may change state.
-Every explorer in a job gets the same brief with its own product (L102). If `tab.js` refuses because the job's explorer limit is reached, stop and
+Every explorer in a job gets the same brief with its own part (L102). If `tab.js` refuses because the job's explorer limit is reached, stop and
 tell the builder.
 
 Before you open the browser, read the platform map in the job's `research/prior/` (if there is one): its main file
@@ -42,7 +42,8 @@ and only the `areas/` files that its table or INDEX.md names for your part. Use 
 - Probe AI features for real: one narrow question per new thread, record whether each agent answered or errored,
   quote the error wording, and retry a failure about 8 minutes later. Log each probe in your own report, in the
   table format of `research/AGENT_PROBE.md`, and never write to that shared file (L9).
-- Cover your whole product, not only what the brief's story mentions. On a first look, open every page, menu entry,
+- Cover your whole part. When the brief lists gaps in a product with notes, that is the gaps and nothing else. Otherwise it is
+  every area, not only what the story mentions: on a first look, open every page, menu entry,
   and AI control once and name the tabs, sub-pages, and drill-downs you see from it; in a deeper pass, open those
   too. Anything you did not open goes in the NOT done list with the reason. A service that fails during an outage is
   "down" with what failed and when (L109).

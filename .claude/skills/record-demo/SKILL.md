@@ -48,8 +48,8 @@ before the interview, follow references/TEST_RUN.md: a short narrated video of a
 Follow references/INTERVIEW.md. Start by asking for the ask in their own words, then the rounds of questions.
 Once you know the product, run `scripts/find-notes.sh <product words>` and read the `INDEX.md` it names, if any, then
 only the rows of its `ASK_ROUTING.md` that match the ask (search it for the ask's words): they map customer asks to
-paths earlier jobs checked in the demo environment, so you can propose a story they support. Open the platform map
-only for a section the index names that the story needs. When it names only an `areas/` page, read that page; when it
+paths earlier jobs checked in the demo environment, so you can propose a story they support. Then read
+the platform map (it is short; in an older job's long one, only the sections the story needs). When it names only an `areas/` page, read that page; when it
 says "nothing", no earlier job covered the product: start fresh.
 The person may not know the
 product well; you learn it and record it (L101, L103). Save answers to `jobs/<slug>/INTERVIEW.md` once the job exists (keep them in your notes until then). Read the
@@ -67,7 +67,7 @@ at the product happens in the job's own Chrome and the person signs in once.
 1. `scripts/new-job.sh <slug>` (assigns a free Chrome port).
 2. Fill `jobs/<slug>/job.json`: title, budget, `app_url`, `app_match`, theme, respellings, and `claude_target_usd`: 75 when
    any product in the story is new or Spotted (`scripts/find-notes.sh` says), else 40. Tell the person the figure: Claude use at
-   list price, not a bill, and the builder asks before going well over it (L138).
+   list price, not a bill, and the builder asks before going more than a quarter over it (L138).
 3. Write `INTERVIEW.md` in the job folder. Add a "Verified facts" section (exact names, values hidden behind
    variables or settings panels, which records exist, schedules, identities, each with where you saw it) and a
    "Still unverified" list that the builder's exploration must close before the storyboard.
@@ -78,10 +78,10 @@ Before launching anything, run `scripts/find-notes.sh <product words>` from the 
 the copy to start from, or says there is none, and says how much to explore. For a family ("security") it lists the
 products to choose from. Copy the files this job will use, of those it names (`INDEX.md`, the
 platform map's main file, the `areas/` files that INDEX.md shows for the products and large pages in scope, and ask routing) into
-`jobs/<slug>/research/prior/` (when the copy it names has no INDEX.md, run `scripts/index-notes.sh
-jobs/<slug>/research/prior` after copying) and name them in the researcher brief as a map; every fact in them is re-checked live (L90, L103). Answer the ask from the live product and official docs, not from local notes alone (L90). Send
+`jobs/<slug>/research/prior/` (keep the `areas/` subfolder, then run `scripts/index-notes.sh
+jobs/<slug>/research/prior`, so its INDEX.md lists only what is there) and name them in the researcher brief as a map; every fact in them is re-checked live (L90, L103). Answer the ask from the live product and official docs, not from local notes alone (L90). Send
 documentation research to the researcher from the start, split by question (L102). The `demo-explorer` agents
-belong to the builder, which gives them one shared brief built from `research/prior/`, one product each;
+belong to the builder, which gives them one shared brief and a part each (a product, or some areas of one);
 this step runs only the researcher and your own look.
 
 1. Launch the `demo-researcher` agent in the background with the product, the audience, the ask, the job path,

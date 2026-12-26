@@ -1,17 +1,17 @@
 # Cisco Cloud Control: Home, Actions and notifications
 
 - **Last verified:** 2026-12-08. Each fact keeps its own date.
-- **Level:** Filmed 2026-12-08: Home > Actions > one interface action > Related alerts > the saved analysis
-- Sign-in and the shell are in `../PLATFORM_MAP.md`. Name tags (rc1, rc2, rehearsal, take), A-numbers, and
+- **Level:** Filmed 2026-12-08: Actions > type the search while the list loads > one interface action > Related alerts > the saved analysis
+- What every job needs is in `../PLATFORM_MAP.md`; signing in again, the top bar, and menus are in `navigation.md`. Name tags (rc1, rc2, rehearsal, take), A-numbers, and
   S-numbers are explained in `history.md`.
 
 ## What lives where
 
 - **Actions** (Home > Actions sub-tab, about 10 s with the selected action): tabs **Open** (132 at 21:43; 319 at
   about 19:45), **Resolved** (18,081 "Past 90 days" at 21:44, screenshot), **Dismissed** (3,153 at 21:44). The
-  builder read Resolved 7,138 and Dismissed 65 at about 19:45 (no screenshot found); see Evidence that is easy to
-  overstate [verified 2026-12-06]. **Clicking the Actions tab, any of the three tabs, a product filter, or a search
-  auto-selects the first row** (see Actions that change state). **So does "Reset all"** (it clears the search): at
+  builder read Resolved 7,138 and Dismissed 65 at about 19:45 (no screenshot found); see
+  `traps-and-evidence.md` [verified 2026-12-06]. **Clicking the Actions tab, any of the three tabs, a product filter, or a search
+  auto-selects the first row** (see `state-and-timing.md`). **So does "Reset all"** (it clears the search): at
   22:48:52 on 2026-12-07 it selected a brand-new action and started its first-open analysis [verified 2026-12-07,
   rc2]. Licensing's own "Reset all" clears only Licensing filters [verified 2026-12-07, rehearsal].
   - **Filters** ("Filter actions"): Sort by Severity or Time; Severity Critical to Informational; **Product:

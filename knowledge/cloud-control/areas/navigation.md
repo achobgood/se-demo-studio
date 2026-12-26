@@ -1,8 +1,8 @@
 # Cisco Cloud Control: top bar, product menu, and how to reach every page
 
 - **Last verified:** 2026-12-08. Each fact keeps its own date.
-- **Level:** Mapped
-- Sign-in and the shell are in `../PLATFORM_MAP.md`. Name tags (rc1, rc2, rehearsal, take), A-numbers, and
+- **Level:** Reference
+- What every job needs is in `../PLATFORM_MAP.md`; signing in again, the top bar, and menus are in `navigation.md`. Name tags (rc1, rc2, rehearsal, take), A-numbers, and
   S-numbers are explained in `history.md`.
 
 ## Navigation
@@ -56,12 +56,12 @@
   `es.cisco-dcloud.splunkcloud.com` (Enterprise Security), `itsi.cisco-dcloud.splunkcloud.com` (ITSI)
   [verified 2026-12-06].
 - **Licensing** is reached only through the product menu (Platform Services > Licensing). It shows license balances
-  and associated devices for the tenant's products, so a careless frame becomes a licensing claim: see Traps
+  and associated devices for the tenant's products, so a careless frame becomes a licensing claim: see `traps-and-evidence.md`
   [verified 2026-12-06]. Meraki's own Organization > License Info shows "License Required" for the PseudoCo org
   (see `meraki.md`) [verified 2026-12-06].
 - **Help menu** (top bar question-mark "Support" button): "TAC Support >" (Open Support Case, Record Screen, Upload
   File), "Cloud Control Documentation", "Submit Feature Ask" [verified 2026-12-06]. Open Support Case opens a popup
-  tab on a Cisco sign-in host (`id.cisco.com`); see Traps.
+  tab on a Cisco sign-in host (`id.cisco.com`); see `traps-and-evidence.md`.
 - Typed paths fail where menus work: `/automate/rules` and `/identity` returned "Page not found"; the sidebar
   routes were `/automate/triggers` and `/identity/integrations` [verified 2026-11-16]. Navigate by clicking.
 - Agent Observability's landing URL carries a project, stream, time range, and interval; open it from the menu to
@@ -73,5 +73,5 @@
   IQ, ThousandEyes and a "+2" overflow [verified 2026-09-24]; a Licensing button was on it on 2026-10-01 [verified
   2026-10-01].
 - **Tenant administration:** Admin Console (product menu > Platform Services > Admin Console) is view only for this
-  login; its Users, Audit Log and Token Usage pages show real people (Traps). Token Management's "Create Token" is a
+  login; its Users, Audit Log and Token Usage pages show real people (`traps-and-evidence.md`). Token Management's "Create Token" is a
   state change [verified 2026-12-06].

@@ -1,9 +1,10 @@
 # Cisco Cloud Control: Nexus Hyperfabric area
 
 - **Last verified:** 2026-12-08. Opened from the product menu (Products > Nexus Hyperfabric) in the same
-  tab, or from a Cloud Control Inventory drawer's "View in Nexus Hyperfabric" (new tab). Sign-in is in `../PLATFORM_MAP.md`, cross-launch
+  tab, or from a Cloud Control Inventory drawer's "View in Nexus Hyperfabric" (new tab). Signing in again is in `navigation.md`, cross-launch
   timing in `cross-launch.md`, the Assistant in `home-assistant.md`; `history.md` explains the name tags (rc1, rc2,
   rehearsal, take), A-numbers and S-numbers. The rules for every fact are in `knowledge/README.md`.
+- **More on this product:** `nexus-hyperfabric-pages.md`
 - **Product:** Nexus Hyperfabric
 - **Also called:** Hyperfabric
 - **Family:** data center

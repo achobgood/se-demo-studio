@@ -70,9 +70,6 @@
   number reading is from memory, not a source), which is why Cloud Control shows 15 Bangalore assets and Catalyst
   Center 14. Keep the blank row off camera. Collaboration Control Hub assets use the Source value "Webex".
 
-|---|---|---|
-|---|---|---|
-
 - **Earlier Inventory readings:** insight cards for security advisories, active anomalies, non-compliant assets,
   stale telemetry, missing version tracking, and management-source offline read 87, 78, 40, 66, 40, and 5 on
   2026-10-02. "Search with AI using natural language" returned 12 Mexico City assets in about 5 s [verified

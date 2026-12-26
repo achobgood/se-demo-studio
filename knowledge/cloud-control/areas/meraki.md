@@ -1,9 +1,10 @@
 # Cisco Cloud Control: Meraki area
 
 - **Last verified:** 2026-12-08. Opened from the Cloud Control top bar (Meraki dropdown: PseudoCo, or PseudoCo +
-  Bangalore) or the product menu (Products > Meraki). Sign-in is in `../PLATFORM_MAP.md`, cross-launch
+  Bangalore) or the product menu (Products > Meraki). Signing in again is in `navigation.md`, cross-launch
   timing in `cross-launch.md`, the Assistant in `home-assistant.md`; `history.md` explains the name tags (rc1, rc2,
   rehearsal, take), A-numbers and S-numbers. The rules for every fact are in `knowledge/README.md`.
+- **More on this product:** `meraki-networks.md` and `meraki-organization.md`
 - **Product:** Meraki
 - **Also called:** Meraki Dashboard
 - **Family:** networking
@@ -11,8 +12,8 @@
 
 ## Navigation
 
-- Top bar Meraki > PseudoCo opens Meraki inside the Cloud Control shell, in the same tab (timings in the shell's
-  cross-launch table). Reach a network from Organization > Overview, never the network selector (Traps).
+- Top bar Meraki > PseudoCo opens Meraki inside the Cloud Control shell, in the same tab (timings in
+  `cross-launch.md`). Reach a network from Organization > Overview, never the network selector (Traps).
 - **Licensing page:** Organization > License Info shows "License Required" and license keys in License History;
   it reads as a licensing claim on camera (Traps). Organization > Users, Login Attempts and Administrators are
   user lists and tenant administration: not opened [verified 2026-12-06].

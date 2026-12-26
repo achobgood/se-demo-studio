@@ -1,7 +1,7 @@
 # Cisco Cloud Control: Intersight area
 
 - **Last verified:** 2026-12-07. Opened from the product menu (Products > Intersight) in the same tab, or from a
-  Cloud Control Inventory drawer's "View in Intersight" (new tab). Sign-in is in `../PLATFORM_MAP.md`, cross-launch
+  Cloud Control Inventory drawer's "View in Intersight" (new tab). Signing in again is in `navigation.md`, cross-launch
   timing in `cross-launch.md`, the Assistant in `home-assistant.md`; `history.md` explains the name tags (rc1, rc2,
   rehearsal, take), A-numbers and S-numbers. The rules for every fact are in `knowledge/README.md`.
 - **Product:** Intersight

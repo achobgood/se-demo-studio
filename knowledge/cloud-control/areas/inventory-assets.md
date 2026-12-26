@@ -2,7 +2,7 @@
 
 - **Last verified:** 2026-12-08. Each fact keeps its own date.
 - **Level:** Filmed 2026-12-08: a switch's drawer and its source; View in Nexus Hyperfabric; AI search for Mexico City's edge routers
-- Sign-in and the shell are in `../PLATFORM_MAP.md`. Name tags (rc1, rc2, rehearsal, take), A-numbers, and
+- What every job needs is in `../PLATFORM_MAP.md`; signing in again, the top bar, and menus are in `navigation.md`. Name tags (rc1, rc2, rehearsal, take), A-numbers, and
   S-numbers are explained in `history.md`.
 
 ## What lives where
@@ -44,6 +44,7 @@
   [likely, 2026-12-06]. Results on 2026-12-06:
 
 | Query | Result | Time |
+|---|---|---|
 | non-compliant switches | 0 | 501 ms |
 | devices with critical security advisories | 44 | 2,022 ms |
 | switches in Bangalore | 9 (all Catalyst Center BLR switches) | 2,716 ms |
@@ -67,12 +68,13 @@
 
 - **No "Ask assistant" on Inventory cards or drawers**: hovered a card and searched every element, aria-label, and
   title [absent 2026-12-06, two explorers]. Docs place it on AI Insights (S3), which is not in this build either.
-- The documented suggested search "Show assets with critical PSIRTS" (S3) is not there; only the two chips above
+- The documented suggested search "Show assets with critical PSIRTS" (S3) is not there; only the two chips listed in `inventory.md`
   [absent 2026-12-06]. The chips were not clicked (they likely run AI search).
 - **"View in" targets per source** (captured at 21:5x to 22:0x with the new-tab call stubbed, so nothing opened;
   whether each target signs in by itself is not verified):
 
 | Source | Drawer footer | Where the click would go |
+|---|---|---|
 | Catalyst Center | View in Topology, View in product | Meraki's crossLaunch address (organization, destination, device parameters); landed on a Meraki sign-in at 19:3x |
 | Meraki Dashboard | View in Topology, View in Meraki | the Meraki dashboard device page, with a sign-in token |
 | Intersight | View in Intersight | Intersight's external-launch address, with a sign-in token. Visited at 23:0x for sng-ai1-srv5: a new tab on the server's General page in 2.2 s, no sign-in |

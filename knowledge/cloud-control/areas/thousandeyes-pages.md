@@ -1,8 +1,8 @@
 # Cisco Cloud Control: ThousandEyes, readings page by page before 2026-12-21
 
 - **Last verified:** 2026-12-08. Each fact keeps its own date.
-- **Level:** Filmed 2026-12-08: the Mexico City test > loss chart > path view
-- Sign-in and the shell are in `../PLATFORM_MAP.md`. Name tags (rc1, rc2, rehearsal, take), A-numbers, and
+- **Level:** Filmed 2026-12-08: the Mexico City uplink test > loss chart > path view; the Tests widget is the way in without the picker
+- What every job needs is in `../PLATFORM_MAP.md`; signing in again, the top bar, and menus are in `navigation.md`. Name tags (rc1, rc2, rehearsal, take), A-numbers, and
   S-numbers are explained in `history.md`.
 
 ## What lives where

@@ -1,8 +1,8 @@
 # Cisco Cloud Control: Home, the Assistant
 
 - **Last verified:** 2026-12-08. Each fact keeps its own date.
-- **Level:** Filmed 2026-12-08: two agents asked about Mexico City; a Reasoning mode question on the Bangalore switches
-- Sign-in and the shell are in `../PLATFORM_MAP.md`. Name tags (rc1, rc2, rehearsal, take), A-numbers, and
+- **Level:** Filmed 2026-12-08: two agents asked about Mexico City; a Reasoning mode question on switch upgrades
+- What every job needs is in `../PLATFORM_MAP.md`; signing in again, the top bar, and menus are in `navigation.md`. Name tags (rc1, rc2, rehearsal, take), A-numbers, and
   S-numbers are explained in `history.md`.
 
 ## What lives where
@@ -36,7 +36,7 @@
   lists Prompts, Knowledge bases, Agents, **Skills**, Add image or file (no Workflows, matching S5) [verified
   2026-12-06]. Knowledge bases loaded (folders created by other users, some with personal-looking names); Skills
   opens "No skills yet / Add a Markdown (.md) skill file" [verified 2026-12-06]. Prompts, Agents, Workflows lists
-  failed during the AI outage (see Agent probe results).
+  failed during the AI outage (see `agents.md`).
   **2026-12-07 (Default):** **Prompts** loads: categories Health & Availability, Performance, Incidents, Anomalies &
   Alerts, Topology, Security, Policy & Access, Discovery & Inventory, each with a product list and counts, 139
   prompts in all (full list: the cloud-control-pitch job's first AI session report); "/" in the composer opens the same list;

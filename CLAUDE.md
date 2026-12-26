@@ -26,7 +26,7 @@ This folder is a studio for recording narrated virtual SE product demos from a l
 - What earlier jobs learned about a product is in `knowledge/<product>/` (start at its `INDEX.md`), or in a newer
   job's `research/`: `scripts/find-notes.sh` names which copy to start from.
 - Research runs in parallel subagents from the start: `demo-researcher` for documentation, `demo-explorer` agents
-  for the product, one product each (the builder launches them, as many as the product's level calls for).
+  for the product, a part each (the builder launches them, as many as the product's level calls for).
 - Lessons from past jobs are in `.claude/skills/record-demo/references/LESSONS_LEARNED.md`. The builder reads the
   lessons each part of its prompt cites (`scripts/lessons-for.sh`); anyone else reads a lesson before departing from
   a rule that cites it.
