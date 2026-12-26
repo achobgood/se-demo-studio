@@ -1,12 +1,11 @@
 #!/bin/bash
-# Find what earlier jobs learned about a product (L90, L103). Read-only: it never writes or moves a file.
-# usage: scripts/find-notes.sh <product words...>     for example: scripts/find-notes.sh cloud control
-# scripts/notes.py answers first: which notes are ON this product (by any of its names), how well it is known, and so
-# how much to explore. Then come leads: jobs, interviews and examples that hold every word.
+# Show what earlier jobs learned (L90, L103). Read-only: it never writes or moves a file.
+# usage: scripts/find-notes.sh [words to search the jobs for]     for example: scripts/find-notes.sh cloud control
+# It prints the product catalog (scripts/notes.py), and the jobs, interviews and examples that hold every word. It does
+# not choose: the reader decides which rows fit the request.
 # The studio root is the nearest folder above the current one that holds .demo-studio, else this script's repo.
 set -uo pipefail
 
-[ $# -gt 0 ] || { echo "usage: scripts/find-notes.sh <product words...>   (for example: cloud control)"; exit 2; }
 WORDS=$(printf '%s ' "$@" | tr -s ' \t' '\n' | sed '/^$/d')
 
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -37,11 +36,15 @@ row() {  # row <file> [numbered extract to take the matching line from]
   if [ $# -gt 1 ]; then printf '      %s\n' "$(first_line "$2" nonum)"; else printf '      %s\n' "$(first_line "$1")"; fi
 }
 
-echo "Notes for: $(printf '%s ' "$@")(studio root: $ROOT)"
+echo "Product notes (studio root: $ROOT)"
 echo "These are maps, not facts: re-check every fact live before you build on it (L90)."
 echo
 
-python3 "$HERE/notes.py" start "$@" || exit 1
+python3 "$HERE/notes.py" show || exit 1
+echo
+echo "Choose the rows that fit the request yourself: by any name, by family, or because the story needs that product too. No row"
+echo "that fits means the product is new here. \"inside X\" describes it as opened from X, with that demo's sign-in and data."
+[ $# -gt 0 ] || exit 0
 echo
 
 # job notes and examples, newest first
@@ -54,7 +57,7 @@ for f in jobs/*/job.json; do  # only the title and app_url fields count
   grep -nE '"(title|app_url)"' "$f" | sed 's/^\([0-9]*\):/\1: /' > "$LIST.j"
   has_all "$LIST.j" && echo "$(mtime "$f") $f" >> "$LIST"
 done
-echo "Job research, interviews, and examples, newest first:"
+echo "Jobs and examples that hold every one of these words ($*), newest first (leads, not notes on the product):"
 [ -d jobs ] || echo "  no jobs here (this copy has no jobs/ folder; the publishing copy never does)"
 if [ -s "$LIST" ]; then
   sort -rn "$LIST" | while read -r _ f; do
@@ -65,8 +68,3 @@ if [ -s "$LIST" ]; then
 else
   echo "  none for these words"
 fi
-echo
-
-echo "Next, for a video job: copy only what the story uses from the files under \"Start from\" (INDEX.md, the map, the areas/"
-echo "pages in scope, and ask routing) into jobs/<slug>/research/prior/, name it in the researcher brief (the builder gives"
-echo "the same files to its explorers), and re-check each fact live before it reaches the storyboard."

@@ -87,7 +87,7 @@ with the sections a named MOTION.md step lists.
 ## Understand before you film
 
 0. Start from what earlier jobs learned (L101, L103): `research/prior/` holds (empty for a new product) the product's INDEX.md, the platform map
-   (its main file and the `areas/` files in scope), and ask routing that `scripts/find-notes.sh` named. Read INDEX.md
+   (its main file and the `areas/` files in scope), and ask routing. Read INDEX.md
    first, then the ASK_ROUTING.md rows that match the ask, the main map whole (one over 1,500 words, from an older job: its Traps
    and Actions that change state, and the sections the story needs), and only the area files the story needs. Use them
    as a map of click paths, what is real, staged, or empty, state-changing controls, traps, and earlier agent probes, and re-check each fact live before the storyboard depends on it (L90).
@@ -101,14 +101,12 @@ with the sections a named MOTION.md step lists.
    side in the demo while their row is open (L121). Distinctions such as "connected is not
    recently collected" belong in the demo map and claim notes, never in narration (L98).
 1. Before choosing a story, know every area of the product: from the notes where they cover it, live where they do
-   not (L109, L111). How much to look at live follows each product's level in `research/prior/` (the Level line at the top
-   of its page; none there means new):
-   - **New or Spotted**: open its menu once yourself, split the areas by it, then look once at every area with up to
-     `max_explorers` explorers (they take turns when only one tab works, see Signed-in capture).
-   - **Mapped**: one explorer, for what the story may use that the notes do not cover, or list as failing or unopened.
-   - **Filmed**: recheck yourself the path named on the Level line of each page you use, with no explorer; an area page marked Mapped that the
-     story adds gets one.
-   At every level, recheck live each fact the storyboard uses, and look wider when the screen contradicts the notes in more
+   not (L109, L111). How much to look at live, and with how many explorers, is your judgement, as a human SE would make it. Weigh
+   what the notes hold (each page's Level line: Spotted, Mapped, or Filmed with its path), how old they are, how fast this
+   environment changes, and what the story asks. A product with no notes usually needs a look at every area; one with a filmed path may
+   need only that path rechecked. `max_explorers` is the most that may run at once. Say in one line in `research/DEMO_MAP.md`
+   what you chose and why.
+   Whatever you choose, recheck live each fact the storyboard uses, and look wider when the screen contradicts the notes in more
    than a place or two. Then go deeper only where it could change your choice or prove the chosen workflow works end to
    end with the demo data. The screen decides what the demo shows.
    Work through this job's Chrome (see Signed-in capture). When you go deeper, try things: ask
@@ -564,7 +562,7 @@ Deliver in this folder:
   the voice model;
 - `research/DEMO_MAP.md`, `research/STORYBOARD.md`, `research/CLAIMS.md`, and `logs/friction.md`;
 - `research/PLATFORM_MAP.md`, `research/areas/`, and `research/ASK_ROUTING.md`, in the layout of
-  `knowledge/README.md` (studio root): start from the copies `scripts/find-notes.sh` names (or new files if there are
+  `knowledge/README.md` (studio root): start from the newest copies `scripts/find-notes.sh` lists (or new files if there are
   none), merge in
   `research/DEMO_MAP.md` and `research/AGENT_PROBE.md`, and add this job's ask to ASK_ROUTING. Date and label
   every fact, and say which facts change often (card titles, home-page cards, top-bar items) (L90). Add only what this job

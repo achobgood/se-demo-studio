@@ -4,13 +4,12 @@ What earlier jobs learned about a product, kept so the next job on the same prod
 from zero (L101, L103). The person asking for a demo often sells the product rather than operates it, so the
 studio learns the product itself and writes it down here.
 
-Find what exists for a product with `scripts/find-notes.sh <product words>` (for example `scripts/find-notes.sh
-cloud control`). It understands other names, short names, and spellings ("sd-wan", "sdwan"), names the product's own
-notes to start from or says there are none, and says how much to explore. A family word ("security") lists its products.
+See what exists with `scripts/find-notes.sh`: it prints the catalog, with newer copies from this studio's own jobs. The script
+lists and the session chooses: it knows that "sd-wan", "Viptela" and "our WAN product" can mean one row, a script does not.
 
 ## Four layers, each opened only when needed
 
-1. `CATALOG.md`: one line per product, written by `scripts/notes.py` from the page headers. Search it with find-notes.
+1. `CATALOG.md`: one line per product, written by `scripts/notes.py` from the page headers. It is short: read it whole.
 2. `<product>/PLATFORM_MAP.md`: what every job on the product needs.
 3. `<product>/areas/<area>.md`: one part of the product.
 4. A job's `research/` and screenshots: opened only to settle a doubt.
@@ -21,11 +20,14 @@ because its sign-in and data are that demo's; the product on its own gets its ow
 
 ## Levels
 
-| Level | What the notes hold | What the next video job does |
-|---|---|---|
-| Spotted | Its name, seen in another product's menu | Explores widely, up to `max_explorers` |
-| Mapped | Sign-in, menus, traps, main areas | Explores only what the story needs and the notes lack: one explorer |
-| Filmed | A path that worked in a finished video | Rechecks that path live, then films it: no explorer |
+| Level | What the notes hold |
+|---|---|
+| Spotted | Only its name, seen in another product's menu |
+| Mapped | Sign-in, menus, traps, main areas |
+| Filmed | All that, and a path that worked in a finished video on that date |
+
+A level says what we know, not what to do: how much to explore is the builder's judgement, from the level, the dates, and the
+story. Whatever it decides, each fact a video uses is rechecked live.
 
 Each area page has its own level; one that is not a screen (traps, load times, history) is marked Reference and is never
 explored. Nobody maps a whole product in advance: each job adds what it touched and lists what
@@ -45,7 +47,7 @@ Each product folder (`knowledge/cloud-control/`, a short slug) holds:
   knowledge/<product>` writes it and the catalog; never edit either by hand.
 - `PLATFORM_MAP.md`: how to drive the product's demo environment. These lines go above its first section:
   `- **Last verified:**` a date (copies are compared by it); `- **Product:**`; `- **Also called:**` other names, comma
-  separated; `- **Family:**` platform, networking, security, collaboration, data center, or observability;
+  separated; `- **Family:**` one the catalog already uses, or a new one when none fits;
   `- **Level:**` Mapped, or `Filmed <date>: <the path that was filmed>`; `- **Spotted:**` products seen from here and not
   opened, as `Name / other name (family); ...`; then the environment, the identity and role used, and the source jobs. Then:
   Navigation; What lives where; Real, staged, or empty; Actions that change state; Agent probe results (dated); Slow steps;
@@ -79,11 +81,11 @@ Each product folder (`knowledge/cloud-control/`, a short slug) holds:
   `git pull` that touches that file abort.
 - At the end of a job, the builder merges the job's `research/DEMO_MAP.md` and `research/AGENT_PROBE.md` (and the
   explorers' reports) into the product's platform map and writes the result in this layout to the job's own
-  `research/PLATFORM_MAP.md` and `research/areas/`, starting from the copy `scripts/find-notes.sh` names (the newest by the date in its
+  `research/PLATFORM_MAP.md` and `research/areas/`, starting from the copy `scripts/find-notes.sh` shows (the newest by the date in its
   header, knowledge/ or a job's): new facts with their dates, changed facts with the new date and the old value noted ("15 targets on
   2026-09-24, 17 on 2026-11-16"), and anything that no longer appears marked absent with its date. It writes
   `research/ASK_ROUTING.md` the same way, with this job's ask added. Job folders are not committed;
-  `scripts/find-notes.sh` lists these copies newest first.
+  `scripts/find-notes.sh` shows them when they are newer.
 - At release, the owner copies the newest job's `research/PLATFORM_MAP.md`, `research/areas/`, and
   `research/ASK_ROUTING.md` into the publishing copy's `knowledge/<product>/`, runs `scripts/index-notes.sh
   knowledge/<product>`, and commits them (RELEASING.md). Copy only these, never job folders, and check them against

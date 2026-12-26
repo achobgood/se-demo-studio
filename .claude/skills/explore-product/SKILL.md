@@ -15,10 +15,9 @@ The notes are a dated map. The live screen is the fact.
 ## 1. Find the right notes
 
 1. Name the product and the goal from the conversation. Ask only for what is missing.
-2. Run `scripts/find-notes.sh <product words>`. Read the title and environment of each file it names under "Start from"
-   before you use it, and tell the person which demo and login it came from. Files under "Passing mentions" are leads
-   only. Skip what it says on how much to explore and its closing advice, which are for video jobs. For a family
-   ("security") it lists products: ask which one.
+2. Run `scripts/find-notes.sh <words from the request>` and choose the rows of its table that fit, by any name or family; ask when
+   several could be meant. Read the title and environment of each file before you use it, and tell the person which demo and
+   login it came from. The jobs listed under the table are leads only.
 3. Read `INDEX.md` if there is one, then search the map's folder and the workspace (step 3) for the words of the question
    (`grep -rniE 'firmware|complian' knowledge/cloud-control`) and open the files that match.
 4. Quote each fact's own date, often older than the file's header. A page that is only related is a lead: say what it
@@ -122,7 +121,7 @@ Do this after every live look, however short. Never edit `knowledge/`.
 - Something the person saw in their own window goes in as "reported by the person" with the date, not as verified.
 - Right under the title of `PLATFORM_MAP.md`, **even when only an area file changed**, and of each other file you changed,
   add the line `- **Last updated:** <YYYY-MM-DD> (partial: <pages looked at>)`. Replace an earlier line of this form; leave
-  the "Last verified" text below it as it is. `find-notes.sh` picks by the map's date alone, so without this the next
+  the "Last verified" text below it as it is. The table in `find-notes.sh` shows the copy with the newest map date, so without this the next
   session is sent to an older copy.
 - Add only what you touched. Something seen and not opened goes under Not yet explored, or on the main map's Spotted line
   when it is a product of its own. A page new to the notes starts at `- **Level:** Mapped`; only a finished video makes one Filmed.

@@ -5,12 +5,11 @@ that `scripts/setup.sh` prints.
 
 ## Not yet released
 
-- Product notes are organised to grow. `knowledge/CATALOG.md` lists every product with its family and level (Spotted, Mapped,
-  Filmed), and `scripts/find-notes.sh` understands other names, short names, and families, and says how much to explore.
+- Product notes are organised to grow. `knowledge/CATALOG.md` lists every product with its other names, family, and level
+  (Spotted, Mapped, Filmed). `scripts/find-notes.sh` shows it and the session chooses what fits the request.
 - Cloud Control's large pages are split into 30 area pages with no fact changed; its main map is now one short page.
 - New notes: Webex (Control Hub, Contact Center, AI Agent Studio, Calling).
-- Exploring follows the product's level: widely for a new product, only the gaps for a mapped one, a live recheck of the
-  known path for a filmed one.
+- How much to explore is the builder's judgement, from what the notes hold and what the story needs; it says why.
 - Review: one round over the whole video, a second over only the scenes that changed, then one last full pass.
 - `scripts/job-cost.py <slug>` prints a job's Claude use by stage at list price; the builder asks before it goes well over
   `claude_target_usd` in job.json.

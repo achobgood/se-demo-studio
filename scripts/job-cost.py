@@ -5,8 +5,8 @@ usage: scripts/job-cost.py <slug> [--log]      --log adds the line to jobs/<slug
 Reads the token counts in this Mac's own Claude Code session records for the studio folder (~/.claude/projects) and
 prints numbers only. Nothing is sent anywhere. A session belongs to the job its tool calls name most, and its
 subagents go with it. Stages end at the marker lines in jobs/<slug>/STATUS.md. Dollars are Anthropic's list prices: on
-a subscription they are a measure of use, not a bill. The target is claude_target_usd in job.json: about 75 for a
-product new to the studio, 40 for one with notes, 20 for a small change (first guesses, 2026-12-26: adjust from the logs).
+a subscription they are a measure of use, not a bill. The target is claude_target_usd in job.json: the session's own
+estimate (starting points, 2026-12-26: about 75 for a product new to the studio, 40 for one with notes, 20 for a small change).
 """
 import collections, datetime, glob, json, os, re, sys
 
