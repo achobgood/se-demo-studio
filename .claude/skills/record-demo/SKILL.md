@@ -49,7 +49,8 @@ Follow references/INTERVIEW.md. Start by asking for the ask in their own words, 
 Once you know the product, run `scripts/find-notes.sh <product words>` and read the `INDEX.md` it names, if any, then
 only the rows of its `ASK_ROUTING.md` that match the ask (search it for the ask's words): they map customer asks to
 paths earlier jobs checked in the demo environment, so you can propose a story they support. Open the platform map
-only for a section the index names that the story needs.
+only for a section the index names that the story needs. When it names only an `areas/` page, read that page; when it
+says "nothing", no earlier job covered the product: start fresh.
 The person may not know the
 product well; you learn it and record it (L101, L103). Save answers to `jobs/<slug>/INTERVIEW.md` once the job exists (keep them in your notes until then). Read the
 summary back and get a yes.
@@ -71,9 +72,9 @@ at the product happens in the job's own Chrome and the person signs in once.
 
 ## Step 3: research (in parallel with sign-in)
 
-Before launching anything, run `scripts/find-notes.sh <product words>` from the studio root. It lists what
-earlier jobs learned and names which copy to start from. Copy the files this job will use (`INDEX.md`, the platform map's
-main file, the `areas/` files that INDEX.md shows for the products and large pages in scope, and ask routing) into
+Before launching anything, run `scripts/find-notes.sh <product words>` from the studio root. It names
+the copy to start from, or says there is none. Copy the files this job will use, of those it names (`INDEX.md`, the
+platform map's main file, the `areas/` files that INDEX.md shows for the products and large pages in scope, and ask routing) into
 `jobs/<slug>/research/prior/` (when the copy it names has no INDEX.md, run `scripts/index-notes.sh
 jobs/<slug>/research/prior` after copying) and name them in the researcher brief as a map; every fact in them is re-checked live (L90, L103). Answer the ask from the live product and official docs, not from local notes alone (L90). Send
 documentation research to the researcher from the start, split by question (L102). The `demo-explorer` agents

@@ -1,12 +1,13 @@
 #!/bin/bash
 # Find what earlier jobs learned about a product (L90, L103). Read-only: it never writes or moves a file.
 # usage: scripts/find-notes.sh <product words...>     for example: scripts/find-notes.sh cloud control
-# A file is listed when it contains every word (case-insensitive). It searches, under the studio root:
-#   knowledge/*/          (listed first: the product's platform map and ask routing; a folder named otherwise whose
-#                         files hold every word is listed apart, as one that mentions these words)
-#   jobs/*/research/*.md, jobs/*/INTERVIEW.md, jobs/*/job.json (title and app_url only), examples/*/*.md
-# Everything else is listed newest first with its date, line count, and first matching line. Last, it names which
-# copy of PLATFORM_MAP.md and ASK_ROUTING.md to start from: the newest by the date its header states.
+# It answers one question first: does the studio have notes ON this product, or only notes that mention it?
+#   1. knowledge/<product>/   the product's own folder
+#   2. knowledge/*/areas/     a page about this product inside another product's notes (Meraki as opened from Cloud Control)
+#   3. passing mentions, and jobs/*/research/*.md, jobs/*/INTERVIEW.md, jobs/*/job.json, examples/*/*.md: leads only
+# A folder or page is "on" the product when the words match its name, or a name on its "Also called:" line (in
+# PLATFORM_MAP.md for a folder, in the page itself for a page): every word you typed is in the name, or the whole name is
+# in what you typed. "Start from" names only notes on the product, the newest copy by the date the header states.
 # The studio root is the nearest folder above the current one that holds .demo-studio, else this script's repo.
 set -uo pipefail
 
@@ -44,36 +45,110 @@ echo "Notes for: $(printf '%s ' "$@")(studio root: $ROOT)"
 echo "These are maps, not facts: re-check every fact live before you build on it (L90)."
 echo
 
-# 1. knowledge/<product>/: the folder is the product when its name holds every word, or every word of its name is
-#    among the words ("splunk cloud control" finds cloud-control); a folder where only a file's text holds every word
-#    is listed separately, as one that mentions these words
-echo "Knowledge folder:"
-KFOUND=0; MENTIONS=""
+# name_hit <name> [strict]: the words match the name. strict drops the second way round, for page names that are
+# ordinary words ("duo security" is not Cloud Control's Security page).
+name_hit() {
+  local name w nw hit=1
+  name=$(printf '%s' "$1" | tr '_/-' '   ' | tr '[:upper:]' '[:lower:]')
+  [ -n "${name// /}" ] || return 1
+  while IFS= read -r w; do case " $name " in *" $w "*) ;; *) hit=0; break ;; esac; done <<< "$LWORDS"
+  [ $hit = 1 ] && return 0
+  [ "${2:-}" = strict ] && return 1
+  for nw in $name; do printf '%s\n' "$LWORDS" | grep -qxF -- "$nw" || return 1; done
+}
+# on_product <name> <file with an "Also called:" line> [strict]
+on_product() {
+  local alias
+  name_hit "$1" "${3:-}" && return 0
+  [ -f "$2" ] || return 1
+  while IFS= read -r alias; do name_hit "$alias" && return 0; done < <(
+    head -20 "$2" | sed -n 's/^.*[Aa]lso called:\**[[:space:]]*//p' | sed 's/\.[[:space:]]*$//' | tr ',' '\n')
+  return 1
+}
+stated() {  # the date on the header's "Last verified" or "Last updated" line (a git pull resets file dates)
+  local d
+  d=$(head -20 "$1" | grep -iE 'last (verified|updated)' | grep -oE '20[0-9]{2}-[0-9]{2}-[0-9]{2}' | head -1)
+  printf '%s' "${d:-0000-00-00}"
+}
+newest() {  # newest <file...>: the file with the newest stated date; the first one wins a tie
+  local f d best="" bestd=""
+  for f in "$@"; do
+    [ -f "$f" ] || continue
+    d=$(stated "$f")
+    if [ -z "$best" ] || [[ "$d" > "$bestd" ]]; then best=$f; bestd=$d; fi
+  done
+  [ -n "$best" ] && printf '%s' "$best"
+}
+words_in() { wc -w < "$1" | tr -d ' '; }
+LWORDS=$(printf '%s' "$WORDS" | tr '[:upper:]' '[:lower:]' | grep -vx cisco); [ -n "$LWORDS" ] || LWORDS=cisco
+
+# 1. notes on this product
+FOLDERS=""; PAGES=""; MENTIONS=""
 for d in knowledge/*/; do
   [ -d "$d" ] || continue
-  name=$(basename "$d" | tr '_-' '  ')
-  hit=1
-  while IFS= read -r w; do printf '%s' "$name" | grep -qiF -- "$w" || { hit=0; break; }; done <<< "$WORDS"
-  if [ $hit = 0 ]; then  # every word of the folder name is one of the words
-    hit=1; for nw in $name; do printf '%s\n' "$WORDS" | grep -qixF -- "$nw" || { hit=0; break; }; done
-  fi
-  if [ $hit = 0 ]; then
-    for f in "$d"*.md "$d"areas/*.md; do [ -f "$f" ] && has_all "$f" && MENTIONS="$MENTIONS $d"; done
-    continue
-  fi
-  KFOUND=1
-  for f in "$d"*.md "$d"areas/*.md; do [ -f "$f" ] && row "$f"; done
-  [ -f "${d}INDEX.md" ] && echo "      Read ${d}INDEX.md first, then only the area files this job needs."
-
+  d=${d%/}; own=0; whole=0
+  name_hit "$(basename "$d")" strict && whole=1   # they named the whole product: its INDEX.md lists the pages
+  on_product "$(basename "$d")" "$d/PLATFORM_MAP.md" && { FOLDERS="$FOLDERS $d"; own=1; }
+  for f in "$d"/areas/*.md; do
+    [ -f "$f" ] || continue
+    slug=$(basename "$f" .md); how=""
+    case $slug in home|inventory|security) how=strict ;; esac
+    [ $whole = 0 ] && on_product "$slug" "$f" $how && PAGES="$PAGES $f"
+  done
+  [ $own = 1 ] && continue
+  for f in "$d"/*.md "$d"/areas/*.md; do
+    [ -f "$f" ] && has_all "$f" || continue
+    case " $PAGES " in *" $f "*) ;; *) MENTIONS="$MENTIONS $f" ;; esac
+  done
 done
-[ -d knowledge ] || echo "  no knowledge/ folder in this studio copy"
-[ -d knowledge ] && [ $KFOUND = 0 ] && echo "  none named for these words (folders: $(ls knowledge | grep -v '\.md$' | tr '\n' ' '))"
+# the product each job's own notes are on: its folder name, its title, or its map's title
+job_on() {  # job_on <job folder> <knowledge folder or ""> : true when the job is about the words, or about that folder
+  local id
+  id="$(basename "$1") $(grep -hoE '"title": *"[^"]*"' "$1/job.json" 2>/dev/null | cut -d'"' -f4) $(grep -m1 '^# ' "$1/research/PLATFORM_MAP.md" 2>/dev/null)"
+  id=$(printf '%s' "$id" | tr -c '[:alnum:]\n' ' ')
+  name_hit "$id" strict && return 0
+  [ -n "$2" ] || return 1
+  local nw; id=" $(printf '%s' "$id" | tr '[:upper:]' '[:lower:]') "
+  for nw in $(basename "$2" | tr '_-' '  '); do case "$id" in *" $nw "*) ;; *) return 1 ;; esac; done
+}
+
+echo "Start from:"
+STARTED=0
+start_set() {  # start_set <knowledge folder or "">: the newest map and ask routing among that folder and the jobs on it
+  local k=$1 name f j c; local -a cands
+  for name in PLATFORM_MAP.md ASK_ROUTING.md; do
+    cands=(); [ -n "$k" ] && cands+=("$k/$name")
+    for j in jobs/*/; do j=${j%/}; [ -f "$j/research/$name" ] && job_on "$j" "$k" && cands+=("$j/research/$name"); done
+    [ ${#cands[@]} -gt 0 ] || continue
+    f=$(newest "${cands[@]}") || continue
+    STARTED=1
+    c=$(dirname "$f")/INDEX.md
+    [ $name = PLATFORM_MAP.md ] && [ -f "$c" ] && printf '  %-62s read first; it says what each file holds\n' "$c"
+    printf '  %-62s %s, %s words: only the sections the index names\n' "$f" "$(stated "$f")" "$(words_in "$f")"
+  done
+}
+for d in $FOLDERS; do start_set "$d"; done
+[ -n "$FOLDERS" ] || start_set ""
+for f in $PAGES; do
+  k=$(dirname "$(dirname "$f")"); slug=$(basename "$f")
+  best=$(newest "$f" jobs/*/research/areas/"$slug")
+  STARTED=1
+  printf '  %-62s %s, %s words: this product'"'"'s own page\n' "$best" "$(stated "$best")" "$(words_in "$best")"
+  case " $FOLDERS " in *" $k "*) ;; *)
+    echo "      It describes the product as opened from $(basename "$k" | tr '_-' '  '). Open the rest of $k/ only when the demo runs there." ;;
+  esac
+done
+if [ $STARTED = 0 ]; then
+  echo "  nothing: no earlier job left notes on this product. Do not start from another product's map."
+  echo "  Learn it live, and leave the first notes for it (knowledge/README.md)."
+  [ -d knowledge ] && echo "  Products with notes: $(ls -d knowledge/*/ 2>/dev/null | xargs -n1 basename | tr '\n' ' ')"
+fi
 if [ -n "$MENTIONS" ]; then
   echo
-  echo "Knowledge folders that mention these words (another product's notes, not this product's folder):"
-  printf '%s\n' $MENTIONS | sort -u | while read -r d; do
-    for f in "$d"*.md "$d"areas/*.md; do [ -f "$f" ] && has_all "$f" && row "$f"; done
-  done
+  echo "Passing mentions in another product's notes (a lead for one line, never a starting point):"
+  n=0
+  for f in $MENTIONS; do n=$((n + 1)); [ $n -le 4 ] && printf '  %s: %s\n' "$f" "$(first_line "$f")"; done
+  [ $n -gt 4 ] && echo "  and $((n - 4)) more files"
 fi
 echo
 
@@ -100,25 +175,8 @@ else
 fi
 echo
 
-# 3. which copy to start from: for each notes file, the newest by the date on its "Last verified" or "Last updated"
-#    line (file dates are no guide: a git pull resets them); knowledge/ wins a tie
-echo "Start from (the newest copy of each, by the date it states):"
-for name in PLATFORM_MAP.md ASK_ROUTING.md; do
-  best=""; bestd=""
-  for f in knowledge/*/"$name" jobs/*/research/"$name"; do
-    [ -f "$f" ] && has_all "$f" || continue
-    d=$(head -20 "$f" | grep -iE 'last (verified|updated)' | grep -oE '20[0-9]{2}-[0-9]{2}-[0-9]{2}' | head -1)
-    [ -n "$d" ] || d="0000-00-00"
-    if [ -z "$best" ] || [[ "$d" > "$bestd" ]]; then best=$f; bestd=$d; fi
-  done
-  if [ -n "$best" ]; then
-    [ "$bestd" = "0000-00-00" ] && bestd="no date stated"
-    printf '  %-16s %s (%s)\n' "$name" "$best" "$bestd"
-  else
-    printf '  %-16s none for these words\n' "$name"
-  fi
-done
-echo
-echo "Next: copy what the new job will use into jobs/<slug>/research/prior/ (the platform map, the areas/ files for the"
-echo "products and large pages in scope from the same folder, and ask routing), name it in the researcher brief (the"
-echo "builder gives the same files to its explorers), and re-check each fact live before it reaches the storyboard."
+if [ $STARTED = 1 ]; then
+  echo "Next, for a video job: copy only what the story uses from the files under \"Start from\" (INDEX.md, the map, the areas/"
+  echo "pages in scope, and ask routing) into jobs/<slug>/research/prior/, name it in the researcher brief (the builder gives"
+  echo "the same files to its explorers), and re-check each fact live before it reaches the storyboard."
+fi

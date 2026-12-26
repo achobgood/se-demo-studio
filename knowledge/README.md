@@ -5,7 +5,8 @@ from zero (L101, L103). The person asking for a demo often sells the product rat
 studio learns the product itself and writes it down here.
 
 Find what exists for a product with `scripts/find-notes.sh <product words>` (for example `scripts/find-notes.sh
-cloud control`). It lists the product's folder here first, then matching job research, interviews, and examples.
+cloud control`). It names the product's own notes to start from, or says there are none, then lists passing
+mentions, job research, interviews, and examples as leads.
 
 ## Layout
 
@@ -14,7 +15,8 @@ One folder per product, named with a short slug (`knowledge/cloud-control/`). Ea
 - `INDEX.md`: every file in the folder with its word count, date, and sections. `scripts/index-notes.sh
   knowledge/<product>` writes it; never edit it by hand. `scripts/check-repo.sh` fails when it is out of date.
 - `PLATFORM_MAP.md`: how to drive the product's demo environment: its navigation, its shell, and its own pages. The
-  header gives the last verified date (`scripts/find-notes.sh` compares copies by it), the
+  header gives the last verified date (`scripts/find-notes.sh` compares copies by it), an
+  "Also called:" line with the other names people type for the product (the script matches them), the
   environment, the identity and role used, and the source jobs. Then: Navigation; What lives where; Real, staged,
   or empty; Actions that change state; Agent probe results (dated); Slow steps; Traps; Evidence that is easy to
   overstate; Not yet explored. A page that shows licensing, entitlement, or tenant-admin state (a license-overage

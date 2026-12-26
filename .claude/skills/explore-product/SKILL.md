@@ -16,9 +16,8 @@ The notes are a dated map. The live screen is the fact.
 
 1. Name the product and the goal from the conversation. Ask only for what is missing.
 2. Run `scripts/find-notes.sh <product words>`. Read the title and environment of each file it names under "Start from"
-   before you use it: it also names another product's map that only mentions yours. Asking for Webex Control Hub, for
-   example, returns the Cloud Control map. Use what such a map says as a lead, and tell the person which demo and login it
-   came from. Skip the script's closing advice, which is for video jobs.
+   before you use it, and tell the person which demo and login it came from. Files under "Passing mentions" are leads
+   only. Skip the script's closing advice, which is for video jobs.
 3. Read `INDEX.md` if there is one, then search the map's folder and the workspace (step 3) for the words of the question
    (`grep -rniE 'firmware|complian' knowledge/cloud-control`) and open the files that match.
 4. Quote each fact's own date, often older than the file's header. A page that is only related is a lead: say what it
