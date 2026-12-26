@@ -593,9 +593,7 @@ L137. **Sales voice, owner's answers.**
     every video could be a different length", so the speaking rate comes from the job's own voice.
     2026-12-10: the ceiling question is gone; the owner chose "about that length" (L92).
 L138. **Spend Claude use where it shows in the video.**
-    Measured on 2026-12-26 at list price: four product demos cost about $36 to $400 each. In two recent ones review
-    was over a third of that and learning the product about a fifth; in the largest, learning was over half. The owner: "come up with a
-    framework to make amazing but token efficient videos. There is obviously a balance." So a job starts from what the notes hold,
-    round 2 reviews only what changed, and each job has a target. What makes the video right is never what gets cut.
-    The first version matched product names in code and fixed the number of explorers per level. A test asked for "our
-    security products" and the code found nothing. The owner: "leave both to the model". Code lists and counts; the model chooses.
+    Measured on 2026-12-26 at list price, four product demos cost about $36 to $400 each; in two recent ones review was
+    over a third and learning the product about a fifth. The owner: "come up with a framework to make amazing but token
+    efficient videos. There is obviously a balance." Asked whether code or the model should choose the product and how much to
+    explore, the owner: "leave both to the model". Scripts list and count; they do not choose.

@@ -101,14 +101,12 @@ with the sections a named MOTION.md step lists.
    side in the demo while their row is open (L121). Distinctions such as "connected is not
    recently collected" belong in the demo map and claim notes, never in narration (L98).
 1. Before choosing a story, know every area of the product: from the notes where they cover it, live where they do
-   not (L109, L111). How much to look at live, and with how many explorers, is your judgement, as a human SE would make it. Weigh
-   what the notes hold (each page's Level line: Spotted, Mapped, or Filmed with its path), how old they are, how fast this
-   environment changes, and what the story asks. A product with no notes usually needs a look at every area; one with a filmed path may
-   need only that path rechecked. `max_explorers` is the most that may run at once. Say in one line in `research/DEMO_MAP.md`
-   what you chose and why.
-   Whatever you choose, recheck live each fact the storyboard uses, and look wider when the screen contradicts the notes in more
-   than a place or two. Then go deeper only where it could change your choice or prove the chosen workflow works end to
-   end with the demo data. The screen decides what the demo shows.
+   not (L109, L111). How much to look at live, and with how many explorers (`max_explorers` at most), is your judgement:
+   weigh what the notes hold (each page's Level line), how old they are, how fast this environment changes, and what the story
+   asks. A product with no notes usually needs a look at every area; one with a filmed path may need only that path
+   rechecked. Say what you chose and why in one line of `research/DEMO_MAP.md`. Always recheck live each fact the storyboard uses, look
+   wider when the screen contradicts the notes, and prove the chosen workflow works end to end with the demo data. The
+   screen decides what the demo shows.
    Work through this job's Chrome (see Signed-in capture). When you go deeper, try things: ask
    the AI assistant questions if there is one, open workflows, follow an incident from alert to resolution, and
    read existing threads, dashboards, and saved investigations: other demo users and the demo's authors show
@@ -185,11 +183,10 @@ Hard cap of ${{BUDGET}} of OpenRouter spend for this job, set as `budget_usd` in
 logs the billed cost of each call to `logs/costs.jsonl` and refuses to run once the cap is reached; check with
 `python3 lib/spend.py` before each batch of paid calls. If you need more, print "OWNER DECISION NEEDED:" and ask.
 
-Your own Claude use has a target, `claude_target_usd` in job.json. Right after STORYBOARD READY, ROUGH CUT READY, and
-FINAL READY, run `scripts/job-cost.py {{SLUG}} --log` from the studio root. If it says OVER TARGET, print "OWNER
-DECISION NEEDED:" with what is spent, what the rest needs, and what you would leave out, and ask before the next stage.
-Save by reading only what a step names and by re-reviewing only what changed. Never save on live rechecks, the claim check,
-the storyboard approval, the last full pass (see Review), or the model (L138).
+Your own Claude use has a target, `claude_target_usd` in job.json. After STORYBOARD READY, ROUGH CUT READY, and FINAL READY, run
+`scripts/job-cost.py {{SLUG}} --log` from the studio root. If it says OVER TARGET, print "OWNER DECISION NEEDED:" with what
+is spent and what the rest needs, and wait before the next stage. Never save on live rechecks, the claim check, the storyboard
+approval, the last full pass (see Review), or the model (L138).
 
 ## Tools
 
@@ -208,7 +205,7 @@ subagents however helps.
 ## Status markers
 
 Every time you print a line that starts with LOGIN NEEDED:, STORYBOARD READY:, OWNER DECISION NEEDED:, OWNER ACTION
-NEEDED:, TOOL REQUEST:, RECORDING DONE: (every take checked), ROUGH CUT READY:, or FINAL READY:, print it with `python3 lib/status.py "MARKER: text"`,
+NEEDED:, TOOL REQUEST:, ROUGH CUT READY:, or FINAL READY:, print it with `python3 lib/status.py "MARKER: text"`,
 which also appends it with a timestamp to `STATUS.md` in this folder. The supervisor watches that file, not your
 terminal. `rec.js`, `park.js`, and `shot()` append their own LOGIN NEEDED lines; do not repeat those (L75). Write
 the text after the marker for the owner, in plain words: what happened, what they must do, and how long it takes.
@@ -243,8 +240,7 @@ root and read what it prints: the stories behind this part's rules, background f
   (possibly with changes you must apply). Provisional look-only takes are allowed before then; a state change
   never is (L99).
 
-This file continues `PROMPT.md` in this folder, and every rule there still holds. Finish the deeper pass the owner
-chose, then steps 2 to 5.
+This file continues `PROMPT.md` in this folder, and every rule there still holds. Go on with steps 2 to 5.
 
 ## What makes this a demo, not an ad
 
@@ -276,7 +272,8 @@ chose, then steps 2 to 5.
 
 ## From exploration to storyboard
 
-2. Finish `research/DEMO_MAP.md`: the consolidator fills it wave by wave, and its skeleton names every section.
+2. Finish `research/DEMO_MAP.md`: the consolidator fills it wave by wave, and its skeleton names every section. If no explorer ran,
+   write your own findings into it, and any two readings that disagree into ANOMALIES.md, then run `scripts/index-notes.sh` on `research/`.
    The consolidator folds every explorer report into the shared files, so for steps 3 to 5 read from the job's
    research only OWNER_DECISIONS.md, STORY_CANDIDATES.md, ANOMALIES.md, PRODUCT_UNDERSTANDING.md items
    4 to 7, SOURCES.md, and the DEMO_MAP.md rows and sections the story needs (headings in
@@ -542,12 +539,11 @@ it starts from `review/claim_table.md` and re-checks only new or changed text, s
 rendered video's frames in the review package, and rows whose source changed. Verify each finding before acting
 (L35). Log every finding with its disposition in the README.
 
-At most two rounds, and only the first covers the whole video. Before you fix round 1's findings, copy the reviewed video and
-`build/cues.json` to `review/round1.mp4` and `review/round1_cues.json`. After the fixes, `python3 lib/scene_diff.py
-review/round1.mp4 review/round1_cues.json <new video> --changed <segment>` (once per changed segment: `--changed a --changed b`) lists the scenes that differ: send round 2
-those scenes, with one still from the scene before and one from the scene after, and nothing else. Then make one last full pass over the final, start to end, whatever
-round 2 said: a contact sheet of every scene, the whole sound track through the listening judge (MODELS.md), and the
-captions against both.
+At most two rounds, and only the first covers the whole video. Before fixing its findings, copy the video and `build/cues.json` to
+`review/round1.mp4` and `review/round1_cues.json`; afterwards `python3 lib/scene_diff.py review/round1.mp4
+review/round1_cues.json <new video> --changed a --changed b` lists the scenes that differ. Send round 2 only those and any whose words changed, with a still
+from the scene before and after each. The script can miss a lost blur or one changed digit: look at every redacted area yourself. Last, go through the whole final once: a contact sheet of every scene, the full sound track
+(`out/mix.wav`) through the listening judge (MODELS.md), and the captions against both.
 
 When the job has motion segments, also critique each one in round 1, and each changed one in round 2, as described in MOTION.md § Critique;
 a segment a viewer could mistake for a product screen fails honesty, and an honesty or legibility
@@ -579,6 +575,6 @@ profile; the supervisor asks the owner about deleting it when the job closes.
 Run `python3 lib/final_check.py out/{{SLUG}}_final.mp4`: fix every FAIL, look at every LOOK, and report any NOT CHECKED.
 Print "FINAL READY:" with the video and player paths when done.
 
-After the storyboard is approved, work autonomously until done. Quality is paramount.
+After the storyboard is approved, work autonomously until done, stopping only for a marker that asks the owner. Quality is paramount.
 
 =====

@@ -50,19 +50,19 @@ def load(jobs=False):
         key = (h['product'].lower(), inside.lower()); old = rows.get(key)
         if not old or date(h) > old['date']:
             rows[key] = dict(name=h['product'], inside=inside, aka=h.get('also called', ''), family=h.get('family', ''), level=level(h),
-                             date=date(h), where=(os.path.dirname(p) + '/') if main else p)
+                             date=date(h), words=sum(words(q) for q in (pages(os.path.dirname(p)) if main else [p])), where=(os.path.dirname(p) + '/') if main else p)
         for item in filter(None, (s.strip().rstrip('.') for s in h.get('spotted', '').split(';'))):
             m = re.match(r'(.+?)\s*\(([a-z ]+)\)$', item); n = [x.strip() for x in (m[1] if m else item).split(' / ')]
             spotted.append(dict(name=n[0], inside='', aka=', '.join(n[1:]), family=m[2] if m else '', level='Spotted', date=date(h),
                                 where='no notes; seen in ' + h['product']))
     known = {n.strip().lower() for r in rows.values() for n in [r['name'], *r['aka'].split(',')]}
     for s in spotted:
-        if s['name'].lower() not in known: known.add(s['name'].lower()); rows[(s['name'].lower(), '')] = s
+        if not known & {n.strip().lower() for n in [s['name'], *s['aka'].split(',')] if n.strip()}: known.add(s['name'].lower()); rows[(s['name'].lower(), '')] = s
     return sorted(rows.values(), key=lambda r: (r['family'], r['name'].lower(), r['where']))
 
 def table(jobs=False):
-    out = ['| Family | Product | Also called | Level | Last checked | Notes |', '|---|---|---|---|---|---|']
-    return out + [f"| {r['family']} | {r['name']}{' (inside ' + r['inside'] + ')' if r['inside'] else ''} | {r['aka']} | {r['level']} | {r['date']} | {r['where']} |" for r in load(jobs)]
+    out = ['| Family | Product | Also called | Level | Last checked | Words | Notes |', '|---|---|---|---|---|---|---|']
+    return out + [f"| {r['family']} | {r['name']}{' (inside ' + r['inside'] + ')' if r['inside'] else ''} | {r['aka']} | {r['level']} | {r['date']} | {r.get('words', '')} | {r['where']} |" for r in load(jobs)]
 
 def catalog_text():
     return '\n'.join(['# Product catalog', '', 'Written by `scripts/notes.py catalog` from the top lines of each page; do not edit it by hand.',

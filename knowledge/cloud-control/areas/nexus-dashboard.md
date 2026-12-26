@@ -114,5 +114,5 @@ Planning notes for storyboards and claim checks. Do not copy these "X is not Y" 
 
 ## Not yet explored
 
-- Nexus Dashboard: lon-aci2's switch panels and most other switch panels (a hang at 23:32), advisory names (not shown
+- Nexus Dashboard: most switch panels (lon-aci2's Leaf1 was read on 2026-12-07, in `nexus-dashboard-panels.md`) (a hang at 23:32), advisory names (not shown
   in this view), its own UI (raw lab addresses).

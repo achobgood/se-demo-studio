@@ -5,7 +5,7 @@
   timing in `cross-launch.md`, the Assistant in `home-assistant.md`; `history.md` explains the name tags (rc1, rc2,
   rehearsal, take), A-numbers and S-numbers. The rules for every fact are in `knowledge/README.md`.
 - **Product:** Security Cloud
-- **Also called:** Security Cloud Control, SCC, Secure Firewall, Firewall, FMC, FTD
+- **Also called:** Security Cloud Control, SCC, Secure Firewall, Firewall, FMC, FTD, Multicloud Defense
 - **Family:** security
 - **Level:** Mapped
 

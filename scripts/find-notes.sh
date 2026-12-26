@@ -43,7 +43,8 @@ echo
 python3 "$HERE/notes.py" show || exit 1
 echo
 echo "Choose the rows that fit the request yourself: by any name, by family, or because the story needs that product too. No row"
-echo "that fits means the product is new here. \"inside X\" describes it as opened from X, with that demo's sign-in and data."
+echo "that fits means the product is new here. A product can have two rows: \"inside X\" describes it as opened from X, with that"
+echo "demo's sign-in and data. Start from the row for the demo they will use (on its own, unless they name X); the other is a lead."
 [ $# -gt 0 ] || exit 0
 echo
 

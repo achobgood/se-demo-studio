@@ -9,7 +9,8 @@ lists and the session chooses: it knows that "sd-wan", "Viptela" and "our WAN pr
 
 ## Four layers, each opened only when needed
 
-1. `CATALOG.md`: one line per product, written by `scripts/notes.py` from the page headers. It is short: read it whole.
+1. `CATALOG.md`: one line per product, written by `scripts/notes.py` from the page headers. `find-notes.sh` prints it with newer job copies
+   added, so choose from that.
 2. `<product>/PLATFORM_MAP.md`: what every job on the product needs.
 3. `<product>/areas/<area>.md`: one part of the product.
 4. A job's `research/` and screenshots: opened only to settle a doubt.

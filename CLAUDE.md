@@ -21,7 +21,7 @@ This folder is a studio for recording narrated virtual SE product demos from a l
   during a job; improvements to the studio itself are a separate task the person asks for.
 - The person asking for a demo may sell the product rather than operate it. Learn the product yourself in the
   signed-in environment until you can drive it unaided, and write down what you learn (L101).
-- Before planning any demo, run `scripts/find-notes.sh <words from the ask>`, choose the products in its table that fit the
+- Before planning any demo, run `scripts/find-notes.sh <product name>`, choose the products in its table that fit the
   request, and read their notes (L103). How much to explore is your judgement from what those notes hold.
 - What earlier jobs learned about a product is in `knowledge/<product>/` (start at its `INDEX.md`), or in a newer
   job's `research/`: the table from `scripts/find-notes.sh` shows the newest copy.

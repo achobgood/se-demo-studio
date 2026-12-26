@@ -5,7 +5,8 @@
 - **Also called:** Cisco Cloud Control, AgenticOps, AI Canvas, AI Assistant
 - **Family:** platform
 - **Level:** Filmed 2026-12-08: the paths are on the area pages
-- **Spotted:** IQ (platform); Duo / Cisco Duo (security); Secure Access / SSE (security); SD-WAN / Catalyst SD-WAN (networking)
+- **Spotted:** IQ (platform); Duo / Cisco Duo (security); Secure Access / SSE (security); AI Defense (security);
+  Hypershield (security); Secure Workload (security); Talos Threat Intel Center (security); SD-WAN / Catalyst SD-WAN / Viptela (networking)
 - **Environment:** dCloud instant demo "AgenticOps with Cisco Cloud Control", organization PseudoCo (fictional), at
   `cloud.cisco.com`. Shared with other demo users. The lab regenerates data, injects faults on a schedule, and
   resolves actions by itself: every count is a snapshot.

@@ -14,7 +14,7 @@
   2026-12-06, 22:20].
 - Balance options Fully Used, Overused, Underused, Unknown. **Overused: 1 result**, Aironet DNA Advantage Term
   Licenses, Available 0, In Use 85, **Balance -85**, Wireless, Prepaid, Smart [verified 2026-12-06].
-- Detail (row click, 6.5 s; its address starts with "test-"): "Back to Licensing", an "Account: <number> -> <dCloud
+- Detail (row click on 2026-12-06; since 2026-12-07 only the license name opens it; 6.5 s; its address starts with "test-"): "Back to Licensing", an "Account: <number> -> <dCloud
   virtual account>" header (the parent-account line S7 dates to Nov 24), tabs **Associated Devices 85** and
   **Purchases And Transactions [disabled]** [verified 2026-12-06; disabled also 2026-10-01].
 - Associated Devices: 85 rows over 3 pages (32 C9115AXI-H, 53 C9120AXI-H); columns Device Name, Device Identifier,

@@ -46,12 +46,12 @@ before the interview, follow references/TEST_RUN.md: a short narrated video of a
 ## Step 1: interview
 
 Follow references/INTERVIEW.md. Start by asking for the ask in their own words, then the rounds of questions.
-Once you know the ask, run `scripts/find-notes.sh <words from the ask>` and choose the products in its table that fit: the person
-may use an old name, a short name, or a family ("our security products"), and a story can need a product they did not
-name. Ask when the choice is theirs. For each, read `INDEX.md` in the folder its Notes column names, then only the rows of its
-`ASK_ROUTING.md` that match the ask: they map customer asks to paths earlier jobs checked in the demo environment, so you
-can propose a story they support. Then read the platform map (short; in an older job's long one, only the sections the story
-needs). When the column names one `areas/` page, read that. No fitting row: start fresh, never from another product's map.
+Once you know the ask, run `scripts/find-notes.sh <product name>` and choose the products in its table that fit: the
+person may use an old name, a short name, or a family ("our security products"), and a story can need a product they did not
+name. Ask when the choice is theirs. For each, read `INDEX.md` in the folder its Notes column names (if it has one), then only the
+rows of its `ASK_ROUTING.md` that match the ask: they map customer asks to paths earlier jobs checked, so you can propose a
+story they support. Then read the platform map, and for a row that names one `areas/` page, that page. No fitting row, or one
+marked Spotted: start fresh, never from another product's map.
 The person may not know the
 product well; you learn it and record it (L101, L103). Save answers to `jobs/<slug>/INTERVIEW.md` once the job exists (keep them in your notes until then). Read the
 summary back and get a yes.
@@ -68,7 +68,7 @@ at the product happens in the job's own Chrome and the person signs in once.
 1. `scripts/new-job.sh <slug>` (assigns a free Chrome port).
 2. Fill `jobs/<slug>/job.json`: title, budget, `app_url`, `app_match`, theme, respellings, and `claude_target_usd`: your
    estimate from what the notes hold (starting points: about 75 for a product new here, 40 for one with notes). Tell the person
-   the figure: Claude use at list price, not a bill, and the builder asks before going more than a quarter over it (L138).
+   the figure: Claude use at list price, not a bill, and the builder asks once it is more than a quarter over (L138).
 3. Write `INTERVIEW.md` in the job folder. Add a "Verified facts" section (exact names, values hidden behind
    variables or settings panels, which records exist, schedules, identities, each with where you saw it) and a
    "Still unverified" list that the builder's exploration must close before the storyboard.

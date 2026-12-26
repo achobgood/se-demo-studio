@@ -15,8 +15,8 @@ The notes are a dated map. The live screen is the fact.
 ## 1. Find the right notes
 
 1. Name the product and the goal from the conversation. Ask only for what is missing.
-2. Run `scripts/find-notes.sh <words from the request>` and choose the rows of its table that fit, by any name or family; ask when
-   several could be meant. Read the title and environment of each file before you use it, and tell the person which demo and
+2. Run `scripts/find-notes.sh <product name>` and choose the rows of its table that fit, by any name or family; ask only when
+   different products could be meant. Read the title and environment of each file before you use it, and tell the person which demo and
    login it came from. The jobs listed under the table are leads only.
 3. Read `INDEX.md` if there is one, then search the map's folder and the workspace (step 3) for the words of the question
    (`grep -rniE 'firmware|complian' knowledge/cloud-control`) and open the files that match.
